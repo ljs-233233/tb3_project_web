@@ -1,0 +1,165 @@
+"""Follow a reference trajectory with the TurtleBot (Gazebo or real robot).
+
+    ros2 run tb3_tracking track --ros-args -p trajectory:=figure8_000 -p controller:=lab8
+
+Reads the pose from /odom, runs the controller at 20 Hz, publishes /cmd_vel.
+The trajectory is placed at the robot's pose when the node starts, so no
+odom reset is needed between runs. When it is done (or on Ctrl+C) the robot
+is stopped and a log is written to <log_dir>/<run_name>.csv plus a .json
+summary with the same metrics as the simulation benchmark.
+
+Parameters
+    trajectory      name in ~/tb3_project/trajectories (e.g. lab8_bezier_000) or a .npz path
+    controller      lab8        class Lab 8 code: offset point tracks the path (path
+                                starts at the offset point, like turtlebot_control.py)
+                    lab8_shift  center-tracking variant: robot center tracks the path
+    k1, k2, offset_l, w_max     controller gains / offset (m) / angular clip (rad/s)
+    settle_time     extra seconds allowed after the reference ends
+    goal_tol        stop early once the tracked point is this close to the goal (m)
+    log_dir, run_name           where the log goes (run_name defaults to trajectory_controller_time)
+"""
+import json
+import math
+import time
+from pathlib import Path
+
+import numpy as np
+import rclpy
+from geometry_msgs.msg import Twist
+from nav_msgs.msg import Odometry
+from rclpy.node import Node
+
+from tb3_tracking.controllers import lab8_point_offset
+from tb3_tracking.reference import Reference, find_trajectory
+
+CONTROL_PERIOD = 0.05
+CONTROLLERS = ("lab8", "lab8_shift")
+
+
+def yaw_of(q):
+    return math.atan2(2 * (q.w * q.z + q.x * q.y), 1 - 2 * (q.y * q.y + q.z * q.z))
+
+
+class Tracker(Node):
+    def __init__(self):
+        super().__init__("tb3_tracker")
+        p = self.declare_parameter
+        self.traj_name = p("trajectory", "lab8_bezier_000").value
+        self.controller = p("controller", "lab8").value
+        self.k1 = float(p("k1", 1.0).value)
+        self.k2 = float(p("k2", 1.0).value)
+        self.l = float(p("offset_l", 0.10).value)
+        self.w_max = float(p("w_max", 2.0).value)
+        self.settle = float(p("settle_time", 3.0).value)
+        self.goal_tol = float(p("goal_tol", 0.05).value)
+        traj_dir = p("trajectory_dir", "").value
+        log_dir = p("log_dir", "~/tb3_project/runs/ros").value
+        run_name = p("run_name", "").value
+        if self.controller not in CONTROLLERS:
+            raise ValueError(f"controller must be one of {CONTROLLERS}")
+
+        self.ref = Reference(find_trajectory(self.traj_name, traj_dir))
+        stem = Path(self.traj_name).stem
+        self.run_name = run_name or f"{stem}_{self.controller}_{time.strftime('%Y%m%d-%H%M%S')}"
+        self.log_dir = Path(log_dir).expanduser()
+
+        self.pub = self.create_publisher(Twist, p("cmd_topic", "/cmd_vel").value, 10)
+        self.create_subscription(Odometry, p("odom_topic", "/odom").value, self.on_odom, 10)
+        self.timer = self.create_timer(CONTROL_PERIOD, self.loop)
+        self.pose = None
+        self.t0 = None
+        self.rows = []
+        self.done = False
+        self.get_logger().info(
+            f"{stem} ({self.ref.family}, {self.ref.duration:.1f} s), controller={self.controller}, "
+            f"k=[{self.k1}, {self.k2}], l={self.l}, w_max={self.w_max}. Waiting for odometry...")
+
+    def on_odom(self, msg):
+        pp, q = msg.pose.pose.position, msg.pose.pose.orientation
+        self.pose = (pp.x, pp.y, yaw_of(q))
+
+    def loop(self):
+        if self.done or self.pose is None:
+            return
+        now = self.get_clock().now()
+        if now.nanoseconds == 0:            # sim time not running yet
+            return
+        x, y, th = self.pose
+        if self.t0 is None:
+            if self.controller == "lab8":   # path starts at the offset point (class code)
+                origin = (x + self.l * math.cos(th), y + self.l * math.sin(th), th)
+            else:                           # path starts at the robot center
+                origin = (x, y, th)
+            self.ref.set_origin(origin)
+            self.t0 = now
+            self.get_logger().info("Started.")
+        t = (now - self.t0).nanoseconds * 1e-9
+        r, finished = self.ref.sample(t)
+        v, w = lab8_point_offset((x, y, th), r, self.k1, self.k2, self.l,
+                                 shift_ref=(self.controller == "lab8_shift"), w_max=self.w_max)
+        ax, ay = x + self.l * math.cos(th), y + self.l * math.sin(th)
+        tracked = (ax, ay) if self.controller == "lab8" else (x, y)
+        err = math.hypot(tracked[0] - r[0], tracked[1] - r[1])
+        if finished and (err < self.goal_tol or t > self.ref.duration + self.settle):
+            self.finish("goal reached" if err < self.goal_tol else "settle time over")
+            return
+        cmd = Twist()
+        cmd.linear.x, cmd.angular.z = float(v), float(w)
+        self.pub.publish(cmd)
+        self.rows.append((t, x, y, th, *r, v, w))
+
+    def stop_robot(self):
+        for _ in range(3):
+            self.pub.publish(Twist())
+
+    def finish(self, reason):
+        self.done = True
+        self.stop_robot()
+        if not self.rows:
+            return
+        a = np.array(self.rows)
+        t, x, y, th, xd, yd = a[:, 0], a[:, 1], a[:, 2], a[:, 3], a[:, 4], a[:, 5]
+        active = t <= self.ref.duration
+        center = np.hypot(x - xd, y - yd)
+        point = np.hypot(x + self.l * np.cos(th) - xd, y + self.l * np.sin(th) - yd)
+        summary = dict(
+            trajectory=self.traj_name, family=self.ref.family, controller=self.controller,
+            k1=self.k1, k2=self.k2, offset_l=self.l, w_max=self.w_max, end_reason=reason,
+            ref_duration_s=self.ref.duration, run_duration_s=float(t[-1]),
+            center_rms_err_cm=float(np.sqrt(np.mean(center[active] ** 2)) * 100),
+            center_max_err_cm=float(center[active].max() * 100),
+            center_final_err_cm=float(center[-1] * 100),
+            offset_point_rms_err_cm=float(np.sqrt(np.mean(point[active] ** 2)) * 100),
+            saturated_pct=float(np.mean((np.abs(a[:, 10]) >= 0.2199) | (np.abs(a[:, 11]) >= self.w_max - 1e-4)) * 100),
+        )
+        self.log_dir.mkdir(parents=True, exist_ok=True)
+        header = "t,x,y,theta,x_d,y_d,xdot_d,ydot_d,theta_d,thetadot_d,v_cmd,w_cmd"
+        np.savetxt(self.log_dir / f"{self.run_name}.csv", a, delimiter=",", header=header, comments="", fmt="%.5f")
+        (self.log_dir / f"{self.run_name}.json").write_text(json.dumps(summary, indent=1))
+        self.get_logger().info(
+            f"Done ({reason}). Center RMS {summary['center_rms_err_cm']:.2f} cm, max "
+            f"{summary['center_max_err_cm']:.2f} cm, offset-point RMS {summary['offset_point_rms_err_cm']:.2f} cm. "
+            f"Log: {self.log_dir / self.run_name}.csv")
+
+
+def main(args=None):
+    rclpy.init(args=args)
+    node = Tracker()
+    try:
+        while rclpy.ok() and not node.done:
+            rclpy.spin_once(node, timeout_sec=0.1)
+    except KeyboardInterrupt:
+        pass
+    finally:
+        if not node.done:
+            try:
+                node.finish("interrupted")
+            except Exception:  # context may already be shut down by Ctrl+C
+                pass
+        node.destroy_node()
+        if rclpy.ok():
+            rclpy.shutdown()
+
+
+if __name__ == "__main__":
+    main()

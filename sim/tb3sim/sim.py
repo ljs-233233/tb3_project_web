@@ -61,8 +61,11 @@ class MjxBurger:
 class Unicycle:
     name = "kinematic"
 
-    def __init__(self, dt_ctrl=DT_CTRL):
+    def __init__(self, dt_ctrl=DT_CTRL, wheel_max=WHEEL_MAX):
         self.dt = dt_ctrl
+        self.wheel_max = wheel_max
+        if wheel_max != WHEEL_MAX:
+            self.name = f"kinematic_wheelmax{wheel_max:g}"
 
     def init(self, pose=jnp.zeros(3)):
         return jnp.asarray(pose, jnp.float32)
@@ -71,7 +74,7 @@ class Unicycle:
         return s
 
     def step(self, s, v, w):
-        wl, wr = jnp.clip(cmd_to_wheels(v, w), -WHEEL_MAX, WHEEL_MAX)
+        wl, wr = jnp.clip(cmd_to_wheels(v, w), -self.wheel_max, self.wheel_max)
         v, w = wheels_to_cmd(wl, wr)
         th_mid = s[2] + 0.5 * w * self.dt
         return s + self.dt * jnp.stack([v * jnp.cos(th_mid), v * jnp.sin(th_mid), w])

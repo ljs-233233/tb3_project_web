@@ -14,7 +14,25 @@ on a TurtleBot3 Burger, in simulation and on the real robot.
 | `sim/tb3sim/lab8_ref/trajectory.py` | The class Lab 8 planner, copied unchanged |
 | `sim/sanity_check.py` | Open-loop checks of the model + simulation speed |
 | `sim/benchmark_lab8.py` | Lab 8 baseline: gain sweep + held-out test, writes `runs/benchmark_lab8/` |
-| `ros2_ws/src/` | ROS 2 nodes for Gazebo and the real robot (to come) |
+| `sim/export_trajectories.py` | Writes the shared reference set to `trajectories/` |
+| `sim/test_controller_parity.py` | Checks the ROS node's NumPy controller equals the simulation's JAX one |
+| `sim/compare_ros_runs.py` | Compares Gazebo / real-robot runs with MJX and the kinematic model |
+| `trajectories/*.npz` | 30 reference trajectories (5 per family) used by Gazebo and the real robot |
+| `ros2_ws/src/tb3_tracking/` | ROS 2 node: follows a trajectory file with the Lab 8 controller, logs CSV + JSON |
+
+## Running the tracking node
+
+Gazebo (laptop):
+
+```bash
+cd ~/tb3_project/ros2_ws && colcon build --symlink-install && source install/setup.bash
+ros2 launch tb3_tracking sim_world.launch.py            # gui:=false for headless
+ros2 run tb3_tracking track --ros-args -p use_sim_time:=true -p trajectory:=figure8_000 -p controller:=lab8
+```
+
+Real robot (lab PC, robot bringup running): same `ros2 run` line without `use_sim_time`, and
+`-p log_dir:=~/tb3_project/runs/real`. Controllers: `lab8` (class code as-is) or `lab8_shift`
+(robot center tracks the path). Logs go to `runs/` as `<run>.csv` and `<run>.json`.
 
 ## Setup
 
