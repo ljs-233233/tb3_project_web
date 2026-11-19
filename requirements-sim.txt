@@ -1,0 +1,4 @@
+mujoco
+mujoco-mjx
+playground
+matplotlib

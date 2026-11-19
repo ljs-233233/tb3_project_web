@@ -1,0 +1,54 @@
+<!--
+  TurtleBot3 Burger, simplified for fast MJX simulation.
+  Dimensions from the ROBOTIS spec: wheel radius 0.033 m, wheel separation 0.160 m,
+  total mass ~1 kg. The base body origin sits on the wheel axle (like base_link).
+  Wheels are spheres (one contact point each, which is all a flat floor needs);
+  the rear caster is a ball on a ball joint. Only wheels and caster collide.
+  Wheel motors are velocity servos (Dynamixel XL430 in velocity mode): the
+  gain kv and armature set the motor response time (~25 ms); these are the
+  first things to randomize for sim-to-real.
+-->
+<mujoco model="turtlebot3_burger">
+  <compiler angle="radian"/>
+  <option timestep="0.005" integrator="Euler"/>
+
+  <default>
+    <geom contype="0" conaffinity="0" rgba="0.2 0.2 0.2 1"/>
+    <joint damping="0.0"/>
+  </default>
+
+  <worldbody>
+    <geom name="floor" type="plane" size="20 20 0.1" contype="1" conaffinity="1" friction="1.0 0.005 0.0001" rgba="0.85 0.85 0.85 1"/>
+    <light pos="0 0 3" dir="0 0 -1"/>
+
+    <body name="base" pos="0 0 0.033">
+      <freejoint name="root"/>
+      <!-- chassis + boards + battery + lidar, lumped -->
+      <geom name="chassis" type="box" pos="-0.032 0 0.06" size="0.07 0.07 0.07" mass="0.85" rgba="0.15 0.15 0.15 1"/>
+      <geom name="lidar" type="cylinder" pos="-0.032 0 0.145" size="0.035 0.015" mass="0.05" rgba="0.3 0.3 0.3 1"/>
+      <geom name="front_marker" type="box" pos="0.03 0 0.06" size="0.005 0.02 0.02" mass="0.001" rgba="0.9 0.3 0.1 1"/>
+
+      <body name="wheel_left" pos="0 0.08 0">
+        <joint name="wheel_left" type="hinge" axis="0 1 0" armature="0.002"/>
+        <geom name="wheel_left" type="sphere" size="0.033" mass="0.03" contype="1" conaffinity="1" condim="3" friction="1.0 0.005 0.0001" rgba="0.1 0.1 0.1 1"/>
+      </body>
+      <body name="wheel_right" pos="0 -0.08 0">
+        <joint name="wheel_right" type="hinge" axis="0 1 0" armature="0.002"/>
+        <geom name="wheel_right" type="sphere" size="0.033" mass="0.03" contype="1" conaffinity="1" condim="3" friction="1.0 0.005 0.0001" rgba="0.1 0.1 0.1 1"/>
+      </body>
+      <!-- rear ball caster: a ball on a free-spinning joint, so it rolls instead of dragging
+           (MuJoCo takes the larger friction of the two surfaces, so a "frictionless" geom
+           alone does not work against the floor) -->
+      <body name="caster" pos="-0.081 0 -0.023">
+        <joint name="caster" type="ball" armature="0.00001" damping="0.000001"/>
+        <geom name="caster" type="sphere" size="0.01" mass="0.01" contype="1" conaffinity="1" condim="3" friction="1.0 0.005 0.0001" rgba="0.5 0.5 0.5 1"/>
+      </body>
+    </body>
+  </worldbody>
+
+  <actuator>
+    <!-- ctrl = wheel angular velocity (rad/s); +-6.9 rad/s = +-0.228 m/s at the rim -->
+    <velocity name="left"  joint="wheel_left"  kv="0.1" ctrlrange="-6.9 6.9" forcerange="-1.4 1.4"/>
+    <velocity name="right" joint="wheel_right" kv="0.1" ctrlrange="-6.9 6.9" forcerange="-1.4 1.4"/>
+  </actuator>
+</mujoco>
