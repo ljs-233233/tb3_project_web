@@ -34,7 +34,7 @@ from tb3sim.trajectories import FAMILIES, make_batch
 p = argparse.ArgumentParser()
 p.add_argument("--n-test", type=int, default=200, help="test trajectories per family")
 p.add_argument("--n-tune", type=int, default=32, help="tuning trajectories per family")
-p.add_argument("--t-max", type=float, default=90.0)
+p.add_argument("--t-max", type=float, default=120.0)
 p.add_argument("--chunk", type=int, default=2880)
 args = p.parse_args()
 

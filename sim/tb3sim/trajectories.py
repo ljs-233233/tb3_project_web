@@ -16,8 +16,11 @@ Families
     figure8        Lemniscate of Gerono with random size.
     random         Random waypoints in a 3 m box, filleted, 0.2 m/s.
     tight          Random waypoints with small fillets (sharp turns), 0.2 m/s.
-    limits         Random waypoints driven at the Burger's full speed limits
-                   (0.22 m/s, 2.84 rad/s): beyond what Lab 8's 2.0 rad/s clip allows.
+    limits         Random waypoints driven at the Burger's full limits (0.22 m/s,
+                   2.84 rad/s, 100% wheel speed): beyond Lab 8's 2.0 rad/s clip.
+Our families respect the wheel speed limit (WHEEL_FRAC of it, for feedback
+headroom). The two lab8_* families are left exactly as the class code makes
+them, which can briefly exceed it at corners.
 """
 from __future__ import annotations
 
@@ -31,6 +34,12 @@ from .lab8_ref import trajectory as lab8_ref
 V_LIMIT = 0.22   # Burger max linear speed, m/s
 W_LIMIT = 2.84   # Burger max angular speed, rad/s
 LAB8_GOAL = 1.83  # 6 ft in front of the robot, m
+HALF_TRACK = 0.08                 # half the wheel separation, m
+WHEEL_RIM_MAX = 6.9 * 0.033       # max wheel rim speed, m/s (= burger.xml ctrlrange x radius)
+# Each wheel moves at v +- HALF_TRACK * w, so a reference with speed v on a
+# path of curvature k needs v * (1 + HALF_TRACK * |k|) <= WHEEL_RIM_MAX.
+# Our families keep WHEEL_FRAC of that for feedback headroom; 'limits' uses 1.0.
+WHEEL_FRAC = 0.85
 
 FAMILIES = ("lab8_bezier", "lab8_straight", "figure8", "random", "tight", "limits")
 
@@ -76,12 +85,16 @@ def _heading_curvature(path):
     return th, kappa
 
 
-def time_parameterize(path, dt, v_max, w_max, a_max):
-    """Curvature-limited trapezoidal speed profile, sampled every dt seconds."""
+def time_parameterize(path, dt, v_max, w_max, a_max, wheel_frac=WHEEL_FRAC):
+    """Trapezoidal speed profile limited by v_max, by w_max (v <= w_max/|k|) and
+    by the wheel speed limit (v (1 + HALF_TRACK |k|) <= wheel_frac * WHEEL_RIM_MAX),
+    sampled every dt seconds."""
     path = resample(path)
     th, kappa = _heading_curvature(path)
     ds = np.linalg.norm(np.diff(path, axis=0), axis=1)
-    v_lim = np.minimum(v_max, w_max / (np.abs(kappa) + 1e-9))
+    k = np.abs(kappa)
+    v_lim = np.minimum.reduce([np.full_like(k, v_max), w_max / (k + 1e-9),
+                               wheel_frac * WHEEL_RIM_MAX / (1 + HALF_TRACK * k)])
     v = v_lim.copy()
     v[0] = 0.0
     v[-1] = 0.0
@@ -90,7 +103,14 @@ def time_parameterize(path, dt, v_max, w_max, a_max):
     for i in range(len(v) - 2, -1, -1):              # brake backward
         v[i] = min(v[i], np.sqrt(v[i + 1] ** 2 + 2 * a_max * ds[i]))
     v_mid = np.maximum(0.5 * (v[1:] + v[:-1]), 1e-4)
-    t = np.concatenate([[0.0], np.cumsum(ds / v_mid)])
+    # Enforce the turn-rate and wheel limits exactly on every short segment
+    # (pointwise curvature underestimates sharp turns): a segment that turns by
+    # dth needs at least dth / w_max seconds, and its outer wheel travels
+    # ds + HALF_TRACK * dth, which must fit within the wheel speed limit.
+    dth = np.abs(np.diff(th))
+    seg_t = np.maximum.reduce([ds / v_mid, dth / w_max,
+                               (ds + HALF_TRACK * dth) / (wheel_frac * WHEEL_RIM_MAX)])
+    t = np.concatenate([[0.0], np.cumsum(seg_t)])
     t_s = np.arange(0.0, t[-1], dt)
     x = np.interp(t_s, t, path[:, 0])
     y = np.interp(t_s, t, path[:, 1])
@@ -182,7 +202,8 @@ def make_path(family: str, rng: np.random.Generator) -> tuple[np.ndarray, dict]:
     if family == "tight":
         return fillet_corners(wps, rng.uniform(0.03, 0.08)), dict(v_max=0.2, w_max=1.5, a_max=0.5)
     if family == "limits":
-        return fillet_corners(wps, rng.uniform(0.05, 0.2)), dict(v_max=V_LIMIT, w_max=W_LIMIT, a_max=1.0)
+        return fillet_corners(wps, rng.uniform(0.05, 0.2)), dict(v_max=V_LIMIT, w_max=W_LIMIT, a_max=1.0,
+                                                                  wheel_frac=1.0)
     raise ValueError(f"unknown family {family}")
 
 
