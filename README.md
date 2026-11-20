@@ -41,6 +41,7 @@ Real robot (lab PC, robot bringup running): same `ros2 run` line without `use_si
 
 ```bash
 uv venv --python 3.12 .venv-sim && source .venv-sim/bin/activate
-uv pip install "jax[cuda12]" -r requirements-sim.txt   # lab PC without GPU: plain "jax"
+uv pip install "jax[cuda12]" -r requirements-sim.txt   # lab PC: uv pip install --no-cache jax -r requirements-sim.txt
+uv pip install -r requirements-train.txt               # laptop only: RL extras (~8 GB, too big for lab quota)
 cd sim && python sanity_check.py && python benchmark_lab8.py
 ```

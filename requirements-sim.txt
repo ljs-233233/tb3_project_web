@@ -1,4 +1,6 @@
+# Simulation + benchmarks (laptop and lab PC). Install JAX separately:
+#   laptop (GPU): uv pip install "jax[cuda12]" -r requirements-sim.txt
+#   lab PC (CPU): uv pip install --no-cache jax -r requirements-sim.txt   (~0.6 GB)
 mujoco
 mujoco-mjx
-playground
 matplotlib
