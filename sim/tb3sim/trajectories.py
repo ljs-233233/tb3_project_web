@@ -1,46 +1,61 @@
-"""Reference trajectories for TurtleBot3 Burger tracking benchmarks.
+"""Reference trajectories for the TurtleBot3 Burger, plus terminal commands.
 
-Every trajectory is sampled at a fixed control period `dt` and returned as an
-array of shape [T, 6] with columns:
+    cd ~/tb3_project/sim && source ../.venv-sim/bin/activate
+    python -m tb3sim.trajectories list                    # the shared trajectories
+    python -m tb3sim.trajectories export                  # (re)write trajectories/*.npz
+    python -m tb3sim.trajectories view eight              # watch the Burger follow one in MuJoCo
+    python -m tb3sim.trajectories view spiral --speed 3 --controller lab8_shift
+
+Every trajectory is a table sampled every dt = 0.05 s with columns
     x_d, y_d, xdot_d, ydot_d, theta_d, thetadot_d
-Trajectories start at the origin with heading 0, so the robot can always start
-at the identity pose. After the trajectory ends the reference holds its final
-point with zero velocity (padding), and `length` says where the real part ends.
+starting at the origin heading +x, so it begins wherever the robot stands.
 
-Families
-    lab8_bezier    Exactly the Lab 8 code (tb3sim/lab8_ref/trajectory.py, copied
-                   from the class repo): 1-3 random cones, push_clear planner,
-                   angle-sized Bezier fillets, 0.15 m/s cruise speed profile,
-                   sampled with its own sample_trajectory().
-    lab8_straight  Same, 'straight' mode (sharp polyline corners).
-    figure8        Lemniscate of Gerono with random size.
-    random         Random waypoints in a 3 m box, filleted, 0.2 m/s.
-    tight          Random waypoints with small fillets (sharp turns), 0.2 m/s.
-    limits         Random waypoints driven at the Burger's full limits (0.22 m/s,
-                   2.84 rad/s, 100% wheel speed): beyond Lab 8's 2.0 rad/s clip.
-Our families respect the wheel speed limit (WHEEL_FRAC of it, for feedback
-headroom). The two lab8_* families are left exactly as the class code makes
-them, which can briefly exceed it at corners.
+How a trajectory is made: shape -> normalize -> timing
+  1. shape      a list of (x, y) points (a curve, or waypoints with rounded corners)
+  2. normalize  shift to start at (0, 0) and rotate to start heading +x
+  3. timing     time_parameterize(): speed up from rest, cruise, slow for bends
+                and for the stop, never exceeding the speed, turn-rate and wheel
+                speed limits; then sample every dt.
+
+Shared trajectories (the files the ROS node follows on Gazebo and the real robot)
+    eight   figure-8 curve
+    star    random waypoints with rounded corners
+    sine    sine wave whose amplitude grows from 0 to 30 cm over 2.4 m
+    spiral  logarithmic spiral, from 10 cm out to 1 m from its center
+
+Benchmark families (random batches used by benchmark_lab8.py)
+    lab8_bezier / lab8_straight  the class Lab 8 planner (tb3sim/lab8_ref/trajectory.py,
+                                 copied from the class repo) with 1-3 random cones
+    figure8, random, tight       our shapes at 85% of the wheel speed limit
+    limits                       random waypoints at the Burger's full limits
 """
 from __future__ import annotations
 
+import argparse
 import contextlib
 import io
+import os
+import sys
+import time
+from pathlib import Path
 
 import numpy as np
 
 from .lab8_ref import trajectory as lab8_ref
 
-V_LIMIT = 0.22   # Burger max linear speed, m/s
-W_LIMIT = 2.84   # Burger max angular speed, rad/s
-LAB8_GOAL = 1.83  # 6 ft in front of the robot, m
+DT = 0.05                         # control period, s (= sim.DT_CTRL)
+V_LIMIT = 0.22                    # Burger max linear speed, m/s
+W_LIMIT = 2.84                    # Burger max angular speed, rad/s
 HALF_TRACK = 0.08                 # half the wheel separation, m
 WHEEL_RIM_MAX = 6.9 * 0.033       # max wheel rim speed, m/s (= burger.xml ctrlrange x radius)
 # Each wheel moves at v +- HALF_TRACK * w, so a reference with speed v on a
 # path of curvature k needs v * (1 + HALF_TRACK * |k|) <= WHEEL_RIM_MAX.
-# Our families keep WHEEL_FRAC of that for feedback headroom; 'limits' uses 1.0.
+# Our shapes keep WHEEL_FRAC of that for feedback headroom; 'limits' uses 1.0.
 WHEEL_FRAC = 0.85
+DEFAULT_LIMITS = dict(v_max=0.2, w_max=1.5, a_max=0.5)
 
+ROOT = Path(__file__).resolve().parents[2]          # ~/tb3_project
+TRAJ_DIR = ROOT / "trajectories"
 FAMILIES = ("lab8_bezier", "lab8_straight", "figure8", "random", "tight", "limits")
 
 
@@ -51,7 +66,7 @@ def _bezier(p0, p1, p2, p3, n):
 
 
 def fillet_corners(waypoints: np.ndarray, radius: float, n: int = 30) -> np.ndarray:
-    """Round every interior corner with a cubic Bezier (Lab 8 eq. 9-10)."""
+    """Round every interior corner with a cubic Bezier (Lab 8 handout eq. 9-10)."""
     pts = [waypoints[0]]
     for i in range(1, len(waypoints) - 1):
         a, v, c = waypoints[i - 1], waypoints[i], waypoints[i + 1]
@@ -68,6 +83,7 @@ def fillet_corners(waypoints: np.ndarray, radius: float, n: int = 30) -> np.ndar
 
 
 def resample(path: np.ndarray, ds: float = 0.005) -> np.ndarray:
+    """Evenly spaced points every ds meters along the path."""
     seg = np.linalg.norm(np.diff(path, axis=0), axis=1)
     keep = np.concatenate([[True], seg > 1e-9])
     path = path[keep]
@@ -130,44 +146,6 @@ def _normalize(path):
     return path @ rot.T
 
 
-# ---------------------------------------------------------- Lab 8 planner
-def _closest_on_segment(p, q, c):
-    d = q - p
-    t = np.clip(np.dot(c - p, d) / (np.dot(d, d) + 1e-12), 0.0, 1.0)
-    return p + t * d
-
-
-def push_clear(point, cone, cones, radius, safety=1.3, step=0.05):
-    d = point - cone
-    n = np.linalg.norm(d)
-    d = np.array([0.0, 1.0]) if n < 1e-6 else d / n
-    w = cone + d * safety * radius
-    for _ in range(100):
-        if all(np.linalg.norm(w - c) >= radius for c in cones):
-            break
-        w = w + d * step
-    return w
-
-
-def avoid_obstacles(start, goal, cones, radius, max_waypoints=10):
-    path = [start, goal]
-    for _ in range(max_waypoints):
-        hit = None
-        for i in range(len(path) - 1):
-            for c in cones:
-                p = _closest_on_segment(path[i], path[i + 1], c)
-                if np.linalg.norm(p - c) < radius:
-                    hit = (i, p, c)
-                    break
-            if hit:
-                break
-        if hit is None:
-            break
-        i, p, c = hit
-        path.insert(i + 1, push_clear(p, c, cones, radius))
-    return np.asarray(path)
-
-
 # ------------------------------------------------- Lab 8 code, used as-is
 def lab8_trajectory(mode: str, rng: np.random.Generator, dt: float) -> np.ndarray:
     """Plan with the class's trajectory.py and sample it every dt seconds."""
@@ -187,20 +165,20 @@ def lab8_trajectory(mode: str, rng: np.random.Generator, dt: float) -> np.ndarra
     return np.column_stack([s, theta, np.gradient(theta, dt)])
 
 
-# --------------------------------------------------------------- families
+# ------------------------------------------------------ benchmark families
 def make_path(family: str, rng: np.random.Generator) -> tuple[np.ndarray, dict]:
     if family == "figure8":
         a = rng.uniform(0.5, 1.2)
         s = np.linspace(0, 2 * np.pi, 800)
         path = np.stack([a * np.sin(s), a * np.sin(s) * np.cos(s)], axis=1)
-        return path, dict(v_max=0.2, w_max=1.5, a_max=0.5)
+        return path, dict(DEFAULT_LIMITS)
     n = rng.integers(5, 9)
     wps = rng.uniform(-1.5, 1.5, size=(n, 2))
     wps = wps[np.concatenate([[True], np.linalg.norm(np.diff(wps, axis=0), axis=1) > 0.3])]
     if family == "random":
-        return fillet_corners(wps, rng.uniform(0.15, 0.35)), dict(v_max=0.2, w_max=1.5, a_max=0.5)
+        return fillet_corners(wps, rng.uniform(0.15, 0.35)), dict(DEFAULT_LIMITS)
     if family == "tight":
-        return fillet_corners(wps, rng.uniform(0.03, 0.08)), dict(v_max=0.2, w_max=1.5, a_max=0.5)
+        return fillet_corners(wps, rng.uniform(0.03, 0.08)), dict(DEFAULT_LIMITS)
     if family == "limits":
         return fillet_corners(wps, rng.uniform(0.05, 0.2)), dict(v_max=V_LIMIT, w_max=W_LIMIT, a_max=1.0,
                                                                   wheel_frac=1.0)
@@ -208,7 +186,7 @@ def make_path(family: str, rng: np.random.Generator) -> tuple[np.ndarray, dict]:
 
 
 def make_batch(family: str, n: int, dt: float, t_max: float, seed: int = 0):
-    """Returns refs [n, T, 6], lengths [n] (in steps)."""
+    """n random trajectories of one family. Returns refs [n, T, 6], lengths [n] (in steps)."""
     rng = np.random.default_rng(seed)
     T = int(round(t_max / dt))
     refs = np.zeros((n, T, 6), np.float32)
@@ -229,3 +207,188 @@ def make_batch(family: str, n: int, dt: float, t_max: float, seed: int = 0):
         lengths[i] = L
         i += 1
     return refs, lengths
+
+
+# ------------------------------------------------ shared named trajectories
+def _sine_path():
+    """Sine wave along x whose amplitude grows linearly from 0 to 30 cm:
+    3 periods of 0.8 m over 2.4 m, so each bend is sharper than the last."""
+    x = np.linspace(0.0, 2.4, 3000)
+    amp = 0.30 * x / 2.4
+    return np.stack([x, amp * np.sin(2 * np.pi * x / 0.8)], axis=1)
+
+
+def _spiral_path():
+    """Logarithmic spiral r = r0 * exp(b * phi), from r0 = 10 cm out to 1 m
+    (b = 0.15, about 2.4 turns): starts with tight turns that open up."""
+    b, r0, r1 = 0.15, 0.10, 1.0
+    phi = np.linspace(0.0, np.log(r1 / r0) / b, 4000)
+    r = r0 * np.exp(b * phi)
+    return np.stack([r * np.cos(phi), r * np.sin(phi)], axis=1)
+
+
+SHARED = {
+    "eight": "figure-8 curve (family figure8, seed 302, 5th draw)",
+    "star": "random waypoints with rounded corners (family random, seed 303, 5th draw)",
+    "sine": "sine wave, amplitude growing 0 -> 30 cm over 2.4 m",
+    "spiral": "logarithmic spiral, 10 cm -> 1 m from its center",
+}
+
+
+def shared_trajectory(name: str, dt: float = DT) -> np.ndarray:
+    """The reference table [L, 6] for one shared trajectory."""
+    if name == "eight":
+        refs, lens = make_batch("figure8", 5, dt, 120.0, seed=302)
+        return refs[4, :lens[4]]
+    if name == "star":
+        refs, lens = make_batch("random", 5, dt, 120.0, seed=303)
+        return refs[4, :lens[4]]
+    shapes = {"sine": _sine_path, "spiral": _spiral_path}
+    if name not in shapes:
+        raise ValueError(f"unknown trajectory '{name}', choose from {', '.join(SHARED)}")
+    path = _normalize(resample(shapes[name](), 0.002))
+    return time_parameterize(path, dt, **DEFAULT_LIMITS).astype(np.float32)
+
+
+def _describe(r):
+    wheel = (np.hypot(r[:, 2], r[:, 3]) + HALF_TRACK * np.abs(r[:, 5])).max()
+    size = r[:, :2].max(0) - r[:, :2].min(0)
+    return f"{len(r) * DT:5.1f} s, {size[0]:.1f} m x {size[1]:.1f} m, peak wheel speed {wheel / WHEEL_RIM_MAX:4.0%} of limit"
+
+
+def export(names=None):
+    """Write trajectories/<name>.npz for each shared trajectory (ref, dt, family)."""
+    TRAJ_DIR.mkdir(exist_ok=True)
+    for name in names or SHARED:
+        r = shared_trajectory(name)
+        np.savez_compressed(TRAJ_DIR / f"{name}.npz", ref=r, dt=DT, family=name)
+        print(f"{name:7s} {_describe(r)}  -> {TRAJ_DIR / name}.npz")
+
+
+def load(name: str) -> np.ndarray:
+    """Read trajectories/<name>.npz (what the ROS node uses)."""
+    return np.load(TRAJ_DIR / f"{name}.npz")["ref"].astype(float)
+
+
+# ------------------------------------------------------------------ viewer
+def view(name, controller="lab8", k=None, l=None, w_max=2.0, speed=1.0, gpu=False, window=True):
+    """Drive the Burger along trajectories/<name>.npz in the MuJoCo viewer.
+    Blue = reference, red = robot center, green ball = current reference point."""
+    os.environ.setdefault("JAX_PLATFORMS", "cpu")
+    wsl = Path("/proc/version").exists() and "microsoft" in Path("/proc/version").read_text().lower()
+    if wsl and not gpu:   # WSL's GPU driver leaves ghost shadows; Mesa software rendering does not
+        os.environ["LIBGL_ALWAYS_SOFTWARE"] = "1"
+    import mujoco
+    from .sim import DT_CTRL, XML, WHEEL_R
+    sys.path.insert(0, str(ROOT / "ros2_ws" / "src" / "tb3_tracking"))
+    from tb3_tracking.controllers import lab8_point_offset
+    assert DT_CTRL == DT
+
+    k = k if k is not None else {"lab8": 1.0, "lab8_shift": 2.0}[controller]
+    l = l if l is not None else {"lab8": 0.10, "lab8_shift": 0.05}[controller]
+    shift = controller == "lab8_shift"
+    ref = load(name)
+    L, T = len(ref), len(ref) + int(3.0 / DT)
+    model = mujoco.MjModel.from_xml_path(str(XML))
+    data = mujoco.MjData(model)
+    data.qpos[0] = 0.0 if shift else -l          # lab8: the offset point starts on the path
+    mujoco.mj_forward(model, data)
+    n_sub = int(round(DT / model.opt.timestep))
+
+    def capsule(scn, a, b, rgba, width):
+        g = scn.geoms[scn.ngeom]
+        mujoco.mjv_initGeom(g, mujoco.mjtGeom.mjGEOM_CAPSULE, np.zeros(3), np.zeros(3), np.zeros(9),
+                            np.array(rgba, np.float32))
+        mujoco.mjv_connector(g, mujoco.mjtGeom.mjGEOM_CAPSULE, width,
+                             np.array([a[0], a[1], 0.003]), np.array([b[0], b[1], 0.003]))
+        scn.ngeom += 1
+
+    def run(viewer=None):
+        trail, errs, n_ref, n_trail = [], [], 0, 0
+        if viewer is not None:
+            with viewer.lock():
+                pts = ref[:: max(1, L // 120), :2]   # ~120 segments: each one costs render time
+                for a, b in zip(pts[:-1], pts[1:]):
+                    capsule(viewer.user_scn, a, b, (0.2, 0.55, 1.0, 0.9), 0.005)
+                n_ref = viewer.user_scn.ngeom
+                lo, hi = ref[:, :2].min(0), ref[:, :2].max(0)
+                viewer.cam.lookat[:] = [*(lo + hi) / 2, 0.0]
+                viewer.cam.distance = 1.1 * max(hi - lo) + 0.6
+                viewer.cam.elevation, viewer.cam.azimuth = -35, 140
+        for i in range(T):
+            t_wall = time.time()
+            q = data.qpos[3:7]
+            x, y = data.qpos[0], data.qpos[1]
+            th = np.arctan2(2 * (q[0] * q[3] + q[1] * q[2]), 1 - 2 * (q[2] ** 2 + q[3] ** 2))
+            r = ref[min(i, L - 1)].copy()
+            if i >= L:
+                r[[2, 3, 5]] = 0.0
+            v, w = lab8_point_offset((x, y, th), r, k, k, l, shift_ref=shift, w_max=w_max)
+            data.ctrl[:] = [(v - w * HALF_TRACK) / WHEEL_R, (v + w * HALF_TRACK) / WHEEL_R]
+            for _ in range(n_sub):
+                mujoco.mj_step(model, data)
+            px, py = (x + l * np.cos(th), y + l * np.sin(th)) if not shift else (x, y)
+            if i < L:
+                errs.append(np.hypot(px - r[0], py - r[1]))
+            trail.append((x, y))
+            if viewer is not None:
+                if not viewer.is_running():
+                    break
+                with viewer.lock():
+                    scn = viewer.user_scn
+                    scn.ngeom = n_ref + n_trail
+                    if i % 4 == 0 and len(trail) > 4 and scn.ngeom < scn.maxgeom - 1:
+                        capsule(scn, trail[-5], trail[-1], (1.0, 0.2, 0.1, 1.0), 0.006)
+                        n_trail += 1
+                    mujoco.mjv_initGeom(scn.geoms[scn.ngeom], mujoco.mjtGeom.mjGEOM_SPHERE,
+                                        np.array([0.025, 0, 0]), np.array([r[0], r[1], 0.025]),
+                                        np.eye(3).ravel(), np.array([0.15, 0.9, 0.25, 1.0], np.float32))
+                    scn.ngeom += 1
+                viewer.sync()
+                time.sleep(max(0.0, DT / speed - (time.time() - t_wall)))
+        errs = np.array(errs)
+        point = "robot center" if shift else f"point {l} m ahead"
+        print(f"{name} | {controller} k={k} l={l} | error of the {point}: "
+              f"RMS {np.sqrt(np.mean(errs ** 2)) * 100:.2f} cm, max {errs.max() * 100:.2f} cm")
+
+    if not window:
+        run()
+        return
+    import mujoco.viewer
+    with mujoco.viewer.launch_passive(model, data, show_left_ui=False, show_right_ui=False) as viewer:
+        run(viewer)
+        print("Done. Close the window to exit.")
+        while viewer.is_running():
+            viewer.sync()
+            time.sleep(0.05)
+
+
+# ---------------------------------------------------------- terminal commands
+def main(argv=None):
+    p = argparse.ArgumentParser(prog="python -m tb3sim.trajectories", description=__doc__.split("\n")[0])
+    sub = p.add_subparsers(dest="cmd", required=True)
+    sub.add_parser("list", help="show the shared trajectories")
+    e = sub.add_parser("export", help="write trajectories/<name>.npz")
+    e.add_argument("names", nargs="*", help=f"default: all ({', '.join(SHARED)})")
+    v = sub.add_parser("view", help="watch the Burger follow a trajectory in MuJoCo")
+    v.add_argument("name", choices=list(SHARED))
+    v.add_argument("--controller", choices=["lab8", "lab8_shift"], default="lab8")
+    v.add_argument("--k", type=float, help="gain k1 = k2 (default 1.0 for lab8)")
+    v.add_argument("--l", type=float, help="offset l in m (default 0.10 for lab8)")
+    v.add_argument("--speed", type=float, default=1.0, help="playback speed (1 = real time)")
+    v.add_argument("--gpu", action="store_true", help="use the GPU driver (may show ghost shadows in WSL)")
+    v.add_argument("--no-window", action="store_true", help="just simulate and print the error")
+    a = p.parse_args(argv)
+    if a.cmd == "list":
+        for name, desc in SHARED.items():
+            f = TRAJ_DIR / f"{name}.npz"
+            info = _describe(load(name)) if f.exists() else "not exported yet"
+            print(f"{name:7s} {desc}\n        {info}")
+    elif a.cmd == "export":
+        export(a.names)
+    else:
+        view(a.name, a.controller, a.k, a.l, speed=a.speed, gpu=a.gpu, window=not a.no_window)
+
+
+if __name__ == "__main__":
+    main()

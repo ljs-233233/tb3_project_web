@@ -9,16 +9,24 @@ on a TurtleBot3 Burger, in simulation and on the real robot.
 |---|---|
 | `sim/tb3sim/burger.xml` | MuJoCo model of the Burger (wheel servos, rolling caster) |
 | `sim/tb3sim/sim.py` | Batched closed-loop rollouts on the GPU (MJX) or an ideal unicycle, plus tracking metrics |
-| `sim/tb3sim/trajectories.py` | Reference trajectories: exact Lab 8 cone paths + figure-8, random, tight, limits |
+| `sim/tb3sim/trajectories.py` | Makes the reference trajectories; terminal commands `list`, `export`, `view` (see below) |
 | `sim/tb3sim/controllers.py` | Lab 8 point-offset controller (JAX) |
 | `sim/tb3sim/lab8_ref/trajectory.py` | The class Lab 8 planner, copied unchanged |
 | `sim/sanity_check.py` | Open-loop checks of the model + simulation speed |
 | `sim/benchmark_lab8.py` | Lab 8 baseline: gain sweep + held-out test, writes `runs/benchmark_lab8/` |
-| `sim/export_trajectories.py` | Writes the shared reference set to `trajectories/` |
 | `sim/test_controller_parity.py` | Checks the ROS node's NumPy controller equals the simulation's JAX one |
 | `sim/compare_ros_runs.py` | Compares Gazebo / real-robot runs with MJX and the kinematic model |
-| `trajectories/*.npz` | The two reference trajectories used by MuJoCo, Gazebo and the real robot: `eight` (figure-8, 24 s, 1.2 x 1.2 m) and `star` (random waypoints, 75 s, 2.7 x 1.8 m) |
+| `trajectories/*.npz` | The shared reference trajectories used by MuJoCo, Gazebo and the real robot: `eight`, `star`, `sine`, `spiral` |
 | `ros2_ws/src/tb3_tracking/` | ROS 2 node: follows a trajectory file with the Lab 8 controller, logs CSV + JSON |
+
+## Trajectories (laptop)
+
+```bash
+cd ~/tb3_project/sim && source ../.venv-sim/bin/activate
+python -m tb3sim.trajectories list                 # names, duration, floor space
+python -m tb3sim.trajectories view eight           # watch it in MuJoCo (--speed 3, --controller lab8_shift)
+python -m tb3sim.trajectories export               # rewrite trajectories/*.npz (same files every time)
+```
 
 ## Running the tracking node
 

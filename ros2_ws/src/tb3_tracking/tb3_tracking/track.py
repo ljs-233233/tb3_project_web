@@ -9,7 +9,7 @@ is stopped and a log is written to <log_dir>/<run_name>.csv plus a .json
 summary with the same metrics as the simulation benchmark.
 
 Parameters
-    trajectory      name in ~/tb3_project/trajectories (eight or star) or a .npz path
+    trajectory      name in ~/tb3_project/trajectories (eight, star, sine, spiral) or a .npz path
     controller      lab8        class Lab 8 code: offset point tracks the path (path
                                 starts at the offset point, like turtlebot_control.py)
                     lab8_shift  center-tracking variant: robot center tracks the path
