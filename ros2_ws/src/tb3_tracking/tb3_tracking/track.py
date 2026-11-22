@@ -1,6 +1,6 @@
 """Follow a reference trajectory with the TurtleBot (Gazebo or real robot).
 
-    ros2 run tb3_tracking track --ros-args -p trajectory:=figure8_000 -p controller:=lab8
+    ros2 run tb3_tracking track --ros-args -p trajectory:=eight -p controller:=lab8
 
 Reads the pose from /odom, runs the controller at 20 Hz, publishes /cmd_vel.
 The trajectory is placed at the robot's pose when the node starts, so no
@@ -9,7 +9,7 @@ is stopped and a log is written to <log_dir>/<run_name>.csv plus a .json
 summary with the same metrics as the simulation benchmark.
 
 Parameters
-    trajectory      name in ~/tb3_project/trajectories (e.g. lab8_bezier_000) or a .npz path
+    trajectory      name in ~/tb3_project/trajectories (eight or star) or a .npz path
     controller      lab8        class Lab 8 code: offset point tracks the path (path
                                 starts at the offset point, like turtlebot_control.py)
                     lab8_shift  center-tracking variant: robot center tracks the path
@@ -44,7 +44,7 @@ class Tracker(Node):
     def __init__(self):
         super().__init__("tb3_tracker")
         p = self.declare_parameter
-        self.traj_name = p("trajectory", "lab8_bezier_000").value
+        self.traj_name = p("trajectory", "eight").value
         self.controller = p("controller", "lab8").value
         self.k1 = float(p("k1", 1.0).value)
         self.k2 = float(p("k2", 1.0).value)

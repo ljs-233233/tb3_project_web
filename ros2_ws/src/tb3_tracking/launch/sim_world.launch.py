@@ -4,7 +4,7 @@
     ros2 launch tb3_tracking sim_world.launch.py gui:=false # headless (faster)
 
 Then, in another terminal:
-    ros2 run tb3_tracking track --ros-args -p use_sim_time:=true -p trajectory:=figure8_000
+    ros2 run tb3_tracking track --ros-args -p use_sim_time:=true -p trajectory:=eight
 """
 import os
 

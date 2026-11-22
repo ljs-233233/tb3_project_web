@@ -1,9 +1,9 @@
 """Watch the Burger follow a reference trajectory in the MuJoCo viewer.
 
     cd ~/tb3_project/sim && source ../.venv-sim/bin/activate
-    python view_trajectory.py figure8_004                         # Lab 8 code (k=1, l=0.10)
-    python view_trajectory.py figure8_004 --controller lab8_shift # center-tracking (k=2, l=0.05)
-    python view_trajectory.py limits_001 --speed 3                # 3x faster playback
+    python view_trajectory.py eight                         # Lab 8 code (k=1, l=0.10)
+    python view_trajectory.py eight --controller lab8_shift # center-tracking (k=2, l=0.05)
+    python view_trajectory.py star --speed 3                # 3x faster playback
 
 Blue line  = reference path (from ~/tb3_project/trajectories/<name>.npz)
 Red line   = where the robot center actually went
@@ -27,7 +27,7 @@ from tb3sim.sim import DT_CTRL, HALF_TRACK, WHEEL_R, XML  # noqa: E402
 DEFAULTS = {"lab8": (1.0, 0.10), "lab8_shift": (2.0, 0.05)}
 
 p = argparse.ArgumentParser()
-p.add_argument("trajectory", help="name in ~/tb3_project/trajectories, e.g. figure8_004")
+p.add_argument("trajectory", help="name in ~/tb3_project/trajectories: eight or star")
 p.add_argument("--controller", choices=DEFAULTS, default="lab8")
 p.add_argument("--k", type=float, help="gain k1 = k2 (default: 1.0 for lab8, 2.0 for lab8_shift)")
 p.add_argument("--l", type=float, help="offset l in m (default: 0.10 for lab8, 0.05 for lab8_shift)")

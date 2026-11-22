@@ -17,7 +17,7 @@ on a TurtleBot3 Burger, in simulation and on the real robot.
 | `sim/export_trajectories.py` | Writes the shared reference set to `trajectories/` |
 | `sim/test_controller_parity.py` | Checks the ROS node's NumPy controller equals the simulation's JAX one |
 | `sim/compare_ros_runs.py` | Compares Gazebo / real-robot runs with MJX and the kinematic model |
-| `trajectories/*.npz` | 30 reference trajectories (5 per family) used by Gazebo and the real robot |
+| `trajectories/*.npz` | The two reference trajectories used by MuJoCo, Gazebo and the real robot: `eight` (figure-8, 24 s, 1.2 x 1.2 m) and `star` (random waypoints, 75 s, 2.7 x 1.8 m) |
 | `ros2_ws/src/tb3_tracking/` | ROS 2 node: follows a trajectory file with the Lab 8 controller, logs CSV + JSON |
 
 ## Running the tracking node
@@ -27,7 +27,7 @@ Gazebo (laptop):
 ```bash
 cd ~/tb3_project/ros2_ws && colcon build --symlink-install && source install/setup.bash
 ros2 launch tb3_tracking sim_world.launch.py            # gui:=false for headless
-ros2 run tb3_tracking track --ros-args -p use_sim_time:=true -p trajectory:=figure8_000 -p controller:=lab8
+ros2 run tb3_tracking track --ros-args -p use_sim_time:=true -p trajectory:=eight -p controller:=lab8
 ```
 
 Real robot (lab PC, robot bringup running): same `ros2 run` line without `use_sim_time`, and
