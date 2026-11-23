@@ -45,14 +45,16 @@ class Reference:
 
     def sample(self, t):
         """(x_d, y_d, xdot_d, ydot_d, theta_d, thetadot_d), finished.
-        Past the end: hold the last point with zero velocity."""
-        f = t / self.dt
+        Past the end: hold the last point with zero velocity (same as the
+        simulation's padded table, so both see identical references)."""
+        f = max(t / self.dt, 0.0)
         L = len(self.world)
-        if f >= L - 1:
-            last = self.world[-1].copy()
-            last[[2, 3, 5]] = 0.0
-            return tuple(last), True
-        i = int(max(f, 0.0))
-        a = max(f, 0.0) - i
-        row = (1 - a) * self.world[i] + a * self.world[i + 1]
-        return tuple(row), False
+        hold = self.world[-1].copy()
+        hold[[2, 3, 5]] = 0.0
+        if f >= L:
+            return tuple(hold), True
+        i = int(f)
+        a = f - i
+        nxt = self.world[i + 1] if i + 1 < L else hold
+        row = (1 - a) * self.world[i] + a * nxt
+        return tuple(row), f >= L - 1

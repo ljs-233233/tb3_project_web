@@ -13,7 +13,11 @@ Parameters
     controller      lab8        class Lab 8 code: offset point tracks the path (path
                                 starts at the offset point, like turtlebot_control.py)
                     lab8_shift  center-tracking variant: robot center tracks the path
-    k1, k2, offset_l, w_max     controller gains / offset (m) / angular clip (rad/s)
+                    rl          pure-RL policy (a neural network, no Lab 8 inside) trained in
+                                MuJoCo; keeps the same point as lab8 (0.10 m ahead) on the path
+    k1, k2, offset_l, w_max     controller gains / offset (m) / angular clip (rad/s); for rl
+                                offset_l and w_max are fixed by the policy (0.10 m, 2.0 rad/s)
+    policy          rl policy file (default ~/tb3_project/policies/rl_pure.npz)
     settle_time     extra seconds allowed after the reference ends
     goal_tol        stop early once the tracked point is this close to the goal (m)
     log_dir, run_name           where the log goes (run_name defaults to trajectory_controller_time)
@@ -27,13 +31,16 @@ import numpy as np
 import rclpy
 from geometry_msgs.msg import Twist
 from nav_msgs.msg import Odometry
+from rclpy.executors import ExternalShutdownException
 from rclpy.node import Node
 
+from tb3_tracking import rl_policy
 from tb3_tracking.controllers import lab8_point_offset
-from tb3_tracking.reference import Reference, find_trajectory
+from tb3_tracking.reference import DEFAULT_DIR, Reference, find_trajectory
 
 CONTROL_PERIOD = 0.05
-CONTROLLERS = ("lab8", "lab8_shift")
+CONTROLLERS = ("lab8", "lab8_shift", "rl")
+DEFAULT_POLICY = DEFAULT_DIR.parent / "policies" / "rl_pure.npz"
 
 
 def yaw_of(q):
@@ -55,8 +62,16 @@ class Tracker(Node):
         traj_dir = p("trajectory_dir", "").value
         log_dir = p("log_dir", "~/tb3_project/runs/ros").value
         run_name = p("run_name", "").value
+        policy_path = Path(p("policy", str(DEFAULT_POLICY)).value).expanduser()
         if self.controller not in CONTROLLERS:
             raise ValueError(f"controller must be one of {CONTROLLERS}")
+        self.policy = None
+        if self.controller == "rl":
+            self.policy = rl_policy.Policy(policy_path)
+            self.l, self.w_max = rl_policy.L_POINT, rl_policy.W_MAX
+            self.k1 = self.k2 = None
+            self.get_logger().info(f"RL policy: {policy_path}")
+        self.policy_path = str(policy_path) if self.policy else None
 
         self.ref = Reference(find_trajectory(self.traj_name, traj_dir))
         stem = Path(self.traj_name).stem
@@ -86,7 +101,7 @@ class Tracker(Node):
             return
         x, y, th = self.pose
         if self.t0 is None:
-            if self.controller == "lab8":   # path starts at the offset point (class code)
+            if self.controller in ("lab8", "rl"):   # path starts at the offset point (class code)
                 origin = (x + self.l * math.cos(th), y + self.l * math.sin(th), th)
             else:                           # path starts at the robot center
                 origin = (x, y, th)
@@ -95,10 +110,14 @@ class Tracker(Node):
             self.get_logger().info("Started.")
         t = (now - self.t0).nanoseconds * 1e-9
         r, finished = self.ref.sample(t)
-        v, w = lab8_point_offset((x, y, th), r, self.k1, self.k2, self.l,
-                                 shift_ref=(self.controller == "lab8_shift"), w_max=self.w_max)
+        if self.policy is not None:          # the policy also sees the reference up to 1 s ahead
+            rows = [self.ref.sample(t + k * CONTROL_PERIOD)[0] for k in rl_policy.LOOKAHEAD]
+            v, w = self.policy((x, y, th), rows)
+        else:
+            v, w = lab8_point_offset((x, y, th), r, self.k1, self.k2, self.l,
+                                     shift_ref=(self.controller == "lab8_shift"), w_max=self.w_max)
         ax, ay = x + self.l * math.cos(th), y + self.l * math.sin(th)
-        tracked = (ax, ay) if self.controller == "lab8" else (x, y)
+        tracked = (x, y) if self.controller == "lab8_shift" else (ax, ay)
         err = math.hypot(tracked[0] - r[0], tracked[1] - r[1])
         if finished and (err < self.goal_tol or t > self.ref.duration + self.settle):
             self.finish("goal reached" if err < self.goal_tol else "settle time over")
@@ -124,7 +143,7 @@ class Tracker(Node):
         point = np.hypot(x + self.l * np.cos(th) - xd, y + self.l * np.sin(th) - yd)
         summary = dict(
             trajectory=self.traj_name, family=self.ref.family, controller=self.controller,
-            k1=self.k1, k2=self.k2, offset_l=self.l, w_max=self.w_max, end_reason=reason,
+            k1=self.k1, k2=self.k2, offset_l=self.l, w_max=self.w_max, policy=self.policy_path, end_reason=reason,
             ref_duration_s=self.ref.duration, run_duration_s=float(t[-1]),
             center_rms_err_cm=float(np.sqrt(np.mean(center[active] ** 2)) * 100),
             center_max_err_cm=float(center[active].max() * 100),
@@ -148,7 +167,7 @@ def main(args=None):
     try:
         while rclpy.ok() and not node.done:
             rclpy.spin_once(node, timeout_sec=0.1)
-    except KeyboardInterrupt:
+    except (KeyboardInterrupt, ExternalShutdownException):    # Ctrl+C or kill/timeout
         pass
     finally:
         if not node.done:

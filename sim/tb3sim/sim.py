@@ -38,8 +38,14 @@ def yaw_from_quat(q):
 class MjxBurger:
     name = "mjx"
 
-    def __init__(self, xml=XML, dt_ctrl=DT_CTRL):
+    def __init__(self, xml=XML, dt_ctrl=DT_CTRL, solver_iterations=None):
+        """solver_iterations: cap on the contact solver's iterations (default
+        100). In a batch every robot waits for the slowest to converge, so
+        training uses 4: same motion to 0.1 mm, ~2x faster."""
         self.mj_model = mujoco.MjModel.from_xml_path(str(xml))
+        if solver_iterations:
+            self.mj_model.opt.iterations = solver_iterations
+            self.mj_model.opt.ls_iterations = 2 * solver_iterations
         self.n_sub = int(round(dt_ctrl / self.mj_model.opt.timestep))
         self.model = mjx.put_model(self.mj_model)
         self.d0 = mjx.make_data(self.model)

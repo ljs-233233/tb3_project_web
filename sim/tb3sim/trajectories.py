@@ -5,6 +5,7 @@
     python -m tb3sim.trajectories export                  # (re)write trajectories/*.npz
     python -m tb3sim.trajectories view eight              # watch the Burger follow one in MuJoCo
     python -m tb3sim.trajectories view spiral --speed 3 --controller lab8_shift
+    python -m tb3sim.trajectories view eight --controller rl   # trained RL policy (train_rl.py)
 
 Every trajectory is a table sampled every dt = 0.05 s with columns
     x_d, y_d, xdot_d, ydot_d, theta_d, thetadot_d
@@ -282,13 +283,21 @@ def view(name, controller="lab8", k=None, l=None, w_max=2.0, speed=1.0, gpu=Fals
     from .sim import DT_CTRL, XML, WHEEL_R
     sys.path.insert(0, str(ROOT / "ros2_ws" / "src" / "tb3_tracking"))
     from tb3_tracking.controllers import lab8_point_offset
+    from tb3_tracking import rl_policy
     assert DT_CTRL == DT
 
-    k = k if k is not None else {"lab8": 1.0, "lab8_shift": 2.0}[controller]
-    l = l if l is not None else {"lab8": 0.10, "lab8_shift": 0.05}[controller]
+    policy = rl_policy.Policy(ROOT / "policies" / "rl_pure.npz") if controller == "rl" else None
+    k = k if k is not None else {"lab8": 1.0, "lab8_shift": 2.0, "rl": None}[controller]
+    l = l if l is not None else {"lab8": 0.10, "lab8_shift": 0.05, "rl": rl_policy.L_POINT}[controller]
     shift = controller == "lab8_shift"
     ref = load(name)
     L, T = len(ref), len(ref) + int(3.0 / DT)
+
+    def ref_row(i):                              # past the end: hold the last point, zero velocity
+        r = ref[min(i, L - 1)].copy()
+        if i >= L:
+            r[[2, 3, 5]] = 0.0
+        return r
     model = mujoco.MjModel.from_xml_path(str(XML))
     data = mujoco.MjData(model)
     data.qpos[0] = 0.0 if shift else -l          # lab8: the offset point starts on the path
@@ -320,10 +329,11 @@ def view(name, controller="lab8", k=None, l=None, w_max=2.0, speed=1.0, gpu=Fals
             q = data.qpos[3:7]
             x, y = data.qpos[0], data.qpos[1]
             th = np.arctan2(2 * (q[0] * q[3] + q[1] * q[2]), 1 - 2 * (q[2] ** 2 + q[3] ** 2))
-            r = ref[min(i, L - 1)].copy()
-            if i >= L:
-                r[[2, 3, 5]] = 0.0
-            v, w = lab8_point_offset((x, y, th), r, k, k, l, shift_ref=shift, w_max=w_max)
+            r = ref_row(i)
+            if policy is not None:
+                v, w = policy((x, y, th), [ref_row(i + j) for j in rl_policy.LOOKAHEAD])
+            else:
+                v, w = lab8_point_offset((x, y, th), r, k, k, l, shift_ref=shift, w_max=w_max)
             data.ctrl[:] = [(v - w * HALF_TRACK) / WHEEL_R, (v + w * HALF_TRACK) / WHEEL_R]
             for _ in range(n_sub):
                 mujoco.mj_step(model, data)
@@ -348,7 +358,8 @@ def view(name, controller="lab8", k=None, l=None, w_max=2.0, speed=1.0, gpu=Fals
                 time.sleep(max(0.0, DT / speed - (time.time() - t_wall)))
         errs = np.array(errs)
         point = "robot center" if shift else f"point {l} m ahead"
-        print(f"{name} | {controller} k={k} l={l} | error of the {point}: "
+        gains = "" if policy is not None else f" k={k} l={l}"
+        print(f"{name} | {controller}{gains} | error of the {point}: "
               f"RMS {np.sqrt(np.mean(errs ** 2)) * 100:.2f} cm, max {errs.max() * 100:.2f} cm")
 
     if not window:
@@ -372,7 +383,8 @@ def main(argv=None):
     e.add_argument("names", nargs="*", help=f"default: all ({', '.join(SHARED)})")
     v = sub.add_parser("view", help="watch the Burger follow a trajectory in MuJoCo")
     v.add_argument("name", choices=list(SHARED))
-    v.add_argument("--controller", choices=["lab8", "lab8_shift"], default="lab8")
+    v.add_argument("--controller", choices=["lab8", "lab8_shift", "rl"], default="lab8",
+                   help="rl = trained policy in policies/rl_pure.npz")
     v.add_argument("--k", type=float, help="gain k1 = k2 (default 1.0 for lab8)")
     v.add_argument("--l", type=float, help="offset l in m (default 0.10 for lab8)")
     v.add_argument("--speed", type=float, default=1.0, help="playback speed (1 = real time)")
