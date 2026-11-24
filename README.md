@@ -1,7 +1,25 @@
 # TurtleBot3 trajectory tracking: classical vs. RL
 
-Compares the Lab 8 point-offset controller (EECS C106A) with learned controllers
-on a TurtleBot3 Burger, in simulation and on the real robot.
+Compares two classical trajectory trackers, the Lab 8 point-offset controller
+(EECS C106A) and pure pursuit, with learned controllers on a TurtleBot3 Burger,
+in simulation and on the real robot. The learned controllers are pure RL and
+RLPP-style residual RL (a bounded RL correction on top of Lab 8 or of pure pursuit).
+
+## Controllers
+
+All of them keep the same point, 0.10 m in front of the robot center, on the
+reference (the trajectory files describe that point's path), with v clipped at
+0.22 m/s and w at 2.0 rad/s, and are scored the same way.
+
+| Name | What it is | Where |
+|---|---|---|
+| `lab8` | Lab 8 point-offset controller (feedback linearization), k = 1 | `tb3_tracking/controllers.py` |
+| `pp` | Pure pursuit on the matching center path: carrot = center reference 0.4 s ahead, w = v * 2 y_b / L_d^2, speed keeps to the reference's timing (kv = 4). Bidirectional: the center must back up at sharp corners | `tb3_tracking/pure_pursuit.py` |
+| `rl` | Pure RL: a network outputs (v, w) directly | `policies/rl_pure.npz` |
+| `rl_lab8` | Lab 8 + RL residual, \|dv\| <= 0.05 m/s, \|dw\| <= 0.5 rad/s | `policies/rl_lab8.npz` |
+| `rl_pp` | Pure pursuit + the same bounded RL residual (the RLPP recipe) | `policies/rl_pp.npz` |
+
+`lab8_shift` (robot center tracks the path) is also available in the ROS node.
 
 ## Layout
 
@@ -10,22 +28,26 @@ on a TurtleBot3 Burger, in simulation and on the real robot.
 | `sim/tb3sim/burger.xml` | MuJoCo model of the Burger (wheel servos, rolling caster) |
 | `sim/tb3sim/sim.py` | Batched closed-loop rollouts on the GPU (MJX) or an ideal unicycle, plus tracking metrics |
 | `sim/tb3sim/trajectories.py` | Makes the reference trajectories; terminal commands `list`, `export`, `view` (see below) |
-| `sim/tb3sim/controllers.py` | Lab 8 point-offset controller (JAX) |
+| `sim/tb3sim/controllers.py` | Lab 8 point-offset controller (JAX) and the JAX wrapper of pure pursuit |
+| `sim/tb3sim/runners.py` | Runs any controller (`lab8`, `pp`, `rl`, `rl_lab8`, `rl_pp`) on a batch of trajectories, same scoring |
 | `sim/tb3sim/lab8_ref/trajectory.py` | The class Lab 8 planner, copied unchanged |
 | `sim/sanity_check.py` | Open-loop checks of the model + simulation speed |
 | `sim/benchmark_lab8.py` | Lab 8 controller on the four shared trajectories in MuJoCo (defaults, ideal model, gain k sweep); ~1 min, writes `runs/benchmark_lab8/` |
 | `sim/test_controller_parity.py` | Checks the ROS node's NumPy controller equals the simulation's JAX one |
+| `sim/benchmark_controllers.py` | Every controller on the four shared trajectories: MuJoCo, ideal model, and with 50-150 ms of command delay; writes `results/controllers_compare.*` |
 | `sim/compare_ros_runs.py` | Compares Gazebo / real-robot runs with MJX and the kinematic model |
-| `sim/tb3sim/rl.py` | RL environment: random training paths, reset, reward (pure RL, MJX on the GPU) |
-| `sim/train_rl.py` | Trains the pure-RL policy with PPO, then tests it against Lab 8 on the four shared trajectories |
-| `sim/test_rl_parity.py` | Checks the ROS node runs the RL policy exactly as trained |
-| `policies/rl_pure.npz` | The trained pure-RL policy (network weights, ~300 KB) |
+| `sim/test_node_offline.py` | Runs the ROS node without ROS (stub rclpy) on the ideal model; checks it equals the simulation for every controller |
+| `sim/tb3sim/rl.py` | RL environment: random training paths, reset, reward; pure or residual on Lab 8 / pure pursuit (MJX on the GPU) |
+| `sim/train_rl.py` | Trains an RL policy with PPO (`--base none/lab8/pp`), then tests it against Lab 8 and pure pursuit on the four shared trajectories |
+| `sim/test_rl_parity.py` | Checks the ROS node runs the RL policies and pure pursuit exactly as in the simulation |
+| `policies/rl_pure.npz`, `rl_lab8.npz`, `rl_pp.npz` | The trained policies (network weights, ~300 KB each) |
 | `results/` | Benchmark and RL results (tables, plots, training log) |
 | `trajectories/*.npz` | The shared reference trajectories used by MuJoCo, Gazebo and the real robot: `eight`, `star`, `sine`, `spiral` |
-| `ros2_ws/src/tb3_tracking/` | ROS 2 node: follows a trajectory file with Lab 8 or the RL policy, logs CSV + JSON |
+| `ros2_ws/src/tb3_tracking/` | ROS 2 node: follows a trajectory file with any of the controllers, logs CSV + JSON |
 | `ros2_ws/src/tb3_tracking/tb3_tracking/live_plot.py` | ROS 2 node: live view of the robot over the ideal trajectory, saved as a GIF |
 | `ros2_ws/src/tb3_tracking/tb3_tracking/plot_run.py` | Draws a run over its ideal trajectory; also turns a saved `<run>.csv` into a GIF |
-| `ros2_ws/src/tb3_tracking/tb3_tracking/rl_policy.py` | What the RL policy sees + its network; shared by training (JAX) and the node (NumPy) |
+| `ros2_ws/src/tb3_tracking/tb3_tracking/rl_policy.py` | What the RL policies see, residual bounds, network; shared by training (JAX) and the node (NumPy) |
+| `ros2_ws/src/tb3_tracking/tb3_tracking/pure_pursuit.py` | Pure pursuit and the center reference it follows; shared by the simulation (JAX) and the node (NumPy) |
 
 ## Trajectories (laptop)
 
@@ -34,28 +56,72 @@ cd ~/tb3_project/sim && source ../.venv-sim/bin/activate
 python -m tb3sim.trajectories list                 # names, duration, floor space
 python -m tb3sim.trajectories view eight           # watch it in MuJoCo (--speed 3, --controller lab8_shift)
 python -m tb3sim.trajectories export               # rewrite trajectories/*.npz (same files every time)
-python -m tb3sim.trajectories view eight --controller rl   # watch the trained RL policy
+python -m tb3sim.trajectories view eight --controller rl   # watch the trained RL policy (also pp, rl_lab8, rl_pp)
 ```
 
-## Pure RL (laptop)
+## RL: pure and residual (laptop)
 
-A neural network drives the robot directly (outputs v, w; no Lab 8 inside). It sees
-its tracking error, the reference up to 1 s ahead and its last command, and is trained
-with PPO on thousands of random paths in MJX. The four shared trajectories are never
-used for training, only for the final test against Lab 8 (same simulator, same limits,
-same scored point 0.10 m ahead of the robot).
+Pure RL (`--base none`): a neural network drives the robot directly (outputs v, w; no
+controller inside). Residual RL (`--base lab8` / `--base pp`, the RLPP recipe): the
+classical controller drives and the network adds a bounded correction,
+
+    v = v_base + 0.05 * a0,   w = w_base + 0.5 * a1,   a = clip(network output, -1, 1)
+
+so the command is never more than 0.05 m/s / 0.5 rad/s from Lab 8 or pure pursuit. Its
+last layer starts near zero, so training starts from the base controller. All three see
+the tracking error, the reference up to 1 s ahead and their last command (the residual
+ones also see the base command), get the same reward, and are trained with PPO on
+thousands of random paths in MJX. The four shared trajectories are never used for
+training, only for the final test.
 
 ```bash
 cd ~/tb3_project/sim && source ../.venv-sim/bin/activate
-python train_rl.py --envs 4096 --publish      # ~15 min; writes runs/rl/pure_ppo/, policies/rl_pure.npz, results/rl_pure_*
-python train_rl.py --eval-only ../policies/rl_pure.npz
-python test_rl_parity.py                       # ROS node == training
+python train_rl.py --envs 4096 --publish             # pure RL     -> policies/rl_pure.npz, results/rl_pure_*
+python train_rl.py --base lab8 --envs 4096 --publish # RL + Lab 8  -> policies/rl_lab8.npz, results/rl_lab8_*
+python train_rl.py --base pp --envs 4096 --publish   # RL + PP     -> policies/rl_pp.npz,   results/rl_pp_*
+python train_rl.py --eval-only ../policies/rl_lab8.npz
+python test_rl_parity.py && python test_node_offline.py   # ROS node == training
 ```
 
-Current result (`results/rl_pure_eval.md`, `results/rl_pure_gazebo.md`): average RMS
-0.08 cm for RL vs 0.30 cm for Lab 8 in MuJoCo, but 1.83 cm vs 0.56 cm in Gazebo: the
-policy overfits MuJoCo's motor response (no domain randomization yet).
-Real-robot runs: see [LAB_GUIDE.md](LAB_GUIDE.md).
+`rl_pure.npz` was trained for 50M steps on a GPU (~15 min); `rl_lab8.npz` and `rl_pp.npz`
+for 20M steps on a laptop CPU (~25 min each, `--steps 2e7 --envs 2048`).
+
+## Comparison (laptop)
+
+```bash
+python benchmark_controllers.py                  # ~4 min; results/controllers_compare.{md,png}
+```
+
+Average RMS error of the 0.10 m point over the four shared trajectories, cm
+(`results/controllers_compare.md` has every number). Delay = commands applied that
+late on the ideal model, plus a 25 ms wheel lag: a stand-in for the latency of a ROS
+loop, which the MuJoCo training model does not have.
+
+| controller | MuJoCo | ideal | delay 50 ms | delay 100 ms | delay 150 ms | Gazebo |
+|---|---|---|---|---|---|---|
+| Lab 8 (k=1) | 0.30 | 0.15 | 0.50 | 0.79 | 1.10 | 0.56 |
+| pure pursuit (tau=0.4, kv=4) | 1.43 | 1.42 | 1.38 | 1.41 | 1.57 | not run yet |
+| pure RL | 0.08 | 0.25 | 0.32 | 0.96 | 1.67 | 1.83 |
+| RL + Lab 8 | **0.07** | 0.18 | **0.18** | **0.59** | 1.11 | not run yet |
+| RL + pure pursuit | 0.55 | 0.66 | 0.55 | 0.98 | 1.58 | not run yet |
+
+![comparison](results/controllers_compare.png)
+
+What it shows:
+- **RL + Lab 8 is the best overall**: the most accurate in MuJoCo, clearly better than
+  Lab 8 alone up to 100 ms of delay, and level with it at 150 ms (1.11 vs 1.10). As delay
+  grows it falls back to Lab 8's level, where pure RL ends up ~50% worse than Lab 8 (and
+  in Gazebo 3x worse, 1.83 vs 0.56 cm).
+- **Pure pursuit** barely changes with delay (its lookahead acts as prediction) but is the
+  least accurate. Almost all of its error is on `star`: 4.8 cm vs 0.1-0.6 cm on the others.
+  At sharp corners the 0.10 m point must swing around, and pure pursuit steers only the
+  center. RL + pure pursuit cuts that to 2.1 cm and gets 0.02-0.04 cm on the smooth paths,
+  but its bounded correction cannot fix the corners fully.
+- Pure RL and both residual policies are slightly worse on the ideal model than in MuJoCo:
+  they learned MuJoCo's motor lag. The bound keeps that to hundredths of a cm for the
+  residual policies.
+- Next steps: run the three new controllers in Gazebo and on the robot (see
+  [LAB_GUIDE.md](LAB_GUIDE.md)), and add domain randomization (delay, motor response) to training.
 
 ## Running the tracking node
 
@@ -69,8 +135,9 @@ ros2 run tb3_tracking track --ros-args -p use_sim_time:=true -p trajectory:=eigh
 
 Real robot (lab PC, robot bringup running): same `ros2 run` line without `use_sim_time`, and
 `-p log_dir:=~/tb3_project/runs/real`. Controllers: `lab8` (class code as-is), `lab8_shift`
-(robot center tracks the path) or `rl` (the trained policy in `policies/rl_pure.npz`; only
-NumPy is needed, no extra install). Logs go to `runs/` as `<run>.csv` and `<run>.json`.
+(robot center tracks the path), `pp` (pure pursuit; `-p pp_tau:=` / `-p pp_kv:=` to change it),
+`rl`, `rl_lab8` or `rl_pp` (the trained policies in `policies/`; only NumPy is needed, no extra
+install). Logs go to `runs/` as `<run>.csv` and `<run>.json`.
 
 ## Live view and GIF of a run
 
@@ -79,7 +146,7 @@ NumPy is needed, no extra install). Logs go to `runs/` as `<run>.csv` and `<run>
 
 What the picture shows:
 - dashed gray line: the ideal trajectory
-- red line: the tracked point (0.10 m ahead of the robot for `lab8` / `rl`, the robot center for `lab8_shift`)
+- red line: the tracked point (0.10 m ahead of the robot for every controller except `lab8_shift`, where it is the robot center)
 - faint blue line: the robot center
 - blue circle: the robot and its heading
 - black ring: where the reference says the tracked point should be now; the line joining it to the red dot is the error
@@ -180,4 +247,5 @@ uv venv --python 3.12 .venv-sim && source .venv-sim/bin/activate
 uv pip install "jax[cuda12]" -r requirements-sim.txt   # lab PC: uv pip install --no-cache jax -r requirements-sim.txt
 uv pip install -r requirements-train.txt               # laptop only: RL extras (~8 GB, too big for lab quota)
 cd sim && python sanity_check.py && python benchmark_lab8.py
+python test_controller_parity.py && python test_rl_parity.py && python test_node_offline.py
 ```

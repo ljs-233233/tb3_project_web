@@ -1,12 +1,17 @@
-"""Train a pure-RL tracking policy with PPO on the MuJoCo (MJX) Burger, on the GPU.
+"""Train an RL tracking policy with PPO on the MuJoCo (MJX) Burger, on the GPU.
 
     cd ~/tb3_project/sim && source ../.venv-sim/bin/activate
-    python train_rl.py                            # full run (~50M steps)
+    python train_rl.py                            # pure RL, full run (~50M steps)
+    python train_rl.py --base lab8                # residual RL on Lab 8      -> policies/rl_lab8.npz
+    python train_rl.py --base pp                  # residual RL on pure pursuit -> policies/rl_pp.npz
     python train_rl.py --steps 2e6 --name smoke   # quick check that everything runs
     python train_rl.py --eval-only ../policies/rl_pure.npz
 
-Pure RL: a neural network outputs (v, w) directly; there is no Lab 8 controller
-inside it. See tb3sim/rl.py for the environment and reward, and
+--base none (pure RL): a neural network outputs (v, w) directly; there is no
+controller inside it. --base lab8 / pp (RLPP-style residual): the network adds
+a bounded correction (|dv| <= 0.05 m/s, |dw| <= 0.5 rad/s) to Lab 8 or pure
+pursuit. Its last layer starts near zero, so training starts from the base
+controller. See tb3sim/rl.py for the environment and reward, and
 ros2_ws/src/tb3_tracking/tb3_tracking/rl_policy.py for what the policy sees.
 
 Algorithm: PPO (Schulman et al. 2017), thousands of robots simulated in parallel.
@@ -16,22 +21,24 @@ The policy with the best error on a held-out validation set of random paths is
 kept (the four shared trajectories are only used for the final test).
 
 Out: runs/rl/<name>/{policy.npz, log.csv, eval.md, eval.json, paths.png, config.json}
-     --publish also copies policy.npz to policies/rl_pure.npz and the eval to results/
+     --publish also copies policy.npz to policies/rl_{pure,lab8,pp}.npz and the eval to results/
 """
 import argparse
 import json
 import shutil
 import time
-from functools import partial
 
 import jax
 import jax.numpy as jnp
 import numpy as np
 
-from tb3sim.controllers import lab8_point_offset
-from tb3sim.rl import P, TrackEnv, make_bank, make_policy_rollout, pad, SETTLE
-from tb3sim.sim import DT_CTRL, MjxBurger, make_rollout, metrics
+from tb3sim.rl import P, TrackEnv, center_refs, make_bank, make_policy_rollout
+from tb3sim.runners import LABEL, POLICY_FILE, Batch
+from tb3sim.runners import run as run_controller
+from tb3sim.sim import MjxBurger, metrics
 from tb3sim.trajectories import ROOT, SHARED, load
+
+CONTROLLER_OF = {"none": "rl", "lab8": "rl_lab8", "pp": "rl_pp"}
 
 tmap = jax.tree_util.tree_map
 
@@ -134,36 +141,31 @@ def make_iteration(env, cfg):
 
 
 # --------------------------------------------------------------- evaluation
-def score(rollout, layers, refs, lens):
+def score(rollout, layers, refs, centers, lens):
     n = len(refs)
     init = jnp.tile(jnp.array([[-P.L_POINT, 0.0, 0.0]], jnp.float32), (n, 1))   # tracked point on the path
-    poses, cmds = rollout(layers, jnp.asarray(refs), init)
+    poses, cmds = rollout(layers, jnp.asarray(refs), jnp.asarray(centers), init)
     m = metrics(jnp.asarray(refs), jnp.asarray(lens), poses, cmds, eval_offset=jnp.full(n, P.L_POINT),
                 w_max=P.W_MAX)
     return {k: np.asarray(v) for k, v in m.items()}, np.asarray(poses)
 
 
-def padded(trajs, extra):
-    lens = np.array([len(t) for t in trajs])
-    T = lens.max() + extra
-    return np.stack([pad(t, T) for t in trajs]), lens
-
-
-def test_report(sim, layers, out, title):
-    """RL policy vs Lab 8 defaults on the four shared trajectories (same sim, same scoring)."""
+def test_report(sim, layers, out, title, base):
+    """The RL policy vs Lab 8 and pure pursuit (defaults) on the four shared trajectories
+    (same sim, same scoring)."""
     names = list(SHARED)
-    refs, lens = padded([load(n).astype(np.float32) for n in names], int(SETTLE / DT_CTRL))
-    T = refs.shape[1]
-    m_rl, p_rl = score(make_policy_rollout(sim, T), layers, refs, lens)
-    lab8 = make_rollout(sim, partial(lab8_point_offset, shift_ref=False, w_max=P.W_MAX))
-    init = jnp.tile(jnp.array([[-P.L_POINT, 0.0, 0.0]], jnp.float32), (len(names), 1))
-    p8, c8 = lab8(jnp.asarray(refs), jnp.tile(jnp.array([[1.0, 1.0, P.L_POINT]]), (len(names), 1)), init)
-    m_8 = {k: np.asarray(v) for k, v in metrics(jnp.asarray(refs), jnp.asarray(lens), p8, c8,
-                                                eval_offset=jnp.full(len(names), P.L_POINT), w_max=P.W_MAX).items()}
+    batch = Batch([load(n) for n in names])
+    refs, lens = batch.refs, batch.lens
+    me = CONTROLLER_OF[base]
+    runs = {c: run_controller(sim, c, batch) for c in ("lab8", "pp")}
+    runs[me] = run_controller(sim, me, batch, layers=layers)
+    ms = {c: {k: v[0] for k, v in m.items()} for c, (m, _) in runs.items()}
+    poses = {c: p[0] for c, (_, p) in runs.items()}
+    label = {"lab8": "Lab 8 (k=1, l=0.10)", "pp": f"pure pursuit (tau={P.PP_TAU}, kv={P.PP_KV})", me: LABEL[me]}
     rows = []
     for j, n in enumerate(names):
-        for ctrl, m in (("Lab 8 (k=1, l=0.10)", m_8), ("pure RL", m_rl)):
-            rows.append(dict(trajectory=n, controller=ctrl, rms_cm=float(m["rms_err"][j] * 100),
+        for ctrl, m in ms.items():
+            rows.append(dict(trajectory=n, controller=label[ctrl], rms_cm=float(m["rms_err"][j] * 100),
                              max_cm=float(m["max_err"][j] * 100), final_cm=float(m["final_err"][j] * 100),
                              contour_cm=float(m["contour_rms"][j] * 100), saturated_pct=float(m["sat_frac"][j] * 100)))
     lines = [f"# {title}", "",
@@ -173,7 +175,7 @@ def test_report(sim, layers, out, title):
              "|---|---|---|---|---|---|---|"]
     lines += [f"| {r['trajectory']} | {r['controller']} | {r['rms_cm']:.2f} | {r['max_cm']:.2f} | {r['final_cm']:.2f} | "
               f"{r['contour_cm']:.2f} | {r['saturated_pct']:.1f} |" for r in rows]
-    lines += ["", f"Average RMS: Lab 8 {m_8['rms_err'].mean() * 100:.2f} cm, pure RL {m_rl['rms_err'].mean() * 100:.2f} cm", ""]
+    lines += ["", "Average RMS: " + ", ".join(f"{label[c]} {m['rms_err'].mean() * 100:.2f} cm" for c, m in ms.items()), ""]
     (out / "eval.md").write_text("\n".join(lines))
     (out / "eval.json").write_text(json.dumps(rows, indent=1))
     print("\n".join(lines), flush=True)
@@ -185,10 +187,12 @@ def test_report(sim, layers, out, title):
     for j, (ax, n) in enumerate(zip(axes, names)):
         L = lens[j]
         ax.plot(refs[j, :L, 0], refs[j, :L, 1], "k--", lw=1.2, label="reference")
-        for pose, lab, col in ((np.asarray(p8)[j, :L], "Lab 8", "C0"), (p_rl[j, :L], "pure RL", "C3")):
+        for (ctrl, pose), col in zip(poses.items(), ("C0", "C2", "C3")):
+            pose = pose[j, :L]
             pt = pose[:, :2] + P.L_POINT * np.stack([np.cos(pose[:, 2]), np.sin(pose[:, 2])], 1)
-            ax.plot(pt[:, 0], pt[:, 1], col, lw=1.2, label=lab)
-        ax.set_title(f"{n}: RMS Lab 8 {m_8['rms_err'][j] * 100:.2f} / RL {m_rl['rms_err'][j] * 100:.2f} cm")
+            ax.plot(pt[:, 0], pt[:, 1], col, lw=1.2, label=LABEL[ctrl])
+        ax.set_title(n + ": RMS " + " / ".join(f"{m['rms_err'][j] * 100:.2f}" for m in ms.values()) + " cm",
+                     fontsize=9)
         ax.set_aspect("equal", "datalim"); ax.grid(alpha=0.3)
     axes[0].legend(fontsize=8)
     fig.suptitle(f"{title}: point 0.10 m ahead of the robot")
@@ -215,32 +219,45 @@ def main():
     ap.add_argument("--hidden", type=int, default=256)
     ap.add_argument("--val-every", type=int, default=25, help="iterations between validation runs")
     ap.add_argument("--seed", type=int, default=0)
-    ap.add_argument("--name", default="pure_ppo")
+    ap.add_argument("--base", choices=P.BASES, default="none",
+                    help="none = pure RL; lab8 / pp = bounded residual on Lab 8 / pure pursuit")
+    ap.add_argument("--name", help="run name (default pure_ppo, residual_lab8 or residual_pp)")
     ap.add_argument("--publish", action="store_true", help="copy policy to policies/rl_pure.npz and eval to results/")
     ap.add_argument("--eval-only", help="skip training; test this policy .npz")
     cfg = ap.parse_args()
+    if cfg.eval_only:
+        cfg.base = P.base_of(cfg.eval_only)
+    cfg.name = cfg.name or ("pure_ppo" if cfg.base == "none" else f"residual_{cfg.base}")
+    me = CONTROLLER_OF[cfg.base]
 
     out = ROOT / "runs" / "rl" / cfg.name
     out.mkdir(parents=True, exist_ok=True)
     sim = MjxBurger()
     if cfg.eval_only:
-        test_report(sim, [tuple(map(jnp.asarray, wb)) for wb in P.load(cfg.eval_only)], out, "Pure RL vs Lab 8")
+        test_report(sim, [tuple(map(jnp.asarray, wb)) for wb in P.load(cfg.eval_only)], out,
+                    f"{LABEL[me]} vs Lab 8 and pure pursuit", cfg.base)
         return
     (out / "config.json").write_text(json.dumps(vars(cfg), indent=1))
 
     refs, lens = make_bank()
     # validation: other random paths, at most 45 s each (a sequential rollout is slow)
     v_refs, v_lens = make_bank(n_per_family=4, seed=5000, t_max=45.0)
+    t0 = time.time()
+    centers = center_refs(refs, lens) if cfg.base == "pp" else None
+    v_centers = center_refs(v_refs, v_lens) if cfg.base == "pp" else v_refs
+    if cfg.base == "pp":
+        print(f"center references for pure pursuit: {time.time() - t0:.0f} s", flush=True)
     train_sim = MjxBurger(solver_iterations=4)
-    val_rollout = make_policy_rollout(train_sim, v_refs.shape[1])
-    env = TrackEnv(train_sim, refs, lens)
-    print(f"training bank: {len(refs)} trajectories; validation: {len(v_refs)}; "
+    val_rollout = make_policy_rollout(train_sim, v_refs.shape[1], cfg.base)
+    env = TrackEnv(train_sim, refs, lens, cfg.base, centers)
+    print(f"{LABEL[me]}: training bank {len(refs)} trajectories; validation: {len(v_refs)}; "
           f"{cfg.envs} robots in parallel", flush=True)
 
     key = jax.random.PRNGKey(cfg.seed)
     key, ka, kc, ke = jax.random.split(key, 4)
     h = cfg.hidden
-    params = dict(actor=init_mlp(ka, [P.OBS_DIM, h, h, 2], 0.01), critic=init_mlp(kc, [P.OBS_DIM, h, h, 1], 1.0),
+    n_obs = P.obs_dim(cfg.base)
+    params = dict(actor=init_mlp(ka, [n_obs, h, h, 2], 0.01), critic=init_mlp(kc, [n_obs, h, h, 1], 1.0),
                   log_std=jnp.full(2, -0.7))
     opt = dict(m=tmap(jnp.zeros_like, params), v=tmap(jnp.zeros_like, params), t=jnp.zeros((), jnp.int32))
     st = jax.vmap(env.reset)(jax.random.split(ke, cfg.envs))
@@ -257,11 +274,11 @@ def main():
         carry, stats = iteration(carry, lr)
         row = dict(iter=it, steps=it * per_iter, time_s=time.time() - t0, **{k: float(v) for k, v in stats.items()})
         if it % cfg.val_every == 0 or it == n_iter:
-            m, _ = score(val_rollout, carry[0]["actor"], v_refs, v_lens)
+            m, _ = score(val_rollout, carry[0]["actor"], v_refs, v_centers, v_lens)
             row["val_rms_cm"] = float(m["rms_err"].mean() * 100)
             if row["val_rms_cm"] < best:
                 best, best_layers = row["val_rms_cm"], tmap(np.asarray, carry[0]["actor"])
-                P.save(out / "policy.npz", best_layers, steps=row["steps"], val_rms_cm=best)
+                P.save(out / "policy.npz", best_layers, base=cfg.base, steps=row["steps"], val_rms_cm=best)
         log.append(row)
         if it == 1 or it % 10 == 0 or "val_rms_cm" in row:
             val = f" | val RMS {row['val_rms_cm']:.2f} cm (best {best:.2f})" if "val_rms_cm" in row else ""
@@ -275,15 +292,16 @@ def main():
             f.write(",".join(f"{r.get(k, '')}" for k in keys) + "\n")
     print(f"training done in {(time.time() - t0) / 60:.1f} min; best validation RMS {best:.2f} cm", flush=True)
 
-    test_report(sim, tmap(jnp.asarray, best_layers), out, "Pure RL (PPO) vs Lab 8")
+    test_report(sim, tmap(jnp.asarray, best_layers), out, f"{LABEL[me]} (PPO) vs Lab 8 and pure pursuit", cfg.base)
     if cfg.publish:
+        stem = POLICY_FILE[me][:-4]                     # rl_pure, rl_lab8, rl_pp
         (ROOT / "policies").mkdir(exist_ok=True)
         (ROOT / "results").mkdir(exist_ok=True)
-        shutil.copy(out / "policy.npz", ROOT / "policies" / "rl_pure.npz")
-        shutil.copy(out / "eval.md", ROOT / "results" / "rl_pure_eval.md")
-        shutil.copy(out / "paths.png", ROOT / "results" / "rl_pure_paths.png")
-        shutil.copy(out / "log.csv", ROOT / "results" / "rl_pure_training_log.csv")
-        print("published to policies/rl_pure.npz and results/", flush=True)
+        shutil.copy(out / "policy.npz", ROOT / "policies" / POLICY_FILE[me])
+        shutil.copy(out / "eval.md", ROOT / "results" / f"{stem}_eval.md")
+        shutil.copy(out / "paths.png", ROOT / "results" / f"{stem}_paths.png")
+        shutil.copy(out / "log.csv", ROOT / "results" / f"{stem}_training_log.csv")
+        print(f"published to policies/{POLICY_FILE[me]} and results/{stem}_*", flush=True)
 
 
 if __name__ == "__main__":

@@ -1,9 +1,10 @@
 """Batched closed-loop rollouts of a controller on the Burger.
 
-Two simulators share one interface (init / pose / step):
-    MjxBurger  MuJoCo MJX physics: wheel contacts, motor servo lag, saturation.
-    Unicycle   Ideal kinematic unicycle (handout eq. 11-13) with the same wheel
-               speed saturation. Very fast; useful as a sanity check.
+Three simulators share one interface (init / pose / step):
+    MjxBurger        MuJoCo MJX physics: wheel contacts, motor servo lag, saturation.
+    Unicycle         Ideal kinematic unicycle (handout eq. 11-13) with the same wheel
+                     speed saturation. Very fast; useful as a sanity check.
+    DelayedUnicycle  Unicycle + command delay + wheel lag: a stand-in for a ROS loop.
 
 rollout() runs thousands of (trajectory, controller-params) pairs in parallel
 on the GPU and returns the robot pose and command at every control step.
@@ -86,6 +87,44 @@ class Unicycle:
         return s + self.dt * jnp.stack([v * jnp.cos(th_mid), v * jnp.sin(th_mid), w])
 
 
+class DelayedUnicycle:
+    """Ideal unicycle plus the two things the MuJoCo model does not have but a
+    ROS loop does: a command delay of `delay` whole control steps (stale odometry
+    + cmd_vel transport) and a first-order wheel-speed lag with time constant
+    `lag` s. Used to check how each controller copes with latency."""
+
+    def __init__(self, delay=0, lag=0.0, dt_ctrl=DT_CTRL, wheel_max=WHEEL_MAX, n_sub=10):
+        self.delay, self.lag, self.dt, self.wheel_max, self.n_sub = delay, lag, dt_ctrl, wheel_max, n_sub
+        self.name = f"kin_delay{delay}_lag{lag * 1000:g}ms"
+
+    def init(self, pose=jnp.zeros(3)):
+        return dict(pose=jnp.asarray(pose, jnp.float32), queue=jnp.zeros((max(self.delay, 1), 2)),
+                    wheels=jnp.zeros(2))
+
+    def pose(self, s):
+        return s["pose"]
+
+    def step(self, s, v, w):
+        cmd = jnp.stack([v, w])
+        if self.delay:
+            use, queue = s["queue"][0], jnp.concatenate([s["queue"][1:], cmd[None]])
+        else:
+            use, queue = cmd, s["queue"]
+        target = jnp.clip(cmd_to_wheels(use[0], use[1]), -self.wheel_max, self.wheel_max)
+        h = self.dt / self.n_sub
+        a = 1.0 if self.lag <= 0 else min(1.0, h / self.lag)
+
+        def sub(_, c):
+            pose, wh = c
+            wh = wh + a * (target - wh)
+            vv, ww = wheels_to_cmd(wh[0], wh[1])
+            th_mid = pose[2] + 0.5 * ww * h
+            return pose + h * jnp.stack([vv * jnp.cos(th_mid), vv * jnp.sin(th_mid), ww]), wh
+
+        pose, wheels = jax.lax.fori_loop(0, self.n_sub, sub, (s["pose"], s["wheels"]))
+        return dict(pose=pose, queue=queue, wheels=wheels)
+
+
 def make_rollout(sim, controller):
     """Returns jitted f(refs [N,T,6], params [N,P], init_poses [N,3])
     -> (poses [N,T,3], cmds [N,T,2])."""
@@ -97,6 +136,24 @@ def make_rollout(sim, controller):
             return sim.step(state, v, w), (pose, jnp.stack([v, w]))
 
         _, (poses, cmds) = jax.lax.scan(body, sim.init(init_pose), ref)
+        return poses, cmds
+
+    return jax.jit(jax.vmap(run_one))
+
+
+def make_window_rollout(sim, controller, n_ahead):
+    """Like make_rollout, but the controller sees the reference rows t .. t + n_ahead
+    (held at the last row): controller(pose, rows [n_ahead + 1, 6], params)."""
+
+    def run_one(ref, p, init_pose):
+        T = ref.shape[0]
+
+        def body(state, t):
+            pose = sim.pose(state)
+            v, w = controller(pose, ref[jnp.minimum(t + jnp.arange(n_ahead + 1), T - 1)], p)
+            return sim.step(state, v, w), (pose, jnp.stack([v, w]))
+
+        _, (poses, cmds) = jax.lax.scan(body, sim.init(init_pose), jnp.arange(T))
         return poses, cmds
 
     return jax.jit(jax.vmap(run_one))

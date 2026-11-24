@@ -1,4 +1,6 @@
-"""Reinforcement-learning environment for pure-RL trajectory tracking (MJX, GPU).
+"""Reinforcement-learning environment for RL trajectory tracking (MJX, GPU):
+pure RL (base 'none') or a bounded residual on Lab 8 / pure pursuit (base
+'lab8' / 'pp', RLPP-style). See ros2_ws/.../rl_policy.py for the three kinds.
 
 Training trajectories: a bank of randomly generated paths (random figure-8s,
 random waypoint routes with wide and tight corners, random sine waves, random
@@ -12,7 +14,7 @@ tracked point gets more than 0.5 m off.
 
 Reward per step (between 0 and 1): high when the tracked point (0.10 m ahead
 of the center, the same point Lab 8 is scored on) sits on the reference,
-with a small penalty for jerky commands.
+with a small penalty for jerky commands. Same reward for all three kinds.
 """
 import sys
 import time
@@ -22,6 +24,7 @@ import jax
 import jax.numpy as jnp
 import numpy as np
 
+from .controllers import PPC, lab8_point_offset
 from .sim import DT_CTRL
 from .trajectories import (DEFAULT_LIMITS, ROOT, _normalize, make_batch, resample,
                            time_parameterize)
@@ -34,6 +37,8 @@ HORIZON = 200            # steps per episode (10 s)
 FAIL_DIST = 0.5          # m: episode ends if the tracked point is this far off
 SETTLE = 3.0             # s simulated after the reference ends (as in benchmark_lab8.py)
 AHEAD = jnp.array(P.LOOKAHEAD)
+PP_STEPS = int(round(P.PP_TAU / DT_CTRL))
+assert PP_STEPS <= max(P.LOOKAHEAD), "pure pursuit lookahead must fit in the padded tables"
 
 
 # ---------------------------------------------------------------- training bank
@@ -88,6 +93,26 @@ def pad(traj, T):
     return out
 
 
+def center_refs(refs, lens):
+    """Center references (what pure pursuit follows) for padded point references [N, T, 6]."""
+    return PPC.center_reference(refs, P.L_POINT, DT_CTRL, lens).astype(np.float32)
+
+
+def base_command(base, pose, ref, cen, t):
+    """Base controller's (v, w) at step t, or None for pure RL. ref / cen: [T, 6]
+    point and center reference of one trajectory (indices held at the last row)."""
+    if base == "none":
+        return None
+    T = ref.shape[0]
+    if base == "lab8":
+        v, w = lab8_point_offset(pose, ref[jnp.minimum(t, T - 1)], (P.LAB8_K, P.LAB8_K, P.L_POINT),
+                                 shift_ref=False, w_max=P.W_MAX)
+    else:
+        v, w = PPC.pure_pursuit(pose, cen[jnp.minimum(t, T - 1)], cen[jnp.minimum(t + PP_STEPS, T - 1)],
+                                P.PP_KV, w_max=P.W_MAX, xp=jnp)
+    return jnp.stack([v, w])
+
+
 def tracked_point(pose):
     return pose[:2] + P.L_POINT * jnp.stack([jnp.cos(pose[2]), jnp.sin(pose[2])])
 
@@ -96,11 +121,20 @@ def tracked_point(pose):
 class TrackEnv:
     """Batched with jax.vmap over states. State is a dict of arrays."""
 
-    def __init__(self, sim, refs, lens):
+    def __init__(self, sim, refs, lens, base="none", centers=None):
+        assert base in P.BASES
         self.sim = sim
+        self.base = base
         self.refs = jnp.asarray(refs)
         self.lens = jnp.asarray(lens)
         self.T = refs.shape[1]
+        if base == "pp":
+            self.centers = jnp.asarray(center_refs(refs, lens) if centers is None else centers)
+        else:
+            self.centers = self.refs                      # unused
+
+    def base_cmd(self, s):
+        return base_command(self.base, self.sim.pose(s["d"]), self.refs[s["b"]], self.centers[s["b"]], s["t"])
 
     def reset(self, key):
         kb, kt, ks, kp, kh = jax.random.split(key, 5)
@@ -116,17 +150,18 @@ class TrackEnv:
 
     def obs(self, s):
         rows = self.refs[s["b"], jnp.minimum(s["t"] + AHEAD, self.T - 1)]
-        return P.observe(self.sim.pose(s["d"]), rows, s["prev"], xp=jnp)
+        return P.observe(self.sim.pose(s["d"]), rows, s["prev"], xp=jnp, base_cmd=self.base_cmd(s))
 
     def step(self, s, a_raw, key):
         """Returns new state (auto-reset when done), its obs, reward, terminated,
         truncated, obs before the reset (for bootstrapping), tracking error."""
-        a = jnp.clip(a_raw, -1.0, 1.0)
-        d = self.sim.step(s["d"], P.V_MAX * a[0], P.W_MAX * a[1])
+        v, w = P.command(a_raw, self.base_cmd(s), xp=jnp)
+        d = self.sim.step(s["d"], v, w)
+        cmd = jnp.stack([v / P.V_MAX, w / P.W_MAX])         # pure RL: = clipped action
         t = s["t"] + 1
         err = jnp.linalg.norm(tracked_point(self.sim.pose(d)) - self.refs[s["b"], jnp.minimum(t, self.T - 1), :2])
-        reward = 0.5 * jnp.exp(-err / 0.05) + 0.5 * jnp.exp(-err / 0.01) - 0.02 * jnp.sum((a - s["prev"]) ** 2)
-        s2 = dict(d=d, b=s["b"], t=t, prev=a, n=s["n"] + 1)
+        reward = 0.5 * jnp.exp(-err / 0.05) + 0.5 * jnp.exp(-err / 0.01) - 0.02 * jnp.sum((cmd - s["prev"]) ** 2)
+        s2 = dict(d=d, b=s["b"], t=t, prev=cmd, n=s["n"] + 1)
         term = err > FAIL_DIST
         trunc = (s2["n"] >= HORIZON) & ~term
         obs_end = self.obs(s2)
@@ -135,20 +170,22 @@ class TrackEnv:
 
 
 # --------------------------------------------------------------- evaluation
-def make_policy_rollout(sim, T):
-    """Jitted f(actor_layers, refs [N,T,6] padded, init_poses [N,3]) -> (poses [N,T,3], cmds [N,T,2]),
-    same convention as sim.make_rollout, so sim.metrics scores it the same way as Lab 8."""
+def make_policy_rollout(sim, T, base="none"):
+    """Jitted f(actor_layers, refs [N,T,6] padded, centers [N,T,6], init_poses [N,3])
+    -> (poses [N,T,3], cmds [N,T,2]), same convention as sim.make_rollout, so
+    sim.metrics scores it the same way as Lab 8. centers (center_refs) are only
+    read for base 'pp'; pass refs for the others."""
 
-    def run_one(layers, ref, init_pose):
+    def run_one(layers, ref, cen, init_pose):
         def body(c, t):
             d, prev = c
             pose = sim.pose(d)
-            ob = P.observe(pose, ref[jnp.minimum(t + AHEAD, T - 1)], prev, xp=jnp)
-            a = jnp.clip(P.mlp(layers, ob, xp=jnp), -1.0, 1.0)
-            v, w = P.V_MAX * a[0], P.W_MAX * a[1]
-            return (sim.step(d, v, w), a), (pose, jnp.stack([v, w]))
+            bc = base_command(base, pose, ref, cen, t)
+            ob = P.observe(pose, ref[jnp.minimum(t + AHEAD, T - 1)], prev, xp=jnp, base_cmd=bc)
+            v, w = P.command(P.mlp(layers, ob, xp=jnp), bc, xp=jnp)
+            return (sim.step(d, v, w), jnp.stack([v / P.V_MAX, w / P.W_MAX])), (pose, jnp.stack([v, w]))
 
         _, (poses, cmds) = jax.lax.scan(body, (sim.init(init_pose), jnp.zeros(2)), jnp.arange(T))
         return poses, cmds
 
-    return jax.jit(jax.vmap(run_one, in_axes=(None, 0, 0)))
+    return jax.jit(jax.vmap(run_one, in_axes=(None, 0, 0, 0)))
