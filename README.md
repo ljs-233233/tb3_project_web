@@ -72,10 +72,103 @@ Real robot (lab PC, robot bringup running): same `ros2 run` line without `use_si
 (robot center tracks the path) or `rl` (the trained policy in `policies/rl_pure.npz`; only
 NumPy is needed, no extra install). Logs go to `runs/` as `<run>.csv` and `<run>.json`.
 
-Live view + GIF: start `ros2 run tb3_tracking live_plot` in another terminal before `track`. It draws the
-robot moving over the ideal trajectory in real time and writes `runs/live/live_<time>.gif` when the run ends
-(`-p out:=eight.gif`, `-p speed:=2.0` for a 2x GIF, `-p show:=false` without a display). A GIF of a saved
-log, no ROS needed: `ros2 run tb3_tracking plot_run runs/real/<run>.csv` (or `python plot_run.py <run>.csv`).
+## Live view and GIF of a run
+
+`live_plot` shows the robot moving over the ideal trajectory in real time and saves the run as a GIF.
+`plot_run` makes the same GIF later from a saved log.
+
+What the picture shows:
+- dashed gray line: the ideal trajectory
+- red line: the tracked point (0.10 m ahead of the robot for `lab8` / `rl`, the robot center for `lab8_shift`)
+- faint blue line: the robot center
+- blue circle: the robot and its heading
+- black ring: where the reference says the tracked point should be now; the line joining it to the red dot is the error
+- top-left box: time, current error, RMS and max error (cm)
+
+How it works: `track` publishes the ideal path (`/tracking/reference_path`) and, every 0.05 s, the robot
+pose, tracked point and reference point (`/tracking/state`). `live_plot` only listens to those topics, so it
+shows exactly what the controller uses, and its error numbers match the log.
+
+### Lab PC (real robot)
+
+Do the robot setup in [LAB_GUIDE.md](LAB_GUIDE.md) first: robot bringup running, the same `ROS_DOMAIN_ID` in
+every terminal. Then:
+
+1. Rebuild once after `git pull` (this adds the `live_plot` and `plot_run` commands):
+
+   ```bash
+   cd ~/tb3_project && git pull
+   source /opt/ros/humble/setup.bash
+   cd ros2_ws && colcon build --symlink-install && source install/setup.bash
+   python3 -c "import matplotlib" || pip install --user matplotlib   # needed for drawing
+   ```
+
+2. **Terminal 1, the viewer.** Enter Distrobox, `export ROS_DOMAIN_ID=...`, source both setup files, then:
+
+   ```bash
+   ros2 run tb3_tracking live_plot --ros-args -p out:=~/tb3_project/runs/real/eight_lab8.gif
+   ```
+
+   It prints `Waiting for the track node...`.
+
+3. **Terminal 2, the run.** Same setup, then start the run as usual:
+
+   ```bash
+   ros2 run tb3_tracking track --ros-args -p trajectory:=eight -p controller:=lab8 -p log_dir:=~/tb3_project/runs/real
+   ```
+
+   A window opens with the robot moving over the path.
+
+4. When the robot stops, wait about 3 s. `live_plot` writes the GIF and exits. Writing takes roughly as long
+   as the run itself: about 25 s for `eight`, over a minute for `star`. Ctrl+C in terminal 1 also saves
+   whatever has been recorded so far.
+5. For the next run, start `live_plot` again with a new `out` name, e.g. `eight_rl.gif`, then run `track`.
+
+The GIFs land in `runs/real/` next to the logs, so they are pushed with them (step 5 of the lab guide).
+
+If no window appears, e.g. in an ssh session or Distrobox without a display, add `-p show:=false`. It still
+records the run and writes the GIF; you just don't see it live.
+
+### Laptop (Gazebo)
+
+Same two terminals, with sim time:
+
+```bash
+ros2 launch tb3_tracking sim_world.launch.py                                  # terminal 0
+ros2 run tb3_tracking live_plot --ros-args -p use_sim_time:=true -p out:=~/tb3_project/runs/gazebo/eight_lab8.gif
+ros2 run tb3_tracking track --ros-args -p use_sim_time:=true -p trajectory:=eight -p controller:=lab8 -p log_dir:=~/tb3_project/runs/gazebo
+```
+
+### GIF from a saved log (no robot needed)
+
+Every `track` run writes `<run>.csv` and `<run>.json`. To make a GIF from them afterwards, on the lab PC or
+the laptop:
+
+```bash
+ros2 run tb3_tracking plot_run ~/tb3_project/runs/real/eight_lab8_20261123-101500.csv
+# no ROS sourced (e.g. laptop venv): python ros2_ws/src/tb3_tracking/tb3_tracking/plot_run.py runs/real/<run>.csv
+```
+
+The GIF is saved next to the CSV with the same name. Options: `--out file.gif`, `--speed 2` (2x playback),
+`--fps 10`, `--show` (also open the final frame in a window).
+
+### `live_plot` options
+
+| Parameter | Default | Meaning |
+|---|---|---|
+| `out` | `~/tb3_project/runs/live/live_<time>.gif` | Where the GIF is written |
+| `out_dir` | `~/tb3_project/runs/live` | Folder for the default name |
+| `show` | `true` | Live window; `false` = record only (no display needed) |
+| `speed` | `1.0` | GIF playback speed (1 = real time, 2 = twice as fast) |
+| `fps` | `10` | GIF frames per second |
+| `idle_timeout` | `3.0` | Seconds without updates after the run that count as "run over" |
+| `refresh_hz` | `10` | Live window redraw rate |
+
+Troubleshooting:
+- **Stuck at `Waiting for the track node...`.** `track` has not started, or the two terminals have
+  different `ROS_DOMAIN_ID` / sourcing.
+- **Started `live_plot` after `track`.** It still gets the path, but only the rest of the run. Start it first.
+- **`No module named matplotlib`.** Run `pip install --user matplotlib`.
 
 ## Setup
 
