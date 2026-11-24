@@ -23,6 +23,8 @@ on a TurtleBot3 Burger, in simulation and on the real robot.
 | `results/` | Benchmark and RL results (tables, plots, training log) |
 | `trajectories/*.npz` | The shared reference trajectories used by MuJoCo, Gazebo and the real robot: `eight`, `star`, `sine`, `spiral` |
 | `ros2_ws/src/tb3_tracking/` | ROS 2 node: follows a trajectory file with Lab 8 or the RL policy, logs CSV + JSON |
+| `ros2_ws/src/tb3_tracking/tb3_tracking/live_plot.py` | ROS 2 node: live view of the robot over the ideal trajectory, saved as a GIF |
+| `ros2_ws/src/tb3_tracking/tb3_tracking/plot_run.py` | Draws a run over its ideal trajectory; also turns a saved `<run>.csv` into a GIF |
 | `ros2_ws/src/tb3_tracking/tb3_tracking/rl_policy.py` | What the RL policy sees + its network; shared by training (JAX) and the node (NumPy) |
 
 ## Trajectories (laptop)
@@ -69,6 +71,11 @@ Real robot (lab PC, robot bringup running): same `ros2 run` line without `use_si
 `-p log_dir:=~/tb3_project/runs/real`. Controllers: `lab8` (class code as-is), `lab8_shift`
 (robot center tracks the path) or `rl` (the trained policy in `policies/rl_pure.npz`; only
 NumPy is needed, no extra install). Logs go to `runs/` as `<run>.csv` and `<run>.json`.
+
+Live view + GIF: start `ros2 run tb3_tracking live_plot` in another terminal before `track`. It draws the
+robot moving over the ideal trajectory in real time and writes `runs/live/live_<time>.gif` when the run ends
+(`-p out:=eight.gif`, `-p speed:=2.0` for a 2x GIF, `-p show:=false` without a display). A GIF of a saved
+log, no ROS needed: `ros2 run tb3_tracking plot_run runs/real/<run>.csv` (or `python plot_run.py <run>.csv`).
 
 ## Setup
 

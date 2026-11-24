@@ -21,6 +21,8 @@ setup(
     entry_points={
         "console_scripts": [
             "track = tb3_tracking.track:main",
+            "live_plot = tb3_tracking.live_plot:main",
+            "plot_run = tb3_tracking.plot_run:main",
         ],
     },
 )

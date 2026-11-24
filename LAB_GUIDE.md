@@ -92,6 +92,20 @@ Real-robot errors will be larger (odometry, wheel slip, delays); the question is
 which controller loses more. Repeat a run if something went wrong (bumped, ran out
 of floor); a bad run can be deleted from `runs/real/`.
 
+### Live view and GIF (optional)
+
+In a second terminal (same Distrobox setup and `ROS_DOMAIN_ID`), start the viewer **before** each `track` run:
+
+```bash
+ros2 run tb3_tracking live_plot --ros-args -p out:=~/tb3_project/runs/real/eight_lab8.gif
+```
+
+A window shows the robot moving over the ideal trajectory (dashed) in real time, with the current and RMS
+error. When the run ends it writes the GIF (real-time playback; `-p speed:=2.0` for 2x) and exits; start it
+again for the next run. Without a display add `-p show:=false` (it still records the GIF). GIFs can also be
+made afterwards from any log: `ros2 run tb3_tracking plot_run ~/tb3_project/runs/real/<run>.csv`.
+If it fails with `No module named matplotlib`: `pip install --user matplotlib`.
+
 ## 5. Push the logs
 
 ```bash

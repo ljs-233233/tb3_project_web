@@ -21,6 +21,11 @@ Parameters
     settle_time     extra seconds allowed after the reference ends
     goal_tol        stop early once the tracked point is this close to the goal (m)
     log_dir, run_name           where the log goes (run_name defaults to trajectory_controller_time)
+
+For live viewing (ros2 run tb3_tracking live_plot) it also publishes
+    /tracking/reference_path  nav_msgs/Path, once at the start (latched): the ideal path in odom
+    /tracking/state           std_msgs/Float64MultiArray every tick:
+                              [t, x, y, theta, tracked_x, tracked_y, ref_x, ref_y]
 """
 import json
 import math
@@ -29,10 +34,12 @@ from pathlib import Path
 
 import numpy as np
 import rclpy
-from geometry_msgs.msg import Twist
-from nav_msgs.msg import Odometry
+from geometry_msgs.msg import PoseStamped, Twist
+from nav_msgs.msg import Odometry, Path as PathMsg
 from rclpy.executors import ExternalShutdownException
 from rclpy.node import Node
+from rclpy.qos import DurabilityPolicy, QoSProfile
+from std_msgs.msg import Float64MultiArray
 
 from tb3_tracking import rl_policy
 from tb3_tracking.controllers import lab8_point_offset
@@ -80,6 +87,9 @@ class Tracker(Node):
 
         self.pub = self.create_publisher(Twist, p("cmd_topic", "/cmd_vel").value, 10)
         self.create_subscription(Odometry, p("odom_topic", "/odom").value, self.on_odom, 10)
+        latched = QoSProfile(depth=1, durability=DurabilityPolicy.TRANSIENT_LOCAL)
+        self.path_pub = self.create_publisher(PathMsg, "/tracking/reference_path", latched)
+        self.state_pub = self.create_publisher(Float64MultiArray, "/tracking/state", 10)
         self.timer = self.create_timer(CONTROL_PERIOD, self.loop)
         self.pose = None
         self.t0 = None
@@ -107,6 +117,7 @@ class Tracker(Node):
                 origin = (x, y, th)
             self.ref.set_origin(origin)
             self.t0 = now
+            self.publish_path(now)
             self.get_logger().info("Started.")
         t = (now - self.t0).nanoseconds * 1e-9
         r, finished = self.ref.sample(t)
@@ -119,6 +130,7 @@ class Tracker(Node):
         ax, ay = x + self.l * math.cos(th), y + self.l * math.sin(th)
         tracked = (x, y) if self.controller == "lab8_shift" else (ax, ay)
         err = math.hypot(tracked[0] - r[0], tracked[1] - r[1])
+        self.state_pub.publish(Float64MultiArray(data=[t, x, y, th, tracked[0], tracked[1], r[0], r[1]]))
         if finished and (err < self.goal_tol or t > self.ref.duration + self.settle):
             self.finish("goal reached" if err < self.goal_tol else "settle time over")
             return
@@ -126,6 +138,18 @@ class Tracker(Node):
         cmd.linear.x, cmd.angular.z = float(v), float(w)
         self.pub.publish(cmd)
         self.rows.append((t, x, y, th, *r, v, w))
+
+    def publish_path(self, stamp):
+        msg = PathMsg()
+        msg.header.frame_id = "odom"
+        msg.header.stamp = stamp.to_msg()
+        for row in np.vstack([self.ref.world[::2], self.ref.world[-1:]]):   # every 0.1 s + the goal
+            ps = PoseStamped()
+            ps.header = msg.header
+            ps.pose.position.x, ps.pose.position.y = float(row[0]), float(row[1])
+            ps.pose.orientation.z, ps.pose.orientation.w = math.sin(row[4] / 2), math.cos(row[4] / 2)
+            msg.poses.append(ps)
+        self.path_pub.publish(msg)
 
     def stop_robot(self):
         for _ in range(3):
