@@ -1,0 +1,20 @@
+{
+ "trajectory": "eight",
+ "family": "eight",
+ "controller": "rl_pp",
+ "k1": null,
+ "k2": null,
+ "offset_l": 0.1,
+ "w_max": 2.0,
+ "pp_tau": 0.4,
+ "pp_kv": 4.0,
+ "policy": "/root/tb3_project/policies/rl_pp.npz",
+ "end_reason": "goal reached",
+ "ref_duration_s": 24.25,
+ "run_duration_s": 24.200000000000003,
+ "center_rms_err_cm": 9.990834454246817,
+ "center_max_err_cm": 10.815834501484131,
+ "center_final_err_cm": 9.241470890363207,
+ "offset_point_rms_err_cm": 0.22121131666418709,
+ "saturated_pct": 5.761316872427984
+}

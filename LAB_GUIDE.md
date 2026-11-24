@@ -101,32 +101,36 @@ Or one run at a time, e.g.
 At the end each run prints its error, e.g.
 `Done (goal reached). Center RMS ... offset-point RMS 0.85 cm. Log: ...`.
 The offset-point RMS is the number to compare (it is what every controller aims to
-keep on the path). For reference, RMS error in cm:
+keep on the path). For reference, RMS error in cm, in MuJoCo (where the RL policies
+were trained) and in Gazebo (the same ROS 2 node, simulated Burger):
 
-| | eight | star | sine | spiral |
-|---|---|---|---|---|
-| Lab 8, MuJoCo | 0.22 | 0.53 | 0.32 | 0.12 |
-| Pure pursuit, MuJoCo | 0.15 | 4.76 | 0.61 | 0.19 |
-| RL + Lab 8, MuJoCo | 0.02 | 0.24 | 0.02 | 0.01 |
-| RL + pure pursuit, MuJoCo | 0.02 | 2.10 | 0.04 | 0.02 |
-| Pure RL, MuJoCo | 0.04 | 0.18 | 0.05 | 0.04 |
-| Lab 8, Gazebo | 0.51 | 0.75 | 0.65 | 0.32 |
-| Pure RL, Gazebo | 1.76 | 2.04 | 1.82 | 1.70 |
+| | eight | star | sine | spiral | average |
+|---|---|---|---|---|---|
+| Lab 8, MuJoCo | 0.22 | 0.53 | 0.32 | 0.12 | 0.30 |
+| Pure pursuit, MuJoCo | 0.15 | 4.76 | 0.61 | 0.19 | 1.43 |
+| RL + Lab 8, MuJoCo | 0.02 | 0.24 | 0.02 | 0.01 | 0.07 |
+| RL + pure pursuit, MuJoCo | 0.02 | 2.10 | 0.04 | 0.02 | 0.55 |
+| Pure RL, MuJoCo | 0.04 | 0.18 | 0.05 | 0.04 | 0.08 |
+| **Lab 8, Gazebo** | 0.49 | 0.79 | 0.62 | 0.23 | 0.54 |
+| **Pure pursuit, Gazebo** | 0.35 | 2.38 | 0.69 | 0.27 | 0.92 |
+| **RL + Lab 8, Gazebo** | 0.56 | 0.48 | 0.59 | 0.60 | 0.56 |
+| **RL + pure pursuit, Gazebo** | 0.22 | 1.40 | 0.22 | 0.23 | 0.52 |
+| **Pure RL, Gazebo** | 1.81 | 1.88 | 1.75 | 1.86 | 1.82 |
 
 What to expect:
-- Pure RL is very accurate in MuJoCo (where it was trained) but ~3x worse than Lab 8 in
-  Gazebo: it learned MuJoCo's motor response and has almost no tolerance for delay.
-  The real robot will show which simulator it resembles.
+- Pure RL is very accurate in MuJoCo but ~3x worse than Lab 8 in Gazebo: it learned
+  MuJoCo's motor response and has almost no tolerance for delay. In Gazebo it drives at
+  its v/w limit most of the time (a visible wobble). It finished every run safely.
 - The residual policies (`rl_lab8`, `rl_pp`) can only nudge their base controller, so
-  they should never be much worse than it. In simulation with 50-100 ms of command
-  delay, `rl_lab8` beats Lab 8 and `rl_pp` beats pure pursuit; at 150 ms both are level
-  with their base, while pure RL ends up ~50% worse than Lab 8.
-- Pure pursuit is the least accurate (mostly on `star`'s sharp corners) but barely
-  changes with delay.
-- `pp`, `rl_lab8` and `rl_pp` have not been run in Gazebo yet.
+  they should never be much worse than it. In Gazebo both landed at Lab 8's level;
+  `rl_pp` was the best on `eight`, `sine` and `spiral`, `rl_lab8` the best on `star`.
+- Pure pursuit is the least accurate on `star` (sharp corners) but barely changes with delay.
+- Gazebo is kinder than the real robot in one way: it does not limit the wheel speed, so
+  `pp` and `rl_pp` on `star` may do worse on the robot than in Gazebo. The real robot also
+  has WiFi delay between the lab PC and the robot, which Gazebo does not.
 
-(Full tables: `results/controllers_compare.md` for all five, `results/benchmark_lab8_summary.md`,
-`results/rl_pure_eval.md`, `results/rl_pure_gazebo.md`.)
+(Full tables: `results/controllers_compare.md` (simulation, with delay),
+`results/controllers_gazebo.md` (Gazebo), `results/benchmark_lab8_summary.md`.)
 
 Real-robot errors will be larger (odometry, wheel slip, delays); the question is
 which controller loses more. Repeat a run if something went wrong (bumped, ran out

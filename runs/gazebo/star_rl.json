@@ -1,0 +1,20 @@
+{
+ "trajectory": "star",
+ "family": "star",
+ "controller": "rl",
+ "k1": null,
+ "k2": null,
+ "offset_l": 0.1,
+ "w_max": 2.0,
+ "pp_tau": null,
+ "pp_kv": null,
+ "policy": "/root/tb3_project/policies/rl_pure.npz",
+ "end_reason": "goal reached",
+ "ref_duration_s": 74.7,
+ "run_duration_s": 74.60000000000001,
+ "center_rms_err_cm": 10.204427387110373,
+ "center_max_err_cm": 12.269120028141188,
+ "center_final_err_cm": 8.805381054643254,
+ "offset_point_rms_err_cm": 1.8756054135805993,
+ "saturated_pct": 70.08032128514057
+}

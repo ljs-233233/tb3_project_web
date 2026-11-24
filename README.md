@@ -92,36 +92,55 @@ for 20M steps on a laptop CPU (~25 min each, `--steps 2e7 --envs 2048`).
 python benchmark_controllers.py                  # ~4 min; results/controllers_compare.{md,png}
 ```
 
-Average RMS error of the 0.10 m point over the four shared trajectories, cm
-(`results/controllers_compare.md` has every number). Delay = commands applied that
-late on the ideal model, plus a 25 ms wheel lag: a stand-in for the latency of a ROS
-loop, which the MuJoCo training model does not have.
+Average RMS error of the 0.10 m point over the four shared trajectories, cm.
+Simulation columns: `results/controllers_compare.md` (delay = commands applied that late
+on the ideal model, plus a 25 ms wheel lag: a stand-in for the latency of a ROS loop,
+which the MuJoCo training model does not have). Gazebo column: the real ROS 2 node on the
+Gazebo Burger, all 20 runs reached the goal (`results/controllers_gazebo.md`, logs in
+`runs/gazebo/`).
 
-| controller | MuJoCo | ideal | delay 50 ms | delay 100 ms | delay 150 ms | Gazebo |
+| controller | MuJoCo | ideal | delay 50 ms | delay 100 ms | delay 150 ms | **Gazebo** |
 |---|---|---|---|---|---|---|
-| Lab 8 (k=1) | 0.30 | 0.15 | 0.50 | 0.79 | 1.10 | 0.56 |
-| pure pursuit (tau=0.4, kv=4) | 1.43 | 1.42 | 1.38 | 1.41 | 1.57 | not run yet |
-| pure RL | 0.08 | 0.25 | 0.32 | 0.96 | 1.67 | 1.83 |
-| RL + Lab 8 | **0.07** | 0.18 | **0.18** | **0.59** | 1.11 | not run yet |
-| RL + pure pursuit | 0.55 | 0.66 | 0.55 | 0.98 | 1.58 | not run yet |
+| Lab 8 (k=1) | 0.30 | 0.15 | 0.50 | 0.79 | 1.10 | 0.54 |
+| pure pursuit (tau=0.4, kv=4) | 1.43 | 1.42 | 1.38 | 1.41 | 1.57 | 0.92 |
+| pure RL | 0.08 | 0.25 | 0.32 | 0.96 | 1.67 | 1.82 |
+| RL + Lab 8 | **0.07** | 0.18 | **0.18** | **0.59** | 1.11 | 0.56 |
+| RL + pure pursuit | 0.55 | 0.66 | 0.55 | 0.98 | 1.58 | **0.52** |
+
+Gazebo per trajectory (cm):
+
+| controller | eight | star | sine | spiral |
+|---|---|---|---|---|
+| Lab 8 | 0.49 | 0.79 | 0.62 | 0.23 |
+| pure pursuit | 0.35 | 2.38 | 0.69 | 0.27 |
+| pure RL | 1.81 | 1.88 | 1.75 | 1.86 |
+| RL + Lab 8 | 0.56 | **0.48** | 0.59 | 0.60 |
+| RL + pure pursuit | **0.22** | 1.40 | **0.22** | **0.23** |
 
 ![comparison](results/controllers_compare.png)
 
 What it shows:
-- **RL + Lab 8 is the best overall**: the most accurate in MuJoCo, clearly better than
-  Lab 8 alone up to 100 ms of delay, and level with it at 150 ms (1.11 vs 1.10). As delay
-  grows it falls back to Lab 8's level, where pure RL ends up ~50% worse than Lab 8 (and
-  in Gazebo 3x worse, 1.83 vs 0.56 cm).
+- **Pure RL fails in ROS 2**: 0.08 cm in MuJoCo, 1.82 cm in Gazebo (3x worse than Lab 8),
+  with its command at the v/w limit up to 74% of the time. It overfits MuJoCo's motor
+  response and has almost no tolerance for delay (it gets worse than Lab 8 from 100 ms on).
+- **The residual policies do not fail.** In Gazebo both land at Lab 8's level (RL + Lab 8
+  0.56, RL + pure pursuit 0.52 vs 0.54 cm): the bounded correction keeps them near their
+  base controller, as it does with simulated delay. But RL + Lab 8's MuJoCo advantage
+  (0.07 cm) does not carry over, so it too learned some MuJoCo-specific behavior.
+- **RL + pure pursuit is the best in Gazebo on 3 of 4 trajectories** (0.22-0.23 cm, 2-3x
+  better than Lab 8 on `eight` and `sine`), and keeps its MuJoCo accuracy (0.55 -> 0.52).
+  Its weak spot is `star`.
 - **Pure pursuit** barely changes with delay (its lookahead acts as prediction) but is the
-  least accurate. Almost all of its error is on `star`: 4.8 cm vs 0.1-0.6 cm on the others.
-  At sharp corners the 0.10 m point must swing around, and pure pursuit steers only the
-  center. RL + pure pursuit cuts that to 2.1 cm and gets 0.02-0.04 cm on the smooth paths,
-  but its bounded correction cannot fix the corners fully.
-- Pure RL and both residual policies are slightly worse on the ideal model than in MuJoCo:
-  they learned MuJoCo's motor lag. The bound keeps that to hundredths of a cm for the
-  residual policies.
-- Next steps: run the three new controllers in Gazebo and on the robot (see
-  [LAB_GUIDE.md](LAB_GUIDE.md)), and add domain randomization (delay, motor response) to training.
+  least accurate in simulation, almost all of it on `star`: at sharp corners the 0.10 m
+  point must swing around, and pure pursuit steers only the center. RL + pure pursuit cuts
+  that error (MuJoCo 4.8 -> 2.1 cm, Gazebo 2.4 -> 1.4 cm) but its bounded correction cannot
+  fix the corners fully. RL + Lab 8 is the best on `star` in Gazebo (0.48 cm).
+- Gazebo's Burger does not cap the wheel speed at 6.9 rad/s like MuJoCo and the real
+  motors do (pure pursuit on `star`: Gazebo 2.38 cm, ideal model without the cap 2.47, MuJoCo
+  4.76), so Gazebo is kinder than the real robot to controllers that briefly ask for more.
+- Next steps: run all five on the real robot ([LAB_GUIDE.md](LAB_GUIDE.md)), and add domain
+  randomization (command delay, motor response) to training so the residual policies keep
+  their MuJoCo gains in ROS 2.
 
 ## Running the tracking node
 
