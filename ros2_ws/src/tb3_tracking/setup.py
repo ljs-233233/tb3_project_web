@@ -12,6 +12,7 @@ setup(
         ("share/ament_index/resource_index/packages", ["resource/" + package_name]),
         ("share/" + package_name, ["package.xml"]),
         ("share/" + package_name + "/launch", glob("launch/*.launch.py")),
+        ("share/" + package_name + "/config", glob("config/*.yaml")),
     ],
     install_requires=["setuptools"],
     zip_safe=True,
@@ -21,6 +22,9 @@ setup(
     entry_points={
         "console_scripts": [
             "track = tb3_tracking.track:main",
+            "tag_tools = tb3_tracking.tag_tools:main",
+            "live_plot = tb3_tracking.live_plot:main",
+            "plot_run = tb3_tracking.plot_run:main",
         ],
     },
 )

@@ -61,6 +61,8 @@
       <!-- looks: base_link is 0.023 m below the axle; base_scan is 0.172 m above base_link -->
       <geom class="visual" mesh="burger_base" material="tb3_body" pos="-0.032 0 -0.023"/>
       <geom class="visual" mesh="lds" material="tb3_lds" pos="-0.032 0 0.149"/>
+      <!-- IMU on the OpenCR board (imu_link in turtlebot3_burger.urdf: base_link + (-0.032, 0, 0.068)) -->
+      <site name="imu" pos="-0.032 0 0.045" size="0.005"/>
 
       <body name="wheel_left" pos="0 0.08 0">
         <joint name="wheel_left" type="hinge" axis="0 1 0" armature="0.002"/>

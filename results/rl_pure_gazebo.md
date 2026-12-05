@@ -20,3 +20,8 @@ than Lab 8, and even on the ideal model it is worse. Lab 8's feedback law is
 model-agnostic and degrades much less. Expect the real robot to look more like the
 Gazebo rows than the MuJoCo rows. Next step: domain randomization (motor response,
 delay, friction, mass) during training, as RLPP does for tire friction.
+
+**Update:** reproduced with all five controllers in `controllers_gazebo.md` (Lab 8 0.54 cm,
+pure RL 1.82 cm on average). The residual policies trained like RLPP, a bounded correction
+on Lab 8 or on pure pursuit, do not fail in Gazebo: 0.56 and 0.52 cm. They do not yet keep
+their MuJoCo gains either; domain randomization is still the next step.

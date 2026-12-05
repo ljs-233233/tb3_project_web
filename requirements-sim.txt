@@ -4,3 +4,6 @@
 mujoco
 mujoco-mjx
 matplotlib
+scipy                    # terrain height maps (tb3sim/terrain.py)
+optuna                   # automatic gain tuning (tune_gains.py)
+opencv-python-headless   # AR-tag pose tests (test_artag.py); the robot side uses ROS's python3-opencv

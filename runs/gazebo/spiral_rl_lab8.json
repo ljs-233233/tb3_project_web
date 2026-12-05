@@ -1,0 +1,20 @@
+{
+ "trajectory": "spiral",
+ "family": "spiral",
+ "controller": "rl_lab8",
+ "k1": 1.0,
+ "k2": 1.0,
+ "offset_l": 0.1,
+ "w_max": 2.0,
+ "pp_tau": null,
+ "pp_kv": null,
+ "policy": "/root/tb3_project/policies/rl_lab8.npz",
+ "end_reason": "goal reached",
+ "ref_duration_s": 37.95,
+ "run_duration_s": 37.900000000000006,
+ "center_rms_err_cm": 10.055651371619104,
+ "center_max_err_cm": 11.097695937659003,
+ "center_final_err_cm": 9.605021990264524,
+ "offset_point_rms_err_cm": 0.5969946840158659,
+ "saturated_pct": 12.105263157894736
+}
