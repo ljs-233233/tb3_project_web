@@ -130,7 +130,7 @@ for name, mod in {"rclpy": rclpy, "rclpy.node": rclpy.node, "rclpy.executors": r
 
 from tb3_tracking import track                     # noqa: E402  (the real node, on the stand-ins)
 
-from tb3sim.runners import BASE_OF, Batch, policy_path, run   # noqa: E402
+from tb3sim.runners import BASE_OF, CONTROLLERS, Batch, policy_path, run   # noqa: E402
 from tb3sim.sim import DT_CTRL, HALF_TRACK, WHEEL_MAX, WHEEL_R, Unicycle   # noqa: E402
 from tb3sim.trajectories import SHARED, TRAJ_DIR, load   # noqa: E402
 
@@ -170,11 +170,11 @@ names = list(SHARED)
 batch = Batch([load(n) for n in names])
 sim = Unicycle()
 ok = True
-print(f"{'controller':<9} " + " ".join(f"{n:>15}" for n in names) + "   (RMS cm: ROS node / simulation)")
+print(f"{"controller":<11} " + " ".join(f"{n:>15}" for n in names) + "   (RMS cm: ROS node / simulation)")
 with tempfile.TemporaryDirectory() as tmp:
-    for c in ("lab8", "pp", "rl", "rl_lab8", "rl_pp"):
+    for c in CONTROLLERS:
         if c in BASE_OF and not policy_path(c).exists():
-            print(f"{c:<9} skipped: no {policy_path(c).name} yet")
+            print(f"{c:<11} skipped: no {policy_path(c).name} yet")
             continue
         m, _ = run(sim, c, batch)
         cells = []
@@ -183,6 +183,6 @@ with tempfile.TemporaryDirectory() as tmp:
             sim_rms = float(m["rms_err"][0, j] * 100)
             ok &= abs(node_rms - sim_rms) < 0.01
             cells.append(f"{node_rms:6.3f} / {sim_rms:6.3f}")
-        print(f"{c:<9} " + " ".join(f"{x:>15}" for x in cells))
+        print(f"{c:<11} " + " ".join(f"{x:>15}" for x in cells))
 print("PASS" if ok else "FAIL: the node and the simulation differ by more than 0.01 cm")
 sys.exit(0 if ok else 1)

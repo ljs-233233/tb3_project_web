@@ -15,6 +15,11 @@ the same limits (0.22 m/s, 2.0 rad/s). The RL ones need only NumPy; nothing to i
 | `rl_lab8` | Lab 8 + a bounded RL correction (`policies/rl_lab8.npz`, \|dv\| <= 0.05 m/s, \|dw\| <= 0.5 rad/s): never far from Lab 8 |
 | `rl_pp` | Pure pursuit + the same bounded RL correction (`policies/rl_pp.npz`, the RLPP recipe) |
 | `rl` | Pure RL: a neural network (`policies/rl_pure.npz`) trained in MuJoCo, outputs v and w directly |
+| `rl_lab8_v2`, `rl_lab8_v3`, `rl_lab8_v4` | Other trained versions of `rl_lab8` (`policies/rl_lab8_vN.npz`, each with its own correction bounds) |
+| `rl_pp_v3`, `rl_pp_v4` | Other trained versions of `rl_pp` (`policies/rl_pp_vN.npz`) |
+
+Any `policies/rl_lab8_vN.npz`, `rl_pp_vN.npz` or `rl_pure_vN.npz` (controller `rl_vN`) works as a
+controller with no code change: copy the file into `policies/` and pass its name.
 
 ## 1. Get the latest code (lab PC, inside Distrobox)
 
@@ -97,6 +102,10 @@ Ctrl+C during a run stops the robot; press it again to leave the loop.
 
 Or one run at a time, e.g.
 `ros2 run tb3_tracking track --ros-args -p trajectory:=sine -p controller:=rl_lab8 -p log_dir:=~/tb3_project/runs/real`.
+
+To compare the policy versions, put them in the `for ctrl in ...` list, e.g.
+`for ctrl in rl_lab8 rl_lab8_v2 rl_lab8_v3 rl_lab8_v4 rl_pp rl_pp_v3 rl_pp_v4; do`, or run one:
+`ros2 run tb3_tracking track --ros-args -p trajectory:=sine -p controller:=rl_lab8_v3 -p log_dir:=~/tb3_project/runs/real`.
 
 At the end each run prints its error, e.g.
 `Done (goal reached). Center RMS ... offset-point RMS 0.85 cm. Log: ...`.

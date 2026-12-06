@@ -8,7 +8,9 @@ errors are visible. The strip at the bottom shows all four errors over time.
 
 Run:  cd ~/tb3_project/sim && source ../.venv-sim/bin/activate && python make_gifs.py [names...] [--speed 3]
       python make_gifs.py --gazebo        # same, from the ROS node's Gazebo runs in runs/gazebo/
-Out:  runs/gifs/<trajectory>_4methods.gif  (Gazebo: <trajectory>_4methods_gazebo.gif)
+      python make_gifs.py --methods lab8 rl_lab8 rl_lab8_v3 rl_lab8_v4   # any four controllers
+Out:  runs/gifs/<trajectory>_4methods.gif  (Gazebo: <trajectory>_4methods_gazebo.gif;
+      other --methods: <trajectory>_<m1>+<m2>+<m3>+<m4>[_gazebo].gif)
 """
 import argparse
 
@@ -20,12 +22,12 @@ from matplotlib.animation import FuncAnimation, PillowWriter  # noqa: E402
 from matplotlib.patches import Circle  # noqa: E402
 
 from tb3sim.rl import P  # noqa: E402
-from tb3sim.runners import LABEL, Batch, run  # noqa: E402
+from tb3sim.runners import CONTROLLERS, LABEL, Batch, run  # noqa: E402
 from tb3sim.sim import MjxBurger  # noqa: E402
 from tb3sim.trajectories import ROOT, SHARED, load  # noqa: E402
 
-METHODS = ["lab8", "pp", "rl_lab8", "rl_pp"]
-COLOR = dict(lab8="C0", pp="C2", rl_lab8="C1", rl_pp="C4")
+METHODS = ["lab8", "pp", "rl_lab8", "rl_pp"]       # default; --methods picks any four
+SLOT_COLORS = ["C0", "C2", "C1", "C4"]              # one per panel
 OUT = ROOT / "runs" / "gifs"
 FPS = 10
 
@@ -44,12 +46,13 @@ def gazebo_poses(name, method, refs, T):
     return np.stack([np.interp(grid, t, xf), np.interp(grid, t, yf), np.interp(grid, t, th - th0)], 1)
 
 
-def make(name, poses, refs, L, speed, source="MuJoCo"):
+def make(name, poses, refs, L, speed, source="MuJoCo", methods=METHODS):
+    COLOR = dict(zip(methods, SLOT_COLORS))
     T = min(len(refs), L + int(1.5 / P.DT))                   # this trajectory + 1.5 s to settle
     refs, poses = refs[:T], {m: p[:T] for m, p in poses.items()}
     pts = {m: poses[m][:, :2] + P.L_POINT * np.stack([np.cos(poses[m][:, 2]), np.sin(poses[m][:, 2])], 1)
-           for m in METHODS}
-    err = {m: np.linalg.norm(pts[m] - refs[:, :2], axis=1) for m in METHODS}
+           for m in methods}
+    err = {m: np.linalg.norm(pts[m] - refs[:, :2], axis=1) for m in methods}
     t = np.arange(T) * P.DT
     lo, hi = refs[:L, :2].min(0) - 0.15, refs[:L, :2].max(0) + 0.15
 
@@ -57,7 +60,7 @@ def make(name, poses, refs, L, speed, source="MuJoCo"):
     gs = fig.add_gridspec(3, 4, height_ratios=[1, 1, 0.55], width_ratios=[1.8, 1, 1.8, 1], hspace=0.3,
                           wspace=0.12, left=0.04, right=0.98, top=0.92, bottom=0.07)
     art = {}
-    for i, m in enumerate(METHODS):
+    for i, m in enumerate(methods):
         r, c = divmod(i, 2)
         ax_full, ax_zoom = fig.add_subplot(gs[r, 2 * c]), fig.add_subplot(gs[r, 2 * c + 1])
         for ax in (ax_full, ax_zoom):
@@ -80,7 +83,7 @@ def make(name, poses, refs, L, speed, source="MuJoCo"):
         art[m] = (ax_zoom, trail, body, head, ztrail, zref, zpt, zline, txt)
 
     ax_e = fig.add_subplot(gs[2, :])
-    for m in METHODS:
+    for m in methods:
         ax_e.plot(t[:L], 100 * err[m][:L], color=COLOR[m], lw=1.1, label=LABEL[m])
     ax_e.set_yscale("log"); ax_e.set_ylim(1e-3, 30); ax_e.set_xlim(0, t[L - 1])
     ax_e.set_ylabel("error (cm)"); ax_e.set_xlabel("time (s)"); ax_e.grid(alpha=0.3, which="both")
@@ -94,7 +97,7 @@ def make(name, poses, refs, L, speed, source="MuJoCo"):
 
     def draw(k):
         kk = min(k, L - 1)
-        for m in METHODS:
+        for m in methods:
             ax_zoom, trail, body, head, ztrail, zref, zpt, zline, txt = art[m]
             x, y, th = poses[m][k]
             trail.set_data(pts[m][:k + 1, 0], pts[m][:k + 1, 1])
@@ -113,7 +116,8 @@ def make(name, poses, refs, L, speed, source="MuJoCo"):
         return []
 
     OUT.mkdir(parents=True, exist_ok=True)
-    out = OUT / f"{name}_4methods{'' if source == 'MuJoCo' else '_' + source.lower()}.gif"
+    tag = "4methods" if list(methods) == METHODS else "+".join(methods)
+    out = OUT / f"{name}_{tag}{'' if source == 'MuJoCo' else '_' + source.lower()}.gif"
     FuncAnimation(fig, draw, frames=frames).save(out, writer=PillowWriter(fps=FPS), dpi=72)
     plt.close(fig)
     print(f"{out}  ({len(frames)} frames, {len(frames) / FPS:.0f} s at {speed:g}x)", flush=True)
@@ -124,18 +128,21 @@ def main():
     ap.add_argument("names", nargs="*", default=list(SHARED))
     ap.add_argument("--speed", type=float, default=3.0, help="playback speed (1 = real time)")
     ap.add_argument("--gazebo", action="store_true", help="animate the Gazebo runs in runs/gazebo/ instead of MuJoCo")
+    ap.add_argument("--methods", nargs=4, choices=CONTROLLERS, default=METHODS, metavar="CONTROLLER",
+                    help=f"the four controllers to show (default: {' '.join(METHODS)}); one of {', '.join(CONTROLLERS)}")
     a = ap.parse_args()
+    methods = a.methods
     batch = Batch([load(n) for n in a.names])
     if a.gazebo:
         for j, n in enumerate(a.names):
             T = min(batch.T, batch.lens[j] + int(1.5 / P.DT))
-            poses = {m: gazebo_poses(n, m, batch.refs[j], T) for m in METHODS}
-            make(n, poses, batch.refs[j][:T], batch.lens[j], a.speed, source="Gazebo")
+            poses = {m: gazebo_poses(n, m, batch.refs[j], T) for m in methods}
+            make(n, poses, batch.refs[j][:T], batch.lens[j], a.speed, source="Gazebo", methods=methods)
         return
     sim = MjxBurger()
-    poses = {m: run(sim, m, batch)[1][0] for m in METHODS}           # [N, T, 3] each
+    poses = {m: run(sim, m, batch)[1][0] for m in methods}           # [N, T, 3] each
     for j, n in enumerate(a.names):
-        make(n, {m: poses[m][j] for m in METHODS}, batch.refs[j], batch.lens[j], a.speed)
+        make(n, {m: poses[m][j] for m in methods}, batch.refs[j], batch.lens[j], a.speed, methods=methods)
 
 
 if __name__ == "__main__":

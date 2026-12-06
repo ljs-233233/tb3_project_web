@@ -25,6 +25,9 @@ Observation (all relative to the robot, so it works anywhere on the floor):
     base     residual policies only: the base controller's command now (v / V_MAX, w / W_MAX)
 Action: 2 numbers in [-1, 1]; command() turns them into (v, w).
 """
+import re
+from pathlib import Path
+
 import numpy as np
 
 from tb3_tracking import pure_pursuit
@@ -43,6 +46,46 @@ DW = 0.5             # rad/s: default largest residual on w (25% of W_MAX)
 LAB8_K = 1.0         # base gains (class defaults); stored in the file and checked on load
 PP_TAU = pure_pursuit.TAU
 PP_KV = pure_pursuit.KV
+
+
+# Controller names of the policies in policies/ (the file names minus .npz, except that
+# the pure-RL files rl_pure*.npz are called rl*):
+#     rl       rl_pure.npz        rl_v2       rl_pure_v2.npz
+#     rl_lab8  rl_lab8.npz        rl_lab8_v3  rl_lab8_v3.npz
+#     rl_pp    rl_pp.npz          rl_pp_v4    rl_pp_v4.npz
+_CONTROLLER = re.compile(r"rl(?:_(lab8|pp))?(?:_v(\d+))?")
+_FILE = re.compile(r"rl_(pure|lab8|pp)(?:_v(\d+))?")
+
+
+def policy_file(controller):
+    """Policy file name of an rl* controller (see above); None if it is not an rl* name."""
+    m = _CONTROLLER.fullmatch(controller)
+    if m is None:
+        return None
+    return f"rl_{m[1] or 'pure'}{f'_v{m[2]}' if m[2] else ''}.npz"
+
+
+def controller_base(controller):
+    """'none', 'lab8' or 'pp': the base an rl* controller's policy must have."""
+    m = _CONTROLLER.fullmatch(controller)
+    assert m is not None, f"{controller} is not an rl* controller"
+    return m[1] or "none"
+
+
+def rl_controllers(policy_dir):
+    """rl, rl_lab8, rl_pp (always) and every versioned policy in policy_dir (rl_lab8_v3, ...),
+    sorted by base, then version."""
+    names = {"rl", "rl_lab8", "rl_pp"}
+    d = Path(policy_dir).expanduser()
+    for f in d.glob("rl_*.npz") if d.is_dir() else ():
+        m = _FILE.fullmatch(f.stem)
+        if m:
+            names.add("rl" + ("" if m[1] == "pure" else f"_{m[1]}") + (f"_v{m[2]}" if m[2] else ""))
+
+    def key(c):
+        v = _CONTROLLER.fullmatch(c)[2]
+        return BASES.index(controller_base(c)), int(v) if v else 1
+    return tuple(sorted(names, key=key))
 
 
 def obs_dim(base="none"):

@@ -6,7 +6,7 @@
     python -m tb3sim.trajectories view eight              # watch the Burger follow one in MuJoCo
     python -m tb3sim.trajectories view spiral --speed 3 --controller lab8_shift
     python -m tb3sim.trajectories view eight --controller rl   # trained RL policy (train_rl.py)
-    python -m tb3sim.trajectories view star --controller pp    # pure pursuit (also rl_lab8, rl_pp)
+    python -m tb3sim.trajectories view star --controller pp    # pure pursuit (also rl_lab8, rl_pp, rl_lab8_v3, ...)
 
 Every trajectory is a table sampled every dt = 0.05 s with columns
     x_d, y_d, xdot_d, ydot_d, theta_d, thetadot_d
@@ -287,8 +287,8 @@ def view(name, controller="lab8", k=None, l=None, w_max=2.0, speed=1.0, gpu=Fals
     from tb3_tracking import pure_pursuit, rl_policy
     assert DT_CTRL == DT
 
-    files = {"rl": "rl_pure.npz", "rl_lab8": "rl_lab8.npz", "rl_pp": "rl_pp.npz"}
-    policy = rl_policy.Policy(ROOT / "policies" / files[controller]) if controller in files else None
+    file = rl_policy.policy_file(controller)       # rl* controllers: policies/<file>; else None
+    policy = rl_policy.Policy(ROOT / "policies" / file) if file else None
     if policy is not None:                       # gains and offset are fixed by the policy
         base = None if policy.base == "none" else policy.base
         k, l = rl_policy.LAB8_K, rl_policy.L_POINT
@@ -400,8 +400,11 @@ def main(argv=None):
     e.add_argument("names", nargs="*", help=f"default: all ({', '.join(SHARED)})")
     v = sub.add_parser("view", help="watch the Burger follow a trajectory in MuJoCo")
     v.add_argument("name", choices=list(SHARED))
-    v.add_argument("--controller", choices=["lab8", "lab8_shift", "pp", "rl", "rl_lab8", "rl_pp"], default="lab8",
-                   help="pp = pure pursuit; rl / rl_lab8 / rl_pp = trained policies in policies/rl_{pure,lab8,pp}.npz")
+    sys.path.insert(0, str(ROOT / "ros2_ws" / "src" / "tb3_tracking"))
+    from tb3_tracking.rl_policy import rl_controllers
+    v.add_argument("--controller", choices=["lab8", "lab8_shift", "pp", *rl_controllers(ROOT / "policies")],
+                   default="lab8", help="pp = pure pursuit; rl / rl_lab8 / rl_pp = trained policies in "
+                   "policies/rl_{pure,lab8,pp}.npz; rl_lab8_v3 etc. = other versions (policies/rl_lab8_v3.npz)")
     v.add_argument("--k", type=float, help="gain k1 = k2 (default 1.0 for lab8)")
     v.add_argument("--l", type=float, help="offset l in m (default 0.10 for lab8)")
     v.add_argument("--speed", type=float, default=1.0, help="playback speed (1 = real time)")

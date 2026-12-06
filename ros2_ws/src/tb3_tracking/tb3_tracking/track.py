@@ -19,10 +19,13 @@ Parameters
                                 MuJoCo; keeps the same point as lab8 (0.10 m ahead) on the path
                     rl_lab8     Lab 8 + a bounded RL correction (RLPP-style residual)
                     rl_pp       pure pursuit + a bounded RL correction (RLPP-style residual)
+                    rl_lab8_v3, rl_pp_v4, ...   other versions in ~/tb3_project/policies
+                                (rl_<base>_vN.npz); same as rl_lab8 / rl_pp with that file
     k1, k2, offset_l, w_max     controller gains / offset (m) / angular clip (rad/s); for the rl*
                                 controllers they are fixed by the policy (k = 1, 0.10 m, 2.0 rad/s)
     pp_tau, pp_kv   pure pursuit lookahead time (s) and speed gain (1/s); fixed by the policy for rl_pp
-    policy          rl* policy file (default ~/tb3_project/policies/rl_pure.npz, rl_lab8.npz, rl_pp.npz)
+    policy          rl* policy file (default ~/tb3_project/policies/rl_pure.npz, rl_lab8.npz, rl_pp.npz,
+                    rl_lab8_v3.npz, ...: the controller's own file)
     settle_time     extra seconds allowed after the reference ends
     goal_tol        stop early once the tracked point is this close to the goal (m)
     log_dir, run_name           where the log goes (run_name defaults to trajectory_controller_time)
@@ -51,9 +54,9 @@ from tb3_tracking.controllers import lab8_point_offset
 from tb3_tracking.reference import DEFAULT_DIR, Reference, find_trajectory
 
 CONTROL_PERIOD = 0.05
-CONTROLLERS = ("lab8", "lab8_shift", "pp", "rl", "rl_lab8", "rl_pp")
-POLICY_FILE = {"rl": "rl_pure.npz", "rl_lab8": "rl_lab8.npz", "rl_pp": "rl_pp.npz"}
-BASE_OF = {"rl": "none", "rl_lab8": "lab8", "rl_pp": "pp"}
+POLICY_DIR = DEFAULT_DIR.parent / "policies"
+CLASSICAL = ("lab8", "lab8_shift", "pp")
+CONTROLLERS = CLASSICAL + rl_policy.rl_controllers(POLICY_DIR)     # rl* names: see rl_policy.policy_file
 
 
 def yaw_of(q):
@@ -77,17 +80,22 @@ class Tracker(Node):
         traj_dir = p("trajectory_dir", "").value
         log_dir = p("log_dir", "~/tb3_project/runs/ros").value
         run_name = p("run_name", "").value
-        if self.controller not in CONTROLLERS:
+        rl_file = rl_policy.policy_file(self.controller)
+        if self.controller not in CLASSICAL and rl_file is None:
             raise ValueError(f"controller must be one of {CONTROLLERS}")
-        default_policy = DEFAULT_DIR.parent / "policies" / POLICY_FILE.get(self.controller, "rl_pure.npz")
+        default_policy = POLICY_DIR / (rl_file or "rl_pure.npz")
         policy_path = Path(p("policy", str(default_policy)).value).expanduser()
         self.policy = None
         self.base = {"lab8": "lab8", "lab8_shift": "lab8", "pp": "pp"}.get(self.controller)
-        if self.controller in BASE_OF:
+        if rl_file is not None:
+            if not policy_path.exists():
+                raise FileNotFoundError(f"{policy_path} not found; rl* controllers here: "
+                                        f"{', '.join(rl_policy.rl_controllers(POLICY_DIR))}")
             self.policy = rl_policy.Policy(policy_path)
-            if self.policy.base != BASE_OF[self.controller]:
+            need = rl_policy.controller_base(self.controller)
+            if self.policy.base != need:
                 raise ValueError(f"{policy_path} is a '{self.policy.base}' policy, "
-                                 f"controller {self.controller} needs '{BASE_OF[self.controller]}'")
+                                 f"controller {self.controller} needs '{need}'")
             self.base = None if self.policy.base == "none" else self.policy.base
             self.l, self.w_max = rl_policy.L_POINT, rl_policy.W_MAX         # fixed by training
             self.k1 = self.k2 = rl_policy.LAB8_K if self.base == "lab8" else None

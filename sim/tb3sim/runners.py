@@ -6,6 +6,7 @@ all scored the same way (the point 0.10 m ahead of the robot vs the reference).
     rl       pure RL                         policies/rl_pure.npz
     rl_lab8  Lab 8 + bounded RL residual     policies/rl_lab8.npz
     rl_pp    pure pursuit + bounded residual policies/rl_pp.npz
+    rl_lab8_v3, rl_pp_v4, ...                policies/rl_lab8_v3.npz, ... (other versions)
 
 Every run starts with the tracked point on the start of the path, heading +x.
 """
@@ -19,11 +20,16 @@ from .rl import SETTLE, P, center_refs, make_policy_rollout, pad
 from .sim import DT_CTRL, make_rollout, make_window_rollout, metrics
 from .trajectories import ROOT
 
-CONTROLLERS = ("lab8", "pp", "rl", "rl_lab8", "rl_pp")
-BASE_OF = {"rl": "none", "rl_lab8": "lab8", "rl_pp": "pp"}
-POLICY_FILE = {"rl": "rl_pure.npz", "rl_lab8": "rl_lab8.npz", "rl_pp": "rl_pp.npz"}
+RL_CONTROLLERS = P.rl_controllers(ROOT / "policies")     # rl, rl_lab8, rl_lab8_v2, ..., rl_pp, rl_pp_v3, ...
+CONTROLLERS = ("lab8", "pp") + RL_CONTROLLERS
+BASE_OF = {c: P.controller_base(c) for c in RL_CONTROLLERS}
+POLICY_FILE = {c: P.policy_file(c) for c in RL_CONTROLLERS}
 LABEL = {"lab8": "Lab 8", "pp": "pure pursuit", "rl": "pure RL", "rl_lab8": "RL residual on Lab 8",
          "rl_pp": "RL residual on pure pursuit"}
+for _c in RL_CONTROLLERS:                                   # versions: "RL residual on Lab 8 (v3)"
+    if _c not in LABEL:
+        _stem, _v = _c.rsplit("_v", 1)
+        LABEL[_c] = f"{LABEL[_stem]} (v{_v})"
 DEFAULT_PARAMS = {"lab8": (1.0, 1.0, P.L_POINT), "pp": (P.PP_TAU, P.PP_KV)}
 LOOK = max(P.LOOKAHEAD)
 _cache = {}
@@ -44,7 +50,7 @@ class Batch:
 
 
 def policy_path(controller):
-    return ROOT / "policies" / POLICY_FILE[controller]
+    return ROOT / "policies" / P.policy_file(controller)
 
 
 def load_layers(path):
@@ -58,7 +64,7 @@ def run(sim, controller, batch, params=None, layers=None, policy=None, bounds=No
     (default: as stored in that file). Returns metrics {name: [K, N]} (numpy, SI units),
     poses [K, N, T, 3]."""
     N, T = len(batch), batch.T
-    rl = controller in BASE_OF
+    rl = P.policy_file(controller) is not None
     if rl:
         K = 1
         path = policy or policy_path(controller)
@@ -80,7 +86,7 @@ def run(sim, controller, batch, params=None, layers=None, policy=None, bounds=No
         elif controller == "pp":
             _cache[key] = make_window_rollout(sim, partial(pure_pursuit, w_max=P.W_MAX), LOOK)
         else:
-            _cache[key] = make_policy_rollout(sim, T, BASE_OF[controller], bounds)
+            _cache[key] = make_policy_rollout(sim, T, P.controller_base(controller), bounds)
     f = _cache[key]
     if controller == "lab8":
         poses, cmds = f(refs, jnp.asarray(np.repeat(params, N, 0)), init)
