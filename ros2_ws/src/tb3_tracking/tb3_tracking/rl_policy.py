@@ -37,8 +37,9 @@ LOOKAHEAD = (0, 2, 4, 6, 8, 12, 16, 20)          # control steps ahead (x 0.05 s
 OBS_DIM = 2 + 2 * len(LOOKAHEAD) + 3 + 2          # pure RL; residual policies add 2
 
 BASES = ("none", "lab8", "pp")
-DV = 0.05            # m/s:   largest residual on v (23% of V_MAX)
-DW = 0.5             # rad/s: largest residual on w (25% of W_MAX)
+DV = 0.05            # m/s:   default largest residual on v (23% of V_MAX)
+DW = 0.5             # rad/s: default largest residual on w (25% of W_MAX)
+                     # each policy file stores the bounds it was trained with (bounds())
 LAB8_K = 1.0         # base gains (class defaults); stored in the file and checked on load
 PP_TAU = pure_pursuit.TAU
 PP_KV = pure_pursuit.KV
@@ -66,14 +67,15 @@ def observe(pose, rows, prev, xp=np, base_cmd=None):
     return xp.concatenate(parts)
 
 
-def command(a, base_cmd=None, xp=np):
+def command(a, base_cmd=None, xp=np, dv=DV, dw=DW):
     """Network output -> (v, w). Pure RL: v = V_MAX a0, w = W_MAX a1.
-    Residual: base command + (DV a0, DW a1), clipped to the robot limits."""
+    Residual: base command + (dv a0, dw a1), clipped to the robot limits.
+    dv, dw = the largest correction allowed; each policy file stores its own (see bounds())."""
     a = xp.clip(a, -1.0, 1.0)
     if base_cmd is None:
         return V_MAX * a[0], W_MAX * a[1]
-    return (xp.clip(base_cmd[0] + DV * a[0], -V_MAX, V_MAX),
-            xp.clip(base_cmd[1] + DW * a[1], -W_MAX, W_MAX))
+    return (xp.clip(base_cmd[0] + dv * a[0], -V_MAX, V_MAX),
+            xp.clip(base_cmd[1] + dw * a[1], -W_MAX, W_MAX))
 
 
 def mlp(layers, x, xp=np):
@@ -84,12 +86,12 @@ def mlp(layers, x, xp=np):
     return x @ W + b
 
 
-def save(path, layers, base="none", **meta):
+def save(path, layers, base="none", dv=DV, dw=DW, **meta):
     assert base in BASES
     arrays = {f"W{i}": np.asarray(W, np.float32) for i, (W, _) in enumerate(layers)}
     arrays.update({f"b{i}": np.asarray(b, np.float32) for i, (_, b) in enumerate(layers)})
     np.savez(path, n_layers=len(layers), l_point=L_POINT, v_max=V_MAX, w_max=W_MAX,
-             lookahead=np.array(LOOKAHEAD), base=base, dv=DV, dw=DW, lab8_k=LAB8_K,
+             lookahead=np.array(LOOKAHEAD), base=base, dv=dv, dw=dw, lab8_k=LAB8_K,
              pp_tau=PP_TAU, pp_kv=PP_KV, **arrays, **meta)
 
 
@@ -99,15 +101,21 @@ def base_of(path):
     return str(d["base"]) if "base" in d else "none"
 
 
+def bounds(path):
+    """(dv, dw): the largest correction the residual policy in `path` was trained with."""
+    d = np.load(path)
+    return (float(d["dv"]), float(d["dw"])) if "dv" in d else (DV, DW)
+
+
 def load(path):
     d = np.load(path)
     assert float(d["l_point"]) == L_POINT and tuple(d["lookahead"]) == LOOKAHEAD, \
         "policy was trained with a different observation; retrain or use the matching rl_policy.py"
     base = base_of(path)
     if base != "none":
-        trained = (float(d["dv"]), float(d["dw"]), float(d["lab8_k"]), float(d["pp_tau"]), float(d["pp_kv"]))
-        assert trained == (DV, DW, LAB8_K, PP_TAU, PP_KV), \
-            f"policy was trained with residual bounds / base gains {trained}; retrain or match rl_policy.py"
+        trained = (float(d["lab8_k"]), float(d["pp_tau"]), float(d["pp_kv"]))
+        assert trained == (LAB8_K, PP_TAU, PP_KV), \
+            f"policy was trained with base gains {trained}; retrain or match rl_policy.py"
     layers = [(d[f"W{i}"].astype(np.float64), d[f"b{i}"].astype(np.float64)) for i in range(int(d["n_layers"]))]
     assert layers[0][0].shape[0] == obs_dim(base), "policy file does not match its observation size"
     return layers
@@ -120,6 +128,7 @@ class Policy:
     def __init__(self, path):
         self.base = base_of(path)
         self.layers = load(path)
+        self.dv, self.dw = bounds(path)
         self.reset()
 
     def reset(self):
@@ -130,6 +139,6 @@ class Policy:
             raise ValueError(f"policy base is '{self.base}': pass base_cmd exactly when it is a residual policy")
         bc = None if base_cmd is None else np.asarray(base_cmd, float)
         obs = observe(np.asarray(pose, float), np.asarray(rows, float), self.prev, base_cmd=bc)
-        v, w = command(mlp(self.layers, obs), bc)
+        v, w = command(mlp(self.layers, obs), bc, dv=self.dv, dw=self.dw)
         self.prev = np.array([v / V_MAX, w / W_MAX])
         return float(v), float(w)

@@ -51,16 +51,21 @@ def load_layers(path):
     return [tuple(map(jnp.asarray, wb)) for wb in P.load(path)]
 
 
-def run(sim, controller, batch, params=None, layers=None):
+def run(sim, controller, batch, params=None, layers=None, policy=None, bounds=None):
     """Runs every trajectory of `batch` with each row of params ([K, n_params], default:
-    the controller's defaults, K = 1). RL controllers take layers (default: the
-    policy file). Returns metrics {name: [K, N]} (numpy, SI units), poses [K, N, T, 3]."""
+    the controller's defaults, K = 1). RL controllers take layers (default: the policy
+    file, or `policy`, another .npz of the same kind) and bounds (dv, dw) of the residual
+    (default: as stored in that file). Returns metrics {name: [K, N]} (numpy, SI units),
+    poses [K, N, T, 3]."""
     N, T = len(batch), batch.T
     rl = controller in BASE_OF
     if rl:
         K = 1
+        path = policy or policy_path(controller)
         if layers is None:
-            layers = load_layers(policy_path(controller))
+            layers = load_layers(path)
+            bounds = bounds or P.bounds(path)
+        bounds = tuple(bounds or (P.DV, P.DW))
     else:
         params = np.atleast_2d(np.asarray(DEFAULT_PARAMS[controller] if params is None else params, np.float32))
         K = len(params)
@@ -68,14 +73,14 @@ def run(sim, controller, batch, params=None, layers=None):
     cens = jnp.asarray(np.tile(batch.centers, (K, 1, 1)))
     lens = jnp.asarray(np.tile(batch.lens, K))
     init = jnp.tile(jnp.array([[-P.L_POINT, 0.0, 0.0]], jnp.float32), (K * N, 1))
-    key = (id(sim), controller, T)
+    key = (id(sim), controller, T, bounds if rl else None)
     if key not in _cache:
         if controller == "lab8":
             _cache[key] = make_rollout(sim, partial(lab8_point_offset, shift_ref=False, w_max=P.W_MAX))
         elif controller == "pp":
             _cache[key] = make_window_rollout(sim, partial(pure_pursuit, w_max=P.W_MAX), LOOK)
         else:
-            _cache[key] = make_policy_rollout(sim, T, BASE_OF[controller])
+            _cache[key] = make_policy_rollout(sim, T, BASE_OF[controller], bounds)
     f = _cache[key]
     if controller == "lab8":
         poses, cmds = f(refs, jnp.asarray(np.repeat(params, N, 0)), init)

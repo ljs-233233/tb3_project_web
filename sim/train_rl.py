@@ -32,7 +32,8 @@ import jax
 import jax.numpy as jnp
 import numpy as np
 
-from tb3sim.rl import P, TrackEnv, center_refs, make_bank, make_policy_rollout
+from tb3sim import dataset
+from tb3sim.rl import LATE, P, TrackEnv, center_refs, make_bank, make_policy_rollout
 from tb3sim.runners import LABEL, POLICY_FILE, Batch
 from tb3sim.runners import run as run_controller
 from tb3sim.sim import MjxBurger, metrics
@@ -147,10 +148,24 @@ def score(rollout, layers, refs, centers, lens):
     poses, cmds = rollout(layers, jnp.asarray(refs), jnp.asarray(centers), init)
     m = metrics(jnp.asarray(refs), jnp.asarray(lens), poses, cmds, eval_offset=jnp.full(n, P.L_POINT),
                 w_max=P.W_MAX)
-    return {k: np.asarray(v) for k, v in m.items()}, np.asarray(poses)
+    m = {k: np.asarray(v) for k, v in m.items()}
+    w = np.asarray(cmds)[..., 1]
+    m["jitter"] = np.array([np.abs(np.diff(w[i, :lens[i]])).mean() for i in range(n)])   # zigzag measure
+    return m, np.asarray(poses)
 
 
-def test_report(sim, layers, out, title, base):
+VAL_LATE = (1, 2)          # validation with late data: pose 1 step old, updated every 2nd step
+JIT_OK = 0.03              # rad/s per step: Lab 8 / pure pursuit sit at 0.01-0.02; zigzag is 0.1-0.3
+
+
+def val_score(fresh, late):
+    """Checkpoint score (cm, lower is better) for --late training: mean RMS with fresh and late
+    data, plus a penalty for turn-command jitter above JIT_OK with late data."""
+    return (0.5 * (fresh["rms_err"].mean() + late["rms_err"].mean()) * 100
+            + 20 * max(0.0, late["jitter"].mean() - JIT_OK))
+
+
+def test_report(sim, layers, out, title, base, bounds=(P.DV, P.DW)):
     """The RL policy vs Lab 8 and pure pursuit (defaults) on the four shared trajectories
     (same sim, same scoring)."""
     names = list(SHARED)
@@ -158,7 +173,7 @@ def test_report(sim, layers, out, title, base):
     refs, lens = batch.refs, batch.lens
     me = CONTROLLER_OF[base]
     runs = {c: run_controller(sim, c, batch) for c in ("lab8", "pp")}
-    runs[me] = run_controller(sim, me, batch, layers=layers)
+    runs[me] = run_controller(sim, me, batch, layers=layers, bounds=bounds)
     ms = {c: {k: v[0] for k, v in m.items()} for c, (m, _) in runs.items()}
     poses = {c: p[0] for c, (_, p) in runs.items()}
     label = {"lab8": "Lab 8 (k=1, l=0.10)", "pp": f"pure pursuit (tau={P.PP_TAU}, kv={P.PP_KV})", me: LABEL[me]}
@@ -221,6 +236,17 @@ def main():
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--base", choices=P.BASES, default="none",
                     help="none = pure RL; lab8 / pp = bounded residual on Lab 8 / pure pursuit")
+    ap.add_argument("--dv", type=float, default=P.DV, help="residual: largest correction on v (m/s)")
+    ap.add_argument("--dw", type=float, default=P.DW, help="residual: largest correction on w (rad/s)")
+    ap.add_argument("--smooth", type=float, default=0.0,
+                    help="penalty weight on the network output changing between steps (0 = off)")
+    ap.add_argument("--data", choices=("old", "new"), default="old",
+                    help="old: rl.make_bank (5 families x 200); new: tb3sim/dataset.py (10 families x 200, "
+                         "smooth + sharp-corner x(t), y(t), random speed limits)")
+    ap.add_argument("--no-test", action="store_true", help="skip the final test on the shared trajectories")
+    ap.add_argument("--late", action="store_true",
+                    help="train with late position data (rl.LATE: 0-100 ms old, sometimes not updated); "
+                         "the best checkpoint is then picked on fresh + late validation and turn jitter")
     ap.add_argument("--name", help="run name (default pure_ppo, residual_lab8 or residual_pp)")
     ap.add_argument("--publish", action="store_true", help="copy policy to policies/rl_pure.npz and eval to results/")
     ap.add_argument("--eval-only", help="skip training; test this policy .npz")
@@ -235,21 +261,31 @@ def main():
     sim = MjxBurger()
     if cfg.eval_only:
         test_report(sim, [tuple(map(jnp.asarray, wb)) for wb in P.load(cfg.eval_only)], out,
-                    f"{LABEL[me]} vs Lab 8 and pure pursuit", cfg.base)
+                    f"{LABEL[me]} vs Lab 8 and pure pursuit", cfg.base, P.bounds(cfg.eval_only))
         return
     (out / "config.json").write_text(json.dumps(vars(cfg), indent=1))
 
-    refs, lens = make_bank()
-    # validation: other random paths, at most 45 s each (a sequential rollout is slow)
-    v_refs, v_lens = make_bank(n_per_family=4, seed=5000, t_max=45.0)
     t0 = time.time()
-    centers = center_refs(refs, lens) if cfg.base == "pp" else None
-    v_centers = center_refs(v_refs, v_lens) if cfg.base == "pp" else v_refs
+    if cfg.data == "new":
+        # train: 200 per family; validation (picks the best checkpoint): 2 per family, other seed
+        pp = cfg.base == "pp"
+        refs, lens, *c = dataset.make_bank(200, seed=2000, centers=pp)
+        v_refs, v_lens, *vc = dataset.make_bank(2, seed=9000, t_max=45.0, centers=pp)
+        centers, v_centers = (c[0], vc[0]) if pp else (None, v_refs)
+    else:
+        refs, lens = make_bank()
+        # validation: other random paths, at most 45 s each (a sequential rollout is slow)
+        v_refs, v_lens = make_bank(n_per_family=4, seed=5000, t_max=45.0)
+        centers = center_refs(refs, lens) if cfg.base == "pp" else None
+        v_centers = center_refs(v_refs, v_lens) if cfg.base == "pp" else v_refs
     if cfg.base == "pp":
         print(f"center references for pure pursuit: {time.time() - t0:.0f} s", flush=True)
     train_sim = MjxBurger(solver_iterations=4)
-    val_rollout = make_policy_rollout(train_sim, v_refs.shape[1], cfg.base)
-    env = TrackEnv(train_sim, refs, lens, cfg.base, centers)
+    bounds = (cfg.dv, cfg.dw)
+    val_rollout = make_policy_rollout(train_sim, v_refs.shape[1], cfg.base, bounds)
+    val_late = make_policy_rollout(train_sim, v_refs.shape[1], cfg.base, bounds, late=VAL_LATE) if cfg.late else None
+    env = TrackEnv(train_sim, refs, lens, cfg.base, centers, bounds=bounds, smooth=cfg.smooth,
+                   late=LATE if cfg.late else None)
     print(f"{LABEL[me]}: training bank {len(refs)} trajectories; validation: {len(v_refs)}; "
           f"{cfg.envs} robots in parallel", flush=True)
 
@@ -276,12 +312,22 @@ def main():
         if it % cfg.val_every == 0 or it == n_iter:
             m, _ = score(val_rollout, carry[0]["actor"], v_refs, v_centers, v_lens)
             row["val_rms_cm"] = float(m["rms_err"].mean() * 100)
-            if row["val_rms_cm"] < best:
-                best, best_layers = row["val_rms_cm"], tmap(np.asarray, carry[0]["actor"])
-                P.save(out / "policy.npz", best_layers, base=cfg.base, steps=row["steps"], val_rms_cm=best)
+            row["val_score"] = row["val_rms_cm"]
+            if cfg.late:
+                ml, _ = score(val_late, carry[0]["actor"], v_refs, v_centers, v_lens)
+                row["val_late_rms_cm"] = float(ml["rms_err"].mean() * 100)
+                row["val_late_jitter"] = float(ml["jitter"].mean())
+                row["val_score"] = val_score(m, ml)
+            if row["val_score"] < best:
+                best, best_layers = row["val_score"], tmap(np.asarray, carry[0]["actor"])
+                P.save(out / "policy.npz", best_layers, base=cfg.base, dv=cfg.dv, dw=cfg.dw, smooth=cfg.smooth,
+                       late=cfg.late, steps=row["steps"], val_rms_cm=row["val_rms_cm"], val_score=best)
         log.append(row)
         if it == 1 or it % 10 == 0 or "val_rms_cm" in row:
             val = f" | val RMS {row['val_rms_cm']:.2f} cm (best {best:.2f})" if "val_rms_cm" in row else ""
+            if "val_late_rms_cm" in row:
+                val = (f" | val fresh {row['val_rms_cm']:.2f} cm, late {row['val_late_rms_cm']:.2f} cm, "
+                       f"late jitter {row['val_late_jitter']:.3f} -> score {row['val_score']:.3f} (best {best:.3f})")
             print(f"it {it:4d}/{n_iter} {row['steps'] / 1e6:6.1f}M steps {row['time_s']:6.0f} s "
                   f"{row['steps'] / max(row['time_s'], 1e-9) / 1e3:5.0f}k steps/s | reward {row['reward']:.3f} "
                   f"err {row['err_cm']:5.2f} cm fails {row['fails']:.0f} std {row['std']:.3f}{val}", flush=True)
@@ -290,9 +336,13 @@ def main():
         f.write(",".join(keys) + "\n")
         for r in log:
             f.write(",".join(f"{r.get(k, '')}" for k in keys) + "\n")
-    print(f"training done in {(time.time() - t0) / 60:.1f} min; best validation RMS {best:.2f} cm", flush=True)
+    print(f"training done in {(time.time() - t0) / 60:.1f} min; best validation "
+          f"{'score' if cfg.late else 'RMS'} {best:.3f}{'' if cfg.late else ' cm'}", flush=True)
+    if cfg.no_test:
+        return
 
-    test_report(sim, tmap(jnp.asarray, best_layers), out, f"{LABEL[me]} (PPO) vs Lab 8 and pure pursuit", cfg.base)
+    test_report(sim, tmap(jnp.asarray, best_layers), out, f"{LABEL[me]} (PPO) vs Lab 8 and pure pursuit", cfg.base,
+                bounds)
     if cfg.publish:
         stem = POLICY_FILE[me][:-4]                     # rl_pure, rl_lab8, rl_pp
         (ROOT / "policies").mkdir(exist_ok=True)

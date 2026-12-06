@@ -118,13 +118,30 @@ def tracked_point(pose):
 
 
 # ------------------------------------------------------------------ environment
-class TrackEnv:
-    """Batched with jax.vmap over states. State is a dict of arrays."""
+LATE = dict(max_delay=2, hold=0.5, fresh=0.25, jitter=0.3)   # default for --late training
 
-    def __init__(self, sim, refs, lens, base="none", centers=None):
+
+class TrackEnv:
+    """Batched with jax.vmap over states. State is a dict of arrays.
+
+    Late position data (late=LATE): what the robot SEES (the pose given to the base
+    controller and to the policy) is old, like odometry on a ROS loop; the reward and the
+    tracking error always use the TRUE pose. Per episode: with probability `fresh` it sees
+    the true pose every step; otherwise a delay of 0..max_delay steps (0-100 ms), +1 step
+    at random (`jitter`) each step, and with a per-episode probability up to `hold` the
+    seen pose is not updated at all that step (odometry slower than the control loop,
+    Gazebo's repeated ticks)."""
+
+    def __init__(self, sim, refs, lens, base="none", centers=None, bounds=(P.DV, P.DW), smooth=0.0, late=None):
+        """bounds = (dv, dw), the largest residual correction; smooth = penalty weight on the
+        network's output changing between steps (|a_t - a_(t-1)|^2, a in [-1, 1])."""
         assert base in P.BASES
         self.sim = sim
         self.base = base
+        self.dv, self.dw = bounds
+        self.smooth = smooth
+        self.late = late
+        self.K = (late["max_delay"] if late else 0) + 2      # true poses kept: now, 1, 2, ... steps ago
         self.refs = jnp.asarray(refs)
         self.lens = jnp.asarray(lens)
         self.T = refs.shape[1]
@@ -134,10 +151,10 @@ class TrackEnv:
             self.centers = self.refs                      # unused
 
     def base_cmd(self, s):
-        return base_command(self.base, self.sim.pose(s["d"]), self.refs[s["b"]], self.centers[s["b"]], s["t"])
+        return base_command(self.base, s["seen"], self.refs[s["b"]], self.centers[s["b"]], s["t"])
 
     def reset(self, key):
-        kb, kt, ks, kp, kh = jax.random.split(key, 5)
+        kb, kt, ks, kp, kh, kf, kd, ko = jax.random.split(key, 8)
         b = jax.random.randint(kb, (), 0, self.refs.shape[0])
         from_start = jax.random.uniform(ks) < 0.25            # like a real run: start of the path, no error
         t = jnp.where(from_start, 0, jax.random.randint(kt, (), 0, self.lens[b]))
@@ -146,22 +163,45 @@ class TrackEnv:
         pt = r[:2] + jnp.where(from_start, 0.0, 0.03 * jax.random.normal(kp, (2,)))
         center = pt - P.L_POINT * jnp.stack([jnp.cos(th), jnp.sin(th)])
         d = self.sim.init(jnp.stack([center[0], center[1], th]))
-        return dict(d=d, b=b, t=t, prev=jnp.zeros(2), n=jnp.zeros((), jnp.int32))
+        pose = self.sim.pose(d)
+        if self.late:
+            fresh = jax.random.uniform(kf) < self.late["fresh"]
+            delay = jnp.where(fresh, 0, jax.random.randint(kd, (), 0, self.late["max_delay"] + 1))
+            hold = jnp.where(fresh, 0.0, jax.random.uniform(ko, (), jnp.float32, 0.0, self.late["hold"]))
+        else:
+            fresh, delay, hold = jnp.bool_(True), jnp.int32(0), jnp.float32(0.0)
+        return dict(d=d, b=b, t=t, prev=jnp.zeros(2), prev_a=jnp.zeros(2), n=jnp.zeros((), jnp.int32),
+                    hist=jnp.tile(pose, (self.K, 1)), seen=pose, fresh=fresh, delay=delay, hold=hold)
 
     def obs(self, s):
         rows = self.refs[s["b"], jnp.minimum(s["t"] + AHEAD, self.T - 1)]
-        return P.observe(self.sim.pose(s["d"]), rows, s["prev"], xp=jnp, base_cmd=self.base_cmd(s))
+        return P.observe(s["seen"], rows, s["prev"], xp=jnp, base_cmd=self.base_cmd(s))
+
+    def see(self, s, pose, key):
+        """Pose history with the new true pose, and the pose the robot sees next step."""
+        hist = jnp.concatenate([pose[None], s["hist"][:-1]])
+        if not self.late:
+            return hist, pose
+        kj, kh = jax.random.split(key)
+        lag = jnp.clip(s["delay"] + ((jax.random.uniform(kj) < self.late["jitter"]) & ~s["fresh"]), 0, self.K - 1)
+        held = jax.random.uniform(kh) < s["hold"]
+        return hist, jnp.where(held, s["seen"], hist[lag])
 
     def step(self, s, a_raw, key):
         """Returns new state (auto-reset when done), its obs, reward, terminated,
         truncated, obs before the reset (for bootstrapping), tracking error."""
-        v, w = P.command(a_raw, self.base_cmd(s), xp=jnp)
+        key, k_see = jax.random.split(key)
+        v, w = P.command(a_raw, self.base_cmd(s), xp=jnp, dv=self.dv, dw=self.dw)
         d = self.sim.step(s["d"], v, w)
         cmd = jnp.stack([v / P.V_MAX, w / P.W_MAX])         # pure RL: = clipped action
+        a = jnp.clip(a_raw, -1.0, 1.0)                      # residual: the correction / its bound
         t = s["t"] + 1
-        err = jnp.linalg.norm(tracked_point(self.sim.pose(d)) - self.refs[s["b"], jnp.minimum(t, self.T - 1), :2])
-        reward = 0.5 * jnp.exp(-err / 0.05) + 0.5 * jnp.exp(-err / 0.01) - 0.02 * jnp.sum((cmd - s["prev"]) ** 2)
-        s2 = dict(d=d, b=s["b"], t=t, prev=cmd, n=s["n"] + 1)
+        pose = self.sim.pose(d)                              # true pose: what the reward is scored on
+        err = jnp.linalg.norm(tracked_point(pose) - self.refs[s["b"], jnp.minimum(t, self.T - 1), :2])
+        reward = (0.5 * jnp.exp(-err / 0.05) + 0.5 * jnp.exp(-err / 0.01) - 0.02 * jnp.sum((cmd - s["prev"]) ** 2)
+                  - self.smooth * jnp.sum((a - s["prev_a"]) ** 2))
+        hist, seen = self.see(s, pose, k_see)
+        s2 = dict(s, d=d, t=t, prev=cmd, prev_a=a, n=s["n"] + 1, hist=hist, seen=seen)
         term = err > FAIL_DIST
         trunc = (s2["n"] >= HORIZON) & ~term
         obs_end = self.obs(s2)
@@ -170,22 +210,30 @@ class TrackEnv:
 
 
 # --------------------------------------------------------------- evaluation
-def make_policy_rollout(sim, T, base="none"):
+def make_policy_rollout(sim, T, base="none", bounds=(P.DV, P.DW), late=None):
     """Jitted f(actor_layers, refs [N,T,6] padded, centers [N,T,6], init_poses [N,3])
     -> (poses [N,T,3], cmds [N,T,2]), same convention as sim.make_rollout, so
-    sim.metrics scores it the same way as Lab 8. centers (center_refs) are only
-    read for base 'pp'; pass refs for the others."""
+    sim.metrics scores it the same way as Lab 8 (poses are the TRUE poses). centers
+    (center_refs) are only read for base 'pp'; pass refs for the others.
+    late = (delay, every): the controller sees the pose of `delay` steps ago, updated
+    only every `every` steps (None: the true pose every step)."""
+    delay, every = late or (0, 1)
 
     def run_one(layers, ref, cen, init_pose):
         def body(c, t):
-            d, prev = c
+            d, prev, hist, seen = c
             pose = sim.pose(d)
-            bc = base_command(base, pose, ref, cen, t)
-            ob = P.observe(pose, ref[jnp.minimum(t + AHEAD, T - 1)], prev, xp=jnp, base_cmd=bc)
-            v, w = P.command(P.mlp(layers, ob, xp=jnp), bc, xp=jnp)
-            return (sim.step(d, v, w), jnp.stack([v / P.V_MAX, w / P.W_MAX])), (pose, jnp.stack([v, w]))
+            hist = jnp.concatenate([pose[None], hist[:-1]])
+            seen = jnp.where(t % every == 0, hist[delay], seen)
+            bc = base_command(base, seen, ref, cen, t)
+            ob = P.observe(seen, ref[jnp.minimum(t + AHEAD, T - 1)], prev, xp=jnp, base_cmd=bc)
+            v, w = P.command(P.mlp(layers, ob, xp=jnp), bc, xp=jnp, dv=bounds[0], dw=bounds[1])
+            return (sim.step(d, v, w), jnp.stack([v / P.V_MAX, w / P.W_MAX]), hist, seen), (pose, jnp.stack([v, w]))
 
-        _, (poses, cmds) = jax.lax.scan(body, (sim.init(init_pose), jnp.zeros(2)), jnp.arange(T))
+        d0 = sim.init(init_pose)
+        p0 = sim.pose(d0)
+        c0 = (d0, jnp.zeros(2), jnp.tile(p0, (delay + 1, 1)), p0)
+        _, (poses, cmds) = jax.lax.scan(body, c0, jnp.arange(T))
         return poses, cmds
 
     return jax.jit(jax.vmap(run_one, in_axes=(None, 0, 0, 0)))
