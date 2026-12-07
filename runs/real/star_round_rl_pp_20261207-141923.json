@@ -1,0 +1,20 @@
+{
+ "trajectory": "star_round",
+ "family": "star_round",
+ "controller": "rl_pp",
+ "k1": null,
+ "k2": null,
+ "offset_l": 0.1,
+ "w_max": 2.0,
+ "pp_tau": 0.4,
+ "pp_kv": 4.0,
+ "policy": "/home/cc/ee106a/fa26/class/ee106a-aba/tb3_project/policies/rl_pp.npz",
+ "end_reason": "goal reached",
+ "ref_duration_s": 38.25,
+ "run_duration_s": 40.549719946,
+ "center_rms_err_cm": 37.909207087097066,
+ "center_max_err_cm": 61.190774736143226,
+ "center_final_err_cm": 14.994667401895581,
+ "offset_point_rms_err_cm": 29.998581026579362,
+ "saturated_pct": 20.935960591133004
+}

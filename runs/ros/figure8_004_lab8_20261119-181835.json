@@ -1,0 +1,17 @@
+{
+ "trajectory": "figure8_004",
+ "family": "figure8",
+ "controller": "lab8",
+ "k1": 1.0,
+ "k2": 1.0,
+ "offset_l": 0.1,
+ "w_max": 2.0,
+ "end_reason": "goal reached",
+ "ref_duration_s": 24.25,
+ "run_duration_s": 24.249976303,
+ "center_rms_err_cm": 11.456006871292516,
+ "center_max_err_cm": 14.135529441334022,
+ "center_final_err_cm": 8.48720296180049,
+ "offset_point_rms_err_cm": 1.8782632244428468,
+ "saturated_pct": 6.790123456790123
+}

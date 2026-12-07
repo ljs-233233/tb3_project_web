@@ -1,0 +1,18 @@
+{
+ "trajectory": "eight",
+ "family": "eight",
+ "controller": "rl",
+ "k1": null,
+ "k2": null,
+ "offset_l": 0.1,
+ "w_max": 2.0,
+ "policy": "/home/cc/ee106a/fa26/class/ee106a-aba/tb3_project/policies/rl_pure.npz",
+ "end_reason": "goal reached",
+ "ref_duration_s": 24.25,
+ "run_duration_s": 25.199880324000002,
+ "center_rms_err_cm": 17.718426973073097,
+ "center_max_err_cm": 32.04786618717161,
+ "center_final_err_cm": 13.733587198246042,
+ "offset_point_rms_err_cm": 9.134415139147391,
+ "saturated_pct": 70.89108910891089
+}

@@ -1,0 +1,20 @@
+{
+ "trajectory": "spiral",
+ "family": "spiral",
+ "controller": "rl_pp_v4",
+ "k1": null,
+ "k2": null,
+ "offset_l": 0.1,
+ "w_max": 2.0,
+ "pp_tau": 0.4,
+ "pp_kv": 4.0,
+ "policy": "/home/cc/ee106a/fa26/class/ee106a-aba/tb3_project/policies/rl_pp_v4.npz",
+ "end_reason": "goal reached",
+ "ref_duration_s": 37.95,
+ "run_duration_s": 37.949752535,
+ "center_rms_err_cm": 12.248443179316034,
+ "center_max_err_cm": 19.70869580010602,
+ "center_final_err_cm": 13.429853986722524,
+ "offset_point_rms_err_cm": 2.882690996486887,
+ "saturated_pct": 15.789473684210526
+}
