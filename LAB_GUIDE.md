@@ -65,9 +65,15 @@ around the robot's starting spot (plus ~0.3 m margin):
 | `sine` | 21 s | 0.1 m | 2.3 m | 0.3 m | 0.2 m |
 | `eight` | 24 s | 0.7 m | 0.5 m | 0.6 m | 0.6 m |
 | `spiral` | 38 s | 0.6 m | 0.7 m | 0.6 m | 1.1 m |
-| `star` | 75 s | 0.2 m | 2.5 m | 1.8 m | 0 m |
+| `star` | 42 s | 0.1 m | 1.3 m | 0.9 m | 0 m |
+| `star_round` | 38 s | 0.1 m | 1.3 m | 1.0 m | 0 m |
+| `star_full` | 75 s | 0.2 m | 2.5 m | 1.8 m | 0 m |
 
-Keep the full margin for `pp` on `star`: it cuts the sharp corners by up to ~13 cm in simulation.
+`star` is now **half size** (1.4 m x 0.9 m; same shape, tighter corners) so it fits the lab
+floor. `star_round` is the same half-size star with 10 cm round corners (every corner is a
+circular arc, so the robot never has to nearly turn in place). `star_full` is the original
+2.7 m x 1.8 m star, kept as a file only. Keep the full margin for `pp` on `star`: it cuts the
+sharp corners by up to ~11 cm in simulation (~3 cm on `star_round`).
 
 ## 4. Run
 
@@ -76,7 +82,7 @@ drives the path, stops the robot and writes the log. **Ctrl+C stops the robot at
 any time** (it sends zero velocity). Run the shortest trajectories first, and do each
 trajectory with every controller from the same starting spot.
 
-The loop below does all 20 runs (4 trajectories x 5 controllers, ~13 min of driving),
+The loop below does all 20 runs (4 trajectories x 5 controllers, ~10 min of driving),
 pausing before each one so you can put the robot back. For each run it also starts
 the live view in the background, which shows the robot over the ideal path and saves
 `runs/real/<trajectory>_<controller>.gif` when the run ends. Pure RL goes last on each
@@ -95,7 +101,7 @@ for traj in sine eight spiral star; do
 done
 ```
 
-Writing a GIF takes about as long as the run (over a minute for `star`); reposition the
+Writing a GIF takes about as long as the run (about 40 s for `star`); reposition the
 robot meanwhile. Without a display (ssh), add `-p show:=false` to the `live_plot` line:
 it still records the GIF. To skip GIFs, delete the `live_plot`, `sleep` and `wait` lines.
 Ctrl+C during a run stops the robot; press it again to leave the loop.
@@ -107,11 +113,37 @@ To compare the policy versions, put them in the `for ctrl in ...` list, e.g.
 `for ctrl in rl_lab8 rl_lab8_v2 rl_lab8_v3 rl_lab8_v4 rl_pp rl_pp_v3 rl_pp_v4; do`, or run one:
 `ros2 run tb3_tracking track --ros-args -p trajectory:=sine -p controller:=rl_lab8_v3 -p log_dir:=~/tb3_project/runs/real`.
 
+### The v4 policies and the round star
+
+`rl_lab8_v4` and `rl_pp_v4` were trained on late position data (the pose up to 100 ms
+old, sometimes not updated), like a real robot's odometry over WiFi. In Gazebo they
+removed the zigzag of v3 (see "What to expect"). Try `rl_lab8_v4` first: `rl_pp_v4` is
+closer to the edge of zigzagging. To run them, with the base controllers for comparison,
+on every path including `star_round` (20 runs, ~11 min of driving):
+
+```bash
+cd ~/tb3_project
+for traj in sine eight spiral star star_round; do
+  for ctrl in lab8 pp rl_lab8_v4 rl_pp_v4; do
+    read -p "Put the robot at the start for $traj / $ctrl, then press Enter "
+    ros2 run tb3_tracking live_plot --ros-args -p out:=$HOME/tb3_project/runs/real/${traj}_${ctrl}.gif &
+    sleep 2
+    ros2 run tb3_tracking track --ros-args -p trajectory:=$traj -p controller:=$ctrl -p log_dir:=~/tb3_project/runs/real
+    echo "Writing the GIF..."; wait
+  done
+done
+```
+
+Or just the round star with v4 RL + Lab 8:
+`ros2 run tb3_tracking track --ros-args -p trajectory:=star_round -p controller:=rl_lab8_v4 -p log_dir:=~/tb3_project/runs/real`.
+Watch the v4 runs for a side-to-side wobble (zigzag) and Ctrl+C if it grows.
+
 At the end each run prints its error, e.g.
 `Done (goal reached). Center RMS ... offset-point RMS 0.85 cm. Log: ...`.
 The offset-point RMS is the number to compare (it is what every controller aims to
 keep on the path). For reference, RMS error in cm, in MuJoCo (where the RL policies
-were trained) and in Gazebo (the same ROS 2 node, simulated Burger):
+were trained) and in Gazebo (the same ROS 2 node, simulated Burger). The `star` column
+is the **old full-size star** (now `star_full`); see below for the half-size and round stars.
 
 | | eight | star | sine | spiral | average |
 |---|---|---|---|---|---|
@@ -134,6 +166,17 @@ What to expect:
   they should never be much worse than it. In Gazebo both landed at Lab 8's level;
   `rl_pp` was the best on `eight`, `sine` and `spiral`, `rl_lab8` the best on `star`.
 - Pure pursuit is the least accurate on `star` (sharp corners) but barely changes with delay.
+- v4 (late-data training), Gazebo, same four paths (old full-size star), RMS cm average /
+  turn-command jitter (mean change of w per 50 ms step; zigzag shows as 0.1-0.3):
+  Lab 8 0.51 / 0.014, v3 RL + Lab 8 0.20 / 0.072, **`rl_lab8_v4` 0.38 / 0.014**;
+  pure pursuit 0.91 / 0.021, v3 RLPP 0.82 / 0.336, **`rl_pp_v4` 0.63 / 0.029**
+  (`results/gazebo_v4.md`). v4 keeps the smooth steering of its base controller and
+  is still more accurate than it.
+- Half-size `star` / `star_round`, MuJoCo RMS cm: Lab 8 0.43 / 0.51, pure pursuit
+  5.35 / 1.18, `rl_lab8_v4` 0.68 / 0.54, `rl_pp_v4` 3.24 / 0.58. Round corners mostly
+  help pure pursuit, which cuts sharp corners. MuJoCo gives the controller a perfectly
+  fresh pose, which v4 was not tuned for (it expects late data), so v4 can trail Lab 8
+  there; with late data (Gazebo, the real robot) it is the other way around.
 - Gazebo is kinder than the real robot in one way: it does not limit the wheel speed, so
   `pp` and `rl_pp` on `star` may do worse on the robot than in Gazebo. The real robot also
   has WiFi delay between the lab PC and the robot, which Gazebo does not.
