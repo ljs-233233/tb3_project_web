@@ -21,7 +21,8 @@ How a trajectory is made: shape -> normalize -> timing
 
 Shared trajectories (the files the ROS node follows on Gazebo and the real robot)
     eight   figure-8 curve
-    star    random waypoints with rounded corners
+    star    random waypoints with rounded corners, half size (1.4 m x 0.9 m;
+            star_full = the original 2.7 m x 1.8 m, kept but not in the shared set)
     sine    sine wave whose amplitude grows from 0 to 30 cm over 2.4 m
     spiral  logarithmic spiral, from 10 cm out to 1 m from its center
 
@@ -229,9 +230,28 @@ def _spiral_path():
     return np.stack([r * np.cos(phi), r * np.sin(phi)], axis=1)
 
 
+STAR_SCALE = 0.5          # the original star (2.7 m x 1.8 m) was too big for the lab floor
+
+
+def _star_path():
+    """The full-size star shape: 5th accepted draw of family 'random', seed 303
+    (the same draw make_batch('random', 5, DT, 120.0, seed=303) keeps), normalized."""
+    rng = np.random.default_rng(303)
+    kept = 0
+    while True:
+        path, kw = make_path("random", rng)
+        path = _normalize(resample(path, 0.002))
+        if len(time_parameterize(path, DT, **kw)) > int(round(120.0 / DT)):
+            continue                             # make_batch's 'too long' rejection
+        kept += 1
+        if kept == 5:
+            return path
+
+
 SHARED = {
     "eight": "figure-8 curve (family figure8, seed 302, 5th draw)",
-    "star": "random waypoints with rounded corners (family random, seed 303, 5th draw)",
+    "star": "random waypoints with rounded corners (family random, seed 303, 5th draw), "
+            f"scaled to {STAR_SCALE:g}x (star_full = original size, not in the shared set)",
     "sine": "sine wave, amplitude growing 0 -> 30 cm over 2.4 m",
     "spiral": "logarithmic spiral, 10 cm -> 1 m from its center",
 }
@@ -242,9 +262,11 @@ def shared_trajectory(name: str, dt: float = DT) -> np.ndarray:
     if name == "eight":
         refs, lens = make_batch("figure8", 5, dt, 120.0, seed=302)
         return refs[4, :lens[4]]
-    if name == "star":
-        refs, lens = make_batch("random", 5, dt, 120.0, seed=303)
-        return refs[4, :lens[4]]
+    if name in ("star", "star_full"):
+        path = _star_path()
+        if name == "star":                       # half size: fits a ~1.5 m x 1 m lab floor
+            path = path * STAR_SCALE
+        return time_parameterize(path, dt, **DEFAULT_LIMITS).astype(np.float32)
     shapes = {"sine": _sine_path, "spiral": _spiral_path}
     if name not in shapes:
         raise ValueError(f"unknown trajectory '{name}', choose from {', '.join(SHARED)}")
