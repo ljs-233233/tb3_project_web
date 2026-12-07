@@ -22,7 +22,8 @@ How a trajectory is made: shape -> normalize -> timing
 Shared trajectories (the files the ROS node follows on Gazebo and the real robot)
     eight   figure-8 curve
     star    random waypoints with rounded corners, half size (1.4 m x 0.9 m;
-            star_full = the original 2.7 m x 1.8 m, kept but not in the shared set)
+            star_full = the original 2.7 m x 1.8 m; star_round = half size with
+            10 cm circular-arc corners; both kept as files, not in the shared set)
     sine    sine wave whose amplitude grows from 0 to 30 cm over 2.4 m
     spiral  logarithmic spiral, from 10 cm out to 1 m from its center
 
@@ -233,19 +234,85 @@ def _spiral_path():
 STAR_SCALE = 0.5          # the original star (2.7 m x 1.8 m) was too big for the lab floor
 
 
-def _star_path():
-    """The full-size star shape: 5th accepted draw of family 'random', seed 303
-    (the same draw make_batch('random', 5, DT, 120.0, seed=303) keeps), normalized."""
+STAR_ROUND_RADIUS = 0.10  # star_round: corner arc radius (m)
+
+
+def _star_waypoints():
+    """Full-size star: the 5th accepted draw of family 'random', seed 303 (the same draw
+    make_batch('random', 5, DT, 120.0, seed=303) keeps). Returns (waypoints, fillet radius)."""
     rng = np.random.default_rng(303)
     kept = 0
-    while True:
-        path, kw = make_path("random", rng)
-        path = _normalize(resample(path, 0.002))
-        if len(time_parameterize(path, DT, **kw)) > int(round(120.0 / DT)):
+    while True:                                  # same random draws as make_path('random')
+        n = rng.integers(5, 9)
+        wps = rng.uniform(-1.5, 1.5, size=(n, 2))
+        wps = wps[np.concatenate([[True], np.linalg.norm(np.diff(wps, axis=0), axis=1) > 0.3])]
+        radius = rng.uniform(0.15, 0.35)
+        path = _normalize(resample(fillet_corners(wps, radius), 0.002))
+        if len(time_parameterize(path, DT, **DEFAULT_LIMITS)) > int(round(120.0 / DT)):
             continue                             # make_batch's 'too long' rejection
         kept += 1
         if kept == 5:
-            return path
+            return wps, radius
+
+
+def _star_path():
+    """The full-size star path (Bezier-rounded corners), normalized."""
+    wps, radius = _star_waypoints()
+    return _normalize(resample(fillet_corners(wps, radius), 0.002))
+
+
+def _arc_fit(a, v, c, radius, max_frac):
+    """Corner a -> v -> c: unit directions in/out, heading change, and the arc's tangent
+    distance d and radius rho (radius shrunk so d <= max_frac of each segment)."""
+    u1, u2 = (v - a) / np.linalg.norm(v - a), (c - v) / np.linalg.norm(c - v)
+    turn = np.arccos(np.clip(u1 @ u2, -1.0, 1.0))
+    t = np.tan(turn / 2)
+    d = min(radius * t, max_frac * np.linalg.norm(v - a), max_frac * np.linalg.norm(c - v))
+    return u1, u2, turn, d, d / max(t, 1e-12)
+
+
+def arc_corners(waypoints: np.ndarray, radius: float, n: int = 60, max_frac: float = 0.45) -> np.ndarray:
+    """Replace every interior corner by a circular arc of `radius` tangent to both
+    segments (constant turn radius through the corner). Where a corner is too sharp
+    for that radius (the arc would need more than max_frac of a segment), the radius
+    shrinks to fit."""
+    pts = [waypoints[0]]
+    for i in range(1, len(waypoints) - 1):
+        a, v, c = waypoints[i - 1], waypoints[i], waypoints[i + 1]
+        u1, u2, turn, d, rho = _arc_fit(a, v, c, radius, max_frac)
+        if turn < 1e-6:
+            pts.append(v)
+            continue
+        p0 = v - d * u1                                          # arc start, on the incoming segment
+        side = np.sign(u1[0] * u2[1] - u1[1] * u2[0])            # +1 left turn, -1 right turn
+        center = p0 + side * rho * np.array([-u1[1], u1[0]])
+        a0 = np.arctan2(*(p0 - center)[::-1])
+        ang = a0 + side * np.linspace(0.0, turn, n)
+        pts.extend(center + rho * np.stack([np.cos(ang), np.sin(ang)], 1))
+    pts.append(waypoints[-1])
+    return np.asarray(pts)
+
+
+def _star_round_path():
+    """Half-size star with circular-arc corners (STAR_ROUND_RADIUS where it fits).
+    An arc inside a sharp tip would cut the point off (a 10 cm arc in a 24 deg tip
+    starts 47 cm before it), so each corner is first pushed outward along its
+    bisector until the arc's apex lands on the original tip: same points, round turns.
+    The star's last segment doubles straight back (a 180 deg corner no arc fits),
+    so it is dropped: the path ends at the last tip."""
+    wps, _ = _star_waypoints()
+    w = STAR_SCALE * wps[:-1]
+    for _ in range(5):                                       # pushing changes the angles a little: repeat
+        moved = w.copy()
+        for i in range(1, len(w) - 1):
+            u1, u2, turn, d, rho = _arc_fit(w[i - 1], w[i], w[i + 1], STAR_ROUND_RADIUS, 0.5)
+            half_wedge = (np.pi - turn) / 2
+            out = (u1 - u2) / np.linalg.norm(u1 - u2)        # from inside the corner out through the tip
+            apex = w[i] - out * rho * (1 / np.sin(half_wedge) - 1)               # arc apex now
+            target = STAR_SCALE * wps[i]
+            moved[i] = w[i] + (target - apex)                # shift so the apex hits the original tip
+        w = moved
+    return _normalize(resample(arc_corners(w, STAR_ROUND_RADIUS, max_frac=0.5), 0.002))
 
 
 SHARED = {
@@ -254,6 +321,10 @@ SHARED = {
             f"scaled to {STAR_SCALE:g}x (star_full = original size, not in the shared set)",
     "sine": "sine wave, amplitude growing 0 -> 30 cm over 2.4 m",
     "spiral": "logarithmic spiral, 10 cm -> 1 m from its center",
+}
+EXTRA = {   # extra trajectory files, not in the shared test set
+    "star_full": "the original star, 2.7 m x 1.8 m",
+    "star_round": f"half-size star with circular-arc corners (radius up to {100 * STAR_ROUND_RADIUS:.0f} cm)",
 }
 
 
@@ -267,9 +338,11 @@ def shared_trajectory(name: str, dt: float = DT) -> np.ndarray:
         if name == "star":                       # half size: fits a ~1.5 m x 1 m lab floor
             path = path * STAR_SCALE
         return time_parameterize(path, dt, **DEFAULT_LIMITS).astype(np.float32)
+    if name == "star_round":
+        return time_parameterize(_star_round_path(), dt, **DEFAULT_LIMITS).astype(np.float32)
     shapes = {"sine": _sine_path, "spiral": _spiral_path}
     if name not in shapes:
-        raise ValueError(f"unknown trajectory '{name}', choose from {', '.join(SHARED)}")
+        raise ValueError(f"unknown trajectory '{name}', choose from {', '.join([*SHARED, *EXTRA])}")
     path = _normalize(resample(shapes[name](), 0.002))
     return time_parameterize(path, dt, **DEFAULT_LIMITS).astype(np.float32)
 
@@ -283,7 +356,7 @@ def _describe(r):
 def export(names=None):
     """Write trajectories/<name>.npz for each shared trajectory (ref, dt, family)."""
     TRAJ_DIR.mkdir(exist_ok=True)
-    for name in names or SHARED:
+    for name in names or [*SHARED, *EXTRA]:
         r = shared_trajectory(name)
         np.savez_compressed(TRAJ_DIR / f"{name}.npz", ref=r, dt=DT, family=name)
         print(f"{name:7s} {_describe(r)}  -> {TRAJ_DIR / name}.npz")
@@ -419,9 +492,9 @@ def main(argv=None):
     sub = p.add_subparsers(dest="cmd", required=True)
     sub.add_parser("list", help="show the shared trajectories")
     e = sub.add_parser("export", help="write trajectories/<name>.npz")
-    e.add_argument("names", nargs="*", help=f"default: all ({', '.join(SHARED)})")
+    e.add_argument("names", nargs="*", help=f"default: all ({', '.join([*SHARED, *EXTRA])})")
     v = sub.add_parser("view", help="watch the Burger follow a trajectory in MuJoCo")
-    v.add_argument("name", choices=list(SHARED))
+    v.add_argument("name", choices=[*SHARED, *EXTRA])
     sys.path.insert(0, str(ROOT / "ros2_ws" / "src" / "tb3_tracking"))
     from tb3_tracking.rl_policy import rl_controllers
     v.add_argument("--controller", choices=["lab8", "lab8_shift", "pp", *rl_controllers(ROOT / "policies")],
@@ -434,10 +507,10 @@ def main(argv=None):
     v.add_argument("--no-window", action="store_true", help="just simulate and print the error")
     a = p.parse_args(argv)
     if a.cmd == "list":
-        for name, desc in SHARED.items():
+        for name, desc in {**SHARED, **EXTRA}.items():
             f = TRAJ_DIR / f"{name}.npz"
             info = _describe(load(name)) if f.exists() else "not exported yet"
-            print(f"{name:7s} {desc}\n        {info}")
+            print(f"{name:10s} {desc}\n           {info}")
     elif a.cmd == "export":
         export(a.names)
     else:
