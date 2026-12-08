@@ -78,14 +78,15 @@ def center_reference(ref, l, dt, length=None, substeps=10):
     return out
 
 
-def pure_pursuit(pose, c_now, c_ahead, kv=KV, v_max=V_MAX, w_max=W_MAX, xp=np):
+def pure_pursuit(pose, c_now, c_ahead, kv=KV, v_max=V_MAX, w_max=W_MAX, xp=np, ld_min=LD_MIN):
     """pose (x, y, theta) of the robot center; c_now / c_ahead: center-reference rows
-    now and TAU seconds ahead (the carrot). Returns (v, w)."""
+    now and TAU seconds ahead (the carrot). ld_min: floor on the lookahead distance
+    (default LD_MIN; sim/tune_classical.py tunes it). Returns (v, w)."""
     x, y, th = pose[0], pose[1], pose[2]
     c, s = xp.cos(th), xp.sin(th)
     dx, dy = c_ahead[0] - x, c_ahead[1] - y
     xb, yb = c * dx + s * dy, -s * dx + c * dy              # carrot in the robot frame
-    kappa = 2.0 * yb / xp.maximum(xb * xb + yb * yb, LD_MIN ** 2)
+    kappa = 2.0 * yb / xp.maximum(xb * xb + yb * yb, ld_min ** 2)
     ahead = c * (c_now[0] - x) + s * (c_now[1] - y)          # > 0: robot is behind the reference
     v_ref = xp.cos(c_now[4]) * c_now[2] + xp.sin(c_now[4]) * c_now[3]
     v = xp.clip(v_ref + kv * ahead, -v_max, v_max)

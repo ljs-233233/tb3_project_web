@@ -166,21 +166,37 @@ def node_run(controller, traj, log_dir, start=(0.3, -0.2, 0.7)):
     return json.loads((Path(log_dir) / f"{traj}_{controller}.json").read_text())
 
 
+import tune_classical as tc                           # noqa: E402  (lab8_tuned, pp_tuned)
+from tb3_tracking.controllers import LAB8_TUNED, PP_TUNED   # noqa: E402
+
 names = list(SHARED)
 batch = Batch([load(n) for n in names])
 sim = Unicycle()
-ok = True
+tc.SIMS["unicycle"] = Unicycle
+tuned = json.loads((ROOT / "results" / "tuned_classical.json").read_text())
+ok = all(tuned[c][k] == d[k] for c, d in (("lab8", LAB8_TUNED), ("pp", PP_TUNED)) for k in d)
+if not ok:
+    print("FAIL: the tuned numbers in controllers.py are not the ones in results/tuned_classical.json")
+
+
+def sim_rms_cm(c):
+    if c.endswith("_tuned"):                        # tune_classical.py's controllers, same unicycle
+        params = [tuned[c[:-6]][k] for k in tc.NAMES[c[:-6]]]
+        return tc.run("unicycle", c, tc.batch(names), params)[0] * 100
+    return run(sim, c, batch)[0]["rms_err"][0] * 100
+
+
 print(f"{"controller":<11} " + " ".join(f"{n:>15}" for n in names) + "   (RMS cm: ROS node / simulation)")
 with tempfile.TemporaryDirectory() as tmp:
-    for c in CONTROLLERS:
+    for c in list(CONTROLLERS) + ["lab8_tuned", "pp_tuned"]:
         if c in BASE_OF and not policy_path(c).exists():
             print(f"{c:<11} skipped: no {policy_path(c).name} yet")
             continue
-        m, _ = run(sim, c, batch)
+        sims = sim_rms_cm(c)
         cells = []
         for j, n in enumerate(names):
             node_rms = node_run(c, n, tmp)["offset_point_rms_err_cm"]
-            sim_rms = float(m["rms_err"][0, j] * 100)
+            sim_rms = float(sims[j])
             ok &= abs(node_rms - sim_rms) < 0.01
             cells.append(f"{node_rms:6.3f} / {sim_rms:6.3f}")
         print(f"{c:<11} " + " ".join(f"{x:>15}" for x in cells))

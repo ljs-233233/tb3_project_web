@@ -1,5 +1,6 @@
 """Compare ROS runs (Gazebo or real robot) with MJX and the kinematic model
-on the same trajectory, controller and gains (lab8, lab8_shift, pp, rl, rl_lab8, rl_pp).
+on the same trajectory, controller and gains (lab8, lab8_shift, pp, lab8_tuned, pp_tuned,
+rl, rl_lab8, rl_pp, ...).
 
 Run:  cd ~/tb3_project/sim && python compare_ros_runs.py ../runs/gazebo
 """
@@ -29,6 +30,16 @@ for js in sorted(run_dir.glob("*.json")):
     l = s["offset_l"]
     d = np.load(traj_dir / f"{Path(s['trajectory']).stem}.npz")
     ref = d["ref"].astype(np.float32)
+    if s["controller"] in ("lab8_tuned", "pp_tuned"):  # tune_classical.py's controllers, the run's numbers
+        import tune_classical as tc
+        tc.SIMS.update({name: (lambda sim=sim: sim) for name, sim in sims.items()})
+        params = ([s["k1"], s["k2"], s["preview"]] if s["controller"] == "lab8_tuned"
+                  else [s["pp_tau"], s["pp_kv"], s["pp_ld_min"]])
+        data = tc.batch_of([ref])
+        out = {name: float(tc.run(name, s["controller"], data, params)[0][0]) * 100 for name in sims}
+        print(f"{js.stem:<32} {'point':<7} {s['offset_point_rms_err_cm']:8.2f} {out['mjx']:8.2f} "
+              f"{out['kinematic']:8.2f} {out['kin_nolimit']:17.2f}")
+        continue
     if s["controller"] in ("pp", *BASE_OF):        # same point as lab8, run through tb3sim.runners
         batch = Batch([ref])
         layers = params = None

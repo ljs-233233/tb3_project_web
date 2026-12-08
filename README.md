@@ -42,7 +42,7 @@ reference (the trajectory files describe that point's path), with v clipped at
 | `sim/test_rl_parity.py` | Checks the ROS node runs the RL policies and pure pursuit exactly as in the simulation |
 | `policies/rl_pure.npz`, `rl_lab8.npz`, `rl_pp.npz` | The trained policies (network weights, ~300 KB each) |
 | `results/` | Benchmark and RL results (tables, plots, training log) |
-| `trajectories/*.npz` | The shared reference trajectories used by MuJoCo, Gazebo and the real robot: `eight`, `star` (half size, 1.4 m x 0.9 m), `sine`, `spiral`; plus `star_round` (the half-size star with 10 cm round corners) and `star_full` (the original 2.7 m x 1.8 m star) |
+| `trajectories/*.npz` | The shared reference trajectories used by MuJoCo, Gazebo and the real robot: `eight`, `star` (half size, 1.4 m x 0.9 m), `sine`, `spiral`; plus `star_round` (the half-size star with 10 cm round corners) and `star_full` (the original 2.7 m x 1.8 m star); and `sine_slow`, `spiral_slow`, `star_slow`, `star_round_slow` (the same shapes driven slower, so no wheel needs more than 0.17 m/s: the real Burger's wheels top out near 0.19 m/s) |
 | `ros2_ws/src/tb3_tracking/` | ROS 2 node: follows a trajectory file with any of the controllers, logs CSV + JSON |
 | `ros2_ws/src/tb3_tracking/tb3_tracking/live_plot.py` | ROS 2 node: live view of the robot over the ideal trajectory, saved as a GIF |
 | `ros2_ws/src/tb3_tracking/tb3_tracking/plot_run.py` | Draws a run over its ideal trajectory; also turns a saved `<run>.csv` into a GIF |

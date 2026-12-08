@@ -10,13 +10,18 @@ summary with the same metrics as the simulation benchmark.
 
 Parameters
     trajectory      name in ~/tb3_project/trajectories (eight, star, sine, spiral; also star_round,
-                    star_full) or a .npz path
+                    star_full, and the slower sine_slow, spiral_slow, star_slow, star_round_slow)
+                    or a .npz path
     controller      lab8        class Lab 8 code: offset point tracks the path (path
                                 starts at the offset point, like turtlebot_control.py)
                     lab8_shift  center-tracking variant: robot center tracks the path
                     pp          pure pursuit: keeps the same point as lab8 on the path by
                                 following the matching center path (pure_pursuit.py)
-                    rl          pure-RL policy (a neural network, no Lab 8 inside) trained in
+                    lab8_tuned  lab8 with gains tuned by Optuna (sim/tune_classical.py) on the
+                                same data and score as the v3 RL policies: k1 = gain on the error
+                                along the heading (8.57), k2 = across it (8.38)
+                    pp_tuned    pp with tuned numbers: pp_tau 0.317 s, pp_kv 12.7 /s, pp_ld_min 0.020 m
+                    rl        pure-RL policy (a neural network, no Lab 8 inside) trained in
                                 MuJoCo; keeps the same point as lab8 (0.10 m ahead) on the path
                     rl_lab8     Lab 8 + a bounded RL correction (RLPP-style residual)
                     rl_pp       pure pursuit + a bounded RL correction (RLPP-style residual)
@@ -24,7 +29,10 @@ Parameters
                                 (rl_<base>_vN.npz); same as rl_lab8 / rl_pp with that file
     k1, k2, offset_l, w_max     controller gains / offset (m) / angular clip (rad/s); for the rl*
                                 controllers they are fixed by the policy (k = 1, 0.10 m, 2.0 rad/s)
-    pp_tau, pp_kv   pure pursuit lookahead time (s) and speed gain (1/s); fixed by the policy for rl_pp
+                                (lab8_tuned: k1, k2 default to the tuned gains; set them to override)
+    pp_tau, pp_kv, pp_ld_min    pure pursuit lookahead time (s), speed gain (1/s) and lookahead
+                                floor (m); fixed by the policy for rl_pp, tuned values for pp_tuned
+    preview         lab8_tuned only: aim at the reference this many s ahead (tuned: 0.001, about 0)
     policy          rl* policy file (default ~/tb3_project/policies/rl_pure.npz, rl_lab8.npz, rl_pp.npz,
                     rl_lab8_v3.npz, ...: the controller's own file)
     settle_time     extra seconds allowed after the reference ends
@@ -51,12 +59,12 @@ from rclpy.qos import DurabilityPolicy, QoSProfile
 from std_msgs.msg import Float64MultiArray
 
 from tb3_tracking import pure_pursuit, rl_policy
-from tb3_tracking.controllers import lab8_point_offset
+from tb3_tracking.controllers import LAB8_TUNED, PP_TUNED, lab8_point_offset, lab8_tuned
 from tb3_tracking.reference import DEFAULT_DIR, Reference, find_trajectory
 
 CONTROL_PERIOD = 0.05
 POLICY_DIR = DEFAULT_DIR.parent / "policies"
-CLASSICAL = ("lab8", "lab8_shift", "pp")
+CLASSICAL = ("lab8", "lab8_shift", "pp", "lab8_tuned", "pp_tuned")
 CONTROLLERS = CLASSICAL + rl_policy.rl_controllers(POLICY_DIR)     # rl* names: see rl_policy.policy_file
 
 
@@ -70,14 +78,18 @@ class Tracker(Node):
         p = self.declare_parameter
         self.traj_name = p("trajectory", "eight").value
         self.controller = p("controller", "lab8").value
-        self.k1 = float(p("k1", 1.0).value)
-        self.k2 = float(p("k2", 1.0).value)
+        lt = self.controller == "lab8_tuned"
+        pt = self.controller == "pp_tuned"
+        self.k1 = float(p("k1", LAB8_TUNED["k_fwd"] if lt else 1.0).value)
+        self.k2 = float(p("k2", LAB8_TUNED["k_side"] if lt else 1.0).value)
+        self.preview = float(p("preview", LAB8_TUNED["preview"]).value) if lt else None
         self.l = float(p("offset_l", 0.10).value)
         self.w_max = float(p("w_max", 2.0).value)
         self.settle = float(p("settle_time", 3.0).value)
         self.goal_tol = float(p("goal_tol", 0.05).value)
-        self.pp_tau = float(p("pp_tau", pure_pursuit.TAU).value)
-        self.pp_kv = float(p("pp_kv", pure_pursuit.KV).value)
+        self.pp_tau = float(p("pp_tau", PP_TUNED["tau"] if pt else pure_pursuit.TAU).value)
+        self.pp_kv = float(p("pp_kv", PP_TUNED["kv"] if pt else pure_pursuit.KV).value)
+        self.pp_ld_min = float(p("pp_ld_min", PP_TUNED["ld_min"] if pt else pure_pursuit.LD_MIN).value)
         traj_dir = p("trajectory_dir", "").value
         log_dir = p("log_dir", "~/tb3_project/runs/ros").value
         run_name = p("run_name", "").value
@@ -87,7 +99,8 @@ class Tracker(Node):
         default_policy = POLICY_DIR / (rl_file or "rl_pure.npz")
         policy_path = Path(p("policy", str(default_policy)).value).expanduser()
         self.policy = None
-        self.base = {"lab8": "lab8", "lab8_shift": "lab8", "pp": "pp"}.get(self.controller)
+        self.base = {"lab8": "lab8", "lab8_shift": "lab8", "pp": "pp",
+                     "lab8_tuned": "lab8_tuned", "pp_tuned": "pp"}.get(self.controller)
         if rl_file is not None:
             if not policy_path.exists():
                 raise FileNotFoundError(f"{policy_path} not found; rl* controllers here: "
@@ -101,9 +114,10 @@ class Tracker(Node):
             self.l, self.w_max = rl_policy.L_POINT, rl_policy.W_MAX         # fixed by training
             self.k1 = self.k2 = rl_policy.LAB8_K if self.base == "lab8" else None
             self.pp_tau, self.pp_kv = rl_policy.PP_TAU, rl_policy.PP_KV
+            self.pp_ld_min = pure_pursuit.LD_MIN
             self.get_logger().info(f"RL policy ({self.policy.base} base): {policy_path}")
         if self.base != "pp":
-            self.pp_tau = self.pp_kv = None
+            self.pp_tau = self.pp_kv = self.pp_ld_min = None
         self.policy_path = str(policy_path) if self.policy else None
 
         self.ref = Reference(find_trajectory(self.traj_name, traj_dir),
@@ -124,7 +138,8 @@ class Tracker(Node):
         self.done = False
         self.get_logger().info(
             f"{stem} ({self.ref.family}, {self.ref.duration:.1f} s), controller={self.controller}, "
-            f"k=[{self.k1}, {self.k2}], pp=[tau {self.pp_tau}, kv {self.pp_kv}], l={self.l}, "
+            f"k=[{self.k1}, {self.k2}], preview={self.preview}, "
+            f"pp=[tau {self.pp_tau}, kv {self.pp_kv}, ld_min {self.pp_ld_min}], l={self.l}, "
             f"w_max={self.w_max}. Waiting for odometry...")
 
     def on_odom(self, msg):
@@ -153,10 +168,13 @@ class Tracker(Node):
         if self.base == "lab8":
             base = lab8_point_offset((x, y, th), r, self.k1, self.k2, self.l,
                                      shift_ref=(self.controller == "lab8_shift"), w_max=self.w_max)
+        elif self.base == "lab8_tuned":      # k1 / k2: along / across the heading
+            base = lab8_tuned((x, y, th), self.ref.sample(t + self.preview)[0], self.k1, self.k2,
+                              self.l, w_max=self.w_max)
         elif self.base == "pp":              # carrot: the center reference pp_tau s ahead
             base = pure_pursuit.pure_pursuit((x, y, th), self.ref.sample(t, center=True)[0],
                                              self.ref.sample(t + self.pp_tau, center=True)[0],
-                                             self.pp_kv, w_max=self.w_max)
+                                             self.pp_kv, w_max=self.w_max, ld_min=self.pp_ld_min)
         if self.policy is not None:          # the policy also sees the reference up to 1 s ahead
             rows = [self.ref.sample(t + k * CONTROL_PERIOD)[0] for k in rl_policy.LOOKAHEAD]
             v, w = self.policy((x, y, th), rows, base)
@@ -203,7 +221,8 @@ class Tracker(Node):
         point = np.hypot(x + self.l * np.cos(th) - xd, y + self.l * np.sin(th) - yd)
         summary = dict(
             trajectory=self.traj_name, family=self.ref.family, controller=self.controller,
-            k1=self.k1, k2=self.k2, offset_l=self.l, w_max=self.w_max, pp_tau=self.pp_tau, pp_kv=self.pp_kv,
+            k1=self.k1, k2=self.k2, preview=self.preview, offset_l=self.l, w_max=self.w_max,
+            pp_tau=self.pp_tau, pp_kv=self.pp_kv, pp_ld_min=self.pp_ld_min,
             policy=self.policy_path, end_reason=reason,
             ref_duration_s=self.ref.duration, run_duration_s=float(t[-1]),
             center_rms_err_cm=float(np.sqrt(np.mean(center[active] ** 2)) * 100),

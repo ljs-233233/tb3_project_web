@@ -27,6 +27,11 @@ Shared trajectories (the files the ROS node follows on Gazebo and the real robot
     sine    sine wave whose amplitude grows from 0 to 30 cm over 2.4 m
     spiral  logarithmic spiral, from 10 cm out to 1 m from its center
 
+Slow copies (extra files): sine_slow, spiral_slow, star_slow, star_round_slow are the
+same shapes driven slower, so that following the tracked point (L_POINT ahead of the
+center) never needs a wheel faster than SLOW_WHEEL = 0.17 m/s. The real Burger's wheels
+top out near 0.19 m/s (odometry, runs/real), but the normal versions need up to 0.25 m/s.
+
 Benchmark families (random batches used by benchmark_lab8.py)
     lab8_bezier / lab8_straight  the class Lab 8 planner (tb3sim/lab8_ref/trajectory.py,
                                  copied from the class repo) with 1-3 random cones
@@ -57,6 +62,9 @@ WHEEL_RIM_MAX = 6.9 * 0.033       # max wheel rim speed, m/s (= burger.xml ctrlr
 # Our shapes keep WHEEL_FRAC of that for feedback headroom; 'limits' uses 1.0.
 WHEEL_FRAC = 0.85
 DEFAULT_LIMITS = dict(v_max=0.2, w_max=1.5, a_max=0.5)
+L_POINT = 0.10                    # tracked point ahead of the center (Lab 8 offset l)
+SLOW_WHEEL = 0.17                 # *_slow: fastest wheel needed to track the point, m/s
+SLOW = ("sine", "spiral", "star", "star_round")    # trajectories with a *_slow copy
 
 ROOT = Path(__file__).resolve().parents[2]          # ~/tb3_project
 TRAJ_DIR = ROOT / "trajectories"
@@ -325,7 +333,50 @@ SHARED = {
 EXTRA = {   # extra trajectory files, not in the shared test set
     "star_full": "the original star, 2.7 m x 1.8 m",
     "star_round": f"half-size star with circular-arc corners (radius up to {100 * STAR_ROUND_RADIUS:.0f} cm)",
+    **{f"{n}_slow": f"{n}, driven slower so no wheel needs more than {SLOW_WHEEL} m/s" for n in SLOW},
 }
+
+
+def point_wheel_speed(r, l=L_POINT, dt=DT):
+    """Wheel speeds [L, 2] (left, right) a robot needs to keep the point l ahead of its
+    center exactly on reference r. The command is unique (Lab 8 handout eq. 21 with
+    zero error): v = cos(th) xd' + sin(th) yd', th' = (-sin(th) xd' + cos(th) yd') / l,
+    starting along the path; wheels = v -+ HALF_TRACK th'. Same as
+    pure_pursuit.center_reference() in the ROS package."""
+    vx, vy = r[:, 2].astype(float), r[:, 3].astype(float)
+    f = lambda th, ax, ay: (-np.sin(th) * ax + np.cos(th) * ay) / l
+    th = np.empty(len(r))
+    th[0] = cur = float(r[0, 4])
+    n, h = 10, dt / 10
+    for i in range(len(r) - 1):                       # midpoint rule, velocity interpolated
+        for j in range(n):
+            a0, am = j / n, (j + 0.5) / n
+            ax0, ay0 = (1 - a0) * vx[i] + a0 * vx[i + 1], (1 - a0) * vy[i] + a0 * vy[i + 1]
+            axm, aym = (1 - am) * vx[i] + am * vx[i + 1], (1 - am) * vy[i] + am * vy[i + 1]
+            cur = cur + h * f(cur + 0.5 * h * f(cur, ax0, ay0), axm, aym)
+        th[i + 1] = cur
+    v = np.cos(th) * vx + np.sin(th) * vy
+    w = f(th, vx, vy)
+    return np.stack([v - HALF_TRACK * w, v + HALF_TRACK * w], axis=1)
+
+
+def _timed(name, dt, scale=1.0):
+    """Reference table for a named shape, every speed limit times `scale`
+    (scale < 1 = the same speed profile, slowed down: v x scale, time / scale)."""
+    lim = dict(v_max=DEFAULT_LIMITS["v_max"] * scale, w_max=DEFAULT_LIMITS["w_max"] * scale,
+               a_max=DEFAULT_LIMITS["a_max"] * scale ** 2, wheel_frac=WHEEL_FRAC * scale)
+    if name in ("star", "star_full"):
+        path = _star_path()
+        if name == "star":                       # half size: fits a ~1.5 m x 1 m lab floor
+            path = path * STAR_SCALE
+    elif name == "star_round":
+        path = _star_round_path()
+    else:
+        shapes = {"sine": _sine_path, "spiral": _spiral_path}
+        if name not in shapes:
+            raise ValueError(f"unknown trajectory '{name}', choose from {', '.join([*SHARED, *EXTRA])}")
+        path = _normalize(resample(shapes[name](), 0.002))
+    return time_parameterize(path, dt, **lim).astype(np.float32)
 
 
 def shared_trajectory(name: str, dt: float = DT) -> np.ndarray:
@@ -333,24 +384,26 @@ def shared_trajectory(name: str, dt: float = DT) -> np.ndarray:
     if name == "eight":
         refs, lens = make_batch("figure8", 5, dt, 120.0, seed=302)
         return refs[4, :lens[4]]
-    if name in ("star", "star_full"):
-        path = _star_path()
-        if name == "star":                       # half size: fits a ~1.5 m x 1 m lab floor
-            path = path * STAR_SCALE
-        return time_parameterize(path, dt, **DEFAULT_LIMITS).astype(np.float32)
-    if name == "star_round":
-        return time_parameterize(_star_round_path(), dt, **DEFAULT_LIMITS).astype(np.float32)
-    shapes = {"sine": _sine_path, "spiral": _spiral_path}
-    if name not in shapes:
-        raise ValueError(f"unknown trajectory '{name}', choose from {', '.join([*SHARED, *EXTRA])}")
-    path = _normalize(resample(shapes[name](), 0.002))
-    return time_parameterize(path, dt, **DEFAULT_LIMITS).astype(np.float32)
+    if name.endswith("_slow") and name[:-5] in SLOW:
+        # Slowing every limit by s scales all speeds by exactly s (same shape, same
+        # profile), and with them the wheel speeds the tracked point needs.
+        base = name[:-5]
+        need = np.abs(point_wheel_speed(_timed(base, dt))).max()
+        scale = min(1.0, SLOW_WHEEL / need)
+        for _ in range(5):                       # sampling makes the scaling not quite exact
+            r = _timed(base, dt, scale)
+            need = np.abs(point_wheel_speed(r)).max()
+            if need <= SLOW_WHEEL:
+                return r
+            scale *= SLOW_WHEEL / need * 0.999
+        raise RuntimeError(f"{name}: could not get the wheel need under {SLOW_WHEEL} m/s")
+    return _timed(name, dt)
 
 
 def _describe(r):
-    wheel = (np.hypot(r[:, 2], r[:, 3]) + HALF_TRACK * np.abs(r[:, 5])).max()
     size = r[:, :2].max(0) - r[:, :2].min(0)
-    return f"{len(r) * DT:5.1f} s, {size[0]:.1f} m x {size[1]:.1f} m, peak wheel speed {wheel / WHEEL_RIM_MAX:4.0%} of limit"
+    need = np.abs(point_wheel_speed(r)).max()
+    return f"{len(r) * DT:5.1f} s, {size[0]:.1f} m x {size[1]:.1f} m, fastest wheel needed {need:.3f} m/s"
 
 
 def export(names=None):
@@ -359,7 +412,7 @@ def export(names=None):
     for name in names or [*SHARED, *EXTRA]:
         r = shared_trajectory(name)
         np.savez_compressed(TRAJ_DIR / f"{name}.npz", ref=r, dt=DT, family=name)
-        print(f"{name:7s} {_describe(r)}  -> {TRAJ_DIR / name}.npz")
+        print(f"{name:16s} {_describe(r)}  -> {TRAJ_DIR / name}.npz")
 
 
 def load(name: str) -> np.ndarray:
@@ -510,7 +563,7 @@ def main(argv=None):
         for name, desc in {**SHARED, **EXTRA}.items():
             f = TRAJ_DIR / f"{name}.npz"
             info = _describe(load(name)) if f.exists() else "not exported yet"
-            print(f"{name:10s} {desc}\n           {info}")
+            print(f"{name:16s} {desc}\n                 {info}")
     elif a.cmd == "export":
         export(a.names)
     else:

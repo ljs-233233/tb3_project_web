@@ -75,6 +75,10 @@ circular arc, so the robot never has to nearly turn in place). `star_full` is th
 2.7 m x 1.8 m star, kept as a file only. Keep the full margin for `pp` on `star`: it cuts the
 sharp corners by up to ~11 cm in simulation (~3 cm on `star_round`).
 
+The slow copies `sine_slow` (28 s), `spiral_slow` (43 s), `star_slow` (62 s) and
+`star_round_slow` (56 s) need the same space as their normal versions: same shape, driven
+slower (see "Slow paths" below).
+
 ## 4. Run
 
 Put the robot at the start, facing the open space. The node waits for odometry,
@@ -137,6 +141,93 @@ done
 Or just the round star with v4 RL + Lab 8:
 `ros2 run tb3_tracking track --ros-args -p trajectory:=star_round -p controller:=rl_lab8_v4 -p log_dir:=~/tb3_project/runs/real`.
 Watch the v4 runs for a side-to-side wobble (zigzag) and Ctrl+C if it grows.
+
+### Slow paths (fit the real wheel speed)
+
+On the real Burger the wheels top out near **0.19 m/s** (measured from odometry in
+`runs/real`), but keeping the tracked point on the normal paths needs up to 0.25 m/s
+(`spiral` 0.19, `eight` 0.21, `sine` 0.22, `star` / `star_round` 0.25). When a wheel is
+short, the robot turns less than commanded and cuts the curve, whichever controller is
+driving. The `*_slow` paths are the same shapes driven slower so that no wheel ever needs
+more than 0.17 m/s (0.02 m/s left for corrections). `python -m tb3sim.trajectories list`
+prints the fastest wheel each path needs.
+
+On these paths the controllers are compared fairly: in a simulation of the real robot
+(0.19 m/s wheels, 0.18 s wheel lag fitted to the odometry), Lab 8's error drops 5-13x and
+what is left is mostly wheel lag, which RL can predict. Expected RMS cm, Lab 8 /
+`rl_lab8_v2` / `rl_lab8_v4`: `spiral_slow` 0.30 / 0.17 / 0.28, `sine_slow` 1.07 / 0.30 / 0.69,
+`star_round_slow` 0.85 / 0.39 / 0.59, `star_slow` 1.58 / 0.78 / 1.01. These differences are
+small, so run each controller **3 times** and compare the averages (single runs on the
+real robot differed by 1-2 cm). 60 runs, ~50 min of driving:
+
+```bash
+cd ~/tb3_project
+for traj in sine_slow spiral_slow star_round_slow star_slow; do
+  for rep in 1 2 3; do
+    for ctrl in lab8 rl_lab8_v2 rl_lab8_v4 pp rl_pp_v4; do
+      read -p "Put the robot at the start for $traj / $ctrl (run $rep), then press Enter "
+      ros2 run tb3_tracking live_plot --ros-args -p out:=$HOME/tb3_project/runs/real/${traj}_${ctrl}_${rep}.gif &
+      sleep 2
+      ros2 run tb3_tracking track --ros-args -p trajectory:=$traj -p controller:=$ctrl -p log_dir:=~/tb3_project/runs/real
+      echo "Writing the GIF..."; wait
+    done
+  done
+done
+```
+
+Each run's CSV/JSON gets a time stamp, so repeats never overwrite each other. To save
+time, drop the `live_plot`, `sleep` and `wait` lines (no GIFs), or do `rep` 1 first.
+
+### Tuned Lab 8 and pure pursuit (the fair comparison)
+
+The RL policies had millions of training steps, while Lab 8 and pure pursuit used
+hand-picked numbers. `lab8_tuned` and `pp_tuned` are the same two controllers with their
+numbers tuned by Optuna on the **same data and score that picked the v3 policies**
+(`sim/tune_classical.py`, results in `results/classical_vs_rl.md`):
+
+- `lab8_tuned`: Lab 8 with gain 8.57 on the error along the robot's heading and 8.38
+  across it (Lab 8 uses 1 for both). Set `-p k1:=... -p k2:=...` to try other gains.
+- `pp_tuned`: pure pursuit with lookahead 0.317 s, speed gain 12.7 /s and lookahead floor
+  0.020 m (`-p pp_tau:=`, `-p pp_kv:=`, `-p pp_ld_min:=` to override).
+
+Use the **slow paths** only. On the full-speed `star` the wheels run out of speed and the
+high gains make tuned Lab 8 much worse (15.8 cm RMS in the simulation of the real robot,
+against 8.5 cm for Lab 8). Expected RMS cm in that simulation (0.19 m/s wheels, 0.18 s
+wheel lag):
+
+| | sine_slow | spiral_slow | star_slow | star_round_slow | average |
+|---|---|---|---|---|---|
+| `lab8` | 1.07 | 0.30 | 1.58 | 0.85 | 0.95 |
+| `lab8_tuned` | 0.25 | 0.15 | 0.39 | 0.29 | 0.27 |
+| `rl_lab8_v3` | 0.34 | 0.35 | 0.41 | 0.38 | 0.37 |
+| `pp` | 1.27 | 0.43 | 2.73 | 1.14 | 1.39 |
+| `pp_tuned` | 0.86 | 0.65 | 2.81 | 1.43 | 1.44 |
+| `rl_pp` | 0.31 | 0.26 | 1.16 | 0.39 | 0.53 |
+
+So on the real robot we expect tuned Lab 8 to match or beat the best RL policy, and tuned
+pure pursuit not to improve much (it has no feedforward, which tuning cannot add). The
+differences are a few millimetres, so again run each controller **3 times**. 72 runs,
+~60 min of driving:
+
+```bash
+cd ~/tb3_project
+for traj in sine_slow spiral_slow star_round_slow star_slow; do
+  for rep in 1 2 3; do
+    for ctrl in lab8 lab8_tuned rl_lab8_v3 pp pp_tuned rl_pp; do
+      read -p "Put the robot at the start for $traj / $ctrl (run $rep), then press Enter "
+      ros2 run tb3_tracking live_plot --ros-args -p out:=$HOME/tb3_project/runs/real/${traj}_${ctrl}_${rep}.gif &
+      sleep 2
+      ros2 run tb3_tracking track --ros-args -p trajectory:=$traj -p controller:=$ctrl -p log_dir:=~/tb3_project/runs/real
+      echo "Writing the GIF..."; wait
+    done
+  done
+done
+```
+
+Watch `lab8_tuned` on its first run: its gains are 8x Lab 8's, so if the robot shakes
+side to side, press Ctrl+C and note it (the simulation does not predict that, but
+real odometry is noisier). `python compare_ros_runs.py ../runs/real` (in `sim/`) replays
+every run, the tuned ones included, in MuJoCo and the kinematic model with the same numbers.
 
 At the end each run prints its error, e.g.
 `Done (goal reached). Center RMS ... offset-point RMS 0.85 cm. Log: ...`.
