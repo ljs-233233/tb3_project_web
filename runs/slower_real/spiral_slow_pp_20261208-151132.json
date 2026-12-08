@@ -1,0 +1,22 @@
+{
+ "trajectory": "spiral_slow",
+ "family": "spiral_slow",
+ "controller": "pp",
+ "k1": 1.0,
+ "k2": 1.0,
+ "preview": null,
+ "offset_l": 0.1,
+ "w_max": 2.0,
+ "pp_tau": 0.4,
+ "pp_kv": 4.0,
+ "pp_ld_min": 0.05,
+ "policy": null,
+ "end_reason": "goal reached",
+ "ref_duration_s": 43.1,
+ "run_duration_s": 43.149894391000004,
+ "center_rms_err_cm": 11.34019176905936,
+ "center_max_err_cm": 17.405468632072697,
+ "center_final_err_cm": 14.998527560680785,
+ "offset_point_rms_err_cm": 2.493250239614176,
+ "saturated_pct": 22.685185185185187
+}

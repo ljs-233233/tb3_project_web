@@ -1,0 +1,22 @@
+{
+ "trajectory": "star_slow",
+ "family": "star_slow",
+ "controller": "rl_lab8_v4",
+ "k1": 1.0,
+ "k2": 1.0,
+ "preview": null,
+ "offset_l": 0.1,
+ "w_max": 2.0,
+ "pp_tau": null,
+ "pp_kv": null,
+ "pp_ld_min": null,
+ "policy": "/home/cc/ee106a/fa26/class/ee106a-aba/tb3_project/policies/rl_lab8_v4.npz",
+ "end_reason": "goal reached",
+ "ref_duration_s": 61.800000000000004,
+ "run_duration_s": 61.799893196000006,
+ "center_rms_err_cm": 10.466178409624337,
+ "center_max_err_cm": 15.738001592056289,
+ "center_final_err_cm": 10.908039914325984,
+ "offset_point_rms_err_cm": 1.3340860211492174,
+ "saturated_pct": 0.0
+}

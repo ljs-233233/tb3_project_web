@@ -1,0 +1,22 @@
+{
+ "trajectory": "sine_slow",
+ "family": "sine_slow",
+ "controller": "rl_pp",
+ "k1": null,
+ "k2": null,
+ "preview": null,
+ "offset_l": 0.1,
+ "w_max": 2.0,
+ "pp_tau": 0.4,
+ "pp_kv": 4.0,
+ "pp_ld_min": 0.05,
+ "policy": "/home/cc/ee106a/fa26/class/ee106a-aba/tb3_project/policies/rl_pp.npz",
+ "end_reason": "goal reached",
+ "ref_duration_s": 27.6,
+ "run_duration_s": 27.599752481000003,
+ "center_rms_err_cm": 15.119233508062289,
+ "center_max_err_cm": 31.560877240841368,
+ "center_final_err_cm": 9.436056269823387,
+ "offset_point_rms_err_cm": 7.653979387696869,
+ "saturated_pct": 28.20976491862568
+}
