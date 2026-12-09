@@ -1,11 +1,20 @@
 """Train an RL tracking policy with PPO on the MuJoCo (MJX) Burger, on the GPU.
 
     cd ~/tb3_project/sim && source ../.venv-sim/bin/activate
-    python train_rl.py                            # pure RL, full run (~50M steps)
-    python train_rl.py --base lab8                # residual RL on Lab 8      -> policies/rl_lab8.npz
-    python train_rl.py --base pp                  # residual RL on pure pursuit -> policies/rl_pp.npz
     python train_rl.py --steps 2e6 --name smoke   # quick check that everything runs
-    python train_rl.py --eval-only ../policies/rl_pure.npz
+    python train_rl.py --eval-only ../policies/rl_lab8_op.npz
+    # flat floor, residual on Lab 8 with hand-set settings -> policies/rl_lab8_flat_hand.npz
+    python train_rl.py --base lab8 --steps 2e7 --envs 4096 --tag flat_hand --publish
+    # uneven terrain, with IMU                             -> policies/rl_lab8_terrain.npz
+    python train_rl.py --base lab8 --terrain --dr --publish
+    python train_rl.py --base pp --terrain --dr --no-imu --publish   # -> policies/rl_pp_terrain_noimu.npz
+
+Policy names (see rl_policy.py): --publish writes policies/rl_<base>_<tag>.npz
+(rl_<tag>.npz... for pure RL: rl_pure_<tag>.npz); the tag defaults to 'terrain' /
+'terrain_noimu' with --terrain. It never overwrites an existing policy: pick a new --tag.
+Training paths: --data new (default) = tb3sim/dataset.py, 10 families x 200, the
+paths the _op policies (rl_lab8_op, rl_pp_op) and the Optuna-tuned classical
+controllers used; --data old = rl.make_bank (5 families x 200).
 
 --base none (pure RL): a neural network outputs (v, w) directly; there is no
 controller inside it. --base lab8 / pp (RLPP-style residual): the network adds
@@ -20,8 +29,13 @@ exploration noise), then the network is updated a few times on that data.
 The policy with the best error on a held-out validation set of random paths is
 kept (the four shared trajectories are only used for the final test).
 
+--terrain trains on the height-map world (tb3sim/terrain.py, seed 0) with the
+velocity-PI motor; the policy then also observes the IMU and odom (observation
+version 2). Every episode starts on flat floor. The final test here is on the
+flat floor (same motor); benchmark_terrain.py tests on held-out terrain.
+
 Out: runs/rl/<name>/{policy.npz, log.csv, eval.md, eval.json, paths.png, config.json}
-     --publish also copies policy.npz to policies/rl_{pure,lab8,pp}.npz and the eval to results/
+     --publish also copies policy.npz to policies/<policy name>.npz and the eval to results/
 """
 import argparse
 import json
@@ -32,14 +46,19 @@ import jax
 import jax.numpy as jnp
 import numpy as np
 
-from tb3sim import dataset
+from tb3sim import dataset, terrain
 from tb3sim.rl import LATE, P, TrackEnv, center_refs, make_bank, make_policy_rollout
-from tb3sim.runners import LABEL, POLICY_FILE, Batch
+from tb3sim.runners import LABEL, Batch
 from tb3sim.runners import run as run_controller
 from tb3sim.sim import MjxBurger, metrics
 from tb3sim.trajectories import ROOT, SHARED, load
 
 CONTROLLER_OF = {"none": "rl", "lab8": "rl_lab8", "pp": "rl_pp"}
+
+
+def policy_name_of(base, tag):
+    """File stem in policies/: rl_pure_<tag>, rl_lab8_<tag>, rl_pp_<tag> (no tag: rl_pure, rl_lab8, rl_pp)."""
+    return {"none": "rl_pure", "lab8": "rl_lab8", "pp": "rl_pp"}[base] + (f"_{tag}" if tag else "")
 
 tmap = jax.tree_util.tree_map
 
@@ -142,10 +161,11 @@ def make_iteration(env, cfg):
 
 
 # --------------------------------------------------------------- evaluation
-def score(rollout, layers, refs, centers, lens):
+def score(rollout, layers, refs, centers, lens, init=None):
     n = len(refs)
-    init = jnp.tile(jnp.array([[-P.L_POINT, 0.0, 0.0]], jnp.float32), (n, 1))   # tracked point on the path
-    poses, cmds = rollout(layers, jnp.asarray(refs), jnp.asarray(centers), init)
+    if init is None:
+        init = jnp.tile(jnp.array([[-P.L_POINT, 0.0, 0.0]], jnp.float32), (n, 1))   # tracked point on the path
+    poses, cmds = rollout(layers, jnp.asarray(refs), jnp.asarray(centers), jnp.asarray(init, jnp.float32))
     m = metrics(jnp.asarray(refs), jnp.asarray(lens), poses, cmds, eval_offset=jnp.full(n, P.L_POINT),
                 w_max=P.W_MAX)
     m = {k: np.asarray(v) for k, v in m.items()}
@@ -165,7 +185,7 @@ def val_score(fresh, late):
             + 20 * max(0.0, late["jitter"].mean() - JIT_OK))
 
 
-def test_report(sim, layers, out, title, base, bounds=(P.DV, P.DW)):
+def test_report(sim, layers, out, title, base, bounds=(P.DV, P.DW), obs_version=1, imu=True):
     """The RL policy vs Lab 8 and pure pursuit (defaults) on the four shared trajectories
     (same sim, same scoring)."""
     names = list(SHARED)
@@ -173,7 +193,7 @@ def test_report(sim, layers, out, title, base, bounds=(P.DV, P.DW)):
     refs, lens = batch.refs, batch.lens
     me = CONTROLLER_OF[base]
     runs = {c: run_controller(sim, c, batch) for c in ("lab8", "pp")}
-    runs[me] = run_controller(sim, me, batch, layers=layers, bounds=bounds)
+    runs[me] = run_controller(sim, me, batch, layers=layers, bounds=bounds, obs_version=obs_version, imu=imu)
     ms = {c: {k: v[0] for k, v in m.items()} for c, (m, _) in runs.items()}
     poses = {c: p[0] for c, (_, p) in runs.items()}
     label = {"lab8": "Lab 8 (k=1, l=0.10)", "pp": f"pure pursuit (tau={P.PP_TAU}, kv={P.PP_KV})", me: LABEL[me]}
@@ -240,59 +260,90 @@ def main():
     ap.add_argument("--dw", type=float, default=P.DW, help="residual: largest correction on w (rad/s)")
     ap.add_argument("--smooth", type=float, default=0.0,
                     help="penalty weight on the network output changing between steps (0 = off)")
-    ap.add_argument("--data", choices=("old", "new"), default="old",
-                    help="old: rl.make_bank (5 families x 200); new: tb3sim/dataset.py (10 families x 200, "
-                         "smooth + sharp-corner x(t), y(t), random speed limits)")
+    ap.add_argument("--data", choices=("old", "new"), default="new",
+                    help="new: tb3sim/dataset.py (10 families x 200, smooth + sharp-corner x(t), y(t), random "
+                         "speed limits); old: rl.make_bank (5 families x 200)")
     ap.add_argument("--no-test", action="store_true", help="skip the final test on the shared trajectories")
     ap.add_argument("--late", action="store_true",
                     help="train with late position data (rl.LATE: 0-100 ms old, sometimes not updated); "
                          "the best checkpoint is then picked on fresh + late validation and turn jitter")
-    ap.add_argument("--name", help="run name (default pure_ppo, residual_lab8 or residual_pp)")
-    ap.add_argument("--publish", action="store_true", help="copy policy to policies/rl_pure.npz and eval to results/")
+    ap.add_argument("--name", help="run name (default pure_ppo, residual_lab8, residual_pp; with a tag: lab8_<tag>, ...)")
+    ap.add_argument("--tag", help="policy name tag: policies/rl_<base>_<tag>.npz (default: none flat, "
+                                  "'terrain' / 'terrain_noimu' with --terrain)")
+    ap.add_argument("--terrain", action="store_true", help="train on the height-map world (observation version 2)")
+    ap.add_argument("--no-imu", action="store_true", help="with --terrain: zero the IMU part of the observation")
+    ap.add_argument("--dr", action="store_true", help="domain randomization (motor, latency, friction, mass, IMU bias)")
+    ap.add_argument("--motor", choices=["servo", "pi"], help="motor model (default: servo flat, pi with --terrain)")
+    ap.add_argument("--publish", action="store_true",
+                    help="copy policy to policies/<policy name>.npz (never overwrites) and eval to results/")
     ap.add_argument("--eval-only", help="skip training; test this policy .npz")
     cfg = ap.parse_args()
     if cfg.eval_only:
+        d = np.load(cfg.eval_only)
         cfg.base = P.base_of(cfg.eval_only)
-    cfg.name = cfg.name or ("pure_ppo" if cfg.base == "none" else f"residual_{cfg.base}")
+        cfg.terrain = P.obs_version(cfg.eval_only) == 2
+        cfg.no_imu = not bool(d["imu"]) if "imu" in d else False
+        cfg.motor = cfg.motor or (str(d["motor"]) if "motor" in d else None)
+    imu = not cfg.no_imu
+    ver = 2 if cfg.terrain else 1
     me = CONTROLLER_OF[cfg.base]
+    if cfg.tag is None and cfg.terrain:
+        cfg.tag = "terrain" if imu else "terrain_noimu"
+    policy_name = policy_name_of(cfg.base, cfg.tag)
+    if cfg.publish and (ROOT / "policies" / f"{policy_name}.npz").exists():
+        raise SystemExit(f"policies/{policy_name}.npz exists; pick a new --tag (policies are never overwritten)")
+    cfg.name = cfg.name or (("pure_ppo" if cfg.base == "none" else f"residual_{cfg.base}") if not cfg.tag
+                            else policy_name[3:].replace("pure_", ""))
+    cfg.motor = cfg.motor or ("pi" if cfg.terrain else "servo")
 
     out = ROOT / "runs" / "rl" / cfg.name
     out.mkdir(parents=True, exist_ok=True)
-    sim = MjxBurger()
     if cfg.eval_only:
+        sim = MjxBurger(motor=cfg.motor)
         test_report(sim, [tuple(map(jnp.asarray, wb)) for wb in P.load(cfg.eval_only)], out,
-                    f"{LABEL[me]} vs Lab 8 and pure pursuit", cfg.base, P.bounds(cfg.eval_only))
+                    f"{LABEL[me]} vs Lab 8 and pure pursuit", cfg.base, P.bounds(cfg.eval_only), ver, imu)
         return
+    sim = MjxBurger(motor=cfg.motor)
     (out / "config.json").write_text(json.dumps(vars(cfg), indent=1))
 
     t0 = time.time()
+    pp = cfg.base == "pp"
     if cfg.data == "new":
         # train: 200 per family; validation (picks the best checkpoint): 2 per family, other seed
-        pp = cfg.base == "pp"
         refs, lens, *c = dataset.make_bank(200, seed=2000, centers=pp)
-        v_refs, v_lens, *vc = dataset.make_bank(2, seed=9000, t_max=45.0, centers=pp)
-        centers, v_centers = (c[0], vc[0]) if pp else (None, v_refs)
+        v_refs, v_lens = dataset.make_bank(2, seed=9000, t_max=45.0)[:2]
+        centers = c[0] if pp else None
     else:
         refs, lens = make_bank()
         # validation: other random paths, at most 45 s each (a sequential rollout is slow)
         v_refs, v_lens = make_bank(n_per_family=4, seed=5000, t_max=45.0)
-        centers = center_refs(refs, lens) if cfg.base == "pp" else None
-        v_centers = center_refs(v_refs, v_lens) if cfg.base == "pp" else v_refs
-    if cfg.base == "pp":
+        centers = center_refs(refs, lens) if pp else None
+    world = terrain.make_world(0) if cfg.terrain else None
+    v_init = None
+    if world is not None:                       # validation paths placed on the training world, flat starts
+        rng = np.random.default_rng(5000)
+        placed = [terrain.place_path(r, world, rng) for r in v_refs]
+        v_refs = np.stack([p[0] for p in placed]).astype(np.float32)
+        v_init = np.stack([p[1] for p in placed]).astype(np.float32)
+        print(f"validation paths: {np.mean([p[2] for p in placed]) * 100:.0f} % of the path over terrain", flush=True)
+    v_centers = center_refs(v_refs, v_lens) if pp else v_refs   # placed paths: same frame as v_refs
+    if pp:
         print(f"center references for pure pursuit: {time.time() - t0:.0f} s", flush=True)
-    train_sim = MjxBurger(solver_iterations=4)
+    train_sim = MjxBurger(solver_iterations=4, motor=cfg.motor, world=world, dr=cfg.dr)
     bounds = (cfg.dv, cfg.dw)
-    val_rollout = make_policy_rollout(train_sim, v_refs.shape[1], cfg.base, bounds)
-    val_late = make_policy_rollout(train_sim, v_refs.shape[1], cfg.base, bounds, late=VAL_LATE) if cfg.late else None
-    env = TrackEnv(train_sim, refs, lens, cfg.base, centers, bounds=bounds, smooth=cfg.smooth,
-                   late=LATE if cfg.late else None)
+    val_rollout = make_policy_rollout(train_sim, v_refs.shape[1], cfg.base, bounds, obs_version=ver, imu=imu)
+    val_late = (make_policy_rollout(train_sim, v_refs.shape[1], cfg.base, bounds, late=VAL_LATE,
+                                    obs_version=ver, imu=imu) if cfg.late else None)
+    env = TrackEnv(train_sim, refs, lens, cfg.base, centers, world=world, obs_version=ver, imu=imu,
+                   bounds=bounds, smooth=cfg.smooth, late=LATE if cfg.late else None)
     print(f"{LABEL[me]}: training bank {len(refs)} trajectories; validation: {len(v_refs)}; "
-          f"{cfg.envs} robots in parallel", flush=True)
+          f"{cfg.envs} robots in parallel; terrain {cfg.terrain}, IMU {imu}, DR {cfg.dr}, motor {cfg.motor}",
+          flush=True)
 
     key = jax.random.PRNGKey(cfg.seed)
     key, ka, kc, ke = jax.random.split(key, 4)
     h = cfg.hidden
-    n_obs = P.obs_dim(cfg.base)
+    n_obs = P.obs_dim(cfg.base, ver)
     params = dict(actor=init_mlp(ka, [n_obs, h, h, 2], 0.01), critic=init_mlp(kc, [n_obs, h, h, 1], 1.0),
                   log_std=jnp.full(2, -0.7))
     opt = dict(m=tmap(jnp.zeros_like, params), v=tmap(jnp.zeros_like, params), t=jnp.zeros((), jnp.int32))
@@ -310,18 +361,20 @@ def main():
         carry, stats = iteration(carry, lr)
         row = dict(iter=it, steps=it * per_iter, time_s=time.time() - t0, **{k: float(v) for k, v in stats.items()})
         if it % cfg.val_every == 0 or it == n_iter:
-            m, _ = score(val_rollout, carry[0]["actor"], v_refs, v_centers, v_lens)
+            m, _ = score(val_rollout, carry[0]["actor"], v_refs, v_centers, v_lens, v_init)
             row["val_rms_cm"] = float(m["rms_err"].mean() * 100)
             row["val_score"] = row["val_rms_cm"]
             if cfg.late:
-                ml, _ = score(val_late, carry[0]["actor"], v_refs, v_centers, v_lens)
+                ml, _ = score(val_late, carry[0]["actor"], v_refs, v_centers, v_lens, v_init)
                 row["val_late_rms_cm"] = float(ml["rms_err"].mean() * 100)
                 row["val_late_jitter"] = float(ml["jitter"].mean())
                 row["val_score"] = val_score(m, ml)
             if row["val_score"] < best:
                 best, best_layers = row["val_score"], tmap(np.asarray, carry[0]["actor"])
-                P.save(out / "policy.npz", best_layers, base=cfg.base, dv=cfg.dv, dw=cfg.dw, smooth=cfg.smooth,
-                       late=cfg.late, steps=row["steps"], val_rms_cm=row["val_rms_cm"], val_score=best)
+                P.save(out / "policy.npz", best_layers, base=cfg.base, dv=cfg.dv, dw=cfg.dw, obs_version=ver,
+                       smooth=cfg.smooth, late=cfg.late, data=cfg.data, steps=row["steps"],
+                       val_rms_cm=row["val_rms_cm"], val_score=best, imu=int(imu), terrain=int(cfg.terrain),
+                       dr=int(cfg.dr), motor=cfg.motor)
         log.append(row)
         if it == 1 or it % 10 == 0 or "val_rms_cm" in row:
             val = f" | val RMS {row['val_rms_cm']:.2f} cm (best {best:.2f})" if "val_rms_cm" in row else ""
@@ -341,17 +394,16 @@ def main():
     if cfg.no_test:
         return
 
-    test_report(sim, tmap(jnp.asarray, best_layers), out, f"{LABEL[me]} (PPO) vs Lab 8 and pure pursuit", cfg.base,
-                bounds)
+    title = f"{LABEL[me]} (PPO) vs Lab 8 and pure pursuit" + (" (terrain-trained, flat test)" if cfg.terrain else "")
+    test_report(sim, tmap(jnp.asarray, best_layers), out, title, cfg.base, bounds, ver, imu)
     if cfg.publish:
-        stem = POLICY_FILE[me][:-4]                     # rl_pure, rl_lab8, rl_pp
         (ROOT / "policies").mkdir(exist_ok=True)
         (ROOT / "results").mkdir(exist_ok=True)
-        shutil.copy(out / "policy.npz", ROOT / "policies" / POLICY_FILE[me])
-        shutil.copy(out / "eval.md", ROOT / "results" / f"{stem}_eval.md")
-        shutil.copy(out / "paths.png", ROOT / "results" / f"{stem}_paths.png")
-        shutil.copy(out / "log.csv", ROOT / "results" / f"{stem}_training_log.csv")
-        print(f"published to policies/{POLICY_FILE[me]} and results/{stem}_*", flush=True)
+        shutil.copy(out / "policy.npz", ROOT / "policies" / f"{policy_name}.npz")
+        shutil.copy(out / "eval.md", ROOT / "results" / f"{policy_name}_eval.md")
+        shutil.copy(out / "paths.png", ROOT / "results" / f"{policy_name}_paths.png")
+        shutil.copy(out / "log.csv", ROOT / "results" / f"{policy_name}_training_log.csv")
+        print(f"published to policies/{policy_name}.npz and results/{policy_name}_*", flush=True)
 
 
 if __name__ == "__main__":

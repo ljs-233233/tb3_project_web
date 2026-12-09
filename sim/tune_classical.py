@@ -1,11 +1,11 @@
 """Optuna tuning of the model-based controllers (Lab 8, pure pursuit), on the same
-data and with the same score the v3 RL policies were trained and picked with, so
+data and with the same score the _op RL policies (rl_*_op) were trained and picked with, so
 the RL-vs-classical comparison is fair (Kunapuli et al., RSS 2025, "Leveling the
 Playing Field"): until now the RL got millions of training steps and the classical
 controllers ran with hand-picked numbers.
 
-Same as v3 (train_rl.py --data new, tune_rl.py without --late):
-    data   the v3 training bank: tb3sim/dataset.py, 200 paths x 10 families, seed 2000
+Same as the _op policies (train_rl.py --data new, tune_rl.py without --late):
+    data   the _op policies' training bank: tb3sim/dataset.py, 200 paths x 10 families, seed 2000
     sims   MuJoCo (MJX, the training model) and the 50 ms delayed robot
            (DelayedUnicycle, 1 step delay, 25 ms wheel lag), fresh pose
     score  tune_rl.py's: 0.5 * (RMS error in MuJoCo + RMS error on the delayed robot)
@@ -53,7 +53,7 @@ from tb3sim.trajectories import load
 
 ROOT = Path(__file__).resolve().parent.parent
 LOOK = max(P.LOOKAHEAD)                                  # 20 steps = 1 s, as far as the RL sees
-TRAIN = dict(n_per_family=200, seed=2000)                # the v3 training bank (train_rl.py --data new)
+TRAIN = dict(n_per_family=200, seed=2000)                # the _op policies' training bank (train_rl.py --data new)
 HELDOUT = dict(n_per_family=5, seed=8000, t_max=60.0)    # tune_rl.py's tuning set, never trained on
 JIT_FREE, JIT_WEIGHT = 1.3, 20.0                         # as tune_rl.py
 SEARCH_STRIDE = 4                                        # search on every 4th training path (500 of 2000)
@@ -243,7 +243,7 @@ def tune(a):
     if not base_file.exists():
         base_file.write_text(json.dumps({s: summary(s, ctrl, data) for s in SCORE_SIMS}))
     base_ev = json.loads(base_file.read_text())
-    print(f"untuned {ctrl} on the v3 training bank: {base_ev} -> score {score(base_ev, base_ev):.3f}", flush=True)
+    print(f"untuned {ctrl} on the _op policies' training bank: {base_ev} -> score {score(base_ev, base_ev):.3f}", flush=True)
 
     def objective(trial):
         if ctrl == "lab8":
@@ -302,8 +302,8 @@ def report(study, ctrl, base_ev, final):
     A, D = SCORE_SIMS
     label = {"lab8": "Lab 8", "pp": "pure pursuit"}[ctrl]
     fin = final[str(b.number)]
-    lines = [f"# Optuna tuning: {label} (same data and score as the v3 RL)", "",
-             f"{len(ok)} trials on the v3 training bank (tb3sim/dataset.py, 200 paths x 10 families, seed 2000): "
+    lines = [f"# Optuna tuning: {label} (same data and score as the _op RL)", "",
+             f"{len(ok)} trials on the _op policies' training bank (tb3sim/dataset.py, 200 paths x 10 families, seed 2000): "
              f"searched on every {SEARCH_STRIDE}th path (50 per family), then the untuned controller and the "
              f"{FINAL_TOP} best trials re-scored on all 2000 and the best of those kept. "
              f"Score = mean of the RMS error in MuJoCo and on the 50 ms delayed robot + {JIT_WEIGHT:g} x turn-command "
@@ -340,13 +340,13 @@ def report(study, ctrl, base_ev, final):
 def compare(a):
     best = json.loads((ROOT / "results" / "tuned_classical.json").read_text())
     tuned = {c + "_tuned": tuple(best[c][k] for k in NAMES[c]) for c in ("lab8", "pp") if c in best}
-    rl = [c for c in RL_CONTROLLERS if c.startswith(("rl_lab8", "rl_pp")) or c == "rl"]
+    rl = [c for c in RL_CONTROLLERS if c.startswith(("rl_lab8", "rl_pp"))]
     ctrls = ["lab8", "lab8_tuned", *[c for c in rl if c.startswith("rl_lab8")],
-             "pp", "pp_tuned", *[c for c in rl if c.startswith("rl_pp")], *[c for c in rl if c == "rl"]]
+             "pp", "pp_tuned", *[c for c in rl if c.startswith("rl_pp")]]   # pure RL is not part of the comparison
     ctrls = [c for c in ctrls if not c.endswith("_tuned") or c in tuned]
     sims = list(SIMS)
     L = ["# Tuned classical controllers vs RL (simulation)", "",
-         "Tuned = Optuna on the v3 training bank with the v3 score (sim/tune_classical.py). "
+         "Tuned = Optuna on the training bank and score of the _op policies (rl_*_op) (sim/tune_classical.py). "
          "Sims: MuJoCo (training model), delay 50 ms (1 step delay, 25 ms wheel lag; the second scoring sim), "
          f"real-like (1 step delay, 0.18 s wheel lag, wheels capped at {REAL_WHEEL} m/s, as measured on the real "
          "robot; nobody was tuned or trained on it). RMS error of the tracked point in cm.", "",

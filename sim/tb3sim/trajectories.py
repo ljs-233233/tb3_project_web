@@ -6,7 +6,7 @@
     python -m tb3sim.trajectories view eight              # watch the Burger follow one in MuJoCo
     python -m tb3sim.trajectories view spiral --speed 3 --controller lab8_shift
     python -m tb3sim.trajectories view eight --controller rl   # trained RL policy (train_rl.py)
-    python -m tb3sim.trajectories view star --controller pp    # pure pursuit (also rl_lab8, rl_pp, rl_lab8_v3, ...)
+    python -m tb3sim.trajectories view star --controller pp    # pure pursuit (also rl_lab8, rl_pp, rl_lab8_op, ...)
 
 Every trajectory is a table sampled every dt = 0.05 s with columns
     x_d, y_d, xdot_d, ydot_d, theta_d, thetadot_d
@@ -552,7 +552,7 @@ def main(argv=None):
     from tb3_tracking.rl_policy import rl_controllers
     v.add_argument("--controller", choices=["lab8", "lab8_shift", "pp", *rl_controllers(ROOT / "policies")],
                    default="lab8", help="pp = pure pursuit; rl / rl_lab8 / rl_pp = trained policies in "
-                   "policies/rl_{pure,lab8,pp}.npz; rl_lab8_v3 etc. = other versions (policies/rl_lab8_v3.npz)")
+                   "policies/rl_{pure,lab8,pp}.npz; rl_lab8_op etc. = other versions (policies/rl_lab8_op.npz)")
     v.add_argument("--k", type=float, help="gain k1 = k2 (default 1.0 for lab8)")
     v.add_argument("--l", type=float, help="offset l in m (default 0.10 for lab8)")
     v.add_argument("--speed", type=float, default=1.0, help="playback speed (1 = real time)")

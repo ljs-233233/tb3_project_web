@@ -8,7 +8,7 @@ errors are visible. The strip at the bottom shows all four errors over time.
 
 Run:  cd ~/tb3_project/sim && source ../.venv-sim/bin/activate && python make_gifs.py [names...] [--speed 3]
       python make_gifs.py --gazebo        # same, from the ROS node's Gazebo runs in runs/gazebo/
-      python make_gifs.py --methods lab8 rl_lab8 rl_lab8_v3 rl_lab8_v4   # any four controllers
+      python make_gifs.py --methods lab8 rl_lab8 rl_lab8_op rl_lab8_smo  # any four controllers
 Out:  runs/gifs/<trajectory>_4methods.gif  (Gazebo: <trajectory>_4methods_gazebo.gif;
       other --methods: <trajectory>_<m1>+<m2>+<m3>+<m4>[_gazebo].gif)
 """

@@ -26,8 +26,22 @@ for the robot center, so it runs in two steps:
    carrot behind the robot has the same curvature formula, so w = v kappa
    holds in both directions (bidirectional pure pursuit).
    No heading or turn-rate feedforward: the steering comes from geometry alone.
+
+3. pure_pursuit_imu(): uneven terrain. The same pure pursuit with tunable
+   (tau, kv), plus IMU slope feedforward from the gravity direction in the robot
+   frame grav = (g_fwd, g_left, g_up) (flat: (0, 0, -1)):
+       v += c_v * g_fwd     uphill (nose up) has g_fwd < 0
+       w += c_w * g_left    a side slope twists the robot
+   c_v = c_w = 0 is "no IMU" (pp_terrain). Gains tuned by sim/tune_gains.py.
+   guard = 1 (pp_imu_terrain): the command also goes through tip_guard.limit (gentle
+   braking downhill so the Burger does not pitch onto its nose).
+   params = (tau, kv, c_v, c_w, guard); the carrot is the center reference tau s
+   ahead; state = (previous v,).
+   The robot never sees the terrain itself: only this IMU reading.
 """
 import numpy as np
+
+from tb3_tracking import tip_guard
 
 V_MAX = 0.22
 W_MAX = 2.0
@@ -36,6 +50,21 @@ TAU = 0.4            # s: default lookahead time; a multiple of the 0.05 s contr
 KV = 4.0             # 1/s: default speed gain on the along-track error
 # (TAU, KV) = (0.4, 4) is near the best average error over the four shared
 # trajectories on the ideal unicycle and with 100 ms of command delay.
+L = 0.10             # m: the tracked point (center references are built for it)
+N_PARAMS = 5
+DEFAULT = (TAU, KV, 0.0, 0.0, 0.0)                # pure_pursuit_imu params = plain pure pursuit
+DEFAULT_IMU = (TAU, KV, 0.0, 0.0, 1.0)            # + tip guard
+NAMES = ("tau", "kv", "c_v", "c_w", "guard")
+
+
+def init_state(xp=np):
+    return xp.zeros(1)
+
+
+def full_params(params, imu):
+    """Gains saved before the tip guard existed (4 numbers) -> 5 (guard on for the IMU variant)."""
+    params = list(params)
+    return params + [1.0 if imu else 0.0] * (N_PARAMS - len(params))
 
 
 def center_reference(ref, l, dt, length=None, substeps=10):
@@ -93,3 +122,15 @@ def pure_pursuit(pose, c_now, c_ahead, kv=KV, v_max=V_MAX, w_max=W_MAX, xp=np, l
     v = xp.clip(v, -w_max / xp.maximum(xp.abs(kappa), 1e-6), w_max / xp.maximum(xp.abs(kappa), 1e-6))
     w = xp.clip(v * kappa, -w_max, w_max)
     return v, w
+
+
+def pure_pursuit_imu(pose, c_now, c_ahead, grav, params, state, xp=np, v_max=V_MAX, w_max=W_MAX):
+    """Pure pursuit + IMU slope feedforward (+ tip guard). params (tau, kv, c_v, c_w, guard);
+    c_ahead must be the center reference params[0] s ahead (the caller samples it);
+    state = (previous v,). Returns (v, w, new state)."""
+    kv, c_v, c_w, guard = params[1], params[2], params[3], params[4]
+    v, w = pure_pursuit(pose, c_now, c_ahead, kv, v_max=v_max, w_max=w_max, xp=xp)
+    v, w = xp.clip(v + c_v * grav[0], -v_max, v_max), xp.clip(w + c_w * grav[1], -w_max, w_max)
+    vg, wg = tip_guard.limit(v, w, state[0], grav, xp=xp)
+    v, w = xp.where(guard > 0.5, vg, v), xp.where(guard > 0.5, wg, w)
+    return v, w, xp.stack([v])

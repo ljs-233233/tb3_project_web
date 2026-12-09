@@ -2,8 +2,9 @@
 
 Compares two classical trajectory trackers, the Lab 8 point-offset controller
 (EECS C106A) and pure pursuit, with learned controllers on a TurtleBot3 Burger,
-in simulation and on the real robot. The learned controllers are pure RL and
-RLPP-style residual RL (a bounded RL correction on top of Lab 8 or of pure pursuit).
+in simulation and on the real robot, on flat floor and on uneven terrain. The learned
+controllers are RLPP-style residual RL (a bounded RL correction on top of Lab 8 or of pure
+pursuit); the classical ones are also tuned with Optuna on the same data, for a fair comparison.
 
 ## Controllers
 
@@ -15,11 +16,27 @@ reference (the trajectory files describe that point's path), with v clipped at
 |---|---|---|
 | `lab8` | Lab 8 point-offset controller (feedback linearization), k = 1 | `tb3_tracking/controllers.py` |
 | `pp` | Pure pursuit on the matching center path: carrot = center reference 0.4 s ahead, w = v * 2 y_b / L_d^2, speed keeps to the reference's timing (kv = 4). Bidirectional: the center must back up at sharp corners | `tb3_tracking/pure_pursuit.py` |
-| `rl` | Pure RL: a network outputs (v, w) directly | `policies/rl_pure.npz` |
-| `rl_lab8` | Lab 8 + RL residual, \|dv\| <= 0.05 m/s, \|dw\| <= 0.5 rad/s | `policies/rl_lab8.npz` |
-| `rl_pp` | Pure pursuit + the same bounded RL residual (the RLPP recipe) | `policies/rl_pp.npz` |
+| `lab8_tuned`, `pp_tuned` | The same two, numbers tuned by Optuna on the RL training data and score (`sim/tune_classical.py`) | `tb3_tracking/controllers.py` |
+| `rl_lab8` | Lab 8 + RL residual, \|dv\| <= 0.05 m/s, \|dw\| <= 0.5 rad/s ; hand-set training settings, the 2000 new paths | `policies/rl_lab8.npz` |
+| `rl_pp` | Pure pursuit + the same bounded RL residual (the RLPP recipe), hand-set like `rl_lab8` | `policies/rl_pp.npz` |
+| `rl_lab8_op`, `rl_pp_op` | The main flat-floor residual policies (2000 training paths, own bounds) | `policies/rl_*_op.npz` |
+| `rl_lab8_smo`, `rl_pp_smo` | The same, trained on late position data (odometry over WiFi) | `policies/rl_*_smo.npz` |
 
-`lab8_shift` (robot center tracks the path) is also available in the ROS node.
+`lab8_shift` (robot center tracks the path) is also available in the ROS node. Pure RL
+(`rl`, `policies/rl_pure.npz`) is kept but is not part of the comparison. A policy's
+controller name is its file name (`policies/rl_pp_op.npz` -> `rl_pp_op`).
+
+Uneven terrain adds controllers that read the IMU (see [Uneven terrain](#uneven-terrain-laptop)):
+
+| Name | What it is | Where |
+|---|---|---|
+| `lab8_int_terrain` | Lab 8 + integral action, gains tuned by Optuna on terrain (no IMU) | `tb3_tracking/lab8_imu.py` |
+| `lab8_imu_terrain` | The same + IMU slope feed-forward: v += c_v g_fwd, w += c_w g_left | `tb3_tracking/lab8_imu.py` |
+| `pp_terrain` | Pure pursuit, (tau, kv) tuned on terrain (no IMU) | `tb3_tracking/pure_pursuit.py` |
+| `pp_imu_terrain` | The same + IMU slope feed-forward | `tb3_tracking/pure_pursuit.py` |
+| `rl*` terrain policies | Residual RL trained on the height map; they also see the IMU tilt and the odometry twist | `policies/rl[_lab8\|_pp]_terrain{,_noimu}.npz` |
+
+Tuned gains live in `policies/tuned_gains.json`.
 
 ## Layout
 
@@ -47,7 +64,16 @@ reference (the trajectory files describe that point's path), with v clipped at
 | `ros2_ws/src/tb3_tracking/tb3_tracking/live_plot.py` | ROS 2 node: live view of the robot over the ideal trajectory, saved as a GIF |
 | `ros2_ws/src/tb3_tracking/tb3_tracking/plot_run.py` | Draws a run over its ideal trajectory; also turns a saved `<run>.csv` into a GIF |
 | `ros2_ws/src/tb3_tracking/tb3_tracking/rl_policy.py` | What the RL policies see, residual bounds, network; shared by training (JAX) and the node (NumPy) |
-| `ros2_ws/src/tb3_tracking/tb3_tracking/pure_pursuit.py` | Pure pursuit and the center reference it follows; shared by the simulation (JAX) and the node (NumPy) |
+| `ros2_ws/src/tb3_tracking/tb3_tracking/pure_pursuit.py` | Pure pursuit (+ IMU variant) and the center reference it follows; shared by the simulation (JAX) and the node (NumPy) |
+| `ros2_ws/src/tb3_tracking/tb3_tracking/lab8_imu.py` | Lab 8 + integral + IMU feed-forward; shared by the simulation and the node |
+| `ros2_ws/src/tb3_tracking/tb3_tracking/artag.py`, `pose_fusion.py`, `tag_tools.py` | AR-tag ground truth (`pose_source:=artag`): tag detection and pose, fusion with odometry, printable tag sheets and a live check |
+| `ros2_ws/src/tb3_tracking/config/arena_tags.yaml` | Example tag map (measure and replace the positions) |
+| `sim/tb3sim/terrain.py` | Height maps: generator (slope and curvature limits), printable courses, STL tiles, training and test worlds |
+| `courses/course2.npz` | The printable course: 10 x 10 tiles of 250 mm (2.5 m), peak 95 mm, max slope 15 deg, start poses for the four trajectories (`course1.npz`: the earlier 50 mm / 12 deg course) |
+| `ros2_ws/src/tb3_tracking/tb3_tracking/tip_guard.py` | Tip-over sensing from the IMU and the braking limiter of the `_imu` controllers; shared by the simulation and the node |
+| `sim/tune_gains.py` | Optuna tuning of `lab8_int_terrain`, `lab8_imu_terrain`, `pp_terrain`, `pp_imu_terrain` on the training terrain |
+| `sim/benchmark_terrain.py` | Every controller on held-out terrain, the course and flat floor; error split into flat / head-on slope / sideways slope |
+| `sim/test_artag.py` | AR-tag pose from synthetic camera images, and the odometry fusion |
 
 ## Trajectories (laptop)
 
@@ -76,15 +102,16 @@ training, only for the final test.
 
 ```bash
 cd ~/tb3_project/sim && source ../.venv-sim/bin/activate
-python train_rl.py --envs 4096 --publish             # pure RL     -> policies/rl_pure.npz, results/rl_pure_*
-python train_rl.py --base lab8 --envs 4096 --publish # RL + Lab 8  -> policies/rl_lab8.npz, results/rl_lab8_*
-python train_rl.py --base pp --envs 4096 --publish   # RL + PP     -> policies/rl_pp.npz,   results/rl_pp_*
+python train_rl.py --base lab8 --publish            # RL + Lab 8  -> policies/rl_lab8.npz, results/rl_lab8_*
+python train_rl.py --base pp --publish              # RL + PP     -> policies/rl_pp.npz,   results/rl_pp_*
 python train_rl.py --eval-only ../policies/rl_lab8.npz
 python test_rl_parity.py && python test_node_offline.py   # ROS node == training
 ```
 
-`rl_pure.npz` was trained for 50M steps on a GPU (~15 min); `rl_lab8.npz` and `rl_pp.npz`
-for 20M steps on a laptop CPU (~25 min each, `--steps 2e7 --envs 2048`).
+`rl_lab8.npz` and `rl_pp.npz` use the hand-set settings above (bounds 0.05 m/s / 0.5 rad/s,
+no smoothing term, fresh pose, 50M steps) on the 2000 new paths (`--data new`, the default);
+the `_op` policies use settings picked by Optuna (`tune_rl.py`) on the same paths, and the
+`_smo` ones add late position data (`--late`). `rl_pure.npz` (pure RL) is kept but not compared.
 
 ## Comparison (laptop)
 
@@ -141,6 +168,79 @@ What it shows:
 - Next steps: run all five on the real robot ([LAB_GUIDE.md](LAB_GUIDE.md)), and add domain
   randomization (command delay, motor response) to training so the residual policies keep
   their MuJoCo gains in ROS 2.
+
+## Uneven terrain (laptop)
+
+The robot drives over a 3D-printed height map, always starting on flat floor. The
+controllers never see the map: slopes reach them only through the IMU (gravity
+direction in the robot frame). Each one is compared with and without it.
+
+**Terrain.** Gaussian-filtered height maps whose edges ramp smoothly (0.7 m) down to the floor.
+Slope is at most 15 deg and convex curvature at most 2 /m. The curvature limit comes from the
+Burger's 8-10 mm ground clearance under the base plate. Under that limit a bump's steepest
+slope grows with its height, so the steep patches are raised (to ~90-100 mm) until they reach
+15 deg. The training world mixes 30 / 50 / 70 mm patches (7-14 deg) with 15 deg ones; the test
+world has held-out 30 / 60 mm and 15 deg patches. The 5 mm grid is the single source for both
+the simulation (2 cm height field) and the printed tiles.
+
+**Tipping.** The Burger has no front caster, so it tips forward onto its nose. In MuJoCo that
+happens at 17.5 deg standing still (18.2 deg from its center of mass). Braking downhill tips it
+much earlier: an abrupt stop from 0.2 m/s flips it on any downhill of 12 deg or more. The `_imu`
+controllers therefore run a tip guard (`tip_guard.py`). From the IMU tilt it computes where the
+robot's weight plus its braking push on the ground. It then limits each change of v so that
+point stays inside the wheel-caster support triangle, which means gentle braking downhill
+(about 0.27 m/s^2 at 15 deg). In MuJoCo the guard turns every abrupt stop up to 15 deg into a
+safe stop. Beyond about 16.5 deg nose-down it refuses to brake and lets the robot roll on
+slowly. The RL policies get no guard: tipping ends their episode, and they see the IMU, so
+they have to learn it. The benchmark counts tips, scrapes and runs where the caster left the
+ground (the start of a forward tip).
+
+```bash
+cd ~/tb3_project/sim && source ../.venv-sim/bin/activate
+python -m tb3sim.terrain stats                       # one patch: peak, max slope, curvature
+python -m tb3sim.terrain course course2              # (already made) courses/course2.npz
+python -m tb3sim.terrain export-tiles course2        # STL per 250 mm tile + layout.png + start poses
+python -m tb3sim.terrain world --png world.png       # picture of the training world
+```
+
+The course is 100 tiles, about 172 L if printed solid. Print the tiles as hollow shells
+(2-3 walls, 0-5 % infill) or cut the STLs into thinner surface shells. Tiles are named `tile_r<row>_c<col>.stl`; lay them out as in
+`layout.png`. Neighbouring edges match exactly.
+
+**Simulation.** MuJoCo height field. The underside is modeled with 5 contact spheres at
+the measured clearance, so scraping and getting stuck can happen. The motor is a
+velocity-PI model (XL430-like) with a torque-speed limit. There is an IMU with noise and
+bias. Domain randomization (`--dr`) covers motor gains, torque, friction, mass, center of
+mass, command delay and IMU bias. Tip-over (35 deg) and scraping end an RL episode and are
+counted in the benchmark.
+
+**Full runs** (each takes a while; the `--smoke` versions only check the pipeline):
+
+```bash
+python tune_gains.py --trials 1024 --publish                       # -> policies/tuned_gains.json
+python train_rl.py --base lab8 --terrain --dr --publish             # residual on Lab 8 -> rl_lab8_terrain.npz
+python train_rl.py --base pp --terrain --dr --publish               # residual on PP    -> rl_pp_terrain.npz
+python train_rl.py --base pp --terrain --dr --no-imu --publish      # ablation, no IMU -> rl_pp_terrain_noimu.npz (same for lab8)
+python benchmark_terrain.py --publish                               # -> results/terrain_eval.{md,json}
+python test_controller_parity.py && python test_rl_parity.py && python test_node_offline.py && python test_artag.py
+```
+
+The benchmark includes whatever policies exist. Missing published files fall back to
+`runs/rl/<name>/policy.npz`, and missing gains fall back to the defaults, marked in the
+table.
+
+**Real robot.** IMU controllers: `-p controller:=lab8_imu_terrain` (or `pp_imu_terrain`; `lab8_int_terrain` / `pp_terrain`
+for the no-IMU comparison), or a terrain policy with
+`-p controller:=rl_pp_terrain` (or `rl_lab8_terrain`). The node
+subscribes to `/imu` (`imu_topic`) and uses the odometry twist.
+
+**AR-tag ground truth** (`-p pose_source:=artag`, off by default). Odometry may drift on
+bumps. With this flag the pose comes from tags around the course, seen by the robot's
+camera and fused with odometry. It is used for control and logged next to raw odometry,
+so the drift is measured. The tag map is `config/arena_tags.yaml` (measure your board
+positions). Set the camera mount with `cam_xyz` / `cam_rpy`. A camera on top of the robot
+sees over the bumps; the default mount just above the wheels loses tags behind them. Steps
+are in [LAB_GUIDE.md](LAB_GUIDE.md#6-uneven-terrain).
 
 ## Running the tracking node
 
@@ -266,5 +366,5 @@ uv venv --python 3.12 .venv-sim && source .venv-sim/bin/activate
 uv pip install "jax[cuda12]" -r requirements-sim.txt   # lab PC: uv pip install --no-cache jax -r requirements-sim.txt
 uv pip install -r requirements-train.txt               # laptop only: RL extras (~8 GB, too big for lab quota)
 cd sim && python sanity_check.py && python benchmark_lab8.py
-python test_controller_parity.py && python test_rl_parity.py && python test_node_offline.py
+python test_controller_parity.py && python test_rl_parity.py && python test_node_offline.py && python test_artag.py
 ```
