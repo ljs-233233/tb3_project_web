@@ -78,7 +78,7 @@ from geometry_msgs.msg import PoseStamped, Twist
 from nav_msgs.msg import Odometry, Path as PathMsg
 from rclpy.executors import ExternalShutdownException
 from rclpy.node import Node
-from rclpy.qos import DurabilityPolicy, QoSProfile
+from rclpy.qos import DurabilityPolicy, QoSProfile, qos_profile_sensor_data
 from sensor_msgs.msg import Imu
 from std_msgs.msg import Float64MultiArray
 
@@ -188,11 +188,16 @@ class Tracker(Node):
         latched = QoSProfile(depth=1, durability=DurabilityPolicy.TRANSIENT_LOCAL)
         self.path_pub = self.create_publisher(PathMsg, "/tracking/reference_path", latched)
         self.state_pub = self.create_publisher(Float64MultiArray, "/tracking/state", 10)
-        self.create_subscription(Imu, p("imu_topic", "/imu").value, self.on_imu, 10)
+        # sensor-data QoS (best effort): receives the IMU whether the robot publishes it best
+        # effort or reliable (a reliable subscriber gets nothing from a best-effort publisher)
+        self.imu_topic = p("imu_topic", "/imu").value
+        self.create_subscription(Imu, self.imu_topic, self.on_imu, qos_profile_sensor_data)
         self.odom = None
         self.vel = (0.0, 0.0)
         self.grav = np.array([0.0, 0.0, -1.0])
         self.imu_seen = False
+        self.imu_n = 0
+        self.imu_late_warned = False
         self.tip_warned = False
         self.fuser = self.loc = None
         self.last_fix = None
@@ -254,7 +259,10 @@ class Tracker(Node):
     def on_imu(self, msg):
         q = msg.orientation
         self.grav = np.asarray(lab8_imu.gravity_body((q.w, q.x, q.y, q.z)), float)
+        if not self.imu_seen and self.t0 is not None:
+            self.get_logger().info("IMU messages arriving now")
         self.imu_seen = True
+        self.imu_n += 1
 
     # ------------------------------------------------------------ control
     def uses_imu(self):
@@ -309,9 +317,13 @@ class Tracker(Node):
             self.t0 = now
             self.publish_path(now)
             if self.uses_imu() and not self.imu_seen:
-                self.get_logger().warn("no /imu message yet: running as if on flat ground")
+                self.get_logger().warn(f"no {self.imu_topic} message yet: running as if on flat ground")
             self.get_logger().info("Started.")
         t = (now - self.t0).nanoseconds * 1e-9
+        if self.uses_imu() and not self.imu_seen and t > 2.0 and not self.imu_late_warned:
+            self.get_logger().error(f"still no IMU after 2 s on {self.imu_topic}: check `ros2 topic list` and "
+                                    f"-p imu_topic:=...; continuing as if on flat ground")
+            self.imu_late_warned = True
         r, finished = self.ref.sample(t)
         v, w = self.command(pose, t, r)
         ax, ay = x + self.l * math.cos(th), y + self.l * math.sin(th)
@@ -377,6 +389,7 @@ class Tracker(Node):
             saturated_pct=float(np.mean((np.abs(a[:, 10]) >= 0.2199) | (np.abs(a[:, 11]) >= self.w_max - 1e-4)) * 100),
             max_abs_roll_deg=float(np.abs(a[:, 21]).max()), max_abs_pitch_deg=float(np.abs(a[:, 22]).max()),
             min_tip_margin_mm=float(a[:, 23].min()),
+            imu_msgs=self.imu_n,             # 0 = the IMU never arrived (slope treated as flat)
         )
         if self.fuser is not None:          # how far plain odometry was from the tag-corrected pose
             drift = np.hypot(x - ox, y - oy)

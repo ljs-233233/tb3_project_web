@@ -137,7 +137,8 @@ def runner(sim_name, ctrl, T):
     else:
         path = policy_path(ctrl)
         layers = load_layers(path)
-        roll = make_policy_rollout(sim, T, P.controller_base(ctrl), P.bounds(path))
+        roll = make_policy_rollout(sim, T, P.controller_base(ctrl), P.bounds(path),
+                                   obs_version=P.obs_version(path), imu=bool(np.load(path).get("imu", 1)))
         go = lambda refs, cens, p, init: roll(layers, refs, cens, init)
 
     @jax.jit

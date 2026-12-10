@@ -266,6 +266,10 @@ class DelayedUnicycle:
     def pose(self, s):
         return s["pose"]
 
+    def sensors(self, s, key=None):
+        """Flat ground; vel = (v, w) of the lagging wheels, like /odom's twist on the robot."""
+        return dict(grav_b=jnp.array([0.0, 0.0, -1.0]), vel=jnp.stack(wheels_to_cmd(s["wheels"][0], s["wheels"][1])))
+
     def step(self, s, v, w):
         cmd = jnp.stack([v, w])
         if self.delay:

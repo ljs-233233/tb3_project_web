@@ -47,6 +47,9 @@ class _Logger:
     def warn(self, msg):
         pass
 
+    def error(self, msg):
+        pass
+
 
 class _Pub:
     def __init__(self):
@@ -124,6 +127,7 @@ sensor_msgs.msg = types.ModuleType("sensor_msgs.msg")
 sensor_msgs.msg.Imu = object
 rclpy.qos = types.ModuleType("rclpy.qos")
 rclpy.qos.QoSProfile = lambda **kw: kw
+rclpy.qos.qos_profile_sensor_data = "sensor_data"
 rclpy.qos.DurabilityPolicy = _ns(TRANSIENT_LOCAL="transient_local")
 std_msgs = types.ModuleType("std_msgs")
 std_msgs.msg = types.ModuleType("std_msgs.msg")
