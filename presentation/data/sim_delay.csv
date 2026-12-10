@@ -1,0 +1,25 @@
+controller,label,delay_ms,mean_rms_cm,mujoco_cm
+lab8,Lab 8,0,0.15,0.3
+lab8,Lab 8,50,0.5,0.3
+lab8,Lab 8,100,0.79,0.3
+lab8,Lab 8,150,1.1,0.3
+rl_lab8,RL + Lab 8 (v1),0,0.18,0.07
+rl_lab8,RL + Lab 8 (v1),50,0.18,0.07
+rl_lab8,RL + Lab 8 (v1),100,0.59,0.07
+rl_lab8,RL + Lab 8 (v1),150,1.11,0.07
+pp,Pure pursuit,0,1.42,1.43
+pp,Pure pursuit,50,1.38,1.43
+pp,Pure pursuit,100,1.41,1.43
+pp,Pure pursuit,150,1.57,1.43
+rl_pp,RL + pure pursuit (v1),0,0.66,0.55
+rl_pp,RL + pure pursuit (v1),50,0.55,0.55
+rl_pp,RL + pure pursuit (v1),100,0.98,0.55
+rl_pp,RL + pure pursuit (v1),150,1.58,0.55
+rl,Pure RL,0,0.25,0.08
+rl,Pure RL,50,0.32,0.08
+rl,Pure RL,100,0.96,0.08
+rl,Pure RL,150,1.67,0.08
+lab8_k8,"Lab 8, k = 8 (best of a k grid)",0,0.07,0.11
+lab8_k8,"Lab 8, k = 8 (best of a k grid)",50,0.15,0.11
+lab8_k8,"Lab 8, k = 8 (best of a k grid)",100,0.29,0.11
+lab8_k8,"Lab 8, k = 8 (best of a k grid)",150,5.76,0.11

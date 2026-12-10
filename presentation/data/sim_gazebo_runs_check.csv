@@ -1,0 +1,21 @@
+trajectory,controller,ref_duration_s,rms_from_csv_cm,rms_logged_cm,saturated_pct,end_reason,policy
+eight,lab8,24.25,0.4918,0.4918,0.0,goal reached,
+eight,pp,24.25,0.3549,0.3549,1.4,goal reached,
+eight,rl,24.25,1.8052,1.8051,67.7,goal reached,rl_pure.npz
+eight,rl_lab8,24.25,0.558,0.5581,14.0,goal reached,rl_lab8.npz
+eight,rl_pp,24.25,0.2212,0.2212,5.8,goal reached,rl_pp.npz
+sine,lab8,20.900000000000002,0.6245,0.6244,0.0,goal reached,
+sine,pp,20.900000000000002,0.6875,0.6875,0.5,goal reached,
+sine,rl,20.900000000000002,1.753,1.7531,62.9,goal reached,rl_pure.npz
+sine,rl_lab8,20.900000000000002,0.5899,0.5899,10.5,goal reached,rl_lab8.npz
+sine,rl_pp,20.900000000000002,0.2194,0.2194,4.3,goal reached,rl_pp.npz
+spiral,lab8,37.95,0.2345,0.2346,0.0,goal reached,
+spiral,pp,37.95,0.2698,0.2698,0.0,goal reached,
+spiral,rl,37.95,1.8573,1.8573,74.3,goal reached,rl_pure.npz
+spiral,rl_lab8,37.95,0.597,0.597,12.1,goal reached,rl_lab8.npz
+spiral,rl_pp,37.95,0.2323,0.2323,3.4,goal reached,rl_pp.npz
+star,lab8,74.7,0.7907,0.7907,1.1,goal reached,
+star,pp,74.7,2.3833,2.3833,13.9,goal reached,
+star,rl,74.7,1.8756,1.8756,70.1,goal reached,rl_pure.npz
+star,rl_lab8,74.7,0.4809,0.4809,22.2,goal reached,rl_lab8.npz
+star,rl_pp,74.7,1.3959,1.3959,18.9,goal reached,rl_pp.npz

@@ -1,0 +1,26 @@
+trajectory,controller,label,rms_cm
+eight,lab8,Lab 8,0.22
+eight,rl_lab8,RL + Lab 8 (v1),0.02
+eight,pp,Pure pursuit,0.15
+eight,rl_pp,RL + pure pursuit (v1),0.02
+eight,rl,Pure RL,0.04
+star,lab8,Lab 8,0.53
+star,rl_lab8,RL + Lab 8 (v1),0.24
+star,pp,Pure pursuit,4.76
+star,rl_pp,RL + pure pursuit (v1),2.1
+star,rl,Pure RL,0.18
+sine,lab8,Lab 8,0.32
+sine,rl_lab8,RL + Lab 8 (v1),0.02
+sine,pp,Pure pursuit,0.61
+sine,rl_pp,RL + pure pursuit (v1),0.04
+sine,rl,Pure RL,0.05
+spiral,lab8,Lab 8,0.12
+spiral,rl_lab8,RL + Lab 8 (v1),0.01
+spiral,pp,Pure pursuit,0.19
+spiral,rl_pp,RL + pure pursuit (v1),0.02
+spiral,rl,Pure RL,0.04
+average,lab8,Lab 8,0.3
+average,rl_lab8,RL + Lab 8 (v1),0.07
+average,pp,Pure pursuit,1.43
+average,rl_pp,RL + pure pursuit (v1),0.55
+average,rl,Pure RL,0.08
