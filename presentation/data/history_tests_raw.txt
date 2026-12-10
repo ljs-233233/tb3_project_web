@@ -1,0 +1,47 @@
+# Output of the repo's test scripts, run 2026-12-10 07:18 on CPU (4 cores, no GPU) from sim/ at the working tree of 346746b+presentation.
+
+### test_controller_parity.py  (exit code 0, 6.6 s wall, CPU)
+max |JAX - NumPy| over 2000 random cases: 0.00e+00
+PASS
+lab8_imu NumPy vs JAX: 8.10e-15; lab8_imu(defaults) vs class Lab 8: 0.00e+00; IMU gravity (node vs simulator): 0.00e+00
+PASS (terrain controller)
+pp_imu NumPy vs JAX: 0.00e+00; pp_imu(defaults) vs pure pursuit: 0.00e+00
+PASS (pure pursuit + IMU)
+tip guard NumPy vs JAX: 2.65e-14; static tip angle 18.2 deg; 15 deg downhill stop limited to -0.27 m/s^2
+PASS (tip guard)
+
+### test_rl_parity.py  (exit code 0, 29.4 s wall, CPU)
+1. policy NumPy vs JAX, 2000 random cases each (pure, residual): max difference 2.00e-15
+1b. observation v2 (IMU + odom) NumPy vs JAX, 500 random cases: max action difference 1.22e-15
+1c. residual-on-pp v2 policy, node Policy vs simulation rl_sensor, 300 cases: max difference 4.44e-16
+2. lookahead ROS node vs simulation table: max difference 7.84e-14
+3a. pure pursuit NumPy vs JAX, 2000 random cases: max difference 1.67e-16
+3b. center reference ROS node (rotated start) vs simulation table: max difference 4.76e-07
+PASS
+
+### test_node_offline.py  (exit code 0, 26.2 s wall, CPU)
+controller                 eight            star            sine          spiral   (RMS cm: ROS node / simulation)
+lab8             0.0939087 / 0.0939088 0.4306927 / 0.4306918 0.1466239 / 0.1466247 0.0335842 / 0.0335847
+pp               0.1339765 / 0.1339756 5.3497743 / 5.3497529 0.5646559 / 0.5646487 0.1963855 / 0.1963854
+rl               0.2623575 / 0.2623577 0.2545451 / 0.2545458 0.2594317 / 0.2594341 0.2475264 / 0.2475264
+rl_lab8          0.1708829 / 0.1708828 0.2593580 / 0.2593576 0.1484859 / 0.1484779 0.1736607 / 0.1736607
+rl_lab8_op       0.0240251 / 0.0240250 0.1859461 / 0.1859471 0.0288406 / 0.0288407 0.0206806 / 0.0206807
+rl_lab8_smo      0.1990116 / 0.1990111 0.5010861 / 0.5010876 0.1963935 / 0.1963935 0.1543190 / 0.1543193
+rl_lab8_v5       0.1692903 / 0.1692911 0.3028382 / 0.3028362 0.1524330 / 0.1524335 0.1845642 / 0.1845642
+rl_pp            0.1337714 / 0.1337719 2.3666857 / 2.3666215 0.1171058 / 0.1171090 0.1431955 / 0.1431947
+rl_pp_op         0.0818176 / 0.0818159 2.6809696 / 2.6809740 0.0703577 / 0.0703645 0.0881922 / 0.0881996
+rl_pp_smo        0.2619827 / 0.2619826 3.1645676 / 3.1645544 0.2960941 / 0.2960942 0.3116955 / 0.3116952
+rl_pp_v5         0.2508440 / 0.2508442 2.5896727 / 2.5896671 0.2486448 / 0.2486509 0.2386353 / 0.2386354
+lab8_tuned       0.0285059 / 0.0285058 0.2433941 / 0.2433942 0.0342070 / 0.0342067 0.0219879 / 0.0219879
+pp_tuned         0.0320058 / 0.0320069 3.0327699 / 3.0327756 0.0670876 / 0.0670873 0.0468165 / 0.0468163
+lab8_int_terrain 0.0505957 / 0.0517238 0.3617484 / 0.3571486 0.0724035 / 0.0720638 0.0224462 / 0.0227650
+lab8_imu_terrain 0.0590353 / 0.0605763 0.3694413 / 0.3645540 0.0853698 / 0.0836559 0.0243255 / 0.0247646
+pp_terrain       0.3012546 / 0.3012544 5.2368588 / 5.2368765 0.8338953 / 0.8338892 0.3055539 / 0.3055537
+pp_imu_terrain   0.0984623 / 0.0984621 5.8916920 / 5.8916831 0.4789921 / 0.4789992 0.1480232 / 0.1480231
+PASS
+
+### test_artag.py  (exit code 0, 3.2 s wall, CPU)
+1. localizer, lab camera 640x480, front mount, 20 cm tags: tags in view in 55/60 random poses; position error median 2.31 cm, 95 % 6.88 cm, max 10.26 cm; yaw median 0.80 deg, 95 % 2.09 deg
+1. localizer, 1280x720 on top of the robot, 15 cm tags: tags in view in 54/60 random poses; position error median 1.19 cm, 95 % 8.77 cm, max 18.06 cm; yaw median 0.42 deg, 95 % 2.88 deg
+2. fusion: odometry alone ends 117.6 cm off (max 117.6); fused RMS 1.58 cm, max 3.73 cm; 395 fixes used, 27 rejected (27 outliers injected)
+PASS

@@ -1,0 +1,137 @@
+[
+ {
+  "file": "presentation/out/real_slow_flat.png",
+  "size_px": "1664x720",
+  "shows": "Every real-robot run on the four slow paths (sine, spiral, round star, star) on the flat floor, Dec 8-9: one dot per run (colour = controller family, marker = policy version or tuned gains), x = RMS error of the tracked point (log), with the real-like simulator's prediction as a grey tick; x = run did not reach the goal.",
+  "takeaway": "On the slow flat paths three residual RL policies have the lowest real medians (RL+Lab 8 v3 0.86, RL+PP v4 0.97, RL+Lab 8 v4 1.01 cm vs Lab 8 1.67 cm); RL+Lab 8 v4 stayed within 0.70-1.33 cm on all 4 paths, while tuned pure pursuit did not reach the goal in 6 of 7 runs.",
+  "key_numbers": "RL+Lab 8 v4 0.70-1.33 cm (n=5); RL+Lab 8 v3 0.61-2.73 cm (n=5); Lab 8 0.81-12.02 cm (n=9); PP tuned 1/7 reached the goal; real-like sim mean: Lab 8 0.95, RL+Lab 8 v4 0.64, PP 1.39 cm",
+  "caveats": "Error from wheel odometry (what the controller saw), not ground truth. 1-2 runs per cell (Lab 8 sine: 5); the 3 bracketed Lab 8 sine runs (Dec 8 15:35-15:37) may have been on uneven terrain (logged minutes before an uneven session); Lab 8 flat median without them 1.36 cm.",
+  "slide_use": "Headline results slide: 'what works on the real robot'."
+ },
+ {
+  "file": "presentation/out/real_slow_uneven.png",
+  "size_px": "1664x720",
+  "shows": "Same layout as real_slow_flat for the 40 real runs on the uneven terrain (Dec 9; sine, spiral, star slow).",
+  "takeaway": "On uneven terrain 36 of 40 runs reached the goal; RL+Lab 8 v4, pure pursuit and Lab 8 stay at 1.2-4.3 cm, tuned gains have the worst medians, and the two largest errors are RL v3 runs (74.7 and 40.4 cm).",
+  "key_numbers": "40 runs, 36 reached goal, median 2.59 cm, range 0.93-74.67 cm",
+  "caveats": "One Lab 8 star run (*) was logged in runs/real; its floor is inferred from IMU pitch. Sim ticks are flat-floor predictions.",
+  "slide_use": "Uneven-terrain / robustness slide."
+ },
+ {
+  "file": "presentation/out/real_gap_ladder.png",
+  "size_px": "1664x720",
+  "shows": "Sim-to-real gap per controller on the nominal-speed eight, sine and spiral: MuJoCo (open circle), Gazebo (open square) and real-robot runs (dots), log x.",
+  "takeaway": "Relative to their simulation numbers, the learned controllers lose the most on the way to reality: residual RL v1 is 0.01-0.04 cm in MuJoCo, 0.2-0.6 cm in Gazebo and 2-27 cm on the real robot, pure RL 0.04 -> 1.8 -> 5-18 cm, while the classical controllers degrade least (Lab 8 eight 0.22 -> 0.49 -> 1.6-2.9 cm). In absolute real error the picture is mixed: on the sine RL+PP v1 (2.1 cm) beat pure pursuit (5.8 cm), on the spiral it did not (27.4 vs 0.9 cm); single runs.",
+  "key_numbers": "eight: Lab 8 0.22 / 0.49 / 1.55-2.90 cm (n=4); pure RL 0.04 / 1.81 / 5.45-17.58 cm (n=9); spiral: RL+PP v1 0.02 / 0.23 / 27.36 cm; real median / MuJoCo: classical 5-9x, learned 54x or more",
+  "caveats": "Nominal paths ask up to 0.25 m/s of a wheel; the real wheels top out near 0.19 m/s. Real runs are 1-9 per cell, MuJoCo/Gazebo are single deterministic numbers from results/*.md (rounded to 0.01 cm, so the learned ratios are rough).",
+  "slide_use": "Sim-to-real gap slide (difficulties)."
+ },
+ {
+  "file": "presentation/out/real_pure_rl.png",
+  "size_px": "1664x720",
+  "shows": "Why pure RL failed on the real eight: x-y paths (Lab 8 vs pure RL best/worst of 9 runs), commanded speed at the 0.22 m/s limit, commanded vs measured turn rate (real, worst pure-RL run), and the bang-bang turn command in Gazebo.",
+  "takeaway": "Pure RL commanded the 0.22 m/s speed limit on 42-86% of steps (Lab 8 7-15%) and the robot achieved only 0.33-0.42 of its commanded turn rate (Lab 8 0.77-0.86); its error on the eight was 5.45-17.58 cm over 9 runs vs Lab 8 1.88-2.90 cm (3 runs, Nov 19).",
+  "key_numbers": "pure RL real eight n=9, 5.45-17.58 cm, median 8.56; shown worst run: speed limit 49% vs Lab 8 7% of steps, turn ratio 0.33 vs 0.86; Gazebo eight at +-2 rad/s: pure RL 39%, Lab 8 0% of steps",
+  "caveats": "Measured turn rate from odometry (5-step smoothing). Lab 8 run is from Nov 19 (runs/ros), pure RL from Nov 23. The traces show one run each (the worst pure-RL run, 17.58 cm).",
+  "slide_use": "Pure-RL difficulties slide."
+ },
+ {
+  "file": "presentation/out/real_overlay_star.png",
+  "size_px": "1088x720",
+  "shows": "x-y paths of the best real run of Lab 8 vs RL+Lab 8 v3 (op) and pure pursuit vs RL+PP v4 (smo) on the slow star, flat floor, with a 5 cm-scale zoom on one tip.",
+  "takeaway": "On the slow star these two residual runs had about half the error of their base controller: Lab 8 1.67 -> RL+Lab 8 v3 0.61 cm, pure pursuit 2.78 -> RL+PP v4 1.36 cm (single runs; the Lab 8 run is the better of 2).",
+  "key_numbers": "Lab 8 1.67 cm (star_slow_lab8_20261208-150720); RL + Lab 8 v3 (op) 0.61 cm (star_slow_rl_lab8_v3_20261208-141649); Pure pursuit 2.78 cm (star_slow_pp_20261208-150911); RL + PP v4 (smo) 1.36 cm (star_slow_rl_pp_v4_20261208-142721); other residuals on the same path and floor: RL+Lab 8 v4 1.33, RL+Lab 8 Dec 9 2.61, RL+PP v3 1.84, RL+PP Dec 9 1.32 cm",
+  "caveats": "One run per controller (Lab 8: best of 2); not every residual beat its base on this path (RL+Lab 8 Dec 9 was worse than Lab 8); run-to-run spread is a median 2.6x (real_repeatability); odometry frame (drift not visible).",
+  "slide_use": "Results slide next to real_err_time_star."
+ },
+ {
+  "file": "presentation/out/real_err_time_star.png",
+  "size_px": "1664x600",
+  "shows": "Tracking error vs time for the same four star runs; grey bands = the reference pivots at a corner.",
+  "takeaway": "The classical controllers' errors peak within about 2 s after each corner pivot (Lab 8 0.8-2.05 s, pure pursuit 0.1-1.8 s), when the reference sets off along the next edge; the two residual runs have lower peaks (maximum error: pure pursuit 8.7 vs RL+PP v4 5.3 cm; Lab 8 5.6 vs RL+Lab 8 v3 1.7 cm).",
+  "key_numbers": "Lab 8 max 5.63 cm at t=40.0 s; RL + Lab 8 v3 (op) max 1.72 cm at t=26.0 s; Pure pursuit max 8.70 cm at t=50.3 s; RL + PP v4 (smo) max 5.30 cm at t=25.6 s",
+  "caveats": "Narrow spikes are 0.15-0.4 s stretches where the logged odometry pose did not update while the reference moved; Lab 8's 5.63 cm maximum ends one of them (0.2 s, 3.8 -> 5.6 cm). One run per controller (Lab 8: best of 2).",
+  "slide_use": "Results / where errors come from."
+ },
+ {
+  "file": "presentation/out/real_tuned.png",
+  "size_px": "1088x720",
+  "shows": "Default vs Optuna-tuned gains for Lab 8 and pure pursuit on the 4 slow paths: MuJoCo and real-like simulation means vs every real run (flat and uneven), with goal counts.",
+  "takeaway": "Gains tuned in MuJoCo looked 3.6-6.3x better there (slow-path means), the real-like simulator already showed less (Lab 8 3.5x better, pure pursuit no better: 1.39 vs 1.44 cm), and on the robot they transferred poorly: tuned pure pursuit reached the goal in 1 of 7 flat runs (median 26.84 vs 2.49 cm); tuned Lab 8 had a somewhat better flat median (1.26 vs 1.67 cm, n = 5 vs 9) but a worse uneven one (4.74 vs 1.95 cm) and its turn command chatters (real_tuned_trace).",
+  "key_numbers": "MuJoCo mean Lab 8 0.19 -> 0.03 cm, PP 1.03 -> 0.29 cm; real-like Lab 8 0.95 -> 0.27, PP 1.39 -> 1.44; real median flat Lab 8 1.67 vs tuned 1.26 cm; uneven 1.95 vs 4.74 cm; PP flat 2.49 vs tuned 26.84 cm",
+  "caveats": "Pooled over 4 paths (vertical position within a row = path). Tuning used MuJoCo + a 50 ms delay model, not the real-like simulator. Lab 8 flat includes 3 floor-uncertain sine runs (median without them 1.36 cm).",
+  "slide_use": "Difficulties: tuning in simulation."
+ },
+ {
+  "file": "presentation/out/real_tuned_trace.png",
+  "size_px": "800x720",
+  "shows": "Turn-rate command and measured (odometry) turn rate for default vs tuned Lab 8 on the slow spiral, flat floor.",
+  "takeaway": "With the tuned gains (k about 8.5 vs 1) the real robot's turn command oscillates with a sustained 1.0 s period: turn-command jitter 0.209 vs 0.010 rad/s per step.",
+  "key_numbers": "default 0.81 cm, tuned 1.26 cm; w_cmd std 0.19 vs 0.85 rad/s; dominant period 1.03 vs 4.57 s; jitter on every slow-path run: tuned 0.077-0.213 (n=12), default 0.010-0.037 (n=13)",
+  "caveats": "One run each in the traces (representative: every tuned run chatters more than every default run); 15 s window of a 43 s run; measured turn rate from odometry.",
+  "slide_use": "Difficulties: tuning in simulation (pairs with real_tuned)."
+ },
+ {
+  "file": "presentation/out/real_repeatability.png",
+  "size_px": "1664x720",
+  "shows": "All 29 real-robot configurations (controller x path x floor) that were run 2+ times: every run as a dot, worst/best ratio as a label, sorted by that ratio.",
+  "takeaway": "Repeat runs of the same controller on the same path differ by a median factor 2.6; 17 of 29 configurations differ by 2x or more, so single runs cannot rank controllers that are within 2x.",
+  "key_numbers": "median worst/best 2.59; 17/29 >= 2x; most repeatable: RL+Lab 8 v4 spiral slow 1.10x; least: RL+PP v4 spiral 36.7x; within one day only (26 configurations): median 2.46, 15 >= 2x",
+  "caveats": "n = 2-9 per configuration; grouped by physical path (the logged name 'star' was the full-size star on Dec 6 and the half-size one later); 3 configurations (\u2020) pool runs from 2 days; 3 Lab 8 sine runs have an uncertain floor; error from wheel odometry.",
+  "slide_use": "Rigor slide: run-to-run variability."
+ },
+ {
+  "file": "presentation/out/real_iterations.png",
+  "size_px": "1664x720",
+  "shows": "All 161 real-robot runs in time order by session (Nov 19 to Dec 9), coloured by controller family, with the session median and goal counts.",
+  "takeaway": "Session medians dropped from 15.5 and 9.8 cm (Dec 6-7, nominal paths) to 1.8 cm on the Dec 8 slow paths, which never ask a wheel for more than 0.17 m/s (the real wheels top out near 0.19 m/s); the sessions also differ in paths and controllers, so this is a trend, not a controlled comparison.",
+  "key_numbers": "Nov 19 nominal: n=4, median 2.59 cm, goal 4/4; Nov 23 nominal: n=10, median 8.60 cm, goal 10/10; Nov 24 nominal: n=5, median 5.08 cm, goal 5/5; Dec 6 nominal: n=17, median 15.49 cm, goal 11/17; Dec 7 nominal: n=25, median 9.84 cm, goal 18/25; Dec 8 nominal: n=4, median 3.86 cm, goal 4/4; Dec 8 slow: n=45, median 1.84 cm, goal 36/45; Dec 9 flat slow: n=11, median 2.61 cm, goal 9/11; Dec 9 uneven slow: n=40, median 2.59 cm, goal 36/40",
+  "caveats": "Sessions test different controller mixes and paths, so session medians are not a controlled comparison.",
+  "slide_use": "Project timeline / iteration slide."
+ },
+ {
+  "file": "presentation/out/real_jitter.png",
+  "size_px": "1664x720",
+  "shows": "Turn-command jitter (mean |change of w| per step) vs RMS error: Gazebo means from results/gazebo_v4.md and every real slow-path run, Lab 8 family and pure pursuit family.",
+  "takeaway": "The late-data residual on Lab 8 (v4) is as smooth as Lab 8 itself (Gazebo jitter 0.014 vs 0.014, v1 0.284; real median 0.016 vs 0.018 rad/s per step) and among the most accurate on the real robot (median 1.12 cm); on the robot, tuned Lab 8 and the other RL+Lab 8 versions chatter 6.1-7.8x more than Lab 8, and tuned pure pursuit and RL+PP v1, v3 and Dec 9 2.2-3.1x more than pure pursuit.",
+  "key_numbers": "Gazebo jitter Lab 8 0.014, RL+Lab 8 v1 0.284, v3 0.072, v4 0.014; real median jitter: lab8 0.018, lab8_tuned 0.138, rl_lab8_v1 0.114, rl_lab8_dec9 0.111, rl_lab8_op 0.141, rl_lab8_smo 0.016, pp 0.050, pp_tuned 0.112, rl_pp_v1 0.121, rl_pp_dec9 0.155, rl_pp_op 0.113, rl_pp_smo 0.050",
+  "caveats": "Gazebo jitter as published in results/gazebo_v4.md (per 50 ms step); the Dec 6 Gazebo logs behind it are not in the repo, and in the Nov 24 Gazebo logs that are, each command repeats for 2 rows (the simulated state updates every 0.1 s), which would halve per-step jitter, so compare Gazebo values with each other, not with the real ones. Real = per 50 ms control step from the run logs. Jitter alone does not predict error on the real robot (log-log r = 0.22, -0.00).",
+  "slide_use": "Design / RL smoothing slide."
+ },
+ {
+  "file": "presentation/out/real_turn_follow.png",
+  "size_px": "1088x720",
+  "shows": "For all 161 real runs: how much of the commanded turn rate the robot achieved (odometry slope) vs the share of steps commanding the 0.22 m/s speed limit, and vs the RMS error.",
+  "takeaway": "Runs in which the robot turned as commanded were accurate (turn ratio >= 0.6: median 1.25 cm, 56 of 56 reached the goal; below 0.6: median 9.08 cm, 77 of 105), and runs that commanded the 0.22 m/s limit more often turned less than commanded (r = -0.64).",
+  "key_numbers": "r(speed-limit share, turn ratio) = -0.64; r(turn ratio, log RMS) = -0.83; n = 161",
+  "caveats": "Correlation, not proof of cause: a controller that falls behind also asks for top speed. Turn ratio = least-squares slope of the odometry turn rate on the commanded one (best lag 0-0.5 s).",
+  "slide_use": "Difficulties: actuator limits (pairs with real_bag_speed)."
+ },
+ {
+  "file": "presentation/out/real_scorecard.png",
+  "size_px": "1664x720",
+  "shows": "Scorecard of the 10 controllers run 7+ times on the slow paths (Dec 8-9, flat + uneven pooled; RL v1, 1 run each, left out): every run's RMS error with the median, the share that reached the goal, and the median share of saturated steps.",
+  "takeaway": "RL+PP \u00b7 v4 (smo), RL+Lab 8 \u00b7 v3 (op) and RL+Lab 8 \u00b7 v4 (smo) have the lowest median errors (0.99-1.12 cm, too close to rank among themselves) and rarely saturate (median 0-1% of steps); RL+PP v3 does not share this (median 4.52 cm, 32% saturated); tuned pure pursuit is worst (median 22 cm, 3/10 reached the goal, 75% of steps saturated).",
+  "key_numbers": "RL+PP \u00b7 v4 (smo) median 0.99 cm, goal 7/7, sat 1%; RL+Lab 8 \u00b7 v3 (op) median 1.00 cm, goal 9/10, sat 1%; RL+Lab 8 \u00b7 v4 (smo) median 1.12 cm, goal 8/8, sat 0%; Lab 8 median 1.68 cm, goal 13/13, sat 0%; Pure pursuit median 1.98 cm, goal 7/8, sat 11%; RL+PP \u00b7 Dec 9 median 2.36 cm, goal 7/9, sat 22%; Lab 8 \u00b7 tuned gains median 3.03 cm, goal 11/12, sat 36%; RL+PP \u00b7 v3 (op) median 4.52 cm, goal 6/9, sat 32%; RL+Lab 8 \u00b7 Dec 9 median 4.73 cm, goal 8/8, sat 11%; PP \u00b7 tuned gains median 22.04 cm, goal 3/10, sat 75%",
+  "caveats": "Pooled over paths and floors; each controller ran a different mix (n_flat/n_uneven in real_scorecard.csv); n = 7-13 runs per controller; error from wheel odometry.",
+  "slide_use": "Summary results slide."
+ },
+ {
+  "file": "presentation/out/real_bag_speed.png",
+  "size_px": "800x720",
+  "shows": "Raw rosbag data from the real-robot runs: commanded speed (/cmd_vel) vs odometry speed (0.5 s average) on the eight for Lab 8 (Nov 19) and pure RL (Nov 23).",
+  "takeaway": "Commanding the 0.22 m/s limit, the robot does about 0.19 m/s under Lab 8 and only about 0.16 m/s under pure RL, which at that limit also commands about 1 rad/s of turn (median |w_cmd| per run: pure RL 0.93-1.06, Lab 8 0.19-0.29 rad/s); the speed response lags the command by about 0.16-0.29 s under Lab 8 (pure RL's speed fit is weak, r 0.35-0.69) and the turn rate by at most 0.16 s.",
+  "key_numbers": "7 command bursts in 4 bags match the run logs to log rounding (max |command difference| 5e-06); speed at the limit: Lab 8 0.185-0.196 m/s, pure RL 0.154-0.158 m/s; best-fit lag speed 0.10-0.29 s, turn rate 0.01-0.16 s; median |w_cmd| while v_cmd is at the limit: Lab 8 0.19-0.29, pure RL 0.93-1.06 rad/s",
+  "caveats": "Odometry, not ground truth; the raw /odom twist jumps between a low and a high value (mostly two low messages, then one high), so plotted speeds are computed from the pose over 0.5 s; lags are the best correlation of the command with that twist (0-0.6 s, 0.01 s steps), so they are rough. Lab 8 bag ranges include its 4 Nov 19 bursts (3 eights + 1 full star); a 5th bag (real_rl_figure8) has /odom only.",
+  "slide_use": "Difficulties: actuator limits / why the slow paths."
+ },
+ {
+  "file": "presentation/out/real_transfer.png",
+  "size_px": "800x720",
+  "shows": "For every flat-floor slow-path run of the 10 controllers that have a real-like simulation number (54 runs): real RMS error divided by the real-like simulator's RMS for the same controller and path; rows sorted by the median ratio (in the row label) and split by the controllers' median turn-command jitter on the robot.",
+  "takeaway": "Every controller's median run was worse on the robot than in the real-like simulator: by 1.2-1.9x for the 4 whose turn command stayed smooth (jitter <= 0.045 rad/s per step: PP, Lab 8, RL+Lab 8 v4, RL+PP v4) and 2.4-18.8x for the 6 that chattered (>= 0.098); the simulator's ranking of controllers only partly holds (Spearman 0.55; MuJoCo 0.15).",
+  "key_numbers": "PP 1.2x (n=5, jitter 0.042); Lab 8 1.7x (n=9, jitter 0.018); RL+Lab 8 v4 1.7x (n=5, jitter 0.014); RL+PP v4 1.9x (n=4, jitter 0.045); RL+Lab 8 v3 2.4x (n=5, jitter 0.153); RL+PP Dec 9 3.2x (n=5, jitter 0.164); Lab 8 tuned 5.6x (n=5, jitter 0.162); RL+Lab 8 Dec 9 18.5x (n=5, jitter 0.098); RL+PP v3 18.6x (n=4, jitter 0.139); PP tuned 18.8x (n=7, jitter 0.111); Spearman real median vs real-like mean 0.55, vs MuJoCo mean 0.15 (n=10 controllers)",
+  "caveats": "Real error from odometry; the real-like simulator is flat-floor only (1 step delay, 0.18 s wheel lag, wheels capped at 0.19 m/s). RL v1 is not shown: the current results/classical_vs_rl.md has no v1 row (its Dec 8 version, commit 1511975, gave real-like slow-path means of 0.40 cm for RL+Lab 8 v1 and 0.53 cm for RL+PP v1). Lowest single-run ratio 0.98. A ratio also depends on the denominator: RL+Lab 8 v3 has the lowest real median here (0.86 cm) but a 2.4x ratio because it was also very good in simulation. Jitter is measured on the robot (median per controller, flat-floor runs only; real_jitter pools flat + uneven), so chatter may be a symptom of the mismatch as much as a cause; 4-9 runs per row. Lab 8's 3 bracketed runs are the floor-uncertain sine runs; without them its median ratio is 1.2x.",
+  "slide_use": "Rigor / sim-to-real slide (pairs with real_gap_ladder)."
+ }
+]

@@ -1,0 +1,202 @@
+env,folder,run,datetime,date,trajectory,controller,family,variant,condition,rms_cm,end_reason,run_s,ref_s,in_repo,imu_msgs,pose_source
+real,ros,figure8_004_lab8_20261119-181835,2026-11-19 18:18:35,2026-11-19,figure8_004,lab8,lab8,base,nominal,1.878248204237782,goal reached,24.249976303,24.25,True,,odom (not logged)
+real,ros,figure8_004_lab8_20261119-181937,2026-11-19 18:19:37,2026-11-19,figure8_004,lab8,lab8,base,nominal,2.2849728300920438,goal reached,24.199951078,24.25,True,,odom (not logged)
+real,ros,figure8_004_lab8_20261119-185422,2026-11-19 18:54:22,2026-11-19,figure8_004,lab8,lab8,base,nominal,2.896612533900702,goal reached,24.200142524,24.25,True,,odom (not logged)
+real,ros,random_004_lab8_20261119-182331,2026-11-19 18:23:31,2026-11-19,random_004,lab8,lab8,base,nominal,8.85108355149634,goal reached,75.49998291300001,74.7,True,,odom (not logged)
+real,real,eight_rl_20261123-161333,2026-11-23 16:13:33,2026-11-23,eight,rl,rl,base,nominal,9.134445821903542,goal reached,25.199880324000002,24.25,True,,odom (not logged)
+real,real,eight_rl_20261123-161449,2026-11-23 16:14:49,2026-11-23,eight,rl,rl,base,nominal,12.984883593947668,goal reached,24.200242131000003,24.25,True,,odom (not logged)
+real,real,eight_rl_20261123-171311,2026-11-23 17:13:11,2026-11-23,eight,rl,rl,base,nominal,8.489619579392292,goal reached,24.549964579,24.25,True,,odom (not logged)
+real,real,eight_rl_20261123-171900,2026-11-23 17:19:00,2026-11-23,eight,rl,rl,base,nominal,6.957011888160761,goal reached,24.499849661000002,24.25,True,,odom (not logged)
+real,real,eight_rl_20261123-172530,2026-11-23 17:25:30,2026-11-23,eight,rl,rl,base,nominal,10.360490860817166,goal reached,25.999845192000002,24.25,True,,odom (not logged)
+real,real,eight_rl_20261123-172631,2026-11-23 17:26:31,2026-11-23,eight,rl,rl,base,nominal,6.2061114101367965,goal reached,24.249944669,24.25,True,,odom (not logged)
+real,real,eight_rl_20261123-172738,2026-11-23 17:27:38,2026-11-23,eight,rl,rl,base,nominal,8.557246310342963,goal reached,24.799785785,24.25,True,,odom (not logged)
+real,real,eight_rl_20261123-172845,2026-11-23 17:28:45,2026-11-23,eight,rl,rl,base,nominal,17.578312184155426,goal reached,25.59985267,24.25,True,,odom (not logged)
+real,real,eight_rl_20261123-172949,2026-11-23 17:29:49,2026-11-23,eight,rl,rl,base,nominal,5.450368086575586,goal reached,24.49996678,24.25,True,,odom (not logged)
+real,real,sine_lab8_20261124-141426,2026-11-24 14:14:26,2026-11-24,sine,lab8,lab8,base,nominal,2.2528570332443554,goal reached,20.899878477,20.900000000000002,True,,odom (not logged)
+real,real,sine_pp_20261124-142556,2026-11-24 14:25:56,2026-11-24,sine,pp,pp,base,nominal,5.781170766312298,goal reached,21.150084074000002,20.900000000000002,True,,odom (not logged)
+real,real,sine_rl_20261123-161727,2026-11-23 16:17:27,2026-11-23,sine,rl,rl,base,nominal,8.638237548474377,goal reached,21.000038166000003,20.900000000000002,True,,odom (not logged)
+real,real,sine_rl_lab8_20261124-142319,2026-11-24 14:23:19,2026-11-24,sine,rl_lab8,rl_lab8,v1,nominal,8.561093374113392,goal reached,21.799901176000002,20.900000000000002,True,,odom (not logged)
+real,real,sine_rl_lab8_20261124-142446,2026-11-24 14:24:46,2026-11-24,sine,rl_lab8,rl_lab8,v1,nominal,5.079550831793216,goal reached,20.8998205,20.900000000000002,True,,odom (not logged)
+real,real,sine_rl_lab8_v2_20261207-142736,2026-12-07 14:27:36,2026-12-07,sine,rl_lab8_v2,rl_lab8,v2,nominal,2.882235593301365,goal reached,20.899852411,20.900000000000002,True,,odom (not logged)
+real,real,sine_rl_lab8_v3_20261207-142830,2026-12-07 14:28:30,2026-12-07,sine,rl_lab8_v3,rl_lab8,op,nominal,4.218652915924162,goal reached,21.049931456000003,20.900000000000002,True,,odom (not logged)
+real,real,sine_rl_lab8_v4_20261207-142925,2026-12-07 14:29:25,2026-12-07,sine,rl_lab8_v4,rl_lab8,smo,nominal,3.810959381567338,goal reached,20.899847651,20.900000000000002,True,,odom (not logged)
+real,real,sine_rl_pp_20261124-141059,2026-11-24 14:10:59,2026-11-24,sine,rl_pp,rl_pp,v1,nominal,2.1429568309049647,goal reached,20.899906866000002,20.900000000000002,True,,odom (not logged)
+real,real,sine_rl_pp_v3_20261207-143023,2026-12-07 14:30:23,2026-12-07,sine,rl_pp_v3,rl_pp,op,nominal,5.644208482023086,goal reached,20.899720399,20.900000000000002,True,,odom (not logged)
+real,real,sine_rl_pp_v4_20261207-143139,2026-12-07 14:31:39,2026-12-07,sine,rl_pp_v4,rl_pp,smo,nominal,2.905421171404238,goal reached,20.899762106,20.900000000000002,True,,odom (not logged)
+real,real,spiral_lab8_20261206-142258,2026-12-06 14:22:58,2026-12-06,spiral,lab8,lab8,base,nominal,1.2391462331282206,goal reached,37.949937081,37.95,True,,odom (not logged)
+real,real,spiral_lab8_20261206-142459,2026-12-06 14:24:59,2026-12-06,spiral,lab8,lab8,base,nominal,0.8037898651266617,goal reached,37.900105748,37.95,True,,odom (not logged)
+real,real,spiral_pp_20261206-142817,2026-12-06 14:28:17,2026-12-06,spiral,pp,pp,base,nominal,0.9236891399789678,goal reached,37.899941851,37.95,True,,odom (not logged)
+real,real,spiral_rl_20261206-143009,2026-12-06 14:30:09,2026-12-06,spiral,rl,rl,base,nominal,15.48900407991933,goal reached,38.099890337000005,37.95,True,,odom (not logged)
+real,real,spiral_rl_lab8_20261206-143149,2026-12-06 14:31:49,2026-12-06,spiral,rl_lab8,rl_lab8,v1,nominal,10.747331990327067,goal reached,39.69987819,37.95,True,,odom (not logged)
+real,real,spiral_rl_lab8_v2_20261206-144820,2026-12-06 14:48:20,2026-12-06,spiral,rl_lab8_v2,rl_lab8,v2,nominal,0.8339461213340482,goal reached,37.9497493,37.95,True,,odom (not logged)
+real,real,spiral_rl_lab8_v3_20261206-145005,2026-12-06 14:50:05,2026-12-06,spiral,rl_lab8_v3,rl_lab8,op,nominal,7.726196152908337,goal reached,38.149433153000004,37.95,True,,odom (not logged)
+real,real,spiral_rl_lab8_v4_20261206-145140,2026-12-06 14:51:40,2026-12-06,spiral,rl_lab8_v4,rl_lab8,smo,nominal,0.6651483744680663,goal reached,37.949862357,37.95,True,,odom (not logged)
+real,real,spiral_rl_pp_20261206-145406,2026-12-06 14:54:06,2026-12-06,spiral,rl_pp,rl_pp,v1,nominal,27.362564756559888,goal reached,40.549753838,37.95,True,,odom (not logged)
+real,real,spiral_rl_pp_v3_20261206-145556,2026-12-06 14:55:56,2026-12-06,spiral,rl_pp_v3,rl_pp,op,nominal,25.55144655814482,goal reached,38.599785474,37.95,True,,odom (not logged)
+real,real,spiral_rl_pp_v3_20261206-145709,2026-12-06 14:57:09,2026-12-06,spiral,rl_pp_v3,rl_pp,op,nominal,111.63563154378852,settle time over,40.94982091,37.95,True,,odom (not logged)
+real,real,spiral_rl_pp_v3_20261206-150254,2026-12-06 15:02:54,2026-12-06,spiral,rl_pp_v3,rl_pp,op,nominal,29.504640439459692,settle time over,40.949940174000005,37.95,True,,odom (not logged)
+real,real,spiral_rl_pp_v4_20261206-145830,2026-12-06 14:58:30,2026-12-06,spiral,rl_pp_v4,rl_pp,smo,nominal,16.590717633616286,settle time over,40.94984148,37.95,True,,odom (not logged)
+real,real,spiral_rl_pp_v4_20261206-150000,2026-12-06 15:00:00,2026-12-06,spiral,rl_pp_v4,rl_pp,smo,nominal,105.92434111353772,settle time over,40.949854810000005,37.95,True,,odom (not logged)
+real,real,spiral_rl_pp_v4_20261206-150128,2026-12-06 15:01:28,2026-12-06,spiral,rl_pp_v4,rl_pp,smo,nominal,2.882672248532307,goal reached,37.949752535,37.95,True,,odom (not logged)
+real,real,star_lab8_20261206-150517,2026-12-06 15:05:17,2026-12-06,star,lab8,lab8,base,nominal,66.57786558936128,settle time over,77.650107094,74.7,True,,odom (not logged)
+real,real,star_lab8_20261206-150751,2026-12-06 15:07:51,2026-12-06,star,lab8,lab8,base,nominal,66.0247907245094,settle time over,77.699970873,74.7,True,,odom (not logged)
+real,real,star_lab8_20261207-125647,2026-12-07 12:56:47,2026-12-07,star,lab8,lab8,base,nominal,9.275193046605343,goal reached,42.349947871000005,42.35,True,,odom (not logged)
+real,real,star_pp_20261207-140017,2026-12-07 14:00:17,2026-12-07,star,pp,pp,base,nominal,29.66072605765355,settle time over,45.300037617,42.35,True,,odom (not logged)
+real,real,star_rl_lab8_v2_20261207-125946,2026-12-07 12:59:46,2026-12-07,star,rl_lab8_v2,rl_lab8,v2,nominal,9.839675744850512,goal reached,42.699728708,42.35,True,,odom (not logged)
+real,real,star_rl_lab8_v3_20261207-130530,2026-12-07 13:05:30,2026-12-07,star,rl_lab8_v3,rl_lab8,op,nominal,12.786307013663253,goal reached,42.749925698000006,42.35,True,,odom (not logged)
+real,real,star_rl_lab8_v3_20261207-130843,2026-12-07 13:08:43,2026-12-07,star,rl_lab8_v3,rl_lab8,op,nominal,9.428914491274194,goal reached,42.749835403000006,42.35,True,,odom (not logged)
+real,real,star_rl_lab8_v4_20261207-131019,2026-12-07 13:10:19,2026-12-07,star,rl_lab8_v4,rl_lab8,smo,nominal,8.945452472448162,goal reached,42.349903627,42.35,True,,odom (not logged)
+real,real,star_rl_pp_20261207-134825,2026-12-07 13:48:25,2026-12-07,star,rl_pp,rl_pp,v1,nominal,23.409114139154973,goal reached,42.349651473,42.35,True,,odom (not logged)
+real,real,star_rl_pp_v3_20261207-135332,2026-12-07 13:53:32,2026-12-07,star,rl_pp_v3,rl_pp,op,nominal,20.39861001857256,settle time over,45.349836752,42.35,True,,odom (not logged)
+real,real,star_rl_pp_v3_20261207-135456,2026-12-07 13:54:56,2026-12-07,star,rl_pp_v3,rl_pp,op,nominal,45.880980424652634,goal reached,42.349765161,42.35,True,,odom (not logged)
+real,real,star_rl_pp_v3_20261207-135617,2026-12-07 13:56:17,2026-12-07,star,rl_pp_v3,rl_pp,op,nominal,65.44980486094138,settle time over,45.349782806,42.35,True,,odom (not logged)
+real,real,star_rl_pp_v4_20261207-135748,2026-12-07 13:57:48,2026-12-07,star,rl_pp_v4,rl_pp,smo,nominal,16.259788308510664,goal reached,42.34986268,42.35,True,,odom (not logged)
+real,real,star_round_lab8_20261207-140337,2026-12-07 14:03:37,2026-12-07,star_round,lab8,lab8,base,nominal,7.177120116455956,goal reached,38.249906957,38.25,True,,odom (not logged)
+real,real,star_round_pp_20261207-141001,2026-12-07 14:10:01,2026-12-07,star_round,pp,pp,base,nominal,64.38556397027928,settle time over,41.199844335,38.25,True,,odom (not logged)
+real,real,star_round_rl_lab8_v2_20261207-140517,2026-12-07 14:05:17,2026-12-07,star_round,rl_lab8_v2,rl_lab8,v2,nominal,8.227946537692748,goal reached,38.249832590000004,38.25,True,,odom (not logged)
+real,real,star_round_rl_lab8_v3_20261207-140631,2026-12-07 14:06:31,2026-12-07,star_round,rl_lab8_v3,rl_lab8,op,nominal,5.6776464458990015,goal reached,38.249910592,38.25,True,,odom (not logged)
+real,real,star_round_rl_lab8_v4_20261207-140831,2026-12-07 14:08:31,2026-12-07,star_round,rl_lab8_v4,rl_lab8,smo,nominal,9.0812019390491,goal reached,38.249836977,38.25,True,,odom (not logged)
+real,real,star_round_rl_pp_20261207-141923,2026-12-07 14:19:23,2026-12-07,star_round,rl_pp,rl_pp,v1,nominal,29.998560551651778,goal reached,40.549719946,38.25,True,,odom (not logged)
+real,real,star_round_rl_pp_v3_20261207-142122,2026-12-07 14:21:22,2026-12-07,star_round,rl_pp_v3,rl_pp,op,nominal,25.141411994537947,settle time over,41.249944224000004,38.25,True,,odom (not logged)
+real,real,star_round_rl_pp_v4_20261207-142242,2026-12-07 14:22:42,2026-12-07,star_round,rl_pp_v4,rl_pp,smo,nominal,94.16322303264607,settle time over,41.249948954000004,38.25,True,,odom (not logged)
+real,real,star_round_rl_pp_v4_20261207-142516,2026-12-07 14:25:16,2026-12-07,star_round,rl_pp_v4,rl_pp,smo,nominal,36.34329505399104,settle time over,41.249825122000004,38.25,True,,odom (not logged)
+real,real,star_slow_lab8_20261209-202305,2026-12-09 20:23:05,2026-12-09,star_slow,lab8,lab8,base,uneven,2.4563600347483048,goal reached,61.799900243,61.800000000000004,True,1232.0,odom
+real,slower_real,eight_lab8_20261208-131147,2026-12-08 13:11:47,2026-12-08,eight,lab8,lab8,base,nominal,1.55485026916651,goal reached,24.199958088000002,24.25,True,,odom (not logged)
+real,slower_real,eight_lab8_tuned_20261208-131306,2026-12-08 13:13:06,2026-12-08,eight,lab8_tuned,lab8,tuned,nominal,2.848885188154672,goal reached,24.199921218,24.25,True,,odom (not logged)
+real,slower_real,eight_rl_lab8_20261208-131744,2026-12-08 13:17:44,2026-12-08,eight,rl_lab8,rl_lab8,v1,nominal,4.87914319136644,goal reached,24.249747405,24.25,True,,odom (not logged)
+real,slower_real,eight_rl_lab8_v2_20261208-132330,2026-12-08 13:23:30,2026-12-08,eight,rl_lab8_v2,rl_lab8,v2,nominal,5.79243051828252,goal reached,24.249932981,24.25,True,,odom (not logged)
+real,slower_real,sine_slow_lab8_20261208-132546,2026-12-08 13:25:46,2026-12-08,sine_slow,lab8,lab8,base,slow,1.280849032673744,goal reached,27.599883522000003,27.6,True,,odom (not logged)
+real,slower_real,sine_slow_lab8_20261208-153502,2026-12-08 15:35:02,2026-12-08,sine_slow,lab8,lab8,base,slow,12.024391410734996,goal reached,27.549993212,27.6,True,,odom (not logged)
+real,slower_real,sine_slow_lab8_20261208-153617,2026-12-08 15:36:17,2026-12-08,sine_slow,lab8,lab8,base,slow,4.775818029926638,goal reached,27.599820262,27.6,True,,odom (not logged)
+real,slower_real,sine_slow_lab8_20261208-153730,2026-12-08 15:37:30,2026-12-08,sine_slow,lab8,lab8,base,slow,4.30797912103072,goal reached,27.599884737,27.6,True,,odom (not logged)
+real,slower_real,sine_slow_lab8_20261209-135311,2026-12-09 13:53:11,2026-12-09,sine_slow,lab8,lab8,base,slow,1.209426251415835,goal reached,27.549882133,27.6,True,,odom
+real,slower_real,sine_slow_lab8_tuned_20261208-132709,2026-12-08 13:27:09,2026-12-08,sine_slow,lab8_tuned,lab8,tuned,slow,0.9384715764307846,goal reached,27.549960804,27.6,True,,odom (not logged)
+real,slower_real,sine_slow_pp_20261208-133441,2026-12-08 13:34:41,2026-12-08,sine_slow,pp,pp,base,slow,1.2431316565362949,goal reached,27.550126339000002,27.6,True,,odom (not logged)
+real,slower_real,sine_slow_pp_tuned_20261208-133633,2026-12-08 13:36:33,2026-12-08,sine_slow,pp_tuned,pp,tuned,slow,13.709045500744793,settle time over,30.599907695000002,27.6,True,,odom (not logged)
+real,slower_real,sine_slow_pp_tuned_20261208-133735,2026-12-08 13:37:35,2026-12-08,sine_slow,pp_tuned,pp,tuned,slow,21.177081970304688,settle time over,30.599727577000003,27.6,True,,odom (not logged)
+real,slower_real,sine_slow_rl_lab8_20261208-132950,2026-12-08 13:29:50,2026-12-08,sine_slow,rl_lab8,rl_lab8,v1,slow,7.540707404933278,goal reached,27.599950277,27.6,True,,odom (not logged)
+real,slower_real,sine_slow_rl_lab8_20261209-135035,2026-12-09 13:50:35,2026-12-09,sine_slow,rl_lab8,rl_lab8,handset,slow,6.667040181017408,goal reached,27.599682639,27.6,True,,odom
+real,slower_real,sine_slow_rl_lab8_v3_20261208-133152,2026-12-08 13:31:52,2026-12-08,sine_slow,rl_lab8_v3,rl_lab8,op,slow,0.8157982057249532,goal reached,27.599817851,27.6,True,,odom (not logged)
+real,slower_real,sine_slow_rl_lab8_v4_20261208-133320,2026-12-08 13:33:20,2026-12-08,sine_slow,rl_lab8_v4,rl_lab8,smo,slow,1.0612441078293293,goal reached,27.599823473,27.6,True,,odom (not logged)
+real,slower_real,sine_slow_rl_pp_20261208-133857,2026-12-08 13:38:57,2026-12-08,sine_slow,rl_pp,rl_pp,v1,slow,7.653978445196161,goal reached,27.599752481000003,27.6,True,,odom (not logged)
+real,slower_real,sine_slow_rl_pp_20261209-135502,2026-12-09 13:55:02,2026-12-09,sine_slow,rl_pp,rl_pp,handset,slow,8.152274741687629,settle time over,30.599820425,27.6,True,,odom
+real,slower_real,sine_slow_rl_pp_20261209-135628,2026-12-09 13:56:28,2026-12-09,sine_slow,rl_pp,rl_pp,handset,slow,1.3412594446181432,goal reached,27.599943202000002,27.6,True,,odom
+real,slower_real,sine_slow_rl_pp_v3_20261208-134001,2026-12-08 13:40:01,2026-12-08,sine_slow,rl_pp_v3,rl_pp,op,slow,2.1352990825683595,goal reached,27.599739770000003,27.6,True,,odom (not logged)
+real,slower_real,sine_slow_rl_pp_v4_20261208-134101,2026-12-08 13:41:01,2026-12-08,sine_slow,rl_pp_v4,rl_pp,smo,slow,0.9546192789257989,goal reached,27.599774377000003,27.6,True,,odom (not logged)
+real,slower_real,spiral_slow_lab8_20261208-151329,2026-12-08 15:13:29,2026-12-08,spiral_slow,lab8,lab8,base,slow,0.8068128631894252,goal reached,43.099889676000004,43.1,True,,odom (not logged)
+real,slower_real,spiral_slow_lab8_tuned_20261208-135315,2026-12-08 13:53:15,2026-12-08,spiral_slow,lab8_tuned,lab8,tuned,slow,1.2626321294961218,goal reached,43.050034766,43.1,True,,odom (not logged)
+real,slower_real,spiral_slow_pp_20261208-140017,2026-12-08 14:00:17,2026-12-08,spiral_slow,pp,pp,base,slow,38.305369591826214,settle time over,46.099871226000005,43.1,True,,odom (not logged)
+real,slower_real,spiral_slow_pp_20261208-151132,2026-12-08 15:11:32,2026-12-08,spiral_slow,pp,pp,base,slow,2.4932645174179937,goal reached,43.149894391000004,43.1,True,,odom (not logged)
+real,slower_real,spiral_slow_pp_tuned_20261208-140420,2026-12-08 14:04:20,2026-12-08,spiral_slow,pp_tuned,pp,tuned,slow,51.00427476326426,settle time over,46.099788407000005,43.1,True,,odom (not logged)
+real,slower_real,spiral_slow_pp_tuned_20261208-140537,2026-12-08 14:05:37,2026-12-08,spiral_slow,pp_tuned,pp,tuned,slow,35.71852188369973,goal reached,43.099958281,43.1,True,,odom (not logged)
+real,slower_real,spiral_slow_rl_lab8_20261209-140041,2026-12-09 14:00:41,2026-12-09,spiral_slow,rl_lab8,rl_lab8,handset,slow,14.013999981307041,goal reached,46.049918275,43.1,True,,odom
+real,slower_real,spiral_slow_rl_lab8_20261209-140219,2026-12-09 14:02:19,2026-12-09,spiral_slow,rl_lab8,rl_lab8,handset,slow,6.306386318983453,goal reached,44.04974741,43.1,True,,odom
+real,slower_real,spiral_slow_rl_lab8_v3_20261208-135458,2026-12-08 13:54:58,2026-12-08,spiral_slow,rl_lab8_v3,rl_lab8,op,slow,2.7324545094558625,goal reached,43.099788304,43.1,True,,odom (not logged)
+real,slower_real,spiral_slow_rl_lab8_v3_20261208-135633,2026-12-08 13:56:33,2026-12-08,spiral_slow,rl_lab8_v3,rl_lab8,op,slow,0.8607717158232262,goal reached,43.099747737,43.1,True,,odom (not logged)
+real,slower_real,spiral_slow_rl_lab8_v4_20261208-135843,2026-12-08 13:58:43,2026-12-08,spiral_slow,rl_lab8_v4,rl_lab8,smo,slow,0.6962711951824176,goal reached,43.099762549000005,43.1,True,,odom (not logged)
+real,slower_real,spiral_slow_rl_lab8_v4_20261208-140144,2026-12-08 14:01:44,2026-12-08,spiral_slow,rl_lab8_v4,rl_lab8,smo,slow,0.7648616137839825,goal reached,43.099823397,43.1,True,,odom (not logged)
+real,slower_real,spiral_slow_rl_pp_20261209-135849,2026-12-09 13:58:49,2026-12-09,spiral_slow,rl_pp,rl_pp,handset,slow,27.447938547789104,settle time over,46.099748054,43.1,True,,odom
+real,slower_real,spiral_slow_rl_pp_v3_20261208-140827,2026-12-08 14:08:27,2026-12-08,spiral_slow,rl_pp_v3,rl_pp,op,slow,15.781903734126278,goal reached,45.549847066000005,43.1,True,,odom (not logged)
+real,slower_real,spiral_slow_rl_pp_v4_20261208-141028,2026-12-08 14:10:28,2026-12-08,spiral_slow,rl_pp_v4,rl_pp,smo,slow,0.9866179473922652,goal reached,43.099834587000004,43.1,True,,odom (not logged)
+real,slower_real,star_round_slow_lab8_20261208-150028,2026-12-08 15:00:28,2026-12-08,star_round_slow,lab8,lab8,base,slow,1.4442935676479507,goal reached,55.749893773000004,55.75,True,,odom (not logged)
+real,slower_real,star_round_slow_lab8_tuned_20261208-143552,2026-12-08 14:35:52,2026-12-08,star_round_slow,lab8_tuned,lab8,tuned,slow,1.2259873664064527,goal reached,55.700059428,55.75,True,,odom (not logged)
+real,slower_real,star_round_slow_pp_20261208-145225,2026-12-08 14:52:25,2026-12-08,star_round_slow,pp,pp,base,slow,1.3308038747611903,goal reached,55.700016207000004,55.75,True,,odom (not logged)
+real,slower_real,star_round_slow_pp_tuned_20261208-143347,2026-12-08 14:33:47,2026-12-08,star_round_slow,pp_tuned,pp,tuned,slow,26.841319208330805,settle time over,58.700208891,55.75,True,,odom (not logged)
+real,slower_real,star_round_slow_rl_lab8_20261209-141724,2026-12-09 14:17:24,2026-12-09,star_round_slow,rl_lab8,rl_lab8,handset,slow,2.250173683346672,goal reached,55.749717027,55.75,True,,odom
+real,slower_real,star_round_slow_rl_lab8_v3_20261208-143820,2026-12-08 14:38:20,2026-12-08,star_round_slow,rl_lab8_v3,rl_lab8,op,slow,0.8844801882079242,goal reached,55.749756286,55.75,True,,odom (not logged)
+real,slower_real,star_round_slow_rl_lab8_v4_20261208-144124,2026-12-08 14:41:24,2026-12-08,star_round_slow,rl_lab8_v4,rl_lab8,smo,slow,1.0111964099175168,goal reached,55.749934441,55.75,True,,odom (not logged)
+real,slower_real,star_round_slow_rl_pp_20261209-141502,2026-12-09 14:15:02,2026-12-09,star_round_slow,rl_pp,rl_pp,handset,slow,0.9352132857112087,goal reached,55.749724698,55.75,True,,odom
+real,slower_real,star_round_slow_rl_pp_v3_20261208-144820,2026-12-08 14:48:20,2026-12-08,star_round_slow,rl_pp_v3,rl_pp,op,slow,38.0624822124542,settle time over,58.749681628000005,55.75,True,,odom (not logged)
+real,slower_real,star_round_slow_rl_pp_v4_20261208-145025,2026-12-08 14:50:25,2026-12-08,star_round_slow,rl_pp_v4,rl_pp,smo,slow,0.7148879225574382,goal reached,55.749909763000005,55.75,True,,odom (not logged)
+real,slower_real,star_slow_lab8_20261208-150510,2026-12-08 15:05:10,2026-12-08,star_slow,lab8,lab8,base,slow,1.9166151721866511,goal reached,61.750096927,61.800000000000004,True,,odom (not logged)
+real,slower_real,star_slow_lab8_20261208-150720,2026-12-08 15:07:20,2026-12-08,star_slow,lab8,lab8,base,slow,1.6654191752071519,goal reached,61.750001592000004,61.800000000000004,True,,odom (not logged)
+real,slower_real,star_slow_lab8_tuned_20261208-141253,2026-12-08 14:12:53,2026-12-08,star_slow,lab8_tuned,lab8,tuned,slow,23.381068145551048,settle time over,64.750154695,61.800000000000004,True,,odom (not logged)
+real,slower_real,star_slow_lab8_tuned_20261208-141448,2026-12-08 14:14:48,2026-12-08,star_slow,lab8_tuned,lab8,tuned,slow,2.197798136585406,goal reached,61.749806846000006,61.800000000000004,True,,odom (not logged)
+real,slower_real,star_slow_pp_20261208-150911,2026-12-08 15:09:11,2026-12-08,star_slow,pp,pp,base,slow,2.7806726429306146,goal reached,61.799791488000004,61.800000000000004,True,,odom (not logged)
+real,slower_real,star_slow_pp_tuned_20261208-142126,2026-12-08 14:21:26,2026-12-08,star_slow,pp_tuned,pp,tuned,slow,39.897255256168826,settle time over,64.749944432,61.800000000000004,True,,odom (not logged)
+real,slower_real,star_slow_pp_tuned_20261208-142950,2026-12-08 14:29:50,2026-12-08,star_slow,pp_tuned,pp,tuned,slow,22.89388532936159,settle time over,64.799814466,61.800000000000004,True,,odom (not logged)
+real,slower_real,star_slow_rl_lab8_20261209-140800,2026-12-09 14:08:00,2026-12-09,star_slow,rl_lab8,rl_lab8,handset,slow,2.61439077675292,goal reached,61.799916758,61.800000000000004,True,,odom
+real,slower_real,star_slow_rl_lab8_v3_20261208-141649,2026-12-08 14:16:49,2026-12-08,star_slow,rl_lab8_v3,rl_lab8,op,slow,0.6122359660207104,goal reached,61.799766221000006,61.800000000000004,True,,odom (not logged)
+real,slower_real,star_slow_rl_lab8_v4_20261208-141851,2026-12-08 14:18:51,2026-12-08,star_slow,rl_lab8_v4,rl_lab8,smo,slow,1.3340902435634245,goal reached,61.799893196000006,61.800000000000004,True,,odom (not logged)
+real,slower_real,star_slow_rl_pp_20261209-141025,2026-12-09 14:10:25,2026-12-09,star_slow,rl_pp,rl_pp,handset,slow,1.3215534111657712,goal reached,61.799815821,61.800000000000004,True,,odom
+real,slower_real,star_slow_rl_pp_v3_20261208-142505,2026-12-08 14:25:05,2026-12-08,star_slow,rl_pp_v3,rl_pp,op,slow,1.8427297757789762,goal reached,61.799768696,61.800000000000004,True,,odom (not logged)
+real,slower_real,star_slow_rl_pp_v4_20261208-142721,2026-12-08 14:27:21,2026-12-08,star_slow,rl_pp_v4,rl_pp,smo,slow,1.3608656071623775,goal reached,61.79987457200001,61.800000000000004,True,,odom (not logged)
+real,slow_uneven,sine_slow_lab8_20261209-172318,2026-12-09 17:23:18,2026-12-09,sine_slow,lab8,lab8,base,uneven,1.3697243041135116,goal reached,27.599913376,27.6,True,552.0,odom
+real,slow_uneven,sine_slow_lab8_tuned_20261209-172537,2026-12-09 17:25:37,2026-12-09,sine_slow,lab8_tuned,lab8,tuned,uneven,9.674239077893382,goal reached,27.599878408000002,27.6,True,553.0,odom
+real,slow_uneven,sine_slow_lab8_tuned_20261209-172651,2026-12-09 17:26:51,2026-12-09,sine_slow,lab8_tuned,lab8,tuned,uneven,3.7845979972494272,goal reached,27.550081769000002,27.6,True,551.0,odom
+real,slow_uneven,sine_slow_lab8_tuned_20261209-172746,2026-12-09 17:27:46,2026-12-09,sine_slow,lab8_tuned,lab8,tuned,uneven,1.43939189235064,goal reached,27.599905851000003,27.6,True,552.0,odom
+real,slow_uneven,sine_slow_pp_20261209-173149,2026-12-09 17:31:49,2026-12-09,sine_slow,pp,pp,base,uneven,1.4757498987198128,goal reached,27.599900158,27.6,True,552.0,odom
+real,slow_uneven,sine_slow_pp_tuned_20261209-173259,2026-12-09 17:32:59,2026-12-09,sine_slow,pp_tuned,pp,tuned,uneven,6.890087150973629,goal reached,27.600141493000002,27.6,True,553.0,odom
+real,slow_uneven,sine_slow_rl_lab8_20261209-172431,2026-12-09 17:24:31,2026-12-09,sine_slow,rl_lab8,rl_lab8,handset,uneven,1.0343054581203606,goal reached,27.599948215,27.6,True,555.0,odom
+real,slow_uneven,sine_slow_rl_lab8_op_20261209-172854,2026-12-09 17:28:54,2026-12-09,sine_slow,rl_lab8_op,rl_lab8,op,uneven,1.0116518541772177,goal reached,27.599848228000003,27.6,True,551.0,odom
+real,slow_uneven,sine_slow_rl_lab8_smo_20261209-172958,2026-12-09 17:29:58,2026-12-09,sine_slow,rl_lab8_smo,rl_lab8,smo,uneven,1.168772834146203,goal reached,27.599932185,27.6,True,552.0,odom
+real,slow_uneven,sine_slow_rl_pp_20261209-173416,2026-12-09 17:34:16,2026-12-09,sine_slow,rl_pp,rl_pp,handset,uneven,2.061298253522066,goal reached,27.599747491000002,27.6,True,553.0,odom
+real,slow_uneven,sine_slow_rl_pp_op_20261209-173515,2026-12-09 17:35:15,2026-12-09,sine_slow,rl_pp_op,rl_pp,op,uneven,0.974035177121401,goal reached,27.59983219,27.6,True,553.0,odom
+real,slow_uneven,sine_slow_rl_pp_smo_20261209-173616,2026-12-09 17:36:16,2026-12-09,sine_slow,rl_pp_smo,rl_pp,smo,uneven,0.926784850204692,goal reached,27.599762454,27.6,True,552.0,odom
+real,slow_uneven,spiral_slow_lab8_20261209-173754,2026-12-09 17:37:54,2026-12-09,spiral_slow,lab8,lab8,base,uneven,2.2222329779402217,goal reached,43.050128479,43.1,True,861.0,odom
+real,slow_uneven,spiral_slow_lab8_20261209-173923,2026-12-09 17:39:23,2026-12-09,spiral_slow,lab8,lab8,base,uneven,1.6846725423430768,goal reached,43.049958816,43.1,True,862.0,odom
+real,slow_uneven,spiral_slow_lab8_tuned_20261209-174042,2026-12-09 17:40:42,2026-12-09,spiral_slow,lab8_tuned,lab8,tuned,uneven,11.03023519845978,goal reached,43.050099653000004,43.1,True,863.0,odom
+real,slow_uneven,spiral_slow_lab8_tuned_20261209-174153,2026-12-09 17:41:53,2026-12-09,spiral_slow,lab8_tuned,lab8,tuned,uneven,4.736011658021021,goal reached,43.100072671,43.1,True,863.0,odom
+real,slow_uneven,spiral_slow_pp_20261209-175654,2026-12-09 17:56:54,2026-12-09,spiral_slow,pp,pp,base,uneven,1.2600710201110472,goal reached,43.05014048,43.1,True,859.0,odom
+real,slow_uneven,spiral_slow_pp_tuned_20261209-175919,2026-12-09 17:59:19,2026-12-09,spiral_slow,pp_tuned,pp,tuned,uneven,16.66074575886626,settle time over,46.049924291,43.1,True,920.0,odom
+real,slow_uneven,spiral_slow_rl_lab8_20261209-174312,2026-12-09 17:43:12,2026-12-09,spiral_slow,rl_lab8,rl_lab8,handset,uneven,13.371808321960541,goal reached,44.349881997000004,43.1,True,889.0,odom
+real,slow_uneven,spiral_slow_rl_lab8_op_20261209-174439,2026-12-09 17:44:39,2026-12-09,spiral_slow,rl_lab8_op,rl_lab8,op,uneven,40.43355057304207,settle time over,46.099909277,43.1,True,810.0,odom
+real,slow_uneven,spiral_slow_rl_lab8_op_20261209-175025,2026-12-09 17:50:25,2026-12-09,spiral_slow,rl_lab8_op,rl_lab8,op,uneven,2.0089054138716986,goal reached,43.099737492,43.1,True,862.0,odom
+real,slow_uneven,spiral_slow_rl_lab8_op_20261209-175245,2026-12-09 17:52:45,2026-12-09,spiral_slow,rl_lab8_op,rl_lab8,op,uneven,5.132796598857738,goal reached,43.099857634,43.1,True,864.0,odom
+real,slow_uneven,spiral_slow_rl_lab8_smo_20261209-175514,2026-12-09 17:55:14,2026-12-09,spiral_slow,rl_lab8_smo,rl_lab8,smo,uneven,1.2423073362578116,goal reached,43.049765723,43.1,True,857.0,odom
+real,slow_uneven,spiral_slow_rl_pp_20261209-180058,2026-12-09 18:00:58,2026-12-09,spiral_slow,rl_pp,rl_pp,handset,uneven,19.535929514734427,goal reached,45.549946073,43.1,True,912.0,odom
+real,slow_uneven,spiral_slow_rl_pp_op_20261209-180406,2026-12-09 18:04:06,2026-12-09,spiral_slow,rl_pp_op,rl_pp,op,uneven,74.66932234328435,settle time over,46.099950415,43.1,True,922.0,odom
+real,slow_uneven,spiral_slow_rl_pp_op_20261209-180520,2026-12-09 18:05:20,2026-12-09,spiral_slow,rl_pp_op,rl_pp,op,uneven,10.956174309646713,goal reached,43.099851720000004,43.1,True,861.0,odom
+real,slow_uneven,spiral_slow_rl_pp_smo_20261209-180640,2026-12-09 18:06:40,2026-12-09,spiral_slow,rl_pp_smo,rl_pp,smo,uneven,7.5175029972076155,goal reached,43.099929908,43.1,True,860.0,odom
+real,slow_uneven,star_slow_lab8_tuned_20261209-181739,2026-12-09 18:17:39,2026-12-09,star_slow,lab8_tuned,lab8,tuned,uneven,12.7168939331136,goal reached,61.79994198400001,61.800000000000004,True,1236.0,odom
+real,slow_uneven,star_slow_lab8_tuned_20261209-182031,2026-12-09 18:20:31,2026-12-09,star_slow,lab8_tuned,lab8,tuned,uneven,2.2813503002550135,goal reached,61.799933053000004,61.800000000000004,True,1235.0,odom
+real,slow_uneven,star_slow_pp_20261209-182242,2026-12-09 18:22:42,2026-12-09,star_slow,pp,pp,base,uneven,4.3433373850256505,goal reached,61.750068609,61.800000000000004,True,1232.0,odom
+real,slow_uneven,star_slow_pp_tuned_20261209-182921,2026-12-09 18:29:21,2026-12-09,star_slow,pp_tuned,pp,tuned,uneven,15.251167057478327,goal reached,61.749892335000006,61.800000000000004,True,1233.0,odom
+real,slow_uneven,star_slow_rl_lab8_20261209-181509,2026-12-09 18:15:09,2026-12-09,star_slow,rl_lab8,rl_lab8,handset,uneven,3.1485014989904867,goal reached,61.799917112,61.800000000000004,True,1237.0,odom
+real,slow_uneven,star_slow_rl_lab8_op_20261209-181243,2026-12-09 18:12:43,2026-12-09,star_slow,rl_lab8_op,rl_lab8,op,uneven,0.9935710357477477,goal reached,61.79991085100001,61.800000000000004,True,1236.0,odom
+real,slow_uneven,star_slow_rl_lab8_smo_20261209-180945,2026-12-09 18:09:45,2026-12-09,star_slow,rl_lab8_smo,rl_lab8,smo,uneven,1.8438002930225261,goal reached,61.799725197,61.800000000000004,True,1238.0,odom
+real,slow_uneven,star_slow_rl_pp_20261209-183112,2026-12-09 18:31:12,2026-12-09,star_slow,rl_pp,rl_pp,handset,uneven,2.719342296996751,goal reached,61.799954867000004,61.800000000000004,True,1234.0,odom
+real,slow_uneven,star_slow_rl_pp_20261209-183246,2026-12-09 18:32:46,2026-12-09,star_slow,rl_pp,rl_pp,handset,uneven,2.3602332008486577,goal reached,61.799687986,61.800000000000004,True,1234.0,odom
+real,slow_uneven,star_slow_rl_pp_op_20261209-183621,2026-12-09 18:36:21,2026-12-09,star_slow,rl_pp_op,rl_pp,op,uneven,4.517873970933264,goal reached,61.799919321000004,61.800000000000004,True,1236.0,odom
+real,slow_uneven,star_slow_rl_pp_op_20261209-184438,2026-12-09 18:44:38,2026-12-09,star_slow,rl_pp_op,rl_pp,op,uneven,2.3141930533573722,settle time over,64.799819102,61.800000000000004,True,1297.0,odom
+real,slow_uneven,star_slow_rl_pp_smo_20261209-184212,2026-12-09 18:42:12,2026-12-09,star_slow,rl_pp_smo,rl_pp,smo,uneven,3.087573771059286,goal reached,61.799777660000004,61.800000000000004,True,1229.0,odom
+gazebo,gazebo,eight_lab8,,,eight,lab8,lab8,base,nominal,0.49178805400676606,goal reached,24.200000000000003,24.25,True,,odom (not logged)
+gazebo,gazebo,eight_pp,,,eight,pp,pp,base,nominal,0.3548643613653462,goal reached,24.200000000000003,24.25,True,,odom (not logged)
+gazebo,gazebo,eight_rl,,,eight,rl,rl,base,nominal,1.8051542904163864,goal reached,24.200000000000003,24.25,True,,odom (not logged)
+gazebo,gazebo,eight_rl_lab8,,,eight,rl_lab8,rl_lab8,v1,nominal,0.5580105448711482,goal reached,24.200000000000003,24.25,True,,odom (not logged)
+gazebo,gazebo,eight_rl_pp,,,eight,rl_pp,rl_pp,v1,nominal,0.2211926907141359,goal reached,24.200000000000003,24.25,True,,odom (not logged)
+gazebo,gazebo,sine_lab8,,,sine,lab8,lab8,base,nominal,0.6244835200905154,goal reached,20.8,20.900000000000002,True,,odom (not logged)
+gazebo,gazebo,sine_pp,,,sine,pp,pp,base,nominal,0.6875067827957178,goal reached,20.8,20.900000000000002,True,,odom (not logged)
+gazebo,gazebo,sine_rl,,,sine,rl,rl,base,nominal,1.7530393176456036,goal reached,20.8,20.900000000000002,True,,odom (not logged)
+gazebo,gazebo,sine_rl_lab8,,,sine,rl_lab8,rl_lab8,v1,nominal,0.5898792461641711,goal reached,20.8,20.900000000000002,True,,odom (not logged)
+gazebo,gazebo,sine_rl_pp,,,sine,rl_pp,rl_pp,v1,nominal,0.219416003111057,goal reached,20.8,20.900000000000002,True,,odom (not logged)
+gazebo,gazebo,spiral_lab8,,,spiral,lab8,lab8,base,nominal,0.23453580826206535,goal reached,37.900000000000006,37.95,True,,odom (not logged)
+gazebo,gazebo,spiral_pp,,,spiral,pp,pp,base,nominal,0.2697628538581154,goal reached,37.900000000000006,37.95,True,,odom (not logged)
+gazebo,gazebo,spiral_rl,,,spiral,rl,rl,base,nominal,1.8573019845975993,goal reached,37.900000000000006,37.95,True,,odom (not logged)
+gazebo,gazebo,spiral_rl_lab8,,,spiral,rl_lab8,rl_lab8,v1,nominal,0.5969784404967583,goal reached,37.900000000000006,37.95,True,,odom (not logged)
+gazebo,gazebo,spiral_rl_pp,,,spiral,rl_pp,rl_pp,v1,nominal,0.23232847770106702,goal reached,37.900000000000006,37.95,True,,odom (not logged)
+gazebo,gazebo,star_lab8,,,star,lab8,lab8,base,nominal,0.7906948503573062,goal reached,74.60000000000001,74.7,True,,odom (not logged)
+gazebo,gazebo,star_pp,,,star,pp,pp,base,nominal,2.383270218077704,goal reached,74.60000000000001,74.7,True,,odom (not logged)
+gazebo,gazebo,star_rl,,,star,rl,rl,base,nominal,1.8756029973901007,goal reached,74.60000000000001,74.7,True,,odom (not logged)
+gazebo,gazebo,star_rl_lab8,,,star,rl_lab8,rl_lab8,v1,nominal,0.4809010080131554,goal reached,74.60000000000001,74.7,True,,odom (not logged)
+gazebo,gazebo,star_rl_pp,,,star,rl_pp,rl_pp,v1,nominal,1.3959225285474215,goal reached,74.60000000000001,74.7,True,,odom (not logged)
+real,slower_real_uneven (deleted),sine_slow_lab8_20261208-154054,2026-12-08 15:40:54,2026-12-08,sine_slow,lab8,lab8,base,uneven,20.45242701104449,goal reached,27.550057210000002,27.6,False,,odom (not logged)
+real,slower_real_uneven (deleted),sine_slow_lab8_20261208-154159,2026-12-08 15:41:59,2026-12-08,sine_slow,lab8,lab8,base,uneven,4.221404653513585,goal reached,27.599976343,27.6,False,,odom (not logged)
+real,slower_real_uneven (deleted),sine_slow_lab8_20261208-154321,2026-12-08 15:43:21,2026-12-08,sine_slow,lab8,lab8,base,uneven,34.14081636679093,settle time over,30.550080669000003,27.6,False,,odom (not logged)
+real,slower_real_uneven (deleted),sine_slow_lab8_20261208-154516,2026-12-08 15:45:16,2026-12-08,sine_slow,lab8,lab8,base,uneven,3.4770156617654937,goal reached,27.599829296000003,27.6,False,,odom (not logged)
+real,slower_real_uneven (deleted),sine_slow_lab8_20261208-154704,2026-12-08 15:47:04,2026-12-08,sine_slow,lab8,lab8,base,uneven,3.1490791678907266,goal reached,27.550104036,27.6,False,,odom (not logged)
+real,slower_real_uneven (deleted),sine_slow_lab8_20261208-155130,2026-12-08 15:51:30,2026-12-08,sine_slow,lab8,lab8,base,uneven,10.88200704850777,settle time over,30.599932287,27.6,False,,odom (not logged)
+real,slower_real_uneven (deleted),sine_slow_lab8_20261208-155253,2026-12-08 15:52:53,2026-12-08,sine_slow,lab8,lab8,base,uneven,28.377334511039304,settle time over,30.599881287000002,27.6,False,,odom (not logged)
+real,slower_real_uneven (deleted),sine_slow_lab8_20261208-155714,2026-12-08 15:57:14,2026-12-08,sine_slow,lab8,lab8,base,uneven,1.3165568603870292,goal reached,27.599913988,27.6,False,,odom (not logged)
+real,slower_real_uneven (deleted),sine_slow_lab8_20261208-155845,2026-12-08 15:58:45,2026-12-08,sine_slow,lab8,lab8,base,uneven,1.5084949601776658,goal reached,27.599780999,27.6,False,,odom (not logged)
+real,slower_real_uneven (deleted),sine_slow_lab8_20261208-160208,2026-12-08 16:02:08,2026-12-08,sine_slow,lab8,lab8,base,uneven,38.76046546749789,goal reached,27.550017691,27.6,False,,odom (not logged)
+real,slower_real_uneven (deleted),sine_slow_lab8_20261208-160624,2026-12-08 16:06:24,2026-12-08,sine_slow,lab8,lab8,base,uneven,5.783702832994501,goal reached,27.599947543000003,27.6,False,,odom (not logged)
+real,slower_real_uneven (deleted),sine_slow_lab8_20261208-160740,2026-12-08 16:07:40,2026-12-08,sine_slow,lab8,lab8,base,uneven,9.83117948611653,goal reached,27.899902906,27.6,False,,odom (not logged)
+real,slower_real_uneven (deleted),sine_slow_lab8_20261208-160915,2026-12-08 16:09:15,2026-12-08,sine_slow,lab8,lab8,base,uneven,4.860233249576543,goal reached,27.550073937,27.6,False,,odom (not logged)
+real,slower_real_uneven (deleted),sine_slow_lab8_20261208-161215,2026-12-08 16:12:15,2026-12-08,sine_slow,lab8,lab8,base,uneven,1.2139651633214832,goal reached,27.599910753000003,27.6,False,,odom (not logged)
+real,slower_real_uneven (deleted),sine_slow_lab8_20261208-161337,2026-12-08 16:13:37,2026-12-08,sine_slow,lab8,lab8,base,uneven,1.2510914000479405,goal reached,27.550059408000003,27.6,False,,odom (not logged)
+real,slower_real_uneven (deleted),sine_slow_lab8_20261208-161501,2026-12-08 16:15:01,2026-12-08,sine_slow,lab8,lab8,base,uneven,15.353117585345933,goal reached,27.550004735,27.6,False,,odom (not logged)
+real,slower_real_uneven (deleted),sine_slow_lab8_20261208-162859,2026-12-08 16:28:59,2026-12-08,sine_slow,lab8,lab8,base,uneven,9.372903706216388,goal reached,27.550083847000003,27.6,False,,odom (not logged)
+real,slower_real_uneven (deleted),sine_slow_lab8_20261208-163039,2026-12-08 16:30:39,2026-12-08,sine_slow,lab8,lab8,base,uneven,6.13379047005681,goal reached,27.549993645,27.6,False,,odom (not logged)
+real,slower_real_uneven (deleted),sine_slow_lab8_20261208-163156,2026-12-08 16:31:56,2026-12-08,sine_slow,lab8,lab8,base,uneven,8.694139605498863,goal reached,27.550062667000002,27.6,False,,odom (not logged)
+real,slower_real_uneven (deleted),sine_slow_lab8_20261208-163331,2026-12-08 16:33:31,2026-12-08,sine_slow,lab8,lab8,base,uneven,6.228290976703358,settle time over,30.550105099000003,27.6,False,,odom (not logged)

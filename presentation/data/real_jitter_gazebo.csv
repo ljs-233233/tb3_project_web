@@ -1,0 +1,9 @@
+row,ckey,jitter,rms_cm
+Lab 8,lab8,0.014,0.510
+old RL + Lab 8,rl_lab8_v1,0.284,0.490
+v3 RL + Lab 8,rl_lab8_op,0.072,0.200
+v4 RL + Lab 8 (late data),rl_lab8_smo,0.014,0.380
+pure pursuit,pp,0.021,0.910
+old RLPP,rl_pp_v1,0.125,0.500
+v3 RLPP,rl_pp_op,0.336,0.820
+v4 RLPP (late data),rl_pp_smo,0.029,0.630

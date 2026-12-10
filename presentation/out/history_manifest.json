@@ -1,0 +1,65 @@
+[
+ {
+  "file": "presentation/out/history_timeline.png",
+  "size_px": "1664x720",
+  "shows": "Swim-lane timeline Nov 19 - Dec 9 (days without commits compressed; Nov 25 - Dec 4 folded into one 'no commits' column): milestones in simulation & RL, ROS 2 & Gazebo, terrain & safety, tuning & analysis (each a commit), and real-robot runs logged per day as bars (Dec 8: 49 kept + 20 logged, later deleted, hollow).",
+  "takeaway": "The project ran in two bursts: Nov 19-24 (simulator, ROS node, pure RL, residual RL, Gazebo) and Dec 5-9 (terrain branch, late-pose RL, dataset, Optuna, slow paths, merge, terrain runs); most real-robot runs (125 of 161) came in the last three days.",
+  "key_numbers": "Real runs per day: Nov 19 4, Nov 23 10, Nov 24 5, Dec 6 17, Dec 7 25, Dec 8 49 (+20 deleted), Dec 9 51; no commits Nov 25 - Dec 4; terrain branch Dec 5 03:16, merged Dec 9 12:34.",
+  "caveats": "x axis is not linear in time (active days widened, idle days narrowed, 10-day gap folded); the figure says so bottom-left. Milestones sit at commit time, except the two uneven-run batches, placed at their first run (they were committed later). 'IMU QoS fix' (3b2fd8e) made the node receive the IMU whether it is published reliable or best effort (the node had subscribed since the terrain branch); 'Classical vs RL rebuilt' (47dc762) re-ran a table first written on Dec 8 (1511975). The 20 deleted Dec 8 runs were in runs/slower_real_uneven; why they were deleted is not recorded.",
+  "slide_use": "Project history / scope-growth slide (opening of the 'how it went' section)."
+ },
+ {
+  "file": "presentation/out/history_runs_by_session.png",
+  "size_px": "1664x720",
+  "shows": "Top: real-robot runs per session, stacked by controller family, grouped into full-speed paths on the flat floor, slow paths on the flat floor and slow paths on the uneven floor (dashed hollow bar = 20 Lab 8 runs logged on Dec 8, later deleted). Bottom: runs per path shape (eight, full- and half-size star, round star, sine, spiral) in each session.",
+  "takeaway": "Testing grew from one controller per session (Nov 19, Nov 23) to all four remaining controller families on the four slow paths on the flat floor (Dec 8), then on three slow paths on the uneven course (Dec 9).",
+  "key_numbers": "161 runs + 20 deleted; sessions 4, 10, 5, 17, 25, 4 (full speed), 45, 11 (slow flat), 20 deleted + 40 (slow uneven); distinct controllers per session 1, 1, 4, 10, 8, 4, 10, 3, 1, 10.",
+  "caveats": "Counts only, not quality (errors are in real_iterations). Nov 19 paths were named figure8_004 / random_004, renamed eight / star on Nov 22 (same paths); 'star' before Dec 6 17:31 is the full-size star (74.7 s). One run in runs/real (star_slow_lab8_20261209-202305, max pitch 7.9 deg, committed with the uneven GIF) is counted as uneven. The Dec 8 slow flat bar (45) includes 3 Lab 8 sine_slow runs (15:35-15:37) committed with the deleted uneven batch, so their floor is uncertain.",
+  "slide_use": "Scope slide 'what we drove, when', or backup next to real_iterations."
+ },
+ {
+  "file": "presentation/out/history_scope.png",
+  "size_px": "800x720",
+  "shows": "Non-blank lines of code per subsystem at the showcase head (346746b), ranked, with file counts; Markdown docs as a separate hollow bar.",
+  "takeaway": "The code is spread evenly over the simulator, RL training, the ROS 2 node, benchmarks and the terrain/IMU/AR-tag work (about 950-1,160 lines each), with 551 lines of tests.",
+  "key_numbers": "Code 6,381 non-blank lines in 43 files: simulator & paths 1,161; RL & training 1,012; ROS 2 node & tools 964; benchmarks & analysis 963; terrain, IMU & AR tags 952; tuning 778; tests 551; docs 783 lines in 3 files.",
+  "caveats": "Line counts include comments and docstrings; the subsystem of each file is assigned by hand in the script (the copied class Lab 8 planner, 380 lines, is excluded). Lines say nothing about effort or quality.",
+  "slide_use": "Implementation-scope slide, paired with history_growth or history_data_scope."
+ },
+ {
+  "file": "presentation/out/history_growth.png",
+  "size_px": "800x720",
+  "shows": "Non-blank lines of code and of Markdown docs at every commit on the main line (step lines), with the terrain branch's Dec 5 commit (hollow dot) joined to the Dec 9 merge; grey band = no commits on the main line.",
+  "takeaway": "Code grew from 565 lines (first commit) to 2,576 by Nov 24 and 6,381 by Dec 9; merging the terrain branch, written in parallel, added 2,237 lines (net) on Dec 9.",
+  "key_numbers": "565 (Nov 19 14:59) -> 2,576 (Nov 24) -> 4,124 (Dec 8) -> 6,361 at the merge -> 6,381; terrain branch 4,759 lines on Dec 5; docs 22 -> 783.",
+  "caveats": "Counted with the same file list as history_scope plus two scripts removed before the head. The +2,237 is the merge commit's net change: mostly the branch's new terrain/IMU/AR-tag files plus integration edits made in the merge. The branch point shows that branch's own total, which shares the Nov 19-24 code with the main line. Overlapping dots = commits minutes apart.",
+  "slide_use": "Scope-growth slide, next to history_scope."
+ },
+ {
+  "file": "presentation/out/history_data_scope.png",
+  "size_px": "800x720",
+  "shows": "Eight stat tiles: real-robot runs and days, minutes of real driving, uneven-course runs, Gazebo runs, RL policies committed, Optuna trials, training/reference paths, commits.",
+  "takeaway": "Size of the experimental effort in numbers taken from the repo.",
+  "key_numbers": "161 real runs on 7 days (+20 deleted); 110 min of driving; 40 uneven runs; 20 Gazebo runs; 12 policies (9 still in policies/); 184 Optuna trials (64 RL x 8 M steps, 120 classical); 2,000 training paths + 10 reference trajectories (5 shapes: eight, sine, spiral, star, round star; star also full size; 4 slow versions); 31 commits from 3 git identities (likely 2 people).",
+  "caveats": "Driving time = sum of logged run durations (setup time not included). '2 people' assumes dz3849 = Dylan Zu (inferred, not verified).",
+  "slide_use": "Scope slide (numbers), or the closing 'by the numbers' slide."
+ },
+ {
+  "file": "presentation/out/history_tests.png",
+  "size_px": "1664x720",
+  "shows": "Results of the repo's 4 test scripts, re-run here on CPU. Left: largest difference between the ROS-node code (NumPy) and the simulator code (JAX) per check, log axis with exact zeros in a '0' column, against each test's pass limit. Right: AR-tag localisation errors on synthetic images and pose-fusion errors with simulated odometry and simulated tag fixes, against their pass limits.",
+  "takeaway": "All four scripts pass: the node and the simulator compute the same commands to floating-point round-off (<= 3e-14), the whole node reproduces the simulator's RMS to 6e-5 cm on flat controllers (5e-3 cm on terrain ones, limit 0.01 cm), and the AR-tag code meets its accuracy limits in synthetic tests.",
+  "key_numbers": "Commands: 0 to 2.65e-14 (limit 1e-9); tables 7.8e-14 and 4.8e-7 (limit 1e-4); whole node 6.4e-5 / 4.9e-3 cm (limit 0.01); AR tags median 2.31 / 1.19 cm (limits 3 / 1.5), 95th pct 6.88 / 8.77 cm (limit 10), tags seen in 55 / 54 of 60 poses; fusion RMS 1.58 cm (limit 2), max 3.73 (limit 5); 27 fixes rejected, 27 outliers injected.",
+  "caveats": "Implementation-consistency checks, not measurements on the robot. Localiser images are synthetic (rendered tags + pixel noise); the fusion test uses no images at all: simulated odometry with an injected 3 % scale error and 0.3 deg/s yaw drift (hence 'odometry alone ends 117.6 cm off', not the real robot's drift) and simulated tag fixes. The test only requires rejected >= injected outliers. Table differences mix m, m/s and rad. test_node_offline.py was run with its print format widened (6.3f -> .7f) to read the differences; OpenCV for test_artag.py was installed in a scratch folder. Re-run independently by the reviewer: identical output.",
+  "slide_use": "Rigor slide ('how we know the robot runs the same code as the simulator')."
+ },
+ {
+  "file": "presentation/out/history_validation.png",
+  "size_px": "1664x720",
+  "shows": "For 20 controllers / policy versions and the AR-tag fusion: where a result exists in the repo or its git history - MuJoCo, real-like simulator, node-vs-simulator tests, Gazebo (logged runs or results tables) - and how many runs were logged on the real robot on the flat and the uneven floor.",
+  "takeaway": "Every controller has simulation results, and the classical controllers and all flat-trained RL policies ran on the robot; the terrain-trained v5 policies, the four terrain controllers (two with IMU feed-forward) and the AR-tag pose never ran on the robot.",
+  "key_numbers": "Real runs per row sum to 161 (121 flat, 40 uneven) + 20 deleted Lab 8 uneven runs; 17 controllers in the node-vs-sim test; Gazebo logs for 5 controllers (4 runs each); real-like simulator results for 14 of the 16 Lab 8 / pure pursuit / RL rows, all but the two v5 policies; 4 of them (pure RL, v1 RL + Lab 8, v2, v1 RL + PP) only in the Dec 8 version of results/classical_vs_rl.md.",
+  "caveats": "A check mark means a result exists, not that it is good. MuJoCo check for policies = the validation RMS stored in each policy file; terrain rows were only run as short MuJoCo smoke tests. Gazebo checks for v3/v4 come from results tables without logs. Node = sim was re-run at the head, so the deleted v1/v2 files have none. The AR-tag row's check is test_artag.py (synthetic data), not a node-vs-sim comparison.",
+  "slide_use": "Improvements / next-steps slide (what still needs the robot), or a rigor backup slide."
+ }
+]

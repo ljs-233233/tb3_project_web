@@ -1,0 +1,32 @@
+hash,datetime,tz,author,person,subject,merge,files,lines_added_excl_runs,lines_deleted_excl_runs,lines_added_runs,ai_coauthor_trailer,branches
+5f43630,2026-11-19 14:59,-08:00,Xueheng Zhou,Xueheng Zhou,Add MJX Burger simulator and Lab 8 baseline benchmark,False,12,1174,0,0,True,UevenTerrain main real-time-tracking terrain
+2c2af7f,2026-11-19 15:52,-08:00,Xueheng Zhou,Xueheng Zhou,Add ROS 2 tracking node and shared trajectory set,False,44,481,3,0,True,UevenTerrain main real-time-tracking terrain
+f0a2610,2026-11-19 17:15,-08:00,Xueheng Zhou,Xueheng Zhou,"Cap reference trajectories at the wheel speed limit, re-run baseline",False,25,82,12,0,True,UevenTerrain main real-time-tracking terrain
+cdf14db,2026-11-19 17:41,-08:00,Xueheng Zhou,Xueheng Zhou,"Split requirements: small sim set for the lab PC, RL extras laptop-only",False,3,9,2,0,True,UevenTerrain main real-time-tracking terrain
+58a4cea,2026-11-19 18:36,-08:00,Xueheng Zhou,Xueheng Zhou,Burger looks like the real robot in MuJoCo; add trajectory viewer,False,7,184,11,0,True,UevenTerrain main real-time-tracking terrain
+1f13831,2026-11-22 11:37,-08:00,Xueheng Zhou,Xueheng Zhou,Keep two shared trajectories: eight and star,False,36,32,24,0,True,UevenTerrain main real-time-tracking terrain
+3cbfc29,2026-11-22 14:10,-08:00,Xueheng Zhou,Xueheng Zhou,Add sine and spiral trajectories; trajectory commands in trajectories.py,False,7,244,250,0,True,UevenTerrain main real-time-tracking terrain
+0f1649c,2026-11-22 14:17,-08:00,Xueheng Zhou,Xueheng Zhou,Simplify benchmark_lab8.py: Lab 8 on the four shared trajectories,False,5,135,201,0,True,UevenTerrain main real-time-tracking terrain
+3f2d25d,2026-11-23 10:33,-08:00,Xueheng Zhou,Xueheng Zhou,Add pure-RL tracking controller (PPO on MJX) + lab guide,False,16,1217,36,0,True,UevenTerrain main real-time-tracking terrain
+2030342,2026-11-23 16:51,-08:00,dz3849,Dylan Zu,added gifs generation,False,7,352,2,0,False,UevenTerrain real-time-tracking terrain
+751b8cf,2026-11-23 17:00,-08:00,dz3849,Dylan Zu,readme update,False,1,97,4,0,False,UevenTerrain real-time-tracking terrain
+6c32ea0,2026-11-24 12:52,-08:00,Xueheng Zhou,Xueheng Zhou,Add pure pursuit and RLPP-style residual RL (on Lab 8 and on pure pursuit),False,26,1830,205,0,True,UevenTerrain real-time-tracking terrain
+9198585,2026-11-24 13:32,-08:00,Xueheng Zhou,Xueheng Zhou,Gazebo results for all five controllers; update README and lab guide,False,44,109,47,16208,True,UevenTerrain real-time-tracking terrain
+ab62965,2026-12-05 03:16,-08:00,Dylan Zu,Dylan Zu,"Uneven terrain (15 deg), tip guard, pure pursuit + residual RL from real-time-tracking",False,88,5211,259,16208,True,UevenTerrain terrain
+e3da5a4,2026-12-05 03:16,-08:00,Dylan Zu,Dylan Zu,Record merge of real-time-tracking (content already included in the previous commit),True,0,0,0,0,True,UevenTerrain terrain
+55e8085,2026-12-06 13:59,-08:00,Xueheng Zhou,Xueheng Zhou,"Late-position training (v4), x(t) y(t) dataset, Optuna tuning for residual RL",False,25,1489,56,0,True,real-time-tracking terrain
+4040928,2026-12-06 14:47,-08:00,Dylan Zu,Dylan Zu,added rl based control arguments,False,7,116,40,0,False,real-time-tracking terrain
+bdfc633,2026-12-06 17:31,-08:00,Xueheng Zhou,Xueheng Zhou,Star trajectory at half size (1.4 m x 0.9 m) to fit the lab floor,False,3,27,5,0,True,real-time-tracking terrain
+00d5928,2026-12-06 17:35,-08:00,Xueheng Zhou,Xueheng Zhou,Add star_round: half-size star with 10 cm round corners,False,2,88,15,0,True,real-time-tracking terrain
+f999ec6,2026-12-07 12:03,-08:00,Xueheng Zhou,Xueheng Zhou,"Lab guide: half-size star, star_round, v4 policies",False,3,51,7,0,True,real-time-tracking terrain
+f552763,2026-12-07 14:34,-08:00,Dylan Zu,Dylan Zu,"testing sine, star,spiral, star_round",False,169,0,1,45051,False,real-time-tracking terrain
+1511975,2026-12-08 10:20,-08:00,Xueheng Zhou,Xueheng Zhou,"Slow paths, Optuna-tuned Lab 8 and pure pursuit, and the tuned controllers in the ROS node",False,17,900,39,0,True,real-time-tracking terrain
+3add3bf,2026-12-08 15:31,-08:00,Dylan Zu,Dylan Zu,Add new JSON configuration for star_slow trajectory with rl_pp_v4 controller,False,130,0,0,42551,False,real-time-tracking terrain
+338e6a2,2026-12-09 12:34,-08:00,Xueheng Zhou,Xueheng Zhou,"Merge UevenTerrain: terrain controllers, AR tags, renamed policies",True,47,4730,939,0,True,terrain
+47dc762,2026-12-09 13:52,-08:00,Xueheng Zhou,Xueheng Zhou,Rebuild classical vs RL table with the hand-set rl_lab8 / rl_pp,False,1,22,22,0,True,terrain
+6883d7d,2026-12-09 14:45,-08:00,Xueheng Zhou,Xueheng Zhou,Add rl_lab8_v5: residual RL on Lab 8 trained on uneven terrain,False,4,783,0,0,True,terrain
+3a6df86,2026-12-09 15:24,-08:00,Xueheng Zhou,Xueheng Zhou,Add rl_pp_v5: residual RL on pure pursuit trained on uneven terrain,False,4,783,0,0,True,terrain
+3b2fd8e,2026-12-09 16:09,-08:00,Xueheng Zhou,Xueheng Zhou,Receive the IMU with sensor-data QoS; real-like sim reports wheel speed,False,4,26,4,0,True,terrain
+cea76c5,2026-12-09 18:47,-08:00,Dylan Zu,Dylan Zu,everytiing,False,48,0,0,13482,False,terrain
+8e3f3eb,2026-12-09 19:53,-08:00,Dylan Zu,Dylan Zu,results,False,179,0,0,45858,False,terrain
+346746b,2026-12-09 20:27,-08:00,Dylan Zu,Dylan Zu,star lab8,False,3,0,0,1266,False,terrain

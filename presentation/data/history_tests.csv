@@ -1,0 +1,26 @@
+test,check,kind,value,tol,cases,unit,exit_code,worst,passes,pass_line
+test_controller_parity.py,Lab 8 controller,parity,0.0,1e-09,2000,"m/s, rad/s",0,,True,True
+test_controller_parity.py,Lab 8 + integral + IMU feed-forward,parity,8.1e-15,1e-09,300,"m/s, rad/s",0,,True,True
+test_controller_parity.py,its default gains = class Lab 8,parity,0.0,1e-09,300,"m/s, rad/s",0,,True,True
+test_controller_parity.py,IMU gravity direction (node vs sim),parity,0.0,1e-09,300,unit vector,0,,True,True
+test_controller_parity.py,Pure pursuit + IMU feed-forward,parity,0.0,1e-09,300,"m/s, rad/s",0,,True,True
+test_controller_parity.py,its default gains = pure pursuit,parity,0.0,1e-09,300,"m/s, rad/s",0,,True,True
+test_controller_parity.py,Tip guard (braking limiter),parity,2.65e-14,1e-09,300,"m/s, rad/s",0,,True,True
+test_rl_parity.py,RL policy: pure and residual,parity,2e-15,1e-09,4000,"m/s, rad/s",0,,True,True
+test_rl_parity.py,"RL policy, terrain obs. (IMU, odom)",parity,1.22e-15,1e-09,500,"m/s, rad/s",0,,True,True
+test_rl_parity.py,"Residual on pure pursuit, node class",parity,4.44e-16,1e-09,300,"m/s, rad/s",0,,True,True
+test_rl_parity.py,Pure pursuit,parity,1.67e-16,1e-09,2000,"m/s, rad/s",0,,True,True
+test_rl_parity.py,Reference look-ahead (4 paths),parity,7.84e-14,0.0001,4,"m, m/s, rad",0,,True,True
+test_rl_parity.py,Centre path for pure pursuit (4 paths),parity,4.76e-07,0.0001,4,"m, m/s, rad",0,,True,True
+test_node_offline.py,Whole node vs sim: 13 flat controllers,parity,6.420000000018078e-05,0.01,52,cm (RMS error),0,rl_pp,True,True
+test_node_offline.py,Whole node vs sim: 4 terrain controllers,parity,0.004887299999999983,0.01,16,cm (RMS error),0,lab8_imu_terrain,True,True
+test_artag.py,Lab camera 640x480: median,accuracy,2.31,3.0,55,cm,0,,True,True
+test_artag.py,Lab camera 640x480: 95th percentile,accuracy,6.88,10.0,55,cm,0,,True,True
+test_artag.py,Lab camera 640x480: yaw 95th percentile,accuracy_deg,2.09,4.0,55,deg,0,,True,True
+test_artag.py,Top camera 1280x720: median,accuracy,1.19,1.5,54,cm,0,,True,True
+test_artag.py,Top camera 1280x720: 95th percentile,accuracy,8.77,10.0,54,cm,0,,True,True
+test_artag.py,Top camera 1280x720: yaw 95th percentile,accuracy_deg,2.88,4.0,54,deg,0,,True,True
+test_artag.py,Fused with odometry: RMS,accuracy,1.58,2.0,395,cm,0,,True,True
+test_artag.py,Fused with odometry: max,accuracy,3.73,5.0,395,cm,0,,True,True
+test_artag.py,Odometry alone after 60 s (context),context,117.6,,1,cm,0,,,True
+test_artag.py,Outliers rejected / injected,context,27.0,27.0,27,count,0,,,True

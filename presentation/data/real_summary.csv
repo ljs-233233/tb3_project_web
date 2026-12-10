@@ -1,0 +1,137 @@
+env,path,ckey,trajectories,label,family,n,median_rms_cm,min_rms_cm,max_rms_cm,goal_reached,median_saturated_pct,median_jitter
+gazebo,eight,lab8,eight,Lab 8,lab8,1,0.492,0.492,0.492,1,0.000,0.013
+gazebo,eight,pp,eight,Pure pursuit,pp,1,0.355,0.355,0.355,1,1.446,0.016
+gazebo,eight,rl_lab8_v1,eight,RL + Lab 8 v1 (Nov 24),rl_lab8,1,0.558,0.558,0.558,1,13.992,0.281
+gazebo,eight,rl_pp_v1,eight,RL + pure pursuit v1 (Nov 24),rl_pp,1,0.221,0.221,0.221,1,5.761,0.112
+gazebo,eight,rl_pure,eight,Pure RL,rl,1,1.805,1.805,1.805,1,67.695,0.606
+gazebo,sine,lab8,sine,Lab 8,lab8,1,0.624,0.624,0.624,1,0.000,0.025
+gazebo,sine,pp,sine,Pure pursuit,pp,1,0.688,0.688,0.688,1,0.478,0.035
+gazebo,sine,rl_lab8_v1,sine,RL + Lab 8 v1 (Nov 24),rl_lab8,1,0.590,0.590,0.590,1,10.526,0.281
+gazebo,sine,rl_pp_v1,sine,RL + pure pursuit v1 (Nov 24),rl_pp,1,0.219,0.219,0.219,1,4.306,0.119
+gazebo,sine,rl_pure,sine,Pure RL,rl,1,1.753,1.753,1.753,1,62.919,0.601
+gazebo,spiral,lab8,spiral,Lab 8,lab8,1,0.235,0.235,0.235,1,0.000,0.004
+gazebo,spiral,pp,spiral,Pure pursuit,pp,1,0.270,0.270,0.270,1,0.000,0.007
+gazebo,spiral,rl_lab8_v1,spiral,RL + Lab 8 v1 (Nov 24),rl_lab8,1,0.597,0.597,0.597,1,12.105,0.319
+gazebo,spiral,rl_pp_v1,spiral,RL + pure pursuit v1 (Nov 24),rl_pp,1,0.232,0.232,0.232,1,3.421,0.166
+gazebo,spiral,rl_pure,spiral,Pure RL,rl,1,1.857,1.857,1.857,1,74.342,0.619
+gazebo,star_full,lab8,star,Lab 8,lab8,1,0.791,0.791,0.791,1,1.071,0.014
+gazebo,star_full,pp,star,Pure pursuit,pp,1,2.383,2.383,2.383,1,13.922,0.024
+gazebo,star_full,rl_lab8_v1,star,RL + Lab 8 v1 (Nov 24),rl_lab8,1,0.481,0.481,0.481,1,22.155,0.292
+gazebo,star_full,rl_pp_v1,star,RL + pure pursuit v1 (Nov 24),rl_pp,1,1.396,1.396,1.396,1,18.942,0.212
+gazebo,star_full,rl_pure,star,Pure RL,rl,1,1.876,1.876,1.876,1,70.080,0.525
+real_flat,eight,lab8,eight,Lab 8,lab8,1,1.555,1.555,1.555,1,3.711,0.020
+real_flat,eight,lab8_tuned,eight,Lab 8 · Optuna-tuned gains,lab8,1,2.849,2.849,2.849,1,65.155,0.089
+real_flat,eight,rl_lab8_v1,eight,RL + Lab 8 v1 (Nov 24),rl_lab8,1,4.879,4.879,4.879,1,58.848,0.056
+real_flat,eight,rl_lab8_v2,eight,RL + Lab 8 v2,rl_lab8,1,5.792,5.792,5.792,1,39.506,0.028
+real_flat,eight,rl_pure,eight,Pure RL,rl,9,8.557,5.450,17.578,9,69.857,0.104
+real_flat,sine,lab8,sine,Lab 8,lab8,1,2.253,2.253,2.253,1,5.489,0.030
+real_flat,sine,pp,sine,Pure pursuit,pp,1,5.781,5.781,5.781,1,63.208,0.070
+real_flat,sine,rl_lab8_op,sine,RL + Lab 8 · Optuna settings (v3),rl_lab8,1,4.219,4.219,4.219,1,49.289,0.077
+real_flat,sine,rl_lab8_smo,sine,RL + Lab 8 · late-pose data (v4),rl_lab8,1,3.811,3.811,3.811,1,1.193,0.038
+real_flat,sine,rl_lab8_v1,sine,RL + Lab 8 v1 (Nov 24),rl_lab8,2,6.820,5.080,8.561,2,60.900,0.095
+real_flat,sine,rl_lab8_v2,sine,RL + Lab 8 v2,rl_lab8,1,2.882,2.882,2.882,1,26.253,0.044
+real_flat,sine,rl_pp_op,sine,RL + pure pursuit · Optuna settings (v3),rl_pp,1,5.644,5.644,5.644,1,83.532,0.090
+real_flat,sine,rl_pp_smo,sine,RL + pure pursuit · late-pose data (v4),rl_pp,1,2.905,2.905,2.905,1,24.821,0.071
+real_flat,sine,rl_pp_v1,sine,RL + pure pursuit v1 (Nov 24),rl_pp,1,2.143,2.143,2.143,1,51.551,0.141
+real_flat,sine,rl_pure,sine,Pure RL,rl,1,8.638,8.638,8.638,1,80.760,0.132
+real_flat,sine_slow,lab8,sine_slow,Lab 8,lab8,5,4.308,1.209,12.024,5,3.978,0.024
+real_flat,sine_slow,lab8_tuned,sine_slow,Lab 8 · Optuna-tuned gains,lab8,1,0.938,0.938,0.938,1,12.862,0.182
+real_flat,sine_slow,pp,sine_slow,Pure pursuit,pp,1,1.243,1.243,1.243,1,2.174,0.053
+real_flat,sine_slow,pp_tuned,sine_slow,Pure pursuit · Optuna-tuned gains,pp,2,17.443,13.709,21.177,0,81.321,0.139
+real_flat,sine_slow,rl_lab8_dec9,sine_slow,RL + Lab 8 · Dec 9 retrain,rl_lab8,1,6.667,6.667,6.667,1,13.924,0.098
+real_flat,sine_slow,rl_lab8_op,sine_slow,RL + Lab 8 · Optuna settings (v3),rl_lab8,1,0.816,0.816,0.816,1,0.000,0.147
+real_flat,sine_slow,rl_lab8_smo,sine_slow,RL + Lab 8 · late-pose data (v4),rl_lab8,1,1.061,1.061,1.061,1,0.000,0.017
+real_flat,sine_slow,rl_lab8_v1,sine_slow,RL + Lab 8 v1 (Nov 24),rl_lab8,1,7.541,7.541,7.541,1,15.009,0.114
+real_flat,sine_slow,rl_pp_dec9,sine_slow,RL + pure pursuit · Dec 9 retrain,rl_pp,2,4.747,1.341,8.152,1,21.983,0.165
+real_flat,sine_slow,rl_pp_op,sine_slow,RL + pure pursuit · Optuna settings (v3),rl_pp,1,2.135,2.135,2.135,1,28.391,0.173
+real_flat,sine_slow,rl_pp_smo,sine_slow,RL + pure pursuit · late-pose data (v4),rl_pp,1,0.955,0.955,0.955,1,0.723,0.056
+real_flat,sine_slow,rl_pp_v1,sine_slow,RL + pure pursuit v1 (Nov 24),rl_pp,1,7.654,7.654,7.654,1,28.210,0.121
+real_flat,spiral,lab8,spiral,Lab 8,lab8,2,1.021,0.804,1.239,2,0.263,0.013
+real_flat,spiral,pp,spiral,Pure pursuit,pp,1,0.924,0.924,0.924,1,5.138,0.034
+real_flat,spiral,rl_lab8_op,spiral,RL + Lab 8 · Optuna settings (v3),rl_lab8,1,7.726,7.726,7.726,1,61.911,0.157
+real_flat,spiral,rl_lab8_smo,spiral,RL + Lab 8 · late-pose data (v4),rl_lab8,1,0.665,0.665,0.665,1,0.000,0.015
+real_flat,spiral,rl_lab8_v1,spiral,RL + Lab 8 v1 (Nov 24),rl_lab8,1,10.747,10.747,10.747,1,53.333,0.080
+real_flat,spiral,rl_lab8_v2,spiral,RL + Lab 8 v2,rl_lab8,1,0.834,0.834,0.834,1,0.132,0.053
+real_flat,spiral,rl_pp_op,spiral,RL + pure pursuit · Optuna settings (v3),rl_pp,3,29.505,25.551,111.636,1,27.296,0.050
+real_flat,spiral,rl_pp_smo,spiral,RL + pure pursuit · late-pose data (v4),rl_pp,3,16.591,2.883,105.924,1,15.789,0.044
+real_flat,spiral,rl_pp_v1,spiral,RL + pure pursuit v1 (Nov 24),rl_pp,1,27.363,27.363,27.363,1,15.764,0.038
+real_flat,spiral,rl_pure,spiral,Pure RL,rl,1,15.489,15.489,15.489,1,36.828,0.111
+real_flat,spiral_slow,lab8,spiral_slow,Lab 8,lab8,1,0.807,0.807,0.807,1,0.000,0.010
+real_flat,spiral_slow,lab8_tuned,spiral_slow,Lab 8 · Optuna-tuned gains,lab8,1,1.263,1.263,1.263,1,25.174,0.209
+real_flat,spiral_slow,pp,spiral_slow,Pure pursuit,pp,2,20.399,2.493,38.305,1,41.949,0.039
+real_flat,spiral_slow,pp_tuned,spiral_slow,Pure pursuit · Optuna-tuned gains,pp,2,43.361,35.719,51.004,1,82.529,0.072
+real_flat,spiral_slow,rl_lab8_dec9,spiral_slow,RL + Lab 8 · Dec 9 retrain,rl_lab8,2,10.160,6.306,14.014,2,40.866,0.085
+real_flat,spiral_slow,rl_lab8_op,spiral_slow,RL + Lab 8 · Optuna settings (v3),rl_lab8,2,1.797,0.861,2.732,2,12.457,0.130
+real_flat,spiral_slow,rl_lab8_smo,spiral_slow,RL + Lab 8 · late-pose data (v4),rl_lab8,2,0.731,0.696,0.765,2,0.000,0.015
+real_flat,spiral_slow,rl_pp_dec9,spiral_slow,RL + pure pursuit · Dec 9 retrain,rl_pp,1,27.448,27.448,27.448,0,10.726,0.141
+real_flat,spiral_slow,rl_pp_op,spiral_slow,RL + pure pursuit · Optuna settings (v3),rl_pp,1,15.782,15.782,15.782,1,37.610,0.113
+real_flat,spiral_slow,rl_pp_smo,spiral_slow,RL + pure pursuit · late-pose data (v4),rl_pp,1,0.987,0.987,0.987,1,1.275,0.050
+real_flat,star,lab8,star,Lab 8,lab8,1,9.275,9.275,9.275,1,67.217,0.023
+real_flat,star,pp,star,Pure pursuit,pp,1,29.661,29.661,29.661,0,83.021,0.044
+real_flat,star,rl_lab8_op,star,RL + Lab 8 · Optuna settings (v3),rl_lab8,2,11.108,9.429,12.786,2,72.255,0.059
+real_flat,star,rl_lab8_smo,star,RL + Lab 8 · late-pose data (v4),rl_lab8,1,8.945,8.945,8.945,1,45.401,0.024
+real_flat,star,rl_lab8_v2,star,RL + Lab 8 v2,rl_lab8,1,9.840,9.840,9.840,1,68.889,0.029
+real_flat,star,rl_pp_op,star,RL + pure pursuit · Optuna settings (v3),rl_pp,3,45.881,20.399,65.450,1,33.255,0.037
+real_flat,star,rl_pp_smo,star,RL + pure pursuit · late-pose data (v4),rl_pp,1,16.260,16.260,16.260,1,58.019,0.061
+real_flat,star,rl_pp_v1,star,RL + pure pursuit v1 (Nov 24),rl_pp,1,23.409,23.409,23.409,1,63.561,0.063
+real_flat,star_full,lab8,star,Lab 8,lab8,2,66.301,66.025,66.578,0,92.668,0.012
+real_flat,star_round,lab8,star_round,Lab 8,lab8,1,7.177,7.177,7.177,1,63.577,0.023
+real_flat,star_round,pp,star_round,Pure pursuit,pp,1,64.386,64.386,64.386,0,93.939,0.019
+real_flat,star_round,rl_lab8_op,star_round,RL + Lab 8 · Optuna settings (v3),rl_lab8,1,5.678,5.678,5.678,1,67.885,0.069
+real_flat,star_round,rl_lab8_smo,star_round,RL + Lab 8 · late-pose data (v4),rl_lab8,1,9.081,9.081,9.081,1,37.206,0.025
+real_flat,star_round,rl_lab8_v2,star_round,RL + Lab 8 v2,rl_lab8,1,8.228,8.228,8.228,1,66.710,0.027
+real_flat,star_round,rl_pp_op,star_round,RL + pure pursuit · Optuna settings (v3),rl_pp,1,25.141,25.141,25.141,0,42.615,0.037
+real_flat,star_round,rl_pp_smo,star_round,RL + pure pursuit · late-pose data (v4),rl_pp,2,65.253,36.343,94.163,0,29.843,0.021
+real_flat,star_round,rl_pp_v1,star_round,RL + pure pursuit v1 (Nov 24),rl_pp,1,29.999,29.999,29.999,1,20.936,0.023
+real_flat,star_round_slow,lab8,star_round_slow,Lab 8,lab8,1,1.444,1.444,1.444,1,0.000,0.018
+real_flat,star_round_slow,lab8_tuned,star_round_slow,Lab 8 · Optuna-tuned gains,lab8,1,1.226,1.226,1.226,1,15.336,0.162
+real_flat,star_round_slow,pp,star_round_slow,Pure pursuit,pp,1,1.331,1.331,1.331,1,3.229,0.042
+real_flat,star_round_slow,pp_tuned,star_round_slow,Pure pursuit · Optuna-tuned gains,pp,1,26.841,26.841,26.841,0,74.468,0.117
+real_flat,star_round_slow,rl_lab8_dec9,star_round_slow,RL + Lab 8 · Dec 9 retrain,rl_lab8,1,2.250,2.250,2.250,1,1.792,0.127
+real_flat,star_round_slow,rl_lab8_op,star_round_slow,RL + Lab 8 · Optuna settings (v3),rl_lab8,1,0.884,0.884,0.884,1,0.000,0.207
+real_flat,star_round_slow,rl_lab8_smo,star_round_slow,RL + Lab 8 · late-pose data (v4),rl_lab8,1,1.011,1.011,1.011,1,0.000,0.014
+real_flat,star_round_slow,rl_pp_dec9,star_round_slow,RL + pure pursuit · Dec 9 retrain,rl_pp,1,0.935,0.935,0.935,1,5.914,0.192
+real_flat,star_round_slow,rl_pp_op,star_round_slow,RL + pure pursuit · Optuna settings (v3),rl_pp,1,38.062,38.062,38.062,0,22.109,0.091
+real_flat,star_round_slow,rl_pp_smo,star_round_slow,RL + pure pursuit · late-pose data (v4),rl_pp,1,0.715,0.715,0.715,1,0.986,0.039
+real_flat,star_slow,lab8,star_slow,Lab 8,lab8,2,1.791,1.665,1.917,2,0.040,0.016
+real_flat,star_slow,lab8_tuned,star_slow,Lab 8 · Optuna-tuned gains,lab8,2,12.789,2.198,23.381,1,26.376,0.095
+real_flat,star_slow,pp,star_slow,Pure pursuit,pp,1,2.781,2.781,2.781,1,17.880,0.047
+real_flat,star_slow,pp_tuned,star_slow,Pure pursuit · Optuna-tuned gains,pp,2,31.396,22.894,39.897,0,72.657,0.102
+real_flat,star_slow,rl_lab8_dec9,star_slow,RL + Lab 8 · Dec 9 retrain,rl_lab8,1,2.614,2.614,2.614,1,5.335,0.124
+real_flat,star_slow,rl_lab8_op,star_slow,RL + Lab 8 · Optuna settings (v3),rl_lab8,1,0.612,0.612,0.612,1,0.000,0.153
+real_flat,star_slow,rl_lab8_smo,star_slow,RL + Lab 8 · late-pose data (v4),rl_lab8,1,1.334,1.334,1.334,1,0.000,0.014
+real_flat,star_slow,rl_pp_dec9,star_slow,RL + pure pursuit · Dec 9 retrain,rl_pp,1,1.322,1.322,1.322,1,10.024,0.164
+real_flat,star_slow,rl_pp_op,star_slow,RL + pure pursuit · Optuna settings (v3),rl_pp,1,1.843,1.843,1.843,1,20.065,0.165
+real_flat,star_slow,rl_pp_smo,star_slow,RL + pure pursuit · late-pose data (v4),rl_pp,1,1.361,1.361,1.361,1,6.063,0.036
+real_uneven,sine_slow,lab8,sine_slow,Lab 8,lab8,1,1.370,1.370,1.370,1,0.000,0.021
+real_uneven,sine_slow,lab8_tuned,sine_slow,Lab 8 · Optuna-tuned gains,lab8,3,3.785,1.439,9.674,3,35.145,0.152
+real_uneven,sine_slow,pp,sine_slow,Pure pursuit,pp,1,1.476,1.476,1.476,1,3.617,0.059
+real_uneven,sine_slow,pp_tuned,sine_slow,Pure pursuit · Optuna-tuned gains,pp,1,6.890,6.890,6.890,1,77.758,0.141
+real_uneven,sine_slow,rl_lab8_dec9,sine_slow,RL + Lab 8 · Dec 9 retrain,rl_lab8,1,1.034,1.034,1.034,1,0.000,0.169
+real_uneven,sine_slow,rl_lab8_op,sine_slow,RL + Lab 8 · Optuna settings (v3),rl_lab8,1,1.012,1.012,1.012,1,0.904,0.149
+real_uneven,sine_slow,rl_lab8_smo,sine_slow,RL + Lab 8 · late-pose data (v4),rl_lab8,1,1.169,1.169,1.169,1,0.000,0.021
+real_uneven,sine_slow,rl_pp_dec9,sine_slow,RL + pure pursuit · Dec 9 retrain,rl_pp,1,2.061,2.061,2.061,1,24.593,0.162
+real_uneven,sine_slow,rl_pp_op,sine_slow,RL + pure pursuit · Optuna settings (v3),rl_pp,1,0.974,0.974,0.974,1,6.691,0.181
+real_uneven,sine_slow,rl_pp_smo,sine_slow,RL + pure pursuit · late-pose data (v4),rl_pp,1,0.927,0.927,0.927,1,0.904,0.067
+real_uneven,spiral_slow,lab8,spiral_slow,Lab 8,lab8,2,1.953,1.685,2.222,2,0.000,0.018
+real_uneven,spiral_slow,lab8_tuned,spiral_slow,Lab 8 · Optuna-tuned gains,lab8,2,7.883,4.736,11.030,2,62.430,0.169
+real_uneven,spiral_slow,pp,spiral_slow,Pure pursuit,pp,1,1.260,1.260,1.260,1,4.060,0.055
+real_uneven,spiral_slow,pp_tuned,spiral_slow,Pure pursuit · Optuna-tuned gains,pp,1,16.661,16.661,16.661,0,76.139,0.066
+real_uneven,spiral_slow,rl_lab8_dec9,spiral_slow,RL + Lab 8 · Dec 9 retrain,rl_lab8,1,13.372,13.372,13.372,1,64.752,0.059
+real_uneven,spiral_slow,rl_lab8_op,spiral_slow,RL + Lab 8 · Optuna settings (v3),rl_lab8,3,5.133,2.009,40.434,2,27.115,0.117
+real_uneven,spiral_slow,rl_lab8_smo,spiral_slow,RL + Lab 8 · late-pose data (v4),rl_lab8,1,1.242,1.242,1.242,1,0.000,0.018
+real_uneven,spiral_slow,rl_pp_dec9,spiral_slow,RL + pure pursuit · Dec 9 retrain,rl_pp,1,19.536,19.536,19.536,1,38.158,0.086
+real_uneven,spiral_slow,rl_pp_op,spiral_slow,RL + pure pursuit · Optuna settings (v3),rl_pp,2,42.813,10.956,74.669,1,48.031,0.060
+real_uneven,spiral_slow,rl_pp_smo,spiral_slow,RL + pure pursuit · late-pose data (v4),rl_pp,1,7.518,7.518,7.518,1,15.643,0.050
+real_uneven,star_slow,lab8,star_slow,Lab 8,lab8,1,2.456,2.456,2.456,1,0.243,0.021
+real_uneven,star_slow,lab8_tuned,star_slow,Lab 8 · Optuna-tuned gains,lab8,2,7.499,2.281,12.717,2,41.910,0.105
+real_uneven,star_slow,pp,star_slow,Pure pursuit,pp,1,4.343,4.343,4.343,1,27.265,0.068
+real_uneven,star_slow,pp_tuned,star_slow,Pure pursuit · Optuna-tuned gains,pp,1,15.251,15.251,15.251,1,61.408,0.141
+real_uneven,star_slow,rl_lab8_dec9,star_slow,RL + Lab 8 · Dec 9 retrain,rl_lab8,1,3.149,3.149,3.149,1,7.680,0.124
+real_uneven,star_slow,rl_lab8_op,star_slow,RL + Lab 8 · Optuna settings (v3),rl_lab8,1,0.994,0.994,0.994,1,0.000,0.135
+real_uneven,star_slow,rl_lab8_smo,star_slow,RL + Lab 8 · late-pose data (v4),rl_lab8,1,1.844,1.844,1.844,1,0.000,0.024
+real_uneven,star_slow,rl_pp_dec9,star_slow,RL + pure pursuit · Dec 9 retrain,rl_pp,2,2.540,2.360,2.719,2,28.722,0.147
+real_uneven,star_slow,rl_pp_op,star_slow,RL + pure pursuit · Optuna settings (v3),rl_pp,2,3.416,2.314,4.518,1,38.242,0.127
+real_uneven,star_slow,rl_pp_smo,star_slow,RL + pure pursuit · late-pose data (v4),rl_pp,1,3.088,3.088,3.088,1,20.813,0.058
+ros_early,eight,lab8,figure8_004,Lab 8,lab8,3,2.285,1.878,2.897,3,7.423,0.018
+ros_early,star_full,lab8,random_004,Lab 8,lab8,1,8.851,8.851,8.851,1,74.520,0.022

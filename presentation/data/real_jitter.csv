@@ -1,0 +1,15 @@
+family,ckey,n,median_jitter,median_rms_cm,goal,corr_log
+lab8,lab8,13,0.018,1.685,13.000,
+lab8,lab8_tuned,12,0.138,3.033,11.000,
+lab8,rl_lab8_v1,1,0.114,7.541,1.000,
+lab8,rl_lab8_dec9,8,0.111,4.727,8.000,
+lab8,rl_lab8_op,10,0.141,1.003,9.000,
+lab8,rl_lab8_smo,8,0.016,1.115,8.000,
+lab8,all,52,,,,0.223
+pp,pp,8,0.050,1.985,7.000,
+pp,pp_tuned,10,0.112,22.035,3.000,
+pp,rl_pp_v1,1,0.121,7.654,1.000,
+pp,rl_pp_dec9,9,0.155,2.360,7.000,
+pp,rl_pp_op,9,0.113,4.518,6.000,
+pp,rl_pp_smo,7,0.050,0.987,7.000,
+pp,all,44,,,,-0.002

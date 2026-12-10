@@ -1,0 +1,27 @@
+lane,time,label,commit,time_source,row,side
+Simulation & RL,2026-11-19 14:59,MJX Burger + Lab 8,5f43630,commit,0,right
+Simulation & RL,2026-11-22 14:10,4 test paths,1f13831 3cbfc29,commit,1,right
+Simulation & RL,2026-11-23 10:33,Pure RL (PPO),3f2d25d,commit,0,right
+Simulation & RL,2026-11-24 12:52,Pure pursuit + residual RL,6c32ea0,commit,1,right
+Simulation & RL,2026-12-06 13:59,Late-pose RL,55e8085,commit,0,right
+Simulation & RL,2026-12-06 13:59,2000-path dataset,55e8085,commit,1,right
+Simulation & RL,2026-12-06 17:31,Half-size star,bdfc633 00d5928,commit,2,right
+Simulation & RL,2026-12-08 10:20,Slow paths,1511975,commit,0,right
+Simulation & RL,2026-12-09 12:34,RL retrained,338e6a2,commit,1,left
+ROS 2 & Gazebo,2026-11-19 15:52,ROS 2 node,2c2af7f,commit,0,right
+ROS 2 & Gazebo,2026-11-23 16:51,"Live view, GIFs",2030342,commit,0,right
+ROS 2 & Gazebo,2026-11-24 13:32,Gazebo: 20 runs,9198585,commit,1,right
+ROS 2 & Gazebo,2026-12-06 14:47,Policies by name,4040928,commit,0,right
+ROS 2 & Gazebo,2026-12-08 10:20,Tuned gains in node,1511975,commit,0,right
+ROS 2 & Gazebo,2026-12-09 12:34,Branches merged,338e6a2,commit,1,left
+ROS 2 & Gazebo,2026-12-09 16:09,IMU QoS fix,3b2fd8e,commit,2,left
+Terrain & safety,2026-12-05 03:16,"Terrain sim, tip guard, AR tags",ab62965,commit,0,right
+Terrain & safety,2026-12-08 15:40,First uneven runs,cea76c5,first run log,0,right
+Terrain & safety,2026-12-09 14:45,Terrain-trained RL,6883d7d 3a6df86,commit,1,left
+Terrain & safety,2026-12-09 17:23,Uneven runs + IMU,8e3f3eb 346746b,first run log,2,left
+Tuning & analysis,2026-11-19 14:59,Lab 8 benchmark,5f43630,commit,0,right
+Tuning & analysis,2026-11-24 12:52,Delay benchmark,6c32ea0,commit,0,right
+Tuning & analysis,2026-12-06 13:59,Optuna: RL settings,55e8085,commit,0,right
+Tuning & analysis,2026-12-06 13:59,Path difficulty,55e8085,commit,1,right
+Tuning & analysis,2026-12-08 10:20,Optuna: classical gains,1511975,commit,1,right
+Tuning & analysis,2026-12-09 13:52,Classical vs RL rebuilt,47dc762,commit,2,left

@@ -1,0 +1,7 @@
+study,trials,steps_per_trial,kind
+optuna_classical_lab8.md,60,,classical gains
+optuna_classical_pp.md,60,,classical gains
+optuna_lab8.md,16,8000000.0,RL settings
+optuna_late_lab8.md,16,8000000.0,RL settings
+optuna_late_pp.md,16,8000000.0,RL settings
+optuna_pp.md,16,8000000.0,RL settings

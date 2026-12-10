@@ -1,0 +1,49 @@
+path,kind,subsystem,lines,nonblank
+LAB_GUIDE.md,docs,Docs (Markdown),396,327
+README.md,docs,Docs (Markdown),370,298
+SYSTEM_SUMMARY.md,docs,Docs (Markdown),180,158
+ros2_ws/src/tb3_tracking/config/arena_tags.yaml,code,"Terrain, IMU & AR tags",25,25
+ros2_ws/src/tb3_tracking/launch/sim_world.launch.py,code,ROS 2 node & tools,38,31
+ros2_ws/src/tb3_tracking/package.xml,code,ROS 2 node & tools,23,21
+ros2_ws/src/tb3_tracking/setup.cfg,code,ROS 2 node & tools,4,4
+ros2_ws/src/tb3_tracking/setup.py,code,ROS 2 node & tools,30,27
+ros2_ws/src/tb3_tracking/tb3_tracking/__init__.py,code,ROS 2 node & tools,0,0
+ros2_ws/src/tb3_tracking/tb3_tracking/artag.py,code,"Terrain, IMU & AR tags",247,209
+ros2_ws/src/tb3_tracking/tb3_tracking/controllers.py,code,ROS 2 node & tools,59,48
+ros2_ws/src/tb3_tracking/tb3_tracking/lab8_imu.py,code,"Terrain, IMU & AR tags",71,58
+ros2_ws/src/tb3_tracking/tb3_tracking/live_plot.py,code,ROS 2 node & tools,120,102
+ros2_ws/src/tb3_tracking/tb3_tracking/plot_run.py,code,ROS 2 node & tools,181,154
+ros2_ws/src/tb3_tracking/tb3_tracking/pose_fusion.py,code,"Terrain, IMU & AR tags",92,79
+ros2_ws/src/tb3_tracking/tb3_tracking/pure_pursuit.py,code,ROS 2 node & tools,136,117
+ros2_ws/src/tb3_tracking/tb3_tracking/reference.py,code,ROS 2 node & tools,70,59
+ros2_ws/src/tb3_tracking/tb3_tracking/rl_policy.py,code,RL & training,222,180
+ros2_ws/src/tb3_tracking/tb3_tracking/tag_tools.py,code,"Terrain, IMU & AR tags",115,99
+ros2_ws/src/tb3_tracking/tb3_tracking/tip_guard.py,code,"Terrain, IMU & AR tags",82,70
+ros2_ws/src/tb3_tracking/tb3_tracking/track.py,code,ROS 2 node & tools,431,401
+sim/analyze_difficulty.py,code,Benchmarks & analysis,152,135
+sim/benchmark_controllers.py,code,Benchmarks & analysis,145,128
+sim/benchmark_lab8.py,code,Benchmarks & analysis,128,109
+sim/benchmark_terrain.py,code,Benchmarks & analysis,264,242
+sim/check_residual.py,code,Benchmarks & analysis,172,150
+sim/compare_ros_runs.py,code,Benchmarks & analysis,74,69
+sim/make_gifs.py,code,Benchmarks & analysis,149,130
+sim/sanity_check.py,code,Simulator & paths,48,36
+sim/tb3sim/__init__.py,code,Simulator & paths,0,0
+sim/tb3sim/burger.xml,code,Simulator & paths,92,84
+sim/tb3sim/controllers.py,code,Simulator & paths,151,116
+sim/tb3sim/dataset.py,code,RL & training,284,232
+sim/tb3sim/lab8_ref/__init__.py,"class code (copied, not counted)",Class Lab 8 planner (copied),0,0
+sim/tb3sim/lab8_ref/trajectory.py,"class code (copied, not counted)",Class Lab 8 planner (copied),458,380
+sim/tb3sim/rl.py,code,RL & training,280,240
+sim/tb3sim/runners.py,code,Simulator & paths,102,87
+sim/tb3sim/sim.py,code,Simulator & paths,410,336
+sim/tb3sim/terrain.py,code,"Terrain, IMU & AR tags",474,412
+sim/tb3sim/trajectories.py,code,Simulator & paths,574,502
+sim/test_artag.py,code,Tests,130,120
+sim/test_controller_parity.py,code,Tests,116,105
+sim/test_node_offline.py,code,Tests,252,197
+sim/test_rl_parity.py,code,Tests,138,129
+sim/train_rl.py,code,RL & training,410,360
+sim/tune_classical.py,code,Tuning (Optuna),388,334
+sim/tune_gains.py,code,Tuning (Optuna),242,217
+sim/tune_rl.py,code,Tuning (Optuna),260,227

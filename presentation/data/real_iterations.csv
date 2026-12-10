@@ -1,0 +1,10 @@
+session,speed,n,goal,median_cm,min_cm,max_cm
+Nov 19,nominal,4,4,2.591,1.878,8.851
+Nov 23,nominal,10,10,8.598,5.450,17.578
+Nov 24,nominal,5,5,5.080,2.143,8.561
+Dec 6,nominal,17,11,15.489,0.665,111.636
+Dec 7,nominal,25,18,9.840,2.882,94.163
+Dec 8,nominal,4,4,3.864,1.555,5.792
+Dec 8,slow,45,36,1.843,0.612,51.004
+Dec 9 flat,slow,11,9,2.614,0.935,27.448
+Dec 9 uneven,slow,40,36,2.588,0.927,74.669

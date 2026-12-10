@@ -1,0 +1,55 @@
+ckey,label,run_id,trajectory,rms_cm,reallike_cm,ratio,reached_goal
+lab8,Lab 8,sine_slow_lab8_20261208-132546,sine_slow,1.281,1.070,1.197,True
+lab8,Lab 8,sine_slow_lab8_20261208-153502,sine_slow,12.024,1.070,11.238,True
+lab8,Lab 8,sine_slow_lab8_20261208-153617,sine_slow,4.776,1.070,4.463,True
+lab8,Lab 8,sine_slow_lab8_20261208-153730,sine_slow,4.308,1.070,4.026,True
+lab8,Lab 8,sine_slow_lab8_20261209-135311,sine_slow,1.209,1.070,1.130,True
+lab8,Lab 8,spiral_slow_lab8_20261208-151329,spiral_slow,0.807,0.300,2.689,True
+lab8,Lab 8,star_round_slow_lab8_20261208-150028,star_round_slow,1.444,0.850,1.699,True
+lab8,Lab 8,star_slow_lab8_20261208-150510,star_slow,1.917,1.580,1.213,True
+lab8,Lab 8,star_slow_lab8_20261208-150720,star_slow,1.665,1.580,1.054,True
+lab8_tuned,Lab 8 · tuned gains,sine_slow_lab8_tuned_20261208-132709,sine_slow,0.938,0.250,3.754,True
+lab8_tuned,Lab 8 · tuned gains,spiral_slow_lab8_tuned_20261208-135315,spiral_slow,1.263,0.150,8.418,True
+lab8_tuned,Lab 8 · tuned gains,star_round_slow_lab8_tuned_20261208-143552,star_round_slow,1.226,0.290,4.228,True
+lab8_tuned,Lab 8 · tuned gains,star_slow_lab8_tuned_20261208-141253,star_slow,23.381,0.390,59.951,False
+lab8_tuned,Lab 8 · tuned gains,star_slow_lab8_tuned_20261208-141448,star_slow,2.198,0.390,5.635,True
+rl_lab8_dec9,RL+Lab 8 · Dec 9,sine_slow_rl_lab8_20261209-135035,sine_slow,6.667,0.360,18.520,True
+rl_lab8_dec9,RL+Lab 8 · Dec 9,spiral_slow_rl_lab8_20261209-140041,spiral_slow,14.014,0.300,46.713,True
+rl_lab8_dec9,RL+Lab 8 · Dec 9,spiral_slow_rl_lab8_20261209-140219,spiral_slow,6.306,0.300,21.021,True
+rl_lab8_dec9,RL+Lab 8 · Dec 9,star_round_slow_rl_lab8_20261209-141724,star_round_slow,2.250,0.420,5.358,True
+rl_lab8_dec9,RL+Lab 8 · Dec 9,star_slow_rl_lab8_20261209-140800,star_slow,2.614,0.360,7.262,True
+rl_lab8_op,RL+Lab 8 · v3 (op),sine_slow_rl_lab8_v3_20261208-133152,sine_slow,0.816,0.340,2.399,True
+rl_lab8_op,RL+Lab 8 · v3 (op),spiral_slow_rl_lab8_v3_20261208-135458,spiral_slow,2.732,0.350,7.807,True
+rl_lab8_op,RL+Lab 8 · v3 (op),spiral_slow_rl_lab8_v3_20261208-135633,spiral_slow,0.861,0.350,2.459,True
+rl_lab8_op,RL+Lab 8 · v3 (op),star_round_slow_rl_lab8_v3_20261208-143820,star_round_slow,0.884,0.380,2.328,True
+rl_lab8_op,RL+Lab 8 · v3 (op),star_slow_rl_lab8_v3_20261208-141649,star_slow,0.612,0.410,1.493,True
+rl_lab8_smo,RL+Lab 8 · v4 (smo),sine_slow_rl_lab8_v4_20261208-133320,sine_slow,1.061,0.690,1.538,True
+rl_lab8_smo,RL+Lab 8 · v4 (smo),spiral_slow_rl_lab8_v4_20261208-135843,spiral_slow,0.696,0.280,2.487,True
+rl_lab8_smo,RL+Lab 8 · v4 (smo),spiral_slow_rl_lab8_v4_20261208-140144,spiral_slow,0.765,0.280,2.732,True
+rl_lab8_smo,RL+Lab 8 · v4 (smo),star_round_slow_rl_lab8_v4_20261208-144124,star_round_slow,1.011,0.590,1.714,True
+rl_lab8_smo,RL+Lab 8 · v4 (smo),star_slow_rl_lab8_v4_20261208-141851,star_slow,1.334,1.010,1.321,True
+pp,Pure pursuit,sine_slow_pp_20261208-133441,sine_slow,1.243,1.270,0.979,True
+pp,Pure pursuit,spiral_slow_pp_20261208-140017,spiral_slow,38.305,0.430,89.082,False
+pp,Pure pursuit,spiral_slow_pp_20261208-151132,spiral_slow,2.493,0.430,5.798,True
+pp,Pure pursuit,star_round_slow_pp_20261208-145225,star_round_slow,1.331,1.140,1.167,True
+pp,Pure pursuit,star_slow_pp_20261208-150911,star_slow,2.781,2.730,1.019,True
+pp_tuned,PP · tuned gains,sine_slow_pp_tuned_20261208-133633,sine_slow,13.709,0.860,15.941,False
+pp_tuned,PP · tuned gains,sine_slow_pp_tuned_20261208-133735,sine_slow,21.177,0.860,24.625,False
+pp_tuned,PP · tuned gains,spiral_slow_pp_tuned_20261208-140420,spiral_slow,51.004,0.650,78.468,False
+pp_tuned,PP · tuned gains,spiral_slow_pp_tuned_20261208-140537,spiral_slow,35.719,0.650,54.952,True
+pp_tuned,PP · tuned gains,star_round_slow_pp_tuned_20261208-143347,star_round_slow,26.841,1.430,18.770,False
+pp_tuned,PP · tuned gains,star_slow_pp_tuned_20261208-142126,star_slow,39.897,2.810,14.198,False
+pp_tuned,PP · tuned gains,star_slow_pp_tuned_20261208-142950,star_slow,22.894,2.810,8.147,False
+rl_pp_dec9,RL+PP · Dec 9,sine_slow_rl_pp_20261209-135502,sine_slow,8.152,0.420,19.410,False
+rl_pp_dec9,RL+PP · Dec 9,sine_slow_rl_pp_20261209-135628,sine_slow,1.341,0.420,3.193,True
+rl_pp_dec9,RL+PP · Dec 9,spiral_slow_rl_pp_20261209-135849,spiral_slow,27.448,0.370,74.184,False
+rl_pp_dec9,RL+PP · Dec 9,star_round_slow_rl_pp_20261209-141502,star_round_slow,0.935,0.450,2.078,True
+rl_pp_dec9,RL+PP · Dec 9,star_slow_rl_pp_20261209-141025,star_slow,1.322,1.230,1.074,True
+rl_pp_op,RL+PP · v3 (op),sine_slow_rl_pp_v3_20261208-134001,sine_slow,2.135,0.500,4.271,True
+rl_pp_op,RL+PP · v3 (op),spiral_slow_rl_pp_v3_20261208-140827,spiral_slow,15.782,0.480,32.879,True
+rl_pp_op,RL+PP · v3 (op),star_round_slow_rl_pp_v3_20261208-144820,star_round_slow,38.062,0.470,80.984,False
+rl_pp_op,RL+PP · v3 (op),star_slow_rl_pp_v3_20261208-142505,star_slow,1.843,1.160,1.589,True
+rl_pp_smo,RL+PP · v4 (smo),sine_slow_rl_pp_v4_20261208-134101,sine_slow,0.955,0.430,2.220,True
+rl_pp_smo,RL+PP · v4 (smo),spiral_slow_rl_pp_v4_20261208-141028,spiral_slow,0.987,0.350,2.819,True
+rl_pp_smo,RL+PP · v4 (smo),star_round_slow_rl_pp_v4_20261208-145025,star_round_slow,0.715,0.440,1.625,True
+rl_pp_smo,RL+PP · v4 (smo),star_slow_rl_pp_v4_20261208-142721,star_slow,1.361,1.230,1.106,True

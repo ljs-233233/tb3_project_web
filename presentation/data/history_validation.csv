@@ -1,0 +1,22 @@
+row,family,variant,group,mujoco,reallike_sim,reallike_source,node_vs_sim_test,gazebo,real_flat,real_uneven,real_uneven_deleted
+Lab 8,lab8,base,0,✓,✓,head,✓,4,21,4,20
+"Lab 8, Optuna-tuned",lab8,tuned,0,✓,✓,head,✓,,6,7,0
+Pure pursuit,pp,base,0,✓,✓,head,✓,4,9,3,0
+"Pure pursuit, Optuna-tuned",pp,tuned,0,✓,✓,head,✓,,7,3,0
+Pure RL,rl,base,1,✓,✓,Dec 8 table (1511975),✓,4,11,0,0
+RL + Lab 8 v1 (Nov 24),rl_lab8,v1,2,✓,✓,Dec 8 table (1511975),,4,5,0,0
+RL + Lab 8 v2,rl_lab8,v2,2,✓,✓,Dec 8 table (1511975),,,5,0,0
+RL + Lab 8 _op (v3),rl_lab8,op,2,✓,✓,head,✓,✓,10,5,0
+RL + Lab 8 _smo (v4),rl_lab8,smo,2,✓,✓,head,✓,✓,9,3,0
+"RL + Lab 8, Dec 9 retrain",rl_lab8,handset,2,✓,✓,head,✓,,5,3,0
+"RL + Lab 8 v5, terrain-trained",rl_lab8,v5,2,✓,,,✓,,0,0,0
+RL + PP v1 (Nov 24),rl_pp,v1,3,✓,✓,Dec 8 table (1511975),,4,5,0,0
+RL + PP _op (v3),rl_pp,op,3,✓,✓,head,✓,✓,12,5,0
+RL + PP _smo (v4),rl_pp,smo,3,✓,✓,head,✓,✓,11,3,0
+"RL + PP, Dec 9 retrain",rl_pp,handset,3,✓,✓,head,✓,,5,4,0
+"RL + PP v5, terrain-trained",rl_pp,v5,3,✓,,,✓,,0,0,0
+"Lab 8 + integral, terrain gains",lab8,lab8_int_terrain,4,✓,,,✓,,0,0,0
+Lab 8 + IMU feed-forward,lab8,lab8_imu_terrain,4,✓,,,✓,,0,0,0
+"Pure pursuit, terrain gains",pp,pp_terrain,4,✓,,,✓,,0,0,0
+Pure pursuit + IMU feed-forward,pp,pp_imu_terrain,4,✓,,,✓,,0,0,0
+AR-tag pose + odometry fusion,,artag,5,,,,✓,,0,0,0

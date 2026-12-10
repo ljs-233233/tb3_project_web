@@ -1,0 +1,6 @@
+bag,start_pst,duration_s,messages,topics
+real_lab8_figure8,2026-11-19 18:14:10,2472.491090989,16826,/cmd_vel:2979 /odom:13847
+real_rl_8,2026-11-23 16:14:35,139.397944639,3277,/cmd_vel:488 /odom:2789
+real_rl_eight,2026-11-23 17:19:01,89.300941158,2281,/odom:1787 /cmd_vel:494
+real_rl_eight_loop,2026-11-23 17:29:46,147.442990889,3443,/cmd_vel:494 /odom:2949
+real_rl_figure8,2026-11-23 16:08:08,137.828465218,2758,/odom:2758
