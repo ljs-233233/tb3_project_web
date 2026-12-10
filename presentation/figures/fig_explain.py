@@ -2,6 +2,8 @@
 geometry (Lab 8 point offset, pure pursuit) and the residual-RL band.
 
     python3 presentation/figures/fig_explain.py          # all figures
+    python3 presentation/figures/fig_explain.py trajectories_bare   # only the no-words paths
+    python3 presentation/figures/fig_explain.py robot_bare          # only the no-words robot
 
 Writes presentation/out/explain_*.png (2x slide size), presentation/data/explain_*.csv
 (derived tables) and presentation/out/explain_manifest.json (figure list; every number in
@@ -693,30 +695,70 @@ def render3d(ax, g, cell=0.0015, light=(0.35, -0.55, 0.85)):
     return len(P)
 
 
-def fig_robot(g):
-    from matplotlib.patches import PathPatch
-    W, H = 1664, 720
-    fig = fig_px(W, H)
-    hw, wr, cx, cz = g["half_track"], g["wheel_r"], g["com_x"], g["com_z"]
-    # ---------------- (a) 3D render of the model meshes
-    ax3 = fig.add_axes([0.0, 0.03, 0.30, 0.90], projection="3d", computed_zorder=False)
+ROBOT_AX3 = [0.0, 0.03, 0.30, 0.90]       # (a) 3D render: figure fraction of the 1664 x 720 canvas
+ROBOT_TOP = (520, 60, 600, 640)           # (b) top view: slide px (x, y from the top-left, w, h)
+PT3D_PX, PT3D_RING_PX = 15, 2             # tracked point in the render: marker size, paper ring width (slide px)
+PTTOP_PX, PTTOP_RING_PX = 17, 2.5         # tracked point in the top view
+
+
+def robot_render_panel(ax3, g, words=True, gap=False):
+    """(a) Shaded 3D render of the model meshes, with a line on the floor from the axle to the tracked point.
+    gap=True: the point has no paper-coloured ring (it would show on a transparent background) and keeps the
+    same violet size; trim_line_3d() then stops the line where the ring ended, so the gap is left empty.
+    Returns (number of faces, the line)."""
     ax3.set_facecolor(S.PAPER)
     n_faces = render3d(ax3, g)
-    ax3.plot([0.0, L_PT], [0, 0], [0.0005, 0.0005], color=S.TEXT, lw=S.pt(2.5), zorder=1)
-    ax3.scatter([L_PT], [0], [0.0005], s=S.pt(15) ** 2, color=POINT_C, edgecolor=S.PAPER, linewidths=S.pt(2),
-                zorder=6, depthshade=False)
-    ax3.text(L_PT, 0.0, -0.012, "tracked point", ha="center", va="top", fontsize=S.pt(22), color=S.TEXT)
+    line, = ax3.plot([0.0, L_PT], [0, 0], [0.0005, 0.0005], color=S.TEXT, lw=S.pt(2.5), zorder=1)
+    if gap:
+        ax3.scatter([L_PT], [0], [0.0005], s=S.pt(PT3D_PX - PT3D_RING_PX) ** 2, color=POINT_C, edgecolor="none",
+                    zorder=6, depthshade=False)
+    else:
+        ax3.scatter([L_PT], [0], [0.0005], s=S.pt(PT3D_PX) ** 2, color=POINT_C, edgecolor=S.PAPER,
+                    linewidths=S.pt(PT3D_RING_PX), zorder=6, depthshade=False)
+    if words:
+        ax3.text(L_PT, 0.0, -0.012, "tracked point", ha="center", va="top", fontsize=S.pt(22), color=S.TEXT)
     ax3.set_xlim(-0.11, 0.11)
     ax3.set_ylim(-0.10, 0.10)
     ax3.set_zlim(0.0, 0.20)
     ax3.set_box_aspect((0.22, 0.20, 0.20), zoom=1.12)
     ax3.view_init(elev=20, azim=-50)
     ax3.set_axis_off()
-    note(fig, 26, 12, "TurtleBot3 Burger", size=26, color=S.TEXT, fontweight="semibold")
-    note(fig, 26, 46, f"MuJoCo model: {g['mass']:.2f} kg, {1000 * (g['x_front'] - g['x_back']):.0f} × "
-         f"{1000 * g['width']:.0f} × {1000 * g['height']:.0f} mm", size=22)
-    # ---------------- (b) top view, to scale
-    ax = ax_px(fig, 520, 60, 600, 640)
+    return n_faces, line
+
+
+def trim_line_3d(ax3, line, gap_px):
+    """Stop a straight 3D line gap_px slide px (measured on screen) short of its end point, with a butt end.
+    Draws the figure once for the view's projection; the result is the same at any save dpi.
+    Returns the gap left on screen, slide px."""
+    from mpl_toolkits.mplot3d import proj3d
+    fig = ax3.figure
+    fig.canvas.draw()
+    p0, p1 = np.array(line.get_data_3d(), float).T[[0, -1]]
+
+    def screen(p):
+        x, y, _ = proj3d.proj_transform(p[0], p[1], p[2], ax3.M)
+        return ax3.transData.transform((x, y)) * 100 / fig.dpi
+
+    end, lo, hi = screen(p1), 0.0, 1.0
+    for _ in range(60):                   # bisection: the screen distance shrinks along the line
+        mid = 0.5 * (lo + hi)
+        if np.linalg.norm(screen(p0 + mid * (p1 - p0)) - end) > gap_px:
+            lo = mid
+        else:
+            hi = mid
+    q = p0 + lo * (p1 - p0)
+    line.set_data_3d([p0[0], q[0]], [p0[1], q[1]], [p0[2], q[2]])
+    line.set_solid_capstyle("butt")
+    return float(np.linalg.norm(screen(q) - end))
+
+
+def robot_top_panel(ax, g, words=True, dims=("l", "track", "caster"), l_label=None, gap=False):
+    """(b) Top view, to scale: plate and tyres, support triangle (dashed), caster, CoM, axle centre, the arrow
+    to the tracked point, and the dimension lines named in dims (l: axle to tracked point, track, caster).
+    words=False: no labels except l_label on the l dimension (with words, l_label defaults to 'l = 100 mm').
+    gap=True: the tracked point has no paper-coloured ring and keeps the same violet size; nothing else
+    reaches into the ring here, so the gap it leaves is empty."""
+    hw, wr, cx = g["half_track"], g["wheel_r"], g["com_x"]
     ax.set_aspect("equal")
     ax.set_xlim(-0.150, 0.155)
     ax.set_ylim(-0.168, 0.158)
@@ -726,33 +768,83 @@ def fig_robot(g):
     ax.plot(tri[:, 0], tri[:, 1], color=S.TEXT2, lw=S.pt(1.8), ls=(0, (5, 3)), zorder=6)
     ax.add_patch(Circle((g["caster_x"], 0), g["caster_r"], facecolor=S.PAPER, edgecolor=S.TEXT, lw=S.pt(2), zorder=9))
     ax.scatter([cx], [0], s=S.pt(18) ** 2, marker="P", color=S.TEXT, edgecolor=S.PAPER, linewidths=S.pt(1.5), zorder=9)
-    ax.text(cx, 0.010, "CoM", ha="center", va="bottom", fontsize=S.pt(22), color=S.TEXT, zorder=11)
+    if words:
+        ax.text(cx, 0.010, "CoM", ha="center", va="bottom", fontsize=S.pt(22), color=S.TEXT, zorder=11)
     ax.scatter([0], [0], s=S.pt(12) ** 2, marker="o", facecolor=S.TEXT, edgecolor=S.PAPER, linewidths=S.pt(2), zorder=9)
     arrow(ax, (0.0, 0.0), (L_PT - 0.009, 0.0), color=S.TEXT, lw_px=2.5, head_px=14, z=9)
-    ax.scatter([L_PT], [0], s=S.pt(17) ** 2, color=POINT_C, edgecolor=S.PAPER, linewidths=S.pt(2.5), zorder=10)
-    ax.text(-0.006, -0.010, "axle\ncentre", ha="right", va="top", fontsize=S.pt(22), color=S.TEXT2, zorder=11)
-    ax.text(L_PT, -0.016, "tracked\npoint", ha="center", va="top", fontsize=S.pt(22), color=S.TEXT, zorder=11)
-    # l dimension (top)
-    top_y = 0.118
-    dim_line(ax, (0, top_y), (L_PT, top_y), "")
-    ax.plot([0, 0], [hw + g["tire_w"] / 2 + 0.004, top_y + 0.006], color=S.AXIS, lw=S.pt(1.2), zorder=5)
-    ax.plot([L_PT, L_PT], [0.013, top_y + 0.006], color=S.AXIS, lw=S.pt(1.2), zorder=5)
-    ax.text(L_PT / 2, top_y + 0.010, rf"$l$ = {1000 * L_PT:.0f} mm", ha="center", va="bottom", fontsize=S.pt(22),
-            color=S.TEXT)
-    # track dimension (left)
-    tx = -0.120
-    dim_line(ax, (tx, -hw), (tx, hw), "")
-    for yy in (hw, -hw):
-        ax.plot([-wr - 0.004, tx - 0.006], [yy, yy], color=S.AXIS, lw=S.pt(1.2), zorder=2)
-    ax.text(tx - 0.006, 0, f"track {1000 * 2 * hw:.0f} mm", rotation=90, ha="right", va="center",
-            fontsize=S.pt(22), color=S.TEXT2)
-    # caster dimension (bottom)
-    bot_y = -0.122
-    dim_line(ax, (g["caster_x"], bot_y), (0, bot_y), "")
-    ax.plot([g["caster_x"]] * 2, [-g["caster_r"] - 0.003, bot_y - 0.006], color=S.AXIS, lw=S.pt(1.2), zorder=5)
-    ax.plot([0, 0], [-hw - g["tire_w"] / 2 - 0.004, bot_y - 0.006], color=S.AXIS, lw=S.pt(1.2), zorder=5)
-    ax.text(g["caster_x"] / 2, bot_y - 0.010, f"caster {1000 * -g['caster_x']:.0f} mm behind",
-            ha="center", va="top", fontsize=S.pt(22), color=S.TEXT2)
+    if gap:
+        ax.scatter([L_PT], [0], s=S.pt(PTTOP_PX - PTTOP_RING_PX) ** 2, color=POINT_C, edgecolor="none", zorder=10)
+    else:
+        ax.scatter([L_PT], [0], s=S.pt(PTTOP_PX) ** 2, color=POINT_C, edgecolor=S.PAPER,
+                   linewidths=S.pt(PTTOP_RING_PX), zorder=10)
+    if words:
+        ax.text(-0.006, -0.010, "axle\ncentre", ha="right", va="top", fontsize=S.pt(22), color=S.TEXT2, zorder=11)
+        ax.text(L_PT, -0.016, "tracked\npoint", ha="center", va="top", fontsize=S.pt(22), color=S.TEXT, zorder=11)
+    if "l" in dims:                       # l dimension (top)
+        top_y = 0.118
+        dim_line(ax, (0, top_y), (L_PT, top_y), "")
+        ax.plot([0, 0], [hw + g["tire_w"] / 2 + 0.004, top_y + 0.006], color=S.AXIS, lw=S.pt(1.2), zorder=5)
+        ax.plot([L_PT, L_PT], [0.013, top_y + 0.006], color=S.AXIS, lw=S.pt(1.2), zorder=5)
+        lab = l_label if l_label is not None else (rf"$l$ = {1000 * L_PT:.0f} mm" if words else "")
+        if lab:
+            ax.text(L_PT / 2, top_y + 0.010, lab, ha="center", va="bottom", fontsize=S.pt(22), color=S.TEXT)
+    if "track" in dims:                   # track dimension (left)
+        tx = -0.120
+        dim_line(ax, (tx, -hw), (tx, hw), "")
+        for yy in (hw, -hw):
+            ax.plot([-wr - 0.004, tx - 0.006], [yy, yy], color=S.AXIS, lw=S.pt(1.2), zorder=2)
+        if words:
+            ax.text(tx - 0.006, 0, f"track {1000 * 2 * hw:.0f} mm", rotation=90, ha="right", va="center",
+                    fontsize=S.pt(22), color=S.TEXT2)
+    if "caster" in dims:                  # caster dimension (bottom)
+        bot_y = -0.122
+        dim_line(ax, (g["caster_x"], bot_y), (0, bot_y), "")
+        ax.plot([g["caster_x"]] * 2, [-g["caster_r"] - 0.003, bot_y - 0.006], color=S.AXIS, lw=S.pt(1.2), zorder=5)
+        ax.plot([0, 0], [-hw - g["tire_w"] / 2 - 0.004, bot_y - 0.006], color=S.AXIS, lw=S.pt(1.2), zorder=5)
+        if words:
+            ax.text(g["caster_x"] / 2, bot_y - 0.010, f"caster {1000 * -g['caster_x']:.0f} mm behind",
+                    ha="center", va="top", fontsize=S.pt(22), color=S.TEXT2)
+
+
+def fig_robot_bare(g, crop_px=8):
+    """The render and the top view of explain_robot.png (no side view), in the same places at the same scale,
+    with no words: the one label is the distance from the axle to the tracked point, written '10 cm'.
+    Transparent, cropped to the drawing plus crop_px slide px, at 4x:
+      explain_robot_bare.png            every line of both panels; the track and caster dimension lines
+                                        stay, without their numbers
+      explain_robot_bare_10cm_only.png  the same with the 10 cm dimension line only
+      explain_robot_bare_panels/        each panel alone, same scale: 1_render, 2_top, 2_top_10cm_only
+    The tracked point's paper-coloured ring is an empty gap here (gap=True in both panel functions)."""
+    label = f"{100 * L_PT:.0f} cm"
+    for dims, sfx in ((("l", "track", "caster"), ""), (("l",), "_10cm_only")):
+        fig = fig_px(1664, 720)
+        ax3 = fig.add_axes(ROBOT_AX3, projection="3d", computed_zorder=False)
+        _, line = robot_render_panel(ax3, g, words=False, gap=True)
+        ax = ax_px(fig, *ROBOT_TOP)
+        robot_top_panel(ax, g, words=False, dims=dims, l_label=label, gap=True)
+        FACTS.setdefault("robot_bare", {})["gap_px"] = trim_line_3d(ax3, line, (PT3D_PX + PT3D_RING_PX) / 2)
+        S.save(fig, f"{PFX}robot_bare{sfx}", dpi=400, crop=crop_px, close=False)
+        if not sfx:                       # the render is the same in both versions: saved once
+            ax.set_visible(False)
+            S.save(fig, f"{PFX}robot_bare_panels/1_render", dpi=400, crop=crop_px, close=False)
+            ax.set_visible(True)
+        ax3.set_visible(False)
+        S.save(fig, f"{PFX}robot_bare_panels/2_top{sfx}", dpi=400, crop=crop_px)
+
+
+def fig_robot(g):
+    from matplotlib.patches import PathPatch
+    W, H = 1664, 720
+    fig = fig_px(W, H)
+    hw, wr, cx, cz = g["half_track"], g["wheel_r"], g["com_x"], g["com_z"]
+    # ---------------- (a) 3D render of the model meshes
+    ax3 = fig.add_axes(ROBOT_AX3, projection="3d", computed_zorder=False)
+    n_faces, _ = robot_render_panel(ax3, g)
+    note(fig, 26, 12, "TurtleBot3 Burger", size=26, color=S.TEXT, fontweight="semibold")
+    note(fig, 26, 46, f"MuJoCo model: {g['mass']:.2f} kg, {1000 * (g['x_front'] - g['x_back']):.0f} × "
+         f"{1000 * g['width']:.0f} × {1000 * g['height']:.0f} mm", size=22)
+    # ---------------- (b) top view, to scale
+    robot_top_panel(ax_px(fig, *ROBOT_TOP), g)
     note(fig, 520, 12, "Top view", size=26, color=S.TEXT, fontweight="semibold")
     note(fig, 520, 46, "dashed: support triangle (wheels + rear caster)", size=22)
     # ---------------- (c) side view, to scale
@@ -1319,6 +1411,46 @@ def cross_checks():
 
 
 # ====================================================================== manifest
+def robot_bare_manifest(g):
+    lab = f"{100 * L_PT:.0f} cm"
+    dims = (f"the track ({1000 * 2 * g['half_track']:.0f} mm between the wheels) and caster "
+            f"({1000 * -g['caster_x']:.0f} mm behind the axle) dimension lines")
+    manifest(f"{PFX}robot_bare", "cropped to the drawing, 4x",
+             "The 3D render and the top view of explain_robot.png (no side view) in the same places at the same "
+             f"scale, with no words: the one label is '{lab}', the distance from the axle to the tracked point. "
+             "Every line stays, so the track and caster dimension lines have no numbers. Transparent; the paper "
+             "ring around the tracked point is an empty gap (in the render the line to it stops there).",
+             "For the team's own layouts; what each mark means is in explain_robot.png.",
+             f"Tracked point {lab} ahead of the axle (the only number shown).",
+             "Unlabelled: the violet dot (tracked point), the plus (centre of mass), the dot at the axle centre, "
+             f"the white disc (caster), the dashed support triangle, and {dims}.",
+             "Sent to the team; the deck's robot slide keeps the labelled figure.")
+    manifest(f"{PFX}robot_bare_10cm_only", "cropped to the drawing, 4x",
+             f"explain_robot_bare.png without {dims}: the {lab} dimension is the only one left.",
+             "For the team's own layouts, when only the distance to the tracked point should be marked.",
+             f"Tracked point {lab} ahead of the axle (the only number shown).",
+             "As explain_robot_bare.png, less the two dimension lines.",
+             "Sent to the team; not used in the deck.")
+    manifest(f"{PFX}robot_bare_panels/<panel>", "cropped to each panel, 4x",
+             "Each panel of the no-words robot figure on its own, at the same scale: 1_render (3D render with the "
+             "line to the tracked point), 2_top (top view, every line), 2_top_10cm_only (top view, the 10 cm "
+             "dimension line only).",
+             "For placing the panels one at a time.",
+             "Same as explain_robot_bare.png.",
+             "As explain_robot_bare.png.",
+             "Sent to the team; not used in the deck.")
+
+
+def merge_manifest(after):
+    """Put this run's MANIFEST entries into the existing explain_manifest.json (replacing any for the same
+    files) right after the entry for `after`, without re-running every figure."""
+    p = OUT / f"{PFX}manifest.json"
+    files = {e["file"] for e in MANIFEST}
+    old = [e for e in json.loads(p.read_text()) if e["file"] not in files]
+    i = next(k for k, e in enumerate(old) if e["file"] == f"presentation/out/{after}.png") + 1
+    p.write_text(json.dumps(old[:i] + MANIFEST + old[i:], indent=2, ensure_ascii=False) + "\n")
+
+
 def write_manifest():
     st, dem, bins, g = FACTS["traj"], FACTS["dem"], FACTS["bins"], FACTS["robot"]
     pp, rf, mj = FACTS["pp_star"], FACTS["residual"], FACTS.get("mujoco")
@@ -1419,6 +1551,7 @@ def write_manifest():
              "Simulation model (sim/tb3sim/burger.xml + assets/*.stl), not measured on the real robot. README: "
              "MuJoCo tips at 17.5 deg standing still (18.2 deg from the CoM geometry).",
              "System design slide (the robot and the tracked point).")
+    robot_bare_manifest(g)
     sk = FACTS["offset_sketch"]
     manifest(f"{PFX}offset_geometry", "800x720",
              "Sketch of the Lab 8 point-offset law at one instant: robot outline (to scale), tracked point p, "
@@ -1490,6 +1623,7 @@ def main():
     g = robot_geometry()
     FACTS["robot"] = g
     fig_robot(g)
+    fig_robot_bare(g)
     fig_offset_geometry(g)
     fig_pure_pursuit(g)
     res, rfx = residual_reconstruction()
@@ -1508,5 +1642,10 @@ if __name__ == "__main__":
     if sys.argv[1:] == ["trajectories_bare"]:     # only the no-words gallery and its per-path images
         fig_trajectories(trajectory_stats(), no_words=True)
         fig_trajectory_panels()
+    elif sys.argv[1:] == ["robot_bare"]:        # only the no-words robot render + top view (and its manifest)
+        g = robot_geometry()
+        fig_robot_bare(g)
+        robot_bare_manifest(g)
+        merge_manifest(after=f"{PFX}robot")
     else:
         main()

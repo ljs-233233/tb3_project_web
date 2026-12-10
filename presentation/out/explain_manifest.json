@@ -54,6 +54,33 @@
     "slide_use": "System design slide (the robot and the tracked point)."
   },
   {
+    "file": "presentation/out/explain_robot_bare.png",
+    "size_px": "cropped to the drawing, 4x",
+    "shows": "The 3D render and the top view of explain_robot.png (no side view) in the same places at the same scale, with no words: the one label is '10 cm', the distance from the axle to the tracked point. Every line stays, so the track and caster dimension lines have no numbers. Transparent; the paper ring around the tracked point is an empty gap (in the render the line to it stops there).",
+    "takeaway": "For the team's own layouts; what each mark means is in explain_robot.png.",
+    "key_numbers": "Tracked point 10 cm ahead of the axle (the only number shown).",
+    "caveats": "Unlabelled: the violet dot (tracked point), the plus (centre of mass), the dot at the axle centre, the white disc (caster), the dashed support triangle, and the track (160 mm between the wheels) and caster (81 mm behind the axle) dimension lines.",
+    "slide_use": "Sent to the team; the deck's robot slide keeps the labelled figure."
+  },
+  {
+    "file": "presentation/out/explain_robot_bare_10cm_only.png",
+    "size_px": "cropped to the drawing, 4x",
+    "shows": "explain_robot_bare.png without the track (160 mm between the wheels) and caster (81 mm behind the axle) dimension lines: the 10 cm dimension is the only one left.",
+    "takeaway": "For the team's own layouts, when only the distance to the tracked point should be marked.",
+    "key_numbers": "Tracked point 10 cm ahead of the axle (the only number shown).",
+    "caveats": "As explain_robot_bare.png, less the two dimension lines.",
+    "slide_use": "Sent to the team; not used in the deck."
+  },
+  {
+    "file": "presentation/out/explain_robot_bare_panels/<panel>.png",
+    "size_px": "cropped to each panel, 4x",
+    "shows": "Each panel of the no-words robot figure on its own, at the same scale: 1_render (3D render with the line to the tracked point), 2_top (top view, every line), 2_top_10cm_only (top view, the 10 cm dimension line only).",
+    "takeaway": "For placing the panels one at a time.",
+    "key_numbers": "Same as explain_robot_bare.png.",
+    "caveats": "As explain_robot_bare.png.",
+    "slide_use": "Sent to the team; not used in the deck."
+  },
+  {
     "file": "presentation/out/explain_offset_geometry.png",
     "size_px": "800x720",
     "shows": "Sketch of the Lab 8 point-offset law at one instant: robot outline (to scale), tracked point p, reference point p_d and its velocity, error e, command u = p_d' + k e and its split into forward speed v and sideways l*omega; equations underneath.",

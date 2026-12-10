@@ -17,6 +17,9 @@ policy checkpoints vs training-log lengths).
 | explain_demands | full 1664x720 | wheel speed each path needs over time vs 0.22 / 0.19 / 0.17 m/s |
 | explain_wheel_limit | half 800x720 | measured vs commanded wheel speed, 58 real runs vs 20 Gazebo runs |
 | explain_robot | full 1664x720 | Burger model: 3D render, dimensioned top and side views, tip angle |
+| explain_robot_bare | cropped, 4x | render + top view of explain_robot with no words; the one label is "10 cm" (axle to tracked point); the track and caster lines stay unlabelled; transparent |
+| explain_robot_bare_10cm_only | cropped, 4x | the same with the 10 cm dimension line only |
+| explain_robot_bare_panels/<panel> | per panel, 4x | 1_render, 2_top, 2_top_10cm_only on their own, same scale |
 | explain_offset_geometry | half 800x720 | Lab 8 point-offset law as a vector sketch + equations |
 | explain_pure_pursuit | full 1664x720 | pure-pursuit geometry + simulated half star (Lab 8 vs pure pursuit), MuJoCo check as a note |
 | explain_residual_idea | wide 1664x600 | first residual policy on the real robot: Lab 8 command, band, final command |

@@ -233,17 +233,36 @@ def clear_background(fig) -> None:
             ax.set_facecolor("none")
 
 
-def save(fig, name: str, **kw) -> Path:
+def save(fig, name: str, crop=None, close=True, **kw) -> Path:
     """Save to presentation/out/<name>.png at 2x with a TRANSPARENT background, and close.
 
     Every figure is saved transparent (the team's standing request, Dec 10): on the deck's paper-coloured
     slides it looks the same, and it can be placed on any other background. PAPER is still used where a
-    mark needs a surface ring or gap. Extra keywords go to savefig (e.g. bbox_inches="tight", dpi=400)."""
+    mark needs a surface ring or gap. Extra keywords go to savefig (e.g. bbox_inches="tight", dpi=400).
+    crop=<slide px>: trim the empty margin to the drawn (non-transparent) pixels plus that much padding.
+    Exact, unlike bbox_inches="tight", which keeps every Axes' whole box. close=False keeps the figure open
+    (to save another view of it)."""
     p = OUT / f"{name}.png"
     p.parent.mkdir(parents=True, exist_ok=True)
     clear_background(fig)
-    fig.savefig(p, dpi=kw.pop("dpi", 200), facecolor="none", edgecolor="none", **kw)
-    plt.close(fig)
+    dpi = kw.pop("dpi", 200)
+    if crop is None:
+        fig.savefig(p, dpi=dpi, facecolor="none", edgecolor="none", **kw)
+    else:
+        import io
+        from PIL import Image
+        buf = io.BytesIO()
+        fig.savefig(buf, format="png", dpi=dpi, facecolor="none", edgecolor="none", **kw)
+        im = Image.open(buf)
+        im.load()
+        box = im.getchannel("A").getbbox()
+        if box is not None:
+            k = round(crop * dpi / 100)
+            im = im.crop((max(box[0] - k, 0), max(box[1] - k, 0), min(box[2] + k, im.width),
+                          min(box[3] + k, im.height)))
+        im.save(p, dpi=(dpi, dpi))
+    if close:
+        plt.close(fig)
     return p
 
 
