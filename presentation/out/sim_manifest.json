@@ -37,8 +37,8 @@
   "size_px": "1088x720",
   "slot": "left-two-thirds",
   "png_px": "2176x1440",
-  "shows": "Per controller, mean RMS over the 4 test paths in MuJoCo (hollow) and in Gazebo with the real ROS 2 node (filled), with the Gazebo / MuJoCo ratio and the % of control steps at the v/w limit in the worst Gazebo run.",
-  "takeaway": "The MuJoCo ranking does not carry over to Gazebo: RL + Lab 8 goes from about 4x better than Lab 8 to about equal (0.56 vs 0.54 cm), and pure RL becomes the worst controller (1.82 cm; at a v or w limit on 74% of the steps of its worst run). The two pure-pursuit controllers do not get worse.",
+  "shows": "Per controller, mean RMS over the 4 test paths in MuJoCo (hollow) and in Gazebo with the real ROS 2 node (filled), with the Gazebo / MuJoCo ratio and the highest % of control steps at the v/w limit in any of its 4 Gazebo runs.",
+  "takeaway": "The MuJoCo ranking does not carry over to Gazebo: RL + Lab 8 goes from about 4x better than Lab 8 to about equal (0.56 vs 0.54 cm), and pure RL becomes the worst controller (1.82 cm; at a v or w limit on up to 74% of the steps in a run). The two pure-pursuit controllers do not get worse.",
   "key_numbers": "MuJoCo -> Gazebo: Lab 8 0.30 -> 0.54 (x1.8), RL + Lab 8 0.07 -> 0.56 (x8.0), pure pursuit 1.43 -> 0.92 (x0.6), RL + PP 0.55 -> 0.52 (x0.9), pure RL 0.08 -> 1.82 cm (x23); at a limit 1 / 22 / 14 / 19 / 74 % of steps",
   "caveats": "v1 policies, 20 Gazebo runs (5 controllers x 4 paths), all reached the goal; Gazebo error from the /odom pose the controller used, recomputed from runs/gazebo logs with S.load_run (RMS over t <= reference duration; matches results/controllers_gazebo.md); ratios use its 2-decimal means (stated on the figure).",
   "slide_use": "Difficulties slide: the sim-to-sim gap (main finding of the RL work)."

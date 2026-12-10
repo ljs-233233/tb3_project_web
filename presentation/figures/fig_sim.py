@@ -383,16 +383,18 @@ def fig_to_gazebo():
         S.mark(ax, [gz], [i], dict(m, filled=True, marker="o"), size_px=20)
         ratio = gz / mj
         sat = num(t.loc[k, "at v/w limit % (worst)"])
+        top = chk[chk.controller == k].saturated_pct.max()
+        assert abs(top - sat) < 0.6, (k, top, sat)    # the table's "worst" is the highest share of the 4 runs
         ax.text(1.02, i, f"×{ratio:.1f}" if ratio < 9.95 else f"×{ratio:.0f}", transform=ax.get_yaxis_transform(),
                 ha="left", va="center", fontsize=PX(24), color=S.TEXT, fontweight="semibold")
         ax.text(1.33, i, f"{sat:.0f}%", transform=ax.get_yaxis_transform(), ha="left", va="center",
                 fontsize=PX(24), color=S.TEXT2)
         out.append(dict(controller=k, label=m["label"], mujoco_mean_cm=mj, gazebo_mean_cm=gz,
                         gazebo_mean_from_logs_cm=round(float(avg[k]), 4), ratio=round(ratio, 2),
-                        gazebo_at_limit_worst_pct=sat))
+                        gazebo_at_limit_max_pct=sat))
     ax.text(1.02, -0.62, "Gazebo ÷\nMuJoCo", transform=ax.get_yaxis_transform(), ha="left", va="bottom",
             fontsize=PX(22), color=S.TEXT2, linespacing=1.15)
-    ax.text(1.33, -0.62, "at v/ω limit\n(worst run)", transform=ax.get_yaxis_transform(), ha="left", va="bottom",
+    ax.text(1.33, -0.62, "at v/ω limit\n(max of 4 runs)", transform=ax.get_yaxis_transform(), ha="left", va="bottom",
             fontsize=PX(22), color=S.TEXT2, linespacing=1.15)
     ax.set_xscale("log")
     ax.set_xlim(0.05, 3)

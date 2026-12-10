@@ -21,8 +21,8 @@
   incl. Lab 8 k = 8 (the best gain tried in MuJoCo, grid k = 0.25-8; the error was still falling at k = 8).
   Source: results/controllers_compare.md, results/benchmark_lab8_summary.md.
 - `sim_to_gazebo.png` (left-two-thirds): MuJoCo mean vs Gazebo mean per controller (dumbbell), Gazebo/MuJoCo
-  ratio, % of steps at a v/w limit in the worst Gazebo run. Source: controllers_compare.md, controllers_gazebo.md,
-  Gazebo means recomputed from runs/gazebo/*.csv (data/sim_gazebo_runs_check.csv).
+  ratio, and the highest % of steps at a v/w limit in any of the 4 Gazebo runs. Source: controllers_compare.md,
+  controllers_gazebo.md, Gazebo means recomputed from runs/gazebo/*.csv (data/sim_gazebo_runs_check.csv).
 - `sim_residual_check.png` (full): base vs residual RL on 100 held-out paths by kind and on the 4 test paths;
   how big the RL correction is. Source: results/residual_check.md (v1 policies, MuJoCo).
 - `sim_gain_sweep.png` (left-two-thirds): Lab 8 mean RMS vs gain k on the ideal and delayed unicycles (computed
@@ -127,8 +127,9 @@
   Source: data/sim_gain_sweep.csv; k = 1 and k = 8 reproduce controllers_compare.md within 0.006 cm (asserted).
 - MuJoCo -> Gazebo (v1 policies, 20 runs): Lab 8 0.30 -> 0.54 cm (x1.8), RL + Lab 8 0.07 -> 0.56 (x8.0),
   pure pursuit 1.43 -> 0.92 (x0.64), RL + PP 0.55 -> 0.52 (x0.95), pure RL 0.08 -> 1.82 cm (x23). Pure RL is at a
-  v/w limit in 74% of steps in its worst run, Lab 8 in 1%. Source: controllers_gazebo.md, runs/gazebo/*.csv
-  (every run's RMS recomputed here matches its JSON within 1e-4 cm; all 20 reached the goal).
+  v/w limit in up to 74% of steps in a run (the spiral; its worst run by RMS, the star, 70%), Lab 8 in at most 1%.
+  Source: controllers_gazebo.md, runs/gazebo/*.csv (every run's RMS recomputed here matches its JSON within
+  1e-4 cm; all 20 reached the goal).
 - Residual check (v1, MuJoCo, 100 held-out paths from the old generator, seed 7000): Lab 8 0.37 -> RL + Lab 8
   0.10 cm (-72%), pure pursuit 2.35 -> RL + PP 0.82 cm (-65%); the RL version is lower on 100 of 100 paths for both.
   On the 4 test paths the smallest gain is on the star (Lab 8 0.53 -> 0.24, -55%). Source: results/residual_check.md.
@@ -219,7 +220,7 @@
   4 test paths and win on 100 of 100 held-out paths. Gazebo says otherwise: RL + Lab 8 0.56 vs Lab 8 0.54 cm,
   and pure RL (0.08 cm in MuJoCo) is the worst controller in Gazebo (1.82 cm). The sim-to-sim gap is the main
   finding.
-- Pure RL uses its full range: 74% of steps at a v/w limit in its worst Gazebo run (Lab 8 1%). A residual policy
+- Pure RL uses its full range: up to 74% of steps at a v/w limit in a Gazebo run (Lab 8 at most 1%). A residual policy
   cannot move far from its base (|dv| <= 0.05 m/s, |dw| <= 0.5 rad/s for v1), which kept it safe.
 - Even on a perfect unicycle (no physics) the MuJoCo-trained policies are worse than plain Lab 8 (0.18 and 0.25 vs
   0.15 cm): they are tuned to the MuJoCo robot.

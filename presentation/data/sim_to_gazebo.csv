@@ -1,4 +1,4 @@
-controller,label,mujoco_mean_cm,gazebo_mean_cm,gazebo_mean_from_logs_cm,ratio,gazebo_at_limit_worst_pct
+controller,label,mujoco_mean_cm,gazebo_mean_cm,gazebo_mean_from_logs_cm,ratio,gazebo_at_limit_max_pct
 lab8,Lab 8,0.3,0.54,0.5354,1.8,1.0
 rl_lab8,RL + Lab 8 (v1),0.07,0.56,0.5565,8.0,22.0
 pp,Pure pursuit,1.43,0.92,0.9239,0.64,14.0
