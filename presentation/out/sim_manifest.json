@@ -103,11 +103,22 @@
   "size_px": "1664x720",
   "slot": "full",
   "png_px": "3328x1440",
-  "shows": "The same paths as sim_dataset.png (first 3 of the 200 training paths of each of the 10 families, regenerated exactly as train_rl.py draws them) with no text at all: no group headers, family names, stats, scale bars or note. Top row = the 5 smooth families (arc, clothoid, straightarc, curl, lanechange), bottom row = the 5 corner families (jagged, polygon, zigzag, manhattan, arcline); dot = start, heading right; darkest = first path.",
+  "shows": "The same paths as sim_dataset.png (first 3 of the 200 training paths of each of the 10 families, regenerated exactly as train_rl.py draws them) with no text at all and a transparent background: no group headers, family names, stats, scale bars or note. Top row = the 5 smooth families (arc, clothoid, straightarc, curl, lanechange), bottom row = the 5 corner families (jagged, polygon, zigzag, manhattan, arcline); dot = start, heading right; darkest = first path.",
   "takeaway": "Same as sim_dataset.png: the Dec 9 / v3 / v4 / v5 policies trained on 2000 varied paths, including corner paths where the reference stops.",
   "key_numbers": "10 families x 200 = 2000 paths; for per-family numbers use sim_dataset.png or data/sim_dataset_stats.csv.",
   "caveats": "Each panel has its own scale and there are no scale bars; the families are not labelled, so the speaker names them (they are in the slide's speaker notes).",
   "slide_use": "Training-data slide (dataset) in the showcase deck, which uses this caption-free version."
+ },
+ {
+  "file": "presentation/out/sim_dataset_panels/<group>_<n>_<family>.png (10 files)",
+  "size_px": "varies (each family drawn in a 292x317 cell of sim_dataset_bare, then cropped to the drawing)",
+  "slot": "free",
+  "png_px": "4x the slide-pixel size (e.g. smooth_1_arc 792x1298, smooth_4_curl 1200x385)",
+  "shows": "Each family of sim_dataset_bare.png as its own transparent image: the first 3 training paths (darkest = first), start dot, no text. group = smooth or corner, n = position in its row (1-5), family = dataset.py's name.",
+  "takeaway": "For placing or animating the families one at a time on a slide.",
+  "key_numbers": "Same paths and line widths as sim_dataset_bare.png.",
+  "caveats": "Each image has its own scale and no scale bar; the families are not labelled.",
+  "slide_use": "Sent to the team for their own layouts; not used in the deck."
  },
  {
   "file": "presentation/out/sim_optuna.png",

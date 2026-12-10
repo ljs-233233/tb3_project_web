@@ -889,6 +889,24 @@ def fig_dataset():
     S.save(fig, "sim_dataset")
 
 
+def _draw_paths_bare(ax, trajs):
+    """Lines and a start dot only (darkest = first path), equal aspect, no axes or text."""
+    shades = ["#2B2F3A", "#7B808C", "#B4B7BE"]
+    for j, t in reversed(list(enumerate(trajs))):
+        ax.plot(t[:, 0], t[:, 1], color=shades[j], lw=PX(3.2 if j == 0 else 2.4), zorder=2 + (j == 0),
+                solid_capstyle="round", clip_on=False)
+    ax.scatter([0], [0], s=PX(15) ** 2, color=S.TEXT, edgecolor=S.PAPER, linewidths=PX(2), zorder=5,
+               clip_on=False)
+    allp = np.concatenate([t[:, :2] for t in trajs])
+    (xa, ya), (xb, yb) = allp.min(0), allp.max(0)
+    m = 0.04 * max(xb - xa, yb - ya)
+    ax.set_xlim(xa - m, xb + m)
+    ax.set_ylim(ya - m, yb + m)
+    ax.set_aspect("equal", adjustable="box")
+    ax.set_anchor("C")
+    ax.set_axis_off()
+
+
 def fig_dataset_bare():
     """The same paths as fig_dataset with no text at all: no headers, names, stats, scale bars or note.
     Top row = the 5 smooth families, bottom row = the 5 corner families, in dataset.py's order; each panel
@@ -896,24 +914,24 @@ def fig_dataset_bare():
     D, shown, _ = dataset_paths()
     fig = plt.figure(figsize=(16.64, 7.2))
     gs = fig.add_gridspec(2, 5, left=0.012, right=0.988, top=0.975, bottom=0.025, wspace=0.14, hspace=0.16)
-    shades = ["#2B2F3A", "#7B808C", "#B4B7BE"]
     for r, (grp, fams) in enumerate(D.GROUPS.items()):
         for c, fam in enumerate(fams):
-            ax = fig.add_subplot(gs[r, c])
-            for j, t in reversed(list(enumerate(shown[fam]))):
-                ax.plot(t[:, 0], t[:, 1], color=shades[j], lw=PX(3.2 if j == 0 else 2.4), zorder=2 + (j == 0),
-                        solid_capstyle="round", clip_on=False)
-            ax.scatter([0], [0], s=PX(15) ** 2, color=S.TEXT, edgecolor=S.PAPER, linewidths=PX(2), zorder=5,
-                       clip_on=False)
-            allp = np.concatenate([t[:, :2] for t in shown[fam]])
-            (xa, ya), (xb, yb) = allp.min(0), allp.max(0)
-            m = 0.04 * max(xb - xa, yb - ya)
-            ax.set_xlim(xa - m, xb + m)
-            ax.set_ylim(ya - m, yb + m)
-            ax.set_aspect("equal", adjustable="box")
-            ax.set_anchor("C")
-            ax.set_axis_off()
+            _draw_paths_bare(fig.add_subplot(gs[r, c]), shown[fam])
     S.save(fig, "sim_dataset_bare")
+
+
+def fig_dataset_panels():
+    """Each family of fig_dataset_bare as its own image, cropped to the drawing:
+    out/sim_dataset_panels/<group>_<n>_<family>.png (n = position in the row). Same line widths and
+    per-panel scale as in the combined figure (each drawn in a cell of the same size), at 4x for enlarging."""
+    D, shown, _ = dataset_paths()
+    cell_w = 16.64 * 0.976 / (5 + 4 * 0.14)          # the combined figure's grid cell, inches
+    cell_h = 7.2 * 0.95 / (2 + 0.16)
+    for grp, fams in D.GROUPS.items():
+        for c, fam in enumerate(fams, 1):
+            fig = plt.figure(figsize=(cell_w, cell_h))
+            _draw_paths_bare(fig.add_axes([0, 0, 1, 1]), shown[fam])
+            S.save(fig, f"sim_dataset_panels/{grp}_{c}_{fam}", bbox_inches="tight", pad_inches=0.04, dpi=400)
 
 
 # ============================================================ 10. Optuna searches (optional)
@@ -1008,6 +1026,7 @@ FIGURES = {
     "obs_vector": fig_obs_vector,
     "dataset": fig_dataset,
     "dataset_bare": fig_dataset_bare,
+    "dataset_panels": fig_dataset_panels,
     "optuna": fig_optuna,
 }
 

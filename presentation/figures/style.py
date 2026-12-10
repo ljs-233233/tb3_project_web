@@ -9,6 +9,10 @@ Every figure is drawn at the exact size it will occupy on the 1920x1080 slide
     ...
     S.save(fig, "real_headline")          # -> presentation/out/real_headline.png
 
+Backgrounds are TRANSPARENT: save() clears the figure and every paper-coloured Axes
+(team request, Dec 10: all figures from now on). The colours below assume the light
+#F6F5F2 slide surface, so place figures on a light background.
+
 Colour rules (dataviz method; palette validated with validate_palette.js, light mode,
 surface #F6F5F2: all checks pass, adjacent CVD dE >= 11.8; the four light hues are
 under 3:1 contrast, so every chart that uses them direct-labels its series):
@@ -163,7 +167,7 @@ def setup():
         "text.color": TEXT,
         "axes.facecolor": PAPER,
         "figure.facecolor": PAPER,
-        "savefig.facecolor": PAPER,
+        "savefig.facecolor": "none",           # figures are saved transparent (see save)
         "axes.edgecolor": AXIS,
         "axes.linewidth": pt(1.5),
         "axes.labelcolor": TEXT2,
@@ -216,10 +220,29 @@ def new_fig(w_px: int, h_px: int, nrows=1, ncols=1, **kw):
     return fig, ax
 
 
-def save(fig, name: str) -> Path:
-    """Save to presentation/out/<name>.png at 2x and close."""
+def clear_background(fig) -> None:
+    """Make the background transparent: the figure, every subfigure, and each Axes whose face is the
+    paper colour. An Axes given another face on purpose (e.g. a PAPER2 highlight panel) keeps it."""
+    stack = [fig]
+    while stack:
+        f = stack.pop()
+        f.patch.set_facecolor("none")
+        stack.extend(getattr(f, "subfigs", []))
+    for ax in fig.get_axes():
+        if matplotlib.colors.same_color(ax.get_facecolor(), PAPER):
+            ax.set_facecolor("none")
+
+
+def save(fig, name: str, **kw) -> Path:
+    """Save to presentation/out/<name>.png at 2x with a TRANSPARENT background, and close.
+
+    Every figure is saved transparent (the team's standing request, Dec 10): on the deck's paper-coloured
+    slides it looks the same, and it can be placed on any other background. PAPER is still used where a
+    mark needs a surface ring or gap. Extra keywords go to savefig (e.g. bbox_inches="tight", dpi=400)."""
     p = OUT / f"{name}.png"
-    fig.savefig(p, dpi=200, facecolor=fig.get_facecolor())
+    p.parent.mkdir(parents=True, exist_ok=True)
+    clear_background(fig)
+    fig.savefig(p, dpi=kw.pop("dpi", 200), facecolor="none", edgecolor="none", **kw)
     plt.close(fig)
     return p
 
