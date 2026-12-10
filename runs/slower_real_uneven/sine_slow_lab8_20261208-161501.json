@@ -1,0 +1,22 @@
+{
+ "trajectory": "sine_slow",
+ "family": "sine_slow",
+ "controller": "lab8",
+ "k1": 1.0,
+ "k2": 1.0,
+ "preview": null,
+ "offset_l": 0.1,
+ "w_max": 2.0,
+ "pp_tau": null,
+ "pp_kv": null,
+ "pp_ld_min": null,
+ "policy": null,
+ "end_reason": "goal reached",
+ "ref_duration_s": 27.6,
+ "run_duration_s": 27.550004735,
+ "center_rms_err_cm": 20.025354492592378,
+ "center_max_err_cm": 44.58221406848833,
+ "center_final_err_cm": 9.152305463665565,
+ "offset_point_rms_err_cm": 15.353099969575364,
+ "saturated_pct": 18.65942028985507
+}
