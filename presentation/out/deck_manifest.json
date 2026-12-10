@@ -1,0 +1,24 @@
+[
+ {
+  "file": "presentation/out/deck_cover_eight_on_dark.png",
+  "size_px": "560x560",
+  "slot": "cover art",
+  "png_px": "2240x2240",
+  "shows": "Figure-eight reference (wide translucent white band) and the path the real robot's centre drove under Lab 8 (violet), with the robot ring and the tracked point 0.10 m ahead (white dot, at t = 7.5 s). Transparent background; the cover slide's own colours.",
+  "takeaway": "Cover art. The violet line is the robot's centre, which runs inside the reference on curves by design (Lab 8 steers a point 0.10 m ahead); that tracked point's error on this run was 1.55 cm RMS (logged 1.5549 cm, odometry). The centre itself is 11.2 cm RMS from the reference.",
+  "key_numbers": "Run eight_lab8_20261208-131147 (runs/slower_real), t <= 24.25 s; geometry identical to the cover's inline SVG (checked to 0.1 px).",
+  "caveats": "For dark backgrounds only: the white band and dot vanish on light ones (use the on_light version). Wheel odometry, no ground truth.",
+  "slide_use": "Same drawing as the deck cover (which uses an inline SVG); sent to the team for other layouts."
+ },
+ {
+  "file": "presentation/out/deck_cover_eight_on_light.png",
+  "size_px": "560x560",
+  "slot": "cover art",
+  "png_px": "2240x2240",
+  "shows": "The same drawing for light backgrounds: grey band (ink at 22%), robot path and ring in the deck accent #5B47E0, dark tracked point. Transparent background.",
+  "takeaway": "As on_dark.",
+  "key_numbers": "As on_dark.",
+  "caveats": "For light backgrounds only.",
+  "slide_use": "Not used in the deck; for light slides or posters."
+ }
+]
