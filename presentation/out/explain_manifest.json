@@ -9,6 +9,24 @@
     "slide_use": "Project overview / 'what the robot must do' slide."
   },
   {
+    "file": "presentation/out/explain_trajectories_bare.png",
+    "size_px": "1664x720",
+    "shows": "The same five paths in the same places as explain_trajectories.png, with no words: no names, durations, colour bar, key, scale bar or note. Kept: the 0.5 m grid, the speed colours, the start ring + arrow and the end square. Transparent background; nothing is drawn inside the start rings.",
+    "takeaway": "For the team's own layouts; the meaning of the colours and grid is in explain_trajectories.png.",
+    "key_numbers": "Same paths and scale as explain_trajectories.png (220 px per metre, 0.5 m grid).",
+    "caveats": "Without its key the colour (speed of the tracked point, 0 to 0.20 m/s) and the grid (0.5 m) are unexplained.",
+    "slide_use": "Sent to the team; the deck's task slide keeps the labelled figure."
+  },
+  {
+    "file": "presentation/out/explain_trajectories_panels/<i>_<name>.png",
+    "size_px": "varies (each panel at 220 px per metre)",
+    "shows": "Each path of explain_trajectories_bare.png as its own image (1 eight, 2 spiral, 3 star, 4 star_round, 5 sine), cropped to its panel, transparent, at 4x. All at the same scale, so sizes compare.",
+    "takeaway": "For placing the paths one at a time.",
+    "key_numbers": "Same as explain_trajectories_bare.png.",
+    "caveats": "As explain_trajectories_bare.png.",
+    "slide_use": "Sent to the team; not used in the deck."
+  },
+  {
     "file": "presentation/out/explain_demands.png",
     "size_px": "1664x720",
     "shows": "For each path, the faster wheel's speed needed to keep the tracked point exactly on the reference, over time (normal and slow copy), against the 0.22 m/s spec/clip, the ~0.19 m/s measured real top speed and the 0.17 m/s slow-copy cap; right: peak per path.",

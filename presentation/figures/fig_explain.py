@@ -41,7 +41,8 @@ import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
 from matplotlib.collections import LineCollection  # noqa: E402
 from matplotlib.colors import LinearSegmentedColormap, Normalize  # noqa: E402
-from matplotlib.patches import Arc, Circle, FancyArrowPatch  # noqa: E402
+from matplotlib.patches import Arc, Circle, FancyArrowPatch, PathPatch  # noqa: E402
+from matplotlib.path import Path as MPath  # noqa: E402
 
 from tb3_tracking import pure_pursuit as PPC  # noqa: E402
 from tb3_tracking import rl_policy as RLP  # noqa: E402
@@ -166,7 +167,68 @@ def trajectory_stats():
     return df.set_index("name")
 
 
-def fig_trajectories(stats):
+START_RING_PX = 8.5                  # start-ring radius (marker 17 px across), slide px
+
+
+def traj_panel(ax, d, ext, cmap, norm, s, hollow=False):
+    """One gallery panel: 0.5 m floor grid (anchored at the start), the path coloured by the speed of
+    the tracked point, a start ring with a heading arrow, an end square. s = px per metre.
+    hollow=True draws nothing inside the start ring (its paper fill would show on a transparent
+    background): the grid and the path are clipped there instead."""
+    x0, x1, y0, y1 = ext
+    ax.set_xlim(x0, x1)
+    ax.set_ylim(y0, y1)
+    ax.set_aspect("equal")
+    ax.set_xticks([])
+    ax.set_yticks([])
+    for sp_ in ax.spines.values():
+        sp_.set_visible(False)
+    # 0.5 m floor grid, anchored at the start point
+    under = []
+    for gx in np.arange(math.ceil(x0 / 0.5) * 0.5, x1, 0.5):
+        under.append(ax.axvline(gx, color=S.GRID, lw=S.pt(1.5), zorder=0))
+    for gy in np.arange(math.ceil(y0 / 0.5) * 0.5, y1, 0.5):
+        under.append(ax.axhline(gy, color=S.GRID, lw=S.pt(1.5), zorder=0))
+    sp = np.hypot(d["xdot"], d["ydot"])
+    under.append(colored_line(ax, d["x"], d["y"], sp, cmap, norm, lw_px=4.5))
+    # start: ring + heading arrow (every path starts at the origin heading +x); end: square
+    # (the eight ends where it starts: its square is drawn small, inside the start ring)
+    closed = math.hypot(d["x"][-1], d["y"][-1]) < 0.02
+    ax.scatter([d["x"][-1]], [d["y"][-1]], s=S.pt(7 if closed else 13) ** 2, marker="s", facecolor=S.TEXT,
+               edgecolor=S.PAPER, linewidths=S.pt(1 if closed else 2), zorder=9 if closed else 7)
+    ax.scatter([0], [0], s=S.pt(2 * START_RING_PX) ** 2, marker="o", facecolor="none" if hollow else S.PAPER,
+               edgecolor=S.TEXT, linewidths=S.pt(3), zorder=8)
+    arrow(ax, (0.03, 0.0), (0.20, 0.0), color=S.TEXT, lw_px=3, head_px=15, z=8)
+    if hollow:
+        big = 10 * max(x1 - x0, y1 - y0)
+        sq = np.array([[-big, -big], [big, -big], [big, big], [-big, big], [-big, -big]])
+        a = np.linspace(0, -2 * np.pi, 129)
+        r = START_RING_PX / s
+        verts = np.r_[sq, np.c_[r * np.cos(a), r * np.sin(a)]]
+        codes = ([MPath.MOVETO] + [MPath.LINETO] * 3 + [MPath.CLOSEPOLY]
+                 + [MPath.MOVETO] + [MPath.LINETO] * 127 + [MPath.CLOSEPOLY])
+        hole = PathPatch(MPath(verts, codes), transform=ax.transData, facecolor="none", edgecolor="none")
+        for art in under:
+            art.set_clip_path(hole)
+
+
+def fig_trajectory_panels(order=("eight", "spiral", "star", "star_round", "sine"), s=220.0, pad=0.09):
+    """Each gallery path as its own image with no words, cropped to its panel, at the gallery's scale
+    (220 px per metre for all, so sizes compare), transparent, at 4x:
+    out/explain_trajectories_panels/<i>_<name>.png, i = position in the gallery (row 1, then the sine)."""
+    cmap, norm = speed_cmap(), Normalize(0.0, 0.20)
+    for i, n in enumerate(order, 1):
+        d = traj(n)
+        ext = (d["x"].min() - pad, d["x"].max() + pad, d["y"].min() - pad, d["y"].max() + pad)
+        fig = fig_px((ext[1] - ext[0]) * s, (ext[3] - ext[2]) * s)
+        traj_panel(fig.add_axes([0, 0, 1, 1]), d, ext, cmap, norm, s, hollow=True)
+        S.save(fig, f"{PFX}trajectories_panels/{i}_{n}", dpi=400)
+
+
+def fig_trajectories(stats, no_words=False):
+    """The five test paths at one scale with names, durations, a speed colour bar and a key.
+    no_words=True: the same panels in the same places with no words, colour bar or key
+    (-> explain_trajectories_bare.png)."""
     W, H = 1664, 720
     fig = fig_px(W, H)
     cmap, norm = speed_cmap(), Normalize(0.0, 0.20)
@@ -211,34 +273,14 @@ def fig_trajectories(stats):
     names = {"eight": "eight", "sine": "sine", "spiral": "spiral", "star": "star (half size)",
              "star_round": "star_round (10 cm round corners)"}
     for n in GALLERY:
-        ax = axes[n]
-        d = D[n]
-        x0, x1, y0, y1 = ext[n]
-        ax.set_xlim(x0, x1)
-        ax.set_ylim(y0, y1)
-        ax.set_aspect("equal")
-        ax.set_xticks([])
-        ax.set_yticks([])
-        for sp_ in ax.spines.values():
-            sp_.set_visible(False)
-        # 0.5 m floor grid, anchored at the start point
-        for gx in np.arange(math.ceil(x0 / 0.5) * 0.5, x1, 0.5):
-            ax.axvline(gx, color=S.GRID, lw=S.pt(1.5), zorder=0)
-        for gy in np.arange(math.ceil(y0 / 0.5) * 0.5, y1, 0.5):
-            ax.axhline(gy, color=S.GRID, lw=S.pt(1.5), zorder=0)
-        sp = np.hypot(d["xdot"], d["ydot"])
-        colored_line(ax, d["x"], d["y"], sp, cmap, norm, lw_px=4.5)
-        # start: ring + heading arrow (every path starts at the origin heading +x); end: square
-        # (the eight ends where it starts: its square is drawn small, inside the start ring)
-        closed = math.hypot(d["x"][-1], d["y"][-1]) < 0.02
-        ax.scatter([d["x"][-1]], [d["y"][-1]], s=S.pt(7 if closed else 13) ** 2, marker="s", facecolor=S.TEXT,
-                   edgecolor=S.PAPER, linewidths=S.pt(1 if closed else 2), zorder=9 if closed else 7)
-        ax.scatter([0], [0], s=S.pt(17) ** 2, marker="o", facecolor=S.PAPER, edgecolor=S.TEXT,
-                   linewidths=S.pt(3), zorder=8)
-        arrow(ax, (0.03, 0.0), (0.20, 0.0), color=S.TEXT, lw_px=3, head_px=15, z=8)
-        tx, ty = ax._title_xy
-        note(fig, tx, ty, names[n], size=26, color=S.TEXT, fontweight="semibold")
-        note(fig, tx, ty + 34, sub[n], size=22)
+        traj_panel(axes[n], D[n], ext[n], cmap, norm, s, hollow=no_words)
+        if not no_words:
+            tx, ty = axes[n]._title_xy
+            note(fig, tx, ty, names[n], size=26, color=S.TEXT, fontweight="semibold")
+            note(fig, tx, ty + 34, sub[n], size=22)
+    if no_words:                     # the same panels in the same places, no words and no legend block
+        S.save(fig, f"{PFX}trajectories_bare")
+        return dict(scale_px_per_m=s)
     # ---- legend / scale block to the right of the sine
     lx = sine_right + 76
     ly = y2 + 2
@@ -1303,6 +1345,18 @@ def write_manifest():
     over = ", ".join(f"{nm(r.path)} {r.pct_over_0p19:.0f}%" for r in nrm.itertuples())
     over20 = ", ".join(f"{nm(r.path)} {r.pct_over_0p20:.0f}%" for r in nrm.itertuples())
     peaks = ", ".join(f"{nm(r.path)} {r.fastest_wheel_mps:.3f}" for r in nrm.itertuples())
+    manifest(f"{PFX}trajectories_bare", '1664x720',
+             'The same five paths in the same places as explain_trajectories.png, with no words: no names, durations, colour bar, key, scale bar or note. Kept: the 0.5 m grid, the speed colours, the start ring + arrow and the end square. Transparent background; nothing is drawn inside the start rings.',
+             "For the team's own layouts; the meaning of the colours and grid is in explain_trajectories.png.",
+             'Same paths and scale as explain_trajectories.png (220 px per metre, 0.5 m grid).',
+             'Without its key the colour (speed of the tracked point, 0 to 0.20 m/s) and the grid (0.5 m) are unexplained.',
+             "Sent to the team; the deck's task slide keeps the labelled figure.")
+    manifest(f"{PFX}trajectories_panels/<i>_<name>", 'varies (each panel at 220 px per metre)',
+             'Each path of explain_trajectories_bare.png as its own image (1 eight, 2 spiral, 3 star, 4 star_round, 5 sine), cropped to its panel, transparent, at 4x. All at the same scale, so sizes compare.',
+             'For placing the paths one at a time.',
+             'Same as explain_trajectories_bare.png.',
+             'As explain_trajectories_bare.png.',
+             'Sent to the team; not used in the deck.')
     manifest(f"{PFX}demands", "1664x720",
              "For each path, the faster wheel's speed needed to keep the tracked point exactly on the reference, "
              "over time (normal and slow copy), against the 0.22 m/s spec/clip, the ~0.19 m/s measured real top "
@@ -1425,6 +1479,8 @@ def main():
     stats = trajectory_stats()
     FACTS["traj"] = stats
     fig_trajectories(stats)
+    fig_trajectories(stats, no_words=True)
+    fig_trajectory_panels()
     dem = demand_table()
     FACTS["dem"] = dem
     fig_demands(dem)
@@ -1449,4 +1505,8 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    if sys.argv[1:] == ["trajectories_bare"]:     # only the no-words gallery and its per-path images
+        fig_trajectories(trajectory_stats(), no_words=True)
+        fig_trajectory_panels()
+    else:
+        main()

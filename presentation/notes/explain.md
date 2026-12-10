@@ -12,6 +12,8 @@ policy checkpoints vs training-log lengths).
 | figure | slot | what it shows |
 |---|---|---|
 | explain_trajectories | full 1664x720 | the 5 shared paths at one scale, coloured by reference speed |
+| explain_trajectories_bare | full 1664x720 | the same, no words (no names, colour bar, key or note); transparent |
+| explain_trajectories_panels/<i>_<name> | per path, 4x | each path of the no-words version on its own, same scale |
 | explain_demands | full 1664x720 | wheel speed each path needs over time vs 0.22 / 0.19 / 0.17 m/s |
 | explain_wheel_limit | half 800x720 | measured vs commanded wheel speed, 58 real runs vs 20 Gazebo runs |
 | explain_robot | full 1664x720 | Burger model: 3D render, dimensioned top and side views, tip angle |
