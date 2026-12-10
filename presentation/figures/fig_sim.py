@@ -889,6 +889,33 @@ def fig_dataset():
     S.save(fig, "sim_dataset")
 
 
+def fig_dataset_bare():
+    """The same paths as fig_dataset with no text at all: no headers, names, stats, scale bars or note.
+    Top row = the 5 smooth families, bottom row = the 5 corner families, in dataset.py's order; each panel
+    has its own scale. Lines and start dots only (for a slide where the speaker names the families)."""
+    D, shown, _ = dataset_paths()
+    fig = plt.figure(figsize=(16.64, 7.2))
+    gs = fig.add_gridspec(2, 5, left=0.012, right=0.988, top=0.975, bottom=0.025, wspace=0.14, hspace=0.16)
+    shades = ["#2B2F3A", "#7B808C", "#B4B7BE"]
+    for r, (grp, fams) in enumerate(D.GROUPS.items()):
+        for c, fam in enumerate(fams):
+            ax = fig.add_subplot(gs[r, c])
+            for j, t in reversed(list(enumerate(shown[fam]))):
+                ax.plot(t[:, 0], t[:, 1], color=shades[j], lw=PX(3.2 if j == 0 else 2.4), zorder=2 + (j == 0),
+                        solid_capstyle="round", clip_on=False)
+            ax.scatter([0], [0], s=PX(15) ** 2, color=S.TEXT, edgecolor=S.PAPER, linewidths=PX(2), zorder=5,
+                       clip_on=False)
+            allp = np.concatenate([t[:, :2] for t in shown[fam]])
+            (xa, ya), (xb, yb) = allp.min(0), allp.max(0)
+            m = 0.04 * max(xb - xa, yb - ya)
+            ax.set_xlim(xa - m, xb + m)
+            ax.set_ylim(ya - m, yb + m)
+            ax.set_aspect("equal", adjustable="box")
+            ax.set_anchor("C")
+            ax.set_axis_off()
+    S.save(fig, "sim_dataset_bare")
+
+
 # ============================================================ 10. Optuna searches (optional)
 OPTUNA = [  # panel, file, controller key for colour, label, base key (dashed 'alone' line) or None
     ("fresh", "optuna_lab8.md", "rl_lab8", "RL + Lab 8", "lab8"),
@@ -980,6 +1007,7 @@ FIGURES = {
     "classical_vs_rl": fig_classical_vs_rl,
     "obs_vector": fig_obs_vector,
     "dataset": fig_dataset,
+    "dataset_bare": fig_dataset_bare,
     "optuna": fig_optuna,
 }
 

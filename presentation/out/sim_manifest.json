@@ -99,6 +99,17 @@
   "slide_use": "RL training slide (training data); also supports 'scope'."
  },
  {
+  "file": "presentation/out/sim_dataset_bare.png",
+  "size_px": "1664x720",
+  "slot": "full",
+  "png_px": "3328x1440",
+  "shows": "The same paths as sim_dataset.png (first 3 of the 200 training paths of each of the 10 families, regenerated exactly as train_rl.py draws them) with no text at all: no group headers, family names, stats, scale bars or note. Top row = the 5 smooth families (arc, clothoid, straightarc, curl, lanechange), bottom row = the 5 corner families (jagged, polygon, zigzag, manhattan, arcline); dot = start, heading right; darkest = first path.",
+  "takeaway": "Same as sim_dataset.png: the Dec 9 / v3 / v4 / v5 policies trained on 2000 varied paths, including corner paths where the reference stops.",
+  "key_numbers": "10 families x 200 = 2000 paths; for per-family numbers use sim_dataset.png or data/sim_dataset_stats.csv.",
+  "caveats": "Each panel has its own scale and there are no scale bars; the families are not labelled, so the speaker names them (they are in the slide's speaker notes).",
+  "slide_use": "Training-data slide (dataset) in the showcase deck, which uses this caption-free version."
+ },
+ {
   "file": "presentation/out/sim_optuna.png",
   "size_px": "1664x720",
   "slot": "full",

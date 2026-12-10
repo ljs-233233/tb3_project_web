@@ -36,6 +36,8 @@
   (asserted in code). Table: data/sim_policy_shapes.csv.
 - `sim_dataset.png` (full): first 3 training paths of each of the 10 path families, regenerated with the training
   seed. Source: sim/tb3sim/dataset.py (computed here). Table: data/sim_dataset_stats.csv (all 200 per family).
+- `sim_dataset_bare.png` (full): the same paths with no text (no headers, names, stats, scale bars or note);
+  top row smooth, bottom row corner families; used on the deck's training-data slide.
 - `sim_optuna.png` (full): Optuna histories, 4 RL studies x 16 trials and 2 classical studies x 60 trials,
   trial 0 = starting settings, best-so-far line, base controller alone as dashed lines. Source: results/optuna_*.md.
   Table: data/sim_optuna.csv.
