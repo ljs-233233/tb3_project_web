@@ -1,9 +1,11 @@
 # Explainer figures: test paths, robot, control laws (domain `explain`)
 
-Regenerate everything: `python3 presentation/figures/fig_explain.py` (about 30 s on CPU, ~20 s of it the
-optional MuJoCo cross-check; deterministic). It reads only repo files and git history
+Regenerate everything: `python3 presentation/figures/fig_explain.py` (about a minute on CPU, ~20 s of it the
+optional MuJoCo cross-check; deterministic). Only the no-words images: add `trajectories_bare` or
+`robot_bare`. It reads only repo files and git history
 (`git show 6c32ea0:policies/rl_lab8.npz`, `6c32ea0:policies/rl_pp.npz`, `6c32ea0:results/rl_*_training_log.csv`).
-PNGs: `presentation/out/explain_*.png` (2x). Tables: `presentation/data/explain_*.csv`.
+PNGs: `presentation/out/explain_*.png` (2x; the no-words `*_panels/` images and the robot `*_bare` images
+are 4x, the robot ones cropped to the drawing). Tables: `presentation/data/explain_*.csv`.
 Figure list with takeaways: `presentation/out/explain_manifest.json`.
 **Fact table: `presentation/data/explain_facts.csv`** = the numbers below that no figure draws, recomputed on
 every run (simulation cross-checks, MuJoCo check, residual-policy statistics, wheel-speed lags, rosbag speeds,

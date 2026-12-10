@@ -5,10 +5,13 @@ geometry (Lab 8 point offset, pure pursuit) and the residual-RL band.
     python3 presentation/figures/fig_explain.py trajectories_bare   # only the no-words paths
     python3 presentation/figures/fig_explain.py robot_bare          # only the no-words robot
 
-Writes presentation/out/explain_*.png (2x slide size), presentation/data/explain_*.csv
+Writes presentation/out/explain_*.png (2x slide size; the no-words *_panels/ images and the
+robot *_bare images are 4x, the robot ones cropped to the drawing), presentation/data/explain_*.csv
 (derived tables) and presentation/out/explain_manifest.json (figure list; every number in
-it is recomputed on each run). Deterministic: no randomness anywhere. Takes ~40 s on CPU
-(~20 s of it the optional MuJoCo cross-check of the half star; skipped if JAX is missing).
+it is recomputed on each run). Deterministic: no randomness anywhere. Takes about a minute on
+CPU (~20 s of it the optional MuJoCo cross-check of the half star; skipped if JAX is missing).
+A full run rewrites every explain_*.png; the ones committed before Dec 10 have an opaque
+paper background and come out transparent.
 Also writes presentation/data/explain_facts.csv: numbers quoted in notes/explain.md that no
 figure draws, recomputed here (cross_checks()).
 
@@ -822,7 +825,8 @@ def fig_robot_bare(g, crop_px=8):
         _, line = robot_render_panel(ax3, g, words=False, gap=True)
         ax = ax_px(fig, *ROBOT_TOP)
         robot_top_panel(ax, g, words=False, dims=dims, l_label=label, gap=True)
-        FACTS.setdefault("robot_bare", {})["gap_px"] = trim_line_3d(ax3, line, (PT3D_PX + PT3D_RING_PX) / 2)
+        ring_out = (PT3D_PX + PT3D_RING_PX) / 2          # where the paper ring ended: 8.5 slide px
+        assert abs(trim_line_3d(ax3, line, ring_out) - ring_out) < 0.01
         S.save(fig, f"{PFX}robot_bare{sfx}", dpi=400, crop=crop_px, close=False)
         if not sfx:                       # the render is the same in both versions: saved once
             ax.set_visible(False)
@@ -836,7 +840,7 @@ def fig_robot(g):
     from matplotlib.patches import PathPatch
     W, H = 1664, 720
     fig = fig_px(W, H)
-    hw, wr, cx, cz = g["half_track"], g["wheel_r"], g["com_x"], g["com_z"]
+    wr, cx, cz = g["wheel_r"], g["com_x"], g["com_z"]
     # ---------------- (a) 3D render of the model meshes
     ax3 = fig.add_axes(ROBOT_AX3, projection="3d", computed_zorder=False)
     n_faces, _ = robot_render_panel(ax3, g)
@@ -1647,5 +1651,7 @@ if __name__ == "__main__":
         fig_robot_bare(g)
         robot_bare_manifest(g)
         merge_manifest(after=f"{PFX}robot")
+    elif sys.argv[1:]:                            # a typo must not silently rewrite every figure
+        sys.exit(f"unknown option(s) {sys.argv[1:]}: use trajectories_bare, robot_bare or nothing (all figures)")
     else:
         main()
