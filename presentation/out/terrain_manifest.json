@@ -1,0 +1,119 @@
+{
+ "domain": "terrain",
+ "script": "presentation/figures/fig_terrain.py",
+ "notes": "presentation/notes/terrain.md",
+ "data": [
+  "presentation/data/terrain_slope_hist.csv",
+  "presentation/data/terrain_tip_model.csv",
+  "presentation/data/terrain_tip_sim.csv",
+  "presentation/data/terrain_tip_static.csv",
+  "presentation/data/terrain_tip_sim_trace15.csv",
+  "presentation/data/terrain_real_uneven.csv",
+  "presentation/data/terrain_real_uneven_runs.csv",
+  "presentation/data/terrain_imu_runs.csv",
+  "presentation/data/terrain_imu_trace.csv",
+  "presentation/data/terrain_smoke_table.csv",
+  "presentation/data/terrain_worlds_patches.csv"
+ ],
+ "figures": [
+  {
+   "file": "presentation/out/terrain_course.png",
+   "size_px": "800x720 (half; PNG 1600x1440)",
+   "shows": "Top view of the printable course2 height map (2.5 x 2.5 m, 10 x 10 tiles of 250 mm, 10 mm contours, mm colour bar) with the recorded robot start pose of each trajectory.",
+   "takeaway": "The printed course is a 2.5 m square of smooth bumps up to 97 mm high, with each path started from a fixed pose on flat floor beside it.",
+   "key_numbers": "peak 97 mm (95 mm + 2 mm base); 10 x 10 tiles of 250 mm; 5 mm design grid",
+   "caveats": "Design file (courses/course2.npz); no evidence in the repo that it was printed or driven on (the Dec 5 design commit lists printing as an open item; no logs, photos or STL exports committed).",
+   "slide_use": "Terrain design slide: what the robot was meant to drive over."
+  },
+  {
+   "file": "presentation/out/terrain_course_paths.png",
+   "size_px": "1664x600 (wide; PNG 3328x1200)",
+   "shows": "Four small multiples: sine, eight, spiral and star placed on course2 from their recorded start poses, with the share of each path over terrain.",
+   "takeaway": "From the recorded starts, sine and star run almost entirely over bumps (97 %, 99 %) while eight and spiral are about half on flat floor (43 %, 54 %).",
+   "key_numbers": "over terrain: sine 96.9 %, eight 42.6 %, spiral 53.7 %, star 99.0 % (original 2.7 m star; half-size star 98.2 %)",
+   "caveats": "The stored star fraction matches the original 2.7 m star; the star was halved a day after the course was made.",
+   "slide_use": "Course slide, second half, or backup."
+  },
+  {
+   "file": "presentation/out/terrain_slope.png",
+   "size_px": "1664x720 (full; PNG 3328x1440)",
+   "shows": "course2 slope map (deg, 15 deg design limit marked), convex curvature map (/m) and the histogram of slope over the course area.",
+   "takeaway": "The generator holds every bump to the 15 deg slope and 2 /m curvature limits, and steep ground is rare: 8.3 % of the area is at 10 deg or more.",
+   "key_numbers": "max slope 15.0 deg; max curvature 1.94 /m; area >= 10 deg 8.3 %, >= 12 deg 3.3 %, >= 14 deg 0.35 %; mean 4.46 deg",
+   "caveats": "Computed on the 5 mm design grid (2 cm sim grid: 14.93 deg, 1.90 /m).",
+   "slide_use": "Design-constraints slide (why 15 deg: tip angle)."
+  },
+  {
+   "file": "presentation/out/terrain_3d.png",
+   "size_px": "800x720 (half; PNG 1600x1440)",
+   "shows": "3D surface of course2 with tile seams, vertical exaggeration x5 stated on the figure.",
+   "takeaway": "A visual of the printed course; heights are exaggerated five times.",
+   "key_numbers": "2.5 m x 2.5 m; peak 97 mm; max slope 15.0 deg (true scale)",
+   "caveats": "Vertical exaggeration x5; surface drawn on the 2 cm simulation grid, tile seams at the exact 250 mm positions from the 5 mm design grid.",
+   "slide_use": "Title or section-divider visual for the terrain part."
+  },
+  {
+   "file": "presentation/out/terrain_tip.png",
+   "size_px": "1664x720 (full; PNG 3328x1440)",
+   "shows": "Left: to-scale side view of the Burger on a 12 deg downhill with the CoM, support base and the lines of action for standing vs braking. Right: largest braking deceleration before tipping vs downhill slope (CoM model, CoM +-5 mm band, tip-guard limit with 3 mm margin, abrupt-stop command level).",
+   "takeaway": "Going downhill the braking the Burger can take falls from 3.2 m/s^2 on flat to 0.58 m/s^2 at 15 deg, and the tip guard allows 0.27 m/s^2 there, far below the 4 m/s^2 an abrupt stop asks for.",
+   "key_numbers": "static tip 18.2 deg (model), 18.0 deg (MuJoCo slow tilt re-run); limit 3.22 m/s^2 flat, 0.58 at 15 deg; guard 2.91 flat, 0.27 at 15 deg, 0 past 16.5 deg; abrupt stop 4 m/s^2; CoM +-5 mm -> tip 15.4-20.9 deg",
+   "caveats": "Quasi-static model; CoM from the MuJoCo model, not measured on the robot; docs say MuJoCo tips at 17.5 deg, my slow-tilt re-run gives 18.0 deg.",
+   "slide_use": "Tip-over safety slide: the physics behind the guard."
+  },
+  {
+   "file": "presentation/out/terrain_tip_sim.png",
+   "size_px": "1664x720 (full; PNG 3328x1440)",
+   "shows": "MuJoCo re-run (labelled simulated): max forward pitch after a stop command vs downhill slope for abrupt stops from 0.10/0.15/0.20 m/s and stops through the tip guard; flips marked. Right: speed and pitch traces at 15 deg from 0.20 m/s.",
+   "takeaway": "In MuJoCo an abrupt stop from 0.2 m/s flips the robot from 11 deg downhill, while the same stop through the tip guard never flipped up to 17 deg and kept pitch under 0.7 deg.",
+   "key_numbers": "abrupt flips from 11 / 12.5 / 14.5 deg at 0.20 / 0.15 / 0.10 m/s; abrupt flip 0.35 s after the command at 15 deg; guard: max pitch 0.67 deg (below 0.3 deg at 15 deg), caster lift <= 0.47 mm, speed ~0 (< 5 mm/s) 0.95 s after the command at 15 deg from 0.2 m/s",
+   "caveats": "Simulated: nominal motor parameters, no latency or randomisation, uniform slope via tilted gravity. After the stop the chassis slides ~6 mm/s with the wheels still (MuJoCo soft-contact creep), so say 'speed ~0', not 'stopped'. Docs state >= 12 deg for 0.2 m/s; this re-run gives 11 deg. The guard assumes the real motors follow the commanded ramp like the sim's PI model (unchecked) and never ran on the real robot.",
+   "slide_use": "Tip-guard validation slide (simulation evidence)."
+  },
+  {
+   "file": "presentation/out/terrain_real_uneven.png",
+   "size_px": "1664x720 (full; PNG 3328x1440)",
+   "shows": "Real robot, slow sine / spiral / star: RMS error (log) per controller, flat-floor runs (grey) vs uneven-floor runs (controller colour), medians connected.",
+   "takeaway": "On the uneven floor the median error was higher than on the flat floor in 20 of 30 controller-path cells (median ratio 1.28), but with 1-3 runs per cell this is weak evidence (sign test p = 0.10).",
+   "key_numbers": "20 of 30 cells worse on uneven (sign test p = 0.10 two-sided, 0.049 one-sided); median ratio 1.28 (0.06-7.6), geometric mean 1.13; best uneven: sine rl_pp_smo 0.93 cm, star rl_lab8_op 0.99 cm, spiral rl_lab8_smo 1.24 cm; worst spiral rl_pp_op 74.7 cm",
+   "caveats": "Odometry error, not ground truth; 1-3 runs per cell; flat and uneven runs in different sessions (flat Dec 8 and Dec 9 afternoon, uneven Dec 9 evening); one uneven run filed in runs/real; 3 flat Lab 8 sine runs of unclear floor shown as hollow grey circles and excluded; RL rows use the same policy files on both floors (op / smo = byte-identical renames of v3 / v4); the uneven floor was probably not the printed course2 (see imu_stats).",
+   "slide_use": "Real-robot uneven-floor results slide."
+  },
+  {
+   "file": "presentation/out/terrain_imu_trace.png",
+   "size_px": "1664x720 (full; PNG 3328x1440)",
+   "shows": "One Lab 8 sine (slow) run on the uneven floor vs its flat-floor twin: pitch and roll change from the run's first second, IMU tip margin (level 30.5 mm, 5 mm warning), tracking error; plus the pitch/roll predicted if the same path had been driven on course2.",
+   "takeaway": "The uneven floor tilted the robot a few degrees and cut the tip margin to about 27 mm, far less tilt than course2 would have produced on this path.",
+   "key_numbers": "RMS 1.21 cm flat vs 1.37 cm uneven; pitch change 2.1 vs 4.0 deg, roll change 0.9 vs 1.9 deg; min tip margin 30.9 vs 27.4 mm; course2 prediction up to 14.4 deg pitch, 12.6 deg roll",
+   "caveats": "IMU orientation estimate also moves with robot acceleration; tilt is relative to the median of the first second, which includes the start-up acceleration (standing pitch about -2 deg, first-second median about -3 deg); rows logged before the first IMU message are dropped; odometry error.",
+   "slide_use": "IMU / tip-margin illustration; supports the 'which floor?' point."
+  },
+  {
+   "file": "presentation/out/terrain_imu_stats.png",
+   "size_px": "1664x600 (wide; PNG 3328x1200)",
+   "shows": "All slow real runs with IMU logs: largest pitch change, largest roll change and smallest tip margin, flat (9 runs: 1 Lab 8 + 8 RL, Dec 9 afternoon) vs uneven (40 runs, all 10 controllers) vs course2 prediction for the same 40 paths.",
+   "takeaway": "The IMU confirms the uneven floor tilted the robot more than the flat floor (median pitch change 6.2 vs 2.2 deg, roll 3.2 vs 1.5 deg), but roll stayed far below what course2 predicts for the same paths (median 3.2 vs 10.1 deg), as did pitch on sine (4.0-5.7 vs 14.3-14.4 deg).",
+   "key_numbers": "pitch change median 2.2 / 6.2 / 8.1 deg (flat / uneven / course2); roll change 1.5 / 3.2 / 10.1 deg; min tip margin 29.3 vs 25.1 mm (lowest 19.4 mm, pp_tuned star)",
+   "caveats": "Course2 values are a rigid 3-point-contact prediction from the height map along odometry; IMU tilt includes acceleration effects and is relative to each run's first second; on star the measured pitch change (6.0-9.9 deg) is not below the prediction (6.6-7.0 deg); flat set is small and mostly RL; time correlation predicted vs measured is near zero (-0.44 to 0.26).",
+   "slide_use": "Rigor slide: what the real uneven runs were, honestly."
+  },
+  {
+   "file": "presentation/out/terrain_smoke_table.png",
+   "size_px": "1664x720 (full; PNG 3328x1440)",
+   "shows": "Annotated heat map (log colour) of the SYSTEM_SUMMARY shortened-run MuJoCo terrain benchmark: 11 rows (12 controllers; lab8_int_terrain and lab8_imu_terrain share a row) x 30 mm, 60 mm, 15 deg patches, printed course, flat; titled as shortened runs, not conclusions.",
+   "takeaway": "In the shortened runs every controller tracked the patches within about 2 cm, and the printed course was hardest, mainly because of the star path.",
+   "key_numbers": "course column 2.39 (pp) to 62.2 cm (pure RL terrain); rl_lab8 terrain+IMU 0.10-0.39 cm on patches; no tips, scrapes or caster lifts",
+   "caveats": "Smoke runs: 32 tuning trials, 15M RL steps, 2 placements; written Dec 5; values copied from SYSTEM_SUMMARY.md, not re-run. Names were renamed on Dec 9 (lab8_tuned -> lab8_int_terrain, pp_tuned -> pp_terrain, ...): terrain-tuned gains, not the flat Optuna lab8_tuned / pp_tuned of the real-robot runs. Flat-trained rl = Nov 23 pure RL, rl_lab8 / rl_pp = Nov 24 policies; not the v5 policies. The summary's claim that rl_pp has the best course score (2.77) holds only among RL rows (pp 2.39 in the same table).",
+   "slide_use": "Simulation terrain benchmark slide (clearly marked preliminary)."
+  },
+  {
+   "file": "presentation/out/terrain_worlds.png",
+   "size_px": "1664x720 (full; PNG 3328x1440)",
+   "shows": "MuJoCo training world (seed 0, 19 x 19 m, 16 patches in columns of 30/50/70 mm and 15 deg steep) next to the held-out benchmark world (27 x 13.5 m: new 30/60 mm and steep patches, course2, flat zone), same scale and colours.",
+   "takeaway": "RL and gain tuning train on one set of bump patches and are benchmarked on different, held-out patches plus the printed course.",
+   "key_numbers": "training slopes 7.2-8.5 / 9.7-10.4 / 11.4-14.1 / 15.0 deg; test 7.0-7.8 / 11.4-12.6 / 15.0 deg; steep peaks 90-95 mm",
+   "caveats": "Generated here with terrain.py; maps lightly hill-shaded. Only the benchmark world is held out: train_rl.py's own validation paths are placed on the training world (train_rl.py:323).",
+   "slide_use": "Simulation-environment slide (system design)."
+  }
+ ]
+}

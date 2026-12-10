@@ -19,7 +19,7 @@ rl,Pure RL,0,0.25,0.08
 rl,Pure RL,50,0.32,0.08
 rl,Pure RL,100,0.96,0.08
 rl,Pure RL,150,1.67,0.08
-lab8_k8,"Lab 8, k = 8 (best of a k grid)",0,0.07,0.11
-lab8_k8,"Lab 8, k = 8 (best of a k grid)",50,0.15,0.11
-lab8_k8,"Lab 8, k = 8 (best of a k grid)",100,0.29,0.11
-lab8_k8,"Lab 8, k = 8 (best of a k grid)",150,5.76,0.11
+lab8_k8,"Lab 8, k = 8 (best gain tried in MuJoCo)",0,0.07,0.11
+lab8_k8,"Lab 8, k = 8 (best gain tried in MuJoCo)",50,0.15,0.11
+lab8_k8,"Lab 8, k = 8 (best gain tried in MuJoCo)",100,0.29,0.11
+lab8_k8,"Lab 8, k = 8 (best gain tried in MuJoCo)",150,5.76,0.11

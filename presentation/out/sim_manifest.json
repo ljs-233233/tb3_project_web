@@ -1,0 +1,112 @@
+[
+ {
+  "file": "presentation/out/sim_training.png",
+  "size_px": "1664x720",
+  "slot": "full",
+  "png_px": "3328x1440",
+  "shows": "PPO learning curves in MuJoCo MJX for 7 training runs: pure RL (Nov 23, 50M steps, 4096 robots in parallel) and, for RL + Lab 8 and RL + pure pursuit, v1 (Nov 24, 20M steps), the Dec 9 retrain (50M) and v5 trained on terrain (50M). Light line = training-batch error (centred 25-iteration moving average, full windows only), markers = validation RMS every 25 iterations, ring = checkpoint kept.",
+  "takeaway": "Each run's validation error falls fastest early and then improves slowly (about half or more of the gain after the first check comes in the first quarter of the run); pure RL needs about 30M steps to get within 15% of its best (0.10 cm). The Dec 9 retrain of RL + Lab 8 reaches 0.010 cm on its validation paths (v1: 0.11 cm on different validation paths).",
+  "key_numbers": "best validation: pure RL 0.10 cm (at 42.6M steps; 0.117 at 29.5M); RL + Lab 8 v1 0.11, Dec 9 0.010, v5 0.031 cm; RL + PP v1 0.95, Dec 9 0.34, v5 0.35 cm (Dec 9 and v5 RL + PP validation within 7% at every check); logged wall-clock 744 s (pure RL) to 2,397 s (v5) per run; 22,095 failure endings for pure RL, 22,061 of them in the first 10% of iterations",
+  "caveats": "Validation sets differ between generations (pure RL and v1: 20 paths of the old 5-family generator; Dec 9 and v5: 20 paths of the 10-family set, v5 placed on terrain), so compare curve shapes, not levels across versions. Training error is the batch mean distance with random mid-path starts, not the test metric. v3/v4 training logs are not in the repo, so they are not shown.",
+  "slide_use": "RL training slide (how the policies were trained): show next to the reward / PPO settings."
+ },
+ {
+  "file": "presentation/out/sim_mujoco_bench.png",
+  "size_px": "1664x720",
+  "slot": "full",
+  "png_px": "3328x1440",
+  "shows": "RMS tracking error (log scale) of Lab 8, RL + Lab 8 (v1), pure pursuit, RL + pure pursuit (v1) and pure RL on each of the 4 shared test paths (eight, full-size star, sine, spiral) and their mean, in MuJoCo.",
+  "takeaway": "In the training simulator each residual policy beats its own base controller on every path, and pure RL beats both classical controllers on every path; the star (sharp corners) is the hardest path for all five.",
+  "key_numbers": "means: Lab 8 0.30, RL + Lab 8 0.07, pure pursuit 1.43, RL + PP 0.55, pure RL 0.08 cm; star: 0.53 / 0.24 / 4.76 / 2.10 / 0.18 cm",
+  "caveats": "MuJoCo is the model the policies were trained in (test paths were never trained on); v1 policies (Nov 24), not the Dec 9 retrain; full-size star 2.7 x 1.8 m; values as rounded in results/controllers_compare.md (0.01 cm), so the 0.01-0.02 cm dots are approximate (stated on the figure).",
+  "slide_use": "Results: first benchmark (simulation) slide."
+ },
+ {
+  "file": "presentation/out/sim_delay.png",
+  "size_px": "1088x720",
+  "slot": "left-two-thirds",
+  "png_px": "2176x1440",
+  "shows": "Mean RMS error over the 4 test paths vs command delay (0, 50, 100, 150 ms) on an ideal unicycle with delayed commands and a 25 ms wheel lag, for the 5 controllers plus Lab 8 with k = 8 (the best gain tried in MuJoCo, grid k = 0.25-8).",
+  "takeaway": "By 150 ms every controller is worse than with no delay; pure pursuit changes least (1.38-1.57 cm). Lab 8 with k = 8 is the best up to 100 ms but jumps to 5.76 cm at 150 ms. RL + Lab 8 beats Lab 8 at 50 and 100 ms, ties at 150 ms (1.11 vs 1.10 cm) and is slightly worse with no delay (0.18 vs 0.15 cm).",
+  "key_numbers": "Lab 8 0.15/0.50/0.79/1.10; Lab 8 k=8 0.07/0.15/0.29/5.76; RL + Lab 8 0.18/0.18/0.59/1.11; pure RL 0.25/0.32/0.96/1.67; pure pursuit 1.42/1.38/1.41/1.57; RL + PP 0.66/0.55/0.98/1.58 cm (0/50/100/150 ms)",
+  "caveats": "Unicycle model with artificial delay, not MuJoCo, Gazebo or the robot; 0 ms = ideal unicycle without lag; v1 policies; source results/controllers_compare.md. The MuJoCo gain grid stopped at k = 8 with the error still falling, so k = 8 is the best gain tried, not an optimum.",
+  "slide_use": "Difficulties slide (latency): pair with sim_to_gazebo or sim_gain_sweep."
+ },
+ {
+  "file": "presentation/out/sim_to_gazebo.png",
+  "size_px": "1088x720",
+  "slot": "left-two-thirds",
+  "png_px": "2176x1440",
+  "shows": "Per controller, mean RMS over the 4 test paths in MuJoCo (hollow) and in Gazebo with the real ROS 2 node (filled), with the Gazebo / MuJoCo ratio and the % of control steps at the v/w limit in the worst Gazebo run.",
+  "takeaway": "The MuJoCo ranking does not carry over to Gazebo: RL + Lab 8 goes from about 4x better than Lab 8 to about equal (0.56 vs 0.54 cm), and pure RL becomes the worst controller (1.82 cm; at a v or w limit on 74% of the steps of its worst run). The two pure-pursuit controllers do not get worse.",
+  "key_numbers": "MuJoCo -> Gazebo: Lab 8 0.30 -> 0.54 (x1.8), RL + Lab 8 0.07 -> 0.56 (x8.0), pure pursuit 1.43 -> 0.92 (x0.6), RL + PP 0.55 -> 0.52 (x0.9), pure RL 0.08 -> 1.82 cm (x23); at a limit 1 / 22 / 14 / 19 / 74 % of steps",
+  "caveats": "v1 policies, 20 Gazebo runs (5 controllers x 4 paths), all reached the goal; Gazebo error from the /odom pose the controller used, recomputed from runs/gazebo logs with S.load_run (RMS over t <= reference duration; matches results/controllers_gazebo.md); ratios use its 2-decimal means (stated on the figure).",
+  "slide_use": "Difficulties slide: the sim-to-sim gap (main finding of the RL work)."
+ },
+ {
+  "file": "presentation/out/sim_residual_check.png",
+  "size_px": "1664x720",
+  "slot": "full",
+  "png_px": "3328x1440",
+  "shows": "Left and middle: mean RMS of the base controller vs the v1 residual RL on 100 held-out paths (5 kinds x 20) in MuJoCo, with the % change per kind. Right: mean size of the RL correction as a fraction of its bound on the 4 test paths, and % of steps at >= 90% of the bound.",
+  "takeaway": "In MuJoCo the v1 residual lowers the error on every one of the 100 held-out paths for both bases (mean -72% on Lab 8, -65% on pure pursuit). On the 4 shared test paths its mean correction is at most 20% of its bound.",
+  "key_numbers": "all 100: Lab 8 0.37 -> 0.10 cm (-72%), pure pursuit 2.35 -> 0.82 cm (-65%); wins 100% for every kind; per kind -58% to -93%; on the 4 test paths mean correction <= 0.11 of the dv bound and <= 0.20 of the dw bound; at most 7% of steps at >= 90% of the bound (RL + PP, star)",
+  "caveats": "MuJoCo only (the training simulator); the held-out paths come from the same old 5-family generator as v1's training data (seed 7000; training 1000, validation 5000); v1 policies with bounds 0.05 m/s and 0.5 rad/s; full-size star; values rounded to 0.01 cm in results/residual_check.md.",
+  "slide_use": "What the project does / residual RL design slide: evidence that the residual is a small, safe correction."
+ },
+ {
+  "file": "presentation/out/sim_gain_sweep.png",
+  "size_px": "1088x720",
+  "slot": "left-two-thirds",
+  "png_px": "2176x1440",
+  "shows": "Lab 8 mean RMS over the 4 test paths vs feedback gain k (k1 = k2, 0.25 to 16, log-log) on the ideal unicycle and with 50/100/150 ms command delay (computed here with the repo's simulator), plus the MuJoCo gain grid (dots); hollow circles = best gain for each delay.",
+  "takeaway": "Without delay a higher gain always helps (up to k = 16), but the best gain falls as delay grows (about 13.5 at 50 ms, 8 at 100 ms, 5 at 150 ms) and a high gain becomes unstable (12.4 cm at k = 16 with 150 ms delay).",
+  "key_numbers": "ideal: 0.15 cm (k = 1) -> 0.064 cm (k = 16); best: 0.119 cm at k = 13.5 (50 ms), 0.291 at k = 8 (100 ms), 0.575 at k = 5 (150 ms); at 150 ms: 5.76 cm (k = 8), 12.4 cm (k = 16); MuJoCo 0.30 (k = 1) -> 0.11 cm (k = 8)",
+  "caveats": "Unicycle curves computed here (they reproduce results/controllers_compare.md at k = 1 and k = 8 within 0.006 cm); the MuJoCo grid stops at k = 8; full-size star.",
+  "slide_use": "Difficulties or classical-baseline slide: why we could not just turn the gain up."
+ },
+ {
+  "file": "presentation/out/sim_classical_vs_rl.png",
+  "size_px": "1664x720",
+  "slot": "full",
+  "png_px": "3328x1440",
+  "shows": "Heat map of mean RMS error for 10 controllers (Lab 8 and pure pursuit: untuned, Optuna-tuned, and with the RL residual: Dec 9 retrain, v3, v4) on 50 held-out paths (MuJoCo, 50 ms delay, real-like), 5 shared test paths and 4 slow paths (MuJoCo, real-like). Colour = error / best in its column (log); outlined = best in column.",
+  "takeaway": "Against tuned classical gains, RL + Lab 8 still has the lowest error in MuJoCo and with 50 ms delay, but in the real-like model the margin shrinks to a few percent (held-out: 1.171 vs 1.235 cm) and the tuned Lab 8 is best on the slow paths (0.27 cm).",
+  "key_numbers": "held-out MuJoCo: RL + Lab 8 (Dec 9) 0.015, v3 0.020, tuned Lab 8 0.061, Lab 8 0.260, pure pursuit 1.480 cm; held-out real-like: v3 1.171, Dec 9 1.204, tuned Lab 8 1.235, Lab 8 1.868 cm; shared real-like: v3 3.99, Lab 8 4.74, tuned Lab 8 5.60 cm; slow real-like: tuned Lab 8 0.27, RL + Lab 8 0.36 cm",
+  "caveats": "Simulation only; real-like = delayed unicycle with the lag and wheel cap said to be measured on the robot, nothing trained or tuned on it; the held-out paths were used to pick the v3/v4 RL settings (stated on the figure); shared = eight, sine, spiral, half-size star, star_round; slow = 4 of those shapes driven so no wheel needs more than 0.17 m/s; shared/slow columns are rounded to 0.01 cm (slow MuJoCo best is a 0.01 tie).",
+  "slide_use": "Results slide: fair comparison (tuned classical vs RL); good closing evidence for 'rigor'."
+ },
+ {
+  "file": "presentation/out/sim_obs_vector.png",
+  "size_px": "1664x600",
+  "slot": "wide",
+  "png_px": "3328x1200",
+  "shows": "Diagram of the RL observation, one cell per number (error now 2, reference ahead 16, reference velocity 3, last command 2, base command 2, IMU 2, odometry 2), brackets for which policies use 23 / 25 / 29 numbers, and the actor path to the wheel command (256-256 tanh MLP, clip to [-1, 1], residual sum, clip to the limits).",
+  "takeaway": "The policy sees the current error and a robot-frame preview of the next second of the reference; a residual policy can only nudge its base controller's command by at most dv and dw.",
+  "key_numbers": "23 / 25 / 29 inputs; 72,962 weights (25 inputs), 73,986 (v5, 29), 72,450 (pure RL, 23); 8 look-ahead points 0 to 1 s; error x20 clipped to +-5 (saturates at 25 cm); limits 0.22 m/s and 2.0 rad/s; v1 bounds 0.05 m/s and 0.5 rad/s",
+  "caveats": "Schematic; sizes, scalings and look-ahead times parsed from rl_policy.py and the policy files (asserted).",
+  "slide_use": "System design slide: what the RL controller sees and outputs."
+ },
+ {
+  "file": "presentation/out/sim_dataset.png",
+  "size_px": "1664x720",
+  "slot": "full",
+  "png_px": "3328x1440",
+  "shows": "First 3 of the 200 training paths of each of the 10 path families (5 smooth, 5 corner), regenerated exactly as train_rl.py draws them, with each family's mean duration and length over all 200 and a scale bar.",
+  "takeaway": "The Dec 9 / v3 / v4 / v5 policies were trained on 2000 varied x(t), y(t) paths with random speed limits, including corner paths where the reference stops.",
+  "key_numbers": "10 families x 200 = 2000 paths; mean duration 17.5 s (arc) to 53.0 s (curl), mean length 2.4 m (arc) to 7.4 m (lanechange); corner families stopped 12-32% of the time; top speed 0.10-0.20 m/s, turn rate 0.8-1.5 rad/s",
+  "caveats": "Pure RL and v1 used an older 5-family bank (figure-8s, waypoint routes with wide or tight rounded corners, sines, spirals; 200 each = 1000 paths; not shown); 3 of 200 paths per family are examples, not the distribution.",
+  "slide_use": "RL training slide (training data); also supports 'scope'."
+ },
+ {
+  "file": "presentation/out/sim_optuna.png",
+  "size_px": "1664x720",
+  "slot": "full",
+  "png_px": "3328x1440",
+  "shows": "Optuna search histories: score per trial (dots), starting settings (trial 0, hollow), best so far (step line) for the RL settings with fresh pose (16 trials x 8M steps), with late pose, and for the classical gains (60 trials); dashed lines = base controller alone.",
+  "takeaway": "Search helped both sides: the RL + Lab 8 score fell from 0.099 (hand-set v2) to 0.044 and the classical Lab 8 score from 0.367 to 0.105. With late poses, the best RL + Lab 8 scores about 25% below Lab 8 alone (0.383 vs 0.513).",
+  "key_numbers": "RL + Lab 8 0.099 -> 0.044 (Lab 8 alone 0.375); RL + PP 0.983 -> 0.431 (PP alone 1.504); late RL + Lab 8 0.433 -> 0.383 (alone 0.513); late RL + PP 1.075 -> 0.649 (alone 1.606); classical Lab 8 0.367 -> 0.105, pure pursuit 1.616 -> 0.720",
+  "caveats": "Score is in cm but adds a turn-jitter penalty (RL: above 1.3x the base controller's jitter; classical: above 1.3x the untuned controller's); RL trials are short 8M-step trainings scored on 50 tuning paths (the same 50 'held-out' paths as sim_classical_vs_rl); classical trials are scored on 500 of the training paths, so the panels are not on the same paths. Worst RL trials: fresh RL + Lab 8 trial 2 scored 2.52 mostly from jitter (0.119 rad/s per step; RMS 0.39 / 0.76 cm, not a divergence); late RL + Lab 8 trial 3 2.94 and trial 8 1.46, late RL + PP trial 6 1.97 (the largest smoothness weights). The fresh RL + Lab 8 table has no trial 12.",
+  "slide_use": "Rigor slide: how the RL settings and the classical gains were tuned on the same score."
+ }
+]

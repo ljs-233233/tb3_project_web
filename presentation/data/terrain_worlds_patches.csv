@@ -1,0 +1,28 @@
+world,x,y,group,peak_mm,max_slope_deg,max_curvature
+training,-6.5,-6.5,peak 30 mm,30.0,7.7486,1.9999
+training,-3.0,-6.5,peak 50 mm,50.0,9.6651,1.9899
+training,0.5,-6.5,peak 70 mm,70.0,14.1381,2.0
+training,4.0,-6.5,peak 100 mm,90.25,15.0,1.5925
+training,-6.5,-3.0,peak 30 mm,30.0,7.232,1.9998
+training,-3.0,-3.0,peak 50 mm,50.0,9.6727,1.9999
+training,0.5,-3.0,peak 70 mm,70.0,13.6793,1.9999
+training,4.0,-3.0,peak 100 mm,90.25,15.0,1.7382
+training,-6.5,0.5,peak 30 mm,30.0,8.5481,1.9999
+training,-3.0,0.5,peak 50 mm,50.0,10.3624,2.0
+training,0.5,0.5,peak 70 mm,70.0,11.4299,1.9999
+training,4.0,0.5,peak 100 mm,90.25,14.9975,1.5085
+training,-6.5,4.0,peak 30 mm,30.0,7.5632,1.9999
+training,-3.0,4.0,peak 50 mm,50.0,10.151,1.9999
+training,0.5,4.0,peak 70 mm,70.0,13.1235,1.9999
+training,4.0,4.0,peak 100 mm,90.25,14.9966,1.5166
+test,2.0,2.0,peak 30 mm,30.0,7.0195,1.9999
+test,5.5,2.0,peak 60 mm,60.0,11.4454,2.0
+test,9.0,2.0,steep 15 deg,95.0,15.0,1.3894
+test,2.0,5.5,peak 30 mm,30.0,7.7843,1.9999
+test,5.5,5.5,peak 60 mm,60.0,12.6499,2.0
+test,9.0,5.5,steep 15 deg,95.0,14.9991,1.4486
+test,2.0,9.0,peak 30 mm,30.0,7.6544,1.9998
+test,5.5,9.0,peak 60 mm,60.0,12.099,2.0
+test,9.0,9.0,steep 15 deg,90.25,15.0,1.5364
+test,14.5,5.5,course,97.0,,
+test,20.0,2.0,flat,0.0,,

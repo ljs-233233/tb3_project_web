@@ -1,0 +1,65 @@
+[
+  {
+    "file": "presentation/out/explain_trajectories.png",
+    "size_px": "1664x720",
+    "shows": "The five shared test paths at one common scale (0.5 m grid), coloured by the speed of the tracked point along the reference; start ring + direction arrow, end square (the eight is a loop: its small end square sits inside the start ring); slow-copy durations in the subtitles.",
+    "takeaway": "One set of paths is shared by every controller; the half star's corners are by far the tightest turns: the tracked point almost stops and pivots there (radius under 1.4 cm while it still moves faster than 2 cm/s, against 5.9-13.2 cm on the other paths).",
+    "key_numbers": "eight 24.25 s / 3.87 m, sine 20.90 s / 3.20 m, spiral 37.95 s / 6.07 m, star 42.35 s / 6.36 m, star round 38.25 s / 6.39 m; reference speed up to 0.194 m/s; full star 74.70 s / 12.73 m.",
+    "caveats": "'star' is the half-size star used from Dec 7 (the full star, 74.7 s, was used on Dec 6 and in results/difficulty.md). Durations = (rows - 1) x 0.05 s. Radius = speed / turn rate where the point moves faster than 0.02 m/s (sim/analyze_difficulty.py's definition); at the sharp star's corners it slows to < 1 mm/s while turning at 1.5 rad/s, so the true radius there is ~0.",
+    "slide_use": "Project overview / 'what the robot must do' slide."
+  },
+  {
+    "file": "presentation/out/explain_demands.png",
+    "size_px": "1664x720",
+    "shows": "For each path, the faster wheel's speed needed to keep the tracked point exactly on the reference, over time (normal and slow copy), against the 0.22 m/s spec/clip, the ~0.19 m/s measured real top speed and the 0.17 m/s slow-copy cap; right: peak per path.",
+    "takeaway": "Every normal-speed path asks a wheel for more than the real robot's ~0.19 m/s for 40-68% of the run, peaking at 0.193-0.248 m/s; the slow copies cap the need at 0.17 m/s.",
+    "key_numbers": "Peak wheel speed needed (m/s): eight 0.209, sine 0.224, spiral 0.193, star 0.248, star round 0.248; time above 0.19 m/s: eight 46%, sine 40%, spiral 57%, star 68%, star round 68%; time above 0.20 m/s: eight 23%, sine 30%, spiral 0%, star 26%, star round 21%; slow copies peak 0.170 m/s.",
+    "caveats": "Zero-error demand (point exactly on the reference), not what a controller commands. Part of the time above 0.19 m/s is only just above it (0.19-0.20 m/s: eight 23%, sine 9%, spiral 57%, star 42%, star round 47% of the run; straights cruise at 0.193-0.194 m/s); but while the reference is faster than the wheels the robot cannot catch up, so the lag grows until the path slows down. The 0.19 m/s line is the measured plateau of explain_wheel_limit, not a spec.",
+    "slide_use": "Difficulties slide (why the real robot falls behind) / motivation for the slow copies."
+  },
+  {
+    "file": "presentation/out/explain_wheel_limit.png",
+    "size_px": "800x720",
+    "shows": "Measured vs commanded wheel speed (0.01 m/s bins of the command; median line, 25-75% band) from the odometry of the 58 real-robot runs in runs/real (Nov 23 - Dec 9) and the 20 Gazebo runs; y = x reference.",
+    "takeaway": "The real wheels track the command (about 5% under it) up to ~0.19 m/s and then level off; Gazebo's keep rising, so Gazebo never shows this limit.",
+    "key_numbers": "Real median 0.181-0.192 m/s for commands 0.20-0.30 m/s (below 0.18 m/s it is ~5% under the command); Gazebo median 0.265 m/s at 0.295 m/s commanded.",
+    "caveats": "Odometry-measured (encoders), not ground truth: wheel speeds from logged poses over 0.5 s windows vs v_cmd -+ 0.08 w_cmd, shifted by the lag with the smallest median error (real 0.20 s, Gazebo 0.10 s). Only runs/real is plotted; the Dec 8-9 slow-path runs (runs/slower_real, runs/slow_uneven) binned the same way level off lower (0.157-0.177 / 0.168-0.174 m/s), but their high commands come mostly from catching up, so they are no clean top-speed test. The early rosbags (runs/real_*) have /odom twist up to 0.26-0.29 m/s, but their odometry pose over 0.5 s tops out at 0.197-0.210 m/s (p99 0.18-0.20): the twist field is noisier than the pose this figure uses.",
+    "slide_use": "Difficulties slide (sim-to-real gap: real top speed)."
+  },
+  {
+    "file": "presentation/out/explain_robot.png",
+    "size_px": "1664x720",
+    "shows": "TurtleBot3 Burger from the MuJoCo model's meshes: shaded 3D render, dimensioned top view (tracked point, axle, caster, centre of mass, support triangle) and side view (CoM height, forward tip angle).",
+    "takeaway": "The controlled point sits 10 cm ahead of the axle, beyond the robot's nose; the CoM is behind the axle with no front support, so the robot can pitch onto its nose.",
+    "key_numbers": "Model 0.97 kg; 138 x 178 x 191 mm; track 160 mm; wheel radius 33 mm; tracked point 100 mm ahead of the axle (63 mm past the front edge); caster 81 mm behind; CoM 30.5 mm behind the axle, 92.8 mm high -> 18.2 deg static forward tip angle.",
+    "caveats": "Simulation model (sim/tb3sim/burger.xml + assets/*.stl), not measured on the real robot. README: MuJoCo tips at 17.5 deg standing still (18.2 deg from the CoM geometry).",
+    "slide_use": "System design slide (the robot and the tracked point)."
+  },
+  {
+    "file": "presentation/out/explain_offset_geometry.png",
+    "size_px": "800x720",
+    "shows": "Sketch of the Lab 8 point-offset law at one instant: robot outline (to scale), tracked point p, reference point p_d and its velocity, error e, command u = p_d' + k e and its split into forward speed v and sideways l*omega; equations underneath.",
+    "takeaway": "Because the point is ahead of the axle it can be pushed in any direction: forward with v, sideways by turning (l*omega), so a simple linear law tracks it.",
+    "key_numbers": "l = 0.10 m, k = 1 1/s (k1 = k2), v clipped to +-0.22 m/s, omega to +-2.0 rad/s.",
+    "caveats": "Pose, error and arrow lengths chosen for legibility (error exaggerated; arrows = 1 s of motion); the arrows are computed with controllers.lab8_point_offset.",
+    "slide_use": "Controller explainer (Lab 8 baseline)."
+  },
+  {
+    "file": "presentation/out/explain_pure_pursuit.png",
+    "size_px": "1664x720",
+    "shows": "Left: pure-pursuit geometry on the centre path (carrot 0.4 s ahead, L_d, y_b, steering arc) with the control law. Right: half star, tracked-point paths of Lab 8 and pure pursuit in an ideal-unicycle simulation, with the centre reference and where it backs up.",
+    "takeaway": "In an ideal-unicycle simulation of the half star, pure pursuit (which steers the robot centre, and must back the centre up at the sharp corners) lets the tracked point swing up to 11 cm off the path after corners, while Lab 8 stays within 1.3 cm. The repo's MuJoCo model gives the same picture (RMS 5.33 vs 0.73 cm).",
+    "key_numbers": "Simulated RMS: Lab 8 0.43 cm (max 1.27), pure pursuit 5.35 cm (max 11.45 at t = 28.55 s); centre reference backs up 16.9% of the time; tau 0.4 s, k_v 4 1/s, L_d >= 0.05 m. MuJoCo (on the figure as a note): Lab 8 0.73 cm (max 1.90), pure pursuit 5.33 cm (max 11.21); star_round 0.51 / 1.18 cm.",
+    "caveats": "Simulation (ideal unicycle: no delay, wheels capped at 6.9 rad/s = 0.228 m/s), not a robot run; it reproduces the 'ideal' row of results/difficulty.md to 0.01 cm (data/explain_facts.csv). The left panel is a sketch with an exaggerated lookahead (simulated median 6-8 cm). The MuJoCo note is the repo's own model (tb3sim MjxBurger, run here, one env on CPU): Lab 8's error grows there, pure pursuit's hardly changes. LAB_GUIDE.md:266-267 lists the half star as 'MuJoCo 0.43 / 5.35', which are the ideal-unicycle values; do not quote those as MuJoCo.",
+    "slide_use": "Controller explainer (pure pursuit) / difficulties (corners)."
+  },
+  {
+    "file": "presentation/out/explain_residual_idea.png",
+    "size_px": "1664x600",
+    "shows": "Real robot, sine path, Nov 24, first residual policy: Lab 8 base command recomputed from the log, the allowed band (base +- 0.05 m/s, +- 0.5 rad/s) and the final command that was sent.",
+    "takeaway": "The residual policy can only nudge Lab 8 within a small band; this first policy pinned its output to the band edges most of the time and tracked worse than Lab 8 alone on that day.",
+    "key_numbers": "At a band edge: v 92%, omega 58% of steps; the network's own output is beyond +-1 on the same share (92% / 58%, median |a_v| 4.8; it asks for more speed on 86% of steps); RMS 5.08 cm (other run that day 8.56 cm) vs Lab 8 alone 2.25 cm; policy re-run reproduces the log to 1.7e-04 m/s, 2.6e-03 rad/s.",
+    "caveats": "First (Nov 24) policy only; later policies (Dec 6 Optuna/late-data, Dec 9 retrain) are not shown. Single runs (2 RL, 1 Lab 8 on this path that day). The Lab 8 line is recomputed on the poses the robot actually had, not a Lab 8-only run. v at the 0.22 m/s cap on 56% of steps (Lab 8's own command on 22%).",
+    "slide_use": "Controller explainer (residual RL) / difficulties (sim-to-real)."
+  }
+]

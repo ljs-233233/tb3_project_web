@@ -1,0 +1,11 @@
+group,family,n_paths,mean_duration_s,mean_length_m,mean_speed_moving_mps,mean_turn_rate_radps,mean_time_stopped_pct,max_duration_s
+smooth,arc,200,17.47,2.369,0.1371,0.3355,0.7558,58.75
+smooth,clothoid,200,27.83,3.747,0.1386,0.2999,0.3496,53.95
+smooth,straightarc,200,46.7,6.662,0.1467,0.1963,0.2049,90.85
+smooth,curl,200,52.95,6.715,0.1277,0.5524,0.2513,119.1
+smooth,lanechange,200,52.47,7.432,0.1454,0.1001,0.171,96.05
+corner,jagged,200,35.11,3.087,0.1296,0.03844,32.4,67.4
+corner,polygon,200,33.73,3.541,0.1315,0.03283,21.6,77.2
+corner,zigzag,200,42.51,4.096,0.1345,0.01626,27.6,78.8
+corner,manhattan,200,40.75,4.046,0.1358,0.02218,26.95,78.9
+corner,arcline,200,31.41,3.821,0.1397,0.2212,12.05,59.15

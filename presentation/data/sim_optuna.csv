@@ -1,0 +1,7 @@
+study,panel,controller,n_trials,trial0_score,best_trial,best_score,base_alone_score
+optuna_lab8.md,fresh,RL + Lab 8,16,0.099,11,0.044,0.375
+optuna_pp.md,fresh,RL + pure pursuit,16,0.983,9,0.431,1.504
+optuna_late_lab8.md,late,RL + Lab 8,16,0.433,15,0.383,0.513
+optuna_late_pp.md,late,RL + pure pursuit,16,1.075,13,0.649,1.606
+optuna_classical_lab8.md,classical,Lab 8 gains,60,0.367,35,0.105,
+optuna_classical_pp.md,classical,Pure pursuit gains,60,1.616,42,0.72,

@@ -1,0 +1,12 @@
+controller,30 mm,60 mm,15 deg,course,flat
+lab8,0.24,0.45,0.44,3.1,0.2
+lab8_int_terrain = lab8_imu_terrain,0.11,1.18,0.19,4.0,0.09
+pp,1.49,1.66,1.58,2.39,1.45
+pp_terrain,1.7,1.89,1.82,2.42,1.65
+pp_imu_terrain,1.61,2.14,1.78,2.47,1.5
+rl (flat-trained),0.08,0.26,0.15,26.9,0.07
+rl_lab8 (flat-trained),0.06,0.35,0.16,3.8,0.07
+rl_pp (flat-trained),0.56,0.78,0.63,3.2,0.54
+rl terrain+IMU (best at 7M),0.33,0.54,0.35,62.2,0.33
+rl_lab8 terrain+IMU (best at 8M),0.1,0.39,0.17,3.7,0.09
+rl_pp terrain+IMU (best at 13M),0.66,0.87,0.72,2.77,0.64

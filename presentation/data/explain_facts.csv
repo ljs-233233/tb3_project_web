@@ -1,0 +1,111 @@
+fact,value,unit,source
+ideal RMS lab8 eight,0.094,cm,simulate(); results/difficulty.md ideal = 0.09
+ideal RMS lab8 star_full,0.326,cm,simulate(); results/difficulty.md ideal = 0.33
+ideal RMS lab8 sine,0.147,cm,simulate(); results/difficulty.md ideal = 0.15
+ideal RMS lab8 spiral,0.034,cm,simulate(); results/difficulty.md ideal = 0.03
+ideal RMS pp eight,0.134,cm,simulate(); results/difficulty.md ideal = 0.13
+ideal RMS pp star_full,4.793,cm,simulate(); results/difficulty.md ideal = 4.79
+ideal RMS pp sine,0.565,cm,simulate(); results/difficulty.md ideal = 0.56
+ideal RMS pp spiral,0.196,cm,simulate(); results/difficulty.md ideal = 0.2
+max |simulate() - difficulty.md ideal| (rounded to 0.01),0.0,cm,results/difficulty.md
+ideal max err lab8 eight,0.33,cm,simulate()
+ideal max err pp eight,0.41,cm,simulate()
+pp lookahead L_d median eight,6.4,cm,simulate()
+pp lookahead L_d p90 eight,7.6,cm,simulate()
+ideal max err lab8 sine,0.31,cm,simulate()
+ideal max err pp sine,2.5,cm,simulate()
+pp lookahead L_d median sine,6.2,cm,simulate()
+pp lookahead L_d p90 sine,7.4,cm,simulate()
+ideal max err lab8 spiral,0.35,cm,simulate()
+ideal max err pp spiral,0.97,cm,simulate()
+pp lookahead L_d median spiral,6.5,cm,simulate()
+pp lookahead L_d p90 spiral,7.1,cm,simulate()
+ideal RMS lab8 star,0.431,cm,simulate()
+ideal max err lab8 star,1.27,cm,simulate()
+ideal RMS pp star,5.35,cm,simulate()
+ideal max err pp star,11.45,cm,simulate()
+pp lookahead L_d median star,7.7,cm,simulate()
+pp lookahead L_d p90 star,16.9,cm,simulate()
+ideal RMS lab8 star_round,0.32,cm,simulate()
+ideal max err lab8 star_round,0.94,cm,simulate()
+ideal RMS pp star_round,1.108,cm,simulate()
+ideal max err pp star_round,2.5,cm,simulate()
+pp lookahead L_d median star_round,7.7,cm,simulate()
+pp lookahead L_d p90 star_round,9.1,cm,simulate()
+MuJoCo RMS lab8 star,0.727,cm,"tb3sim.runners.run(MjxBurger(), ...), 1 env per path, CPU"
+MuJoCo max err lab8 star,1.9,cm,"tb3sim.runners.run(MjxBurger(), ...), 1 env per path, CPU"
+MuJoCo RMS lab8 star_round,0.511,cm,"tb3sim.runners.run(MjxBurger(), ...), 1 env per path, CPU"
+MuJoCo max err lab8 star_round,1.31,cm,"tb3sim.runners.run(MjxBurger(), ...), 1 env per path, CPU"
+MuJoCo RMS pp star,5.332,cm,"tb3sim.runners.run(MjxBurger(), ...), 1 env per path, CPU"
+MuJoCo max err pp star,11.21,cm,"tb3sim.runners.run(MjxBurger(), ...), 1 env per path, CPU"
+MuJoCo RMS pp star_round,1.176,cm,"tb3sim.runners.run(MjxBurger(), ...), 1 env per path, CPU"
+MuJoCo max err pp star_round,2.68,cm,"tb3sim.runners.run(MjxBurger(), ...), 1 env per path, CPU"
+real spiral Dec 6 rl_lab8 (v1): at_edge_v,0.86918,,runs/real/spiral_rl_lab8_20261206-143149
+real spiral Dec 6 rl_lab8 (v1): at_edge_w,0.87044,,runs/real/spiral_rl_lab8_20261206-143149
+real spiral Dec 6 rl_lab8 (v1): raw_sat_w,0.86667,,runs/real/spiral_rl_lab8_20261206-143149
+real spiral Dec 6 rl_lab8 (v1): rms,10.747,,runs/real/spiral_rl_lab8_20261206-143149
+real spiral Dec 6 rl_lab8 (v1): rms_lab8,0.8038,,runs/real/spiral_rl_lab8_20261206-143149
+real spiral Dec 6 rl_lab8 (v1): rerun_v_max,0.00014077,,runs/real/spiral_rl_lab8_20261206-143149
+real spiral Dec 6 rl_lab8 (v1): rerun_w_max,0.0016475,,runs/real/spiral_rl_lab8_20261206-143149
+"slower_real: median measured wheel speed, commands 0.20-0.30 m/s (range over bins)",0.157-0.177,m/s,"runs/slower_real (60 runs), lag 4 ticks"
+"slow_uneven: median measured wheel speed, commands 0.20-0.30 m/s (range over bins)",0.168-0.174,m/s,"runs/slow_uneven (39 runs), lag 4 ticks"
+rosbag real_lab8_figure8: /odom twist |v| max / p99,0.272 / 0.256,m/s,runs/real_lab8_figure8
+rosbag real_lab8_figure8: /odom pose speed over 0.5 s max / p99,0.210 / 0.204,m/s,runs/real_lab8_figure8
+rosbag real_rl_8: /odom twist |v| max / p99,0.263 / 0.224,m/s,runs/real_rl_8
+rosbag real_rl_8: /odom pose speed over 0.5 s max / p99,0.205 / 0.183,m/s,runs/real_rl_8
+rosbag real_rl_eight: /odom twist |v| max / p99,0.287 / 0.257,m/s,runs/real_rl_eight
+rosbag real_rl_eight: /odom pose speed over 0.5 s max / p99,0.197 / 0.188,m/s,runs/real_rl_eight
+rosbag real_rl_eight_loop: /odom twist |v| max / p99,0.272 / 0.232,m/s,runs/real_rl_eight_loop
+rosbag real_rl_eight_loop: /odom pose speed over 0.5 s max / p99,0.208 / 0.191,m/s,runs/real_rl_eight_loop
+"real: best lag (median |meas - cmd|, cmd 0.04-0.17 m/s)",4,ticks of 0.05 s,0:0.01125; 1:0.00994; 2:0.00852; 3:0.00711; 4:0.00670; 5:0.00737; 6:0.00823; 7:0.00928; 8:0.01031
+"gazebo: best lag (median |meas - cmd|, cmd 0.04-0.17 m/s)",2,ticks of 0.05 s,0:0.00827; 1:0.00582; 2:0.00474; 3:0.00525; 4:0.00678; 5:0.00907; 6:0.01185; 7:0.01471; 8:0.01740
+gazebo eight_rl_lab8: share of zero time steps,0.501,,runs/gazebo/eight_rl_lab8.csv
+real sine Nov 24 rl_lab8 (v1): at_edge_v,0.92363,,real/sine_rl_lab8_20261124-142446
+real sine Nov 24 rl_lab8 (v1): at_edge_w,0.58234,,real/sine_rl_lab8_20261124-142446
+real sine Nov 24 rl_lab8 (v1): raw_sat_v,0.92363,,real/sine_rl_lab8_20261124-142446
+real sine Nov 24 rl_lab8 (v1): raw_sat_w,0.57757,,real/sine_rl_lab8_20261124-142446
+real sine Nov 24 rl_lab8 (v1): raw_up_v,0.86158,,real/sine_rl_lab8_20261124-142446
+real sine Nov 24 rl_lab8 (v1): raw_med_v,4.7759,,real/sine_rl_lab8_20261124-142446
+real sine Nov 24 rl_lab8 (v1): raw_med_w,1.4064,,real/sine_rl_lab8_20261124-142446
+real sine Nov 24 rl_lab8 (v1): v_at_cap,0.56086,,real/sine_rl_lab8_20261124-142446
+real sine Nov 24 rl_lab8 (v1): base_v_at_cap,0.22196,,real/sine_rl_lab8_20261124-142446
+real sine Nov 24 rl_lab8 (v1): rms,5.0795,,real/sine_rl_lab8_20261124-142446
+real sine Nov 24 rl_lab8 (v1): rms_lab8,2.2529,,real/sine_rl_lab8_20261124-142446
+real sine Nov 24 rl_lab8 (v1): jitter,0.11364,,real/sine_rl_lab8_20261124-142446
+real sine Nov 24 rl_lab8 (v1): rerun_v_max,0.00016745,,real/sine_rl_lab8_20261124-142446
+real sine Nov 24 rl_lab8 (v1): rerun_w_max,0.0025693,,real/sine_rl_lab8_20261124-142446
+real sine Nov 24 rl_lab8 (v1): ref_recon_max,1.4e-05,,real/sine_rl_lab8_20261124-142446
+gazebo eight rl_lab8 (v1): at_edge_v,0.42387,,gazebo/eight_rl_lab8
+gazebo eight rl_lab8 (v1): at_edge_w,0.6358,,gazebo/eight_rl_lab8
+gazebo eight rl_lab8 (v1): raw_sat_v,0.40123,,gazebo/eight_rl_lab8
+gazebo eight rl_lab8 (v1): raw_sat_w,0.62551,,gazebo/eight_rl_lab8
+gazebo eight rl_lab8 (v1): raw_up_v,0.2428,,gazebo/eight_rl_lab8
+gazebo eight rl_lab8 (v1): raw_med_v,0.80089,,gazebo/eight_rl_lab8
+gazebo eight rl_lab8 (v1): raw_med_w,1.4282,,gazebo/eight_rl_lab8
+gazebo eight rl_lab8 (v1): v_at_cap,0.13992,,gazebo/eight_rl_lab8
+gazebo eight rl_lab8 (v1): base_v_at_cap,0.0,,gazebo/eight_rl_lab8
+gazebo eight rl_lab8 (v1): rms,0.55808,,gazebo/eight_rl_lab8
+gazebo eight rl_lab8 (v1): rms_lab8,0.49178,,gazebo/eight_rl_lab8
+gazebo eight rl_lab8 (v1): jitter,0.28101,,gazebo/eight_rl_lab8
+gazebo eight rl_lab8 (v1): rerun_v_max,0.00022654,,gazebo/eight_rl_lab8
+gazebo eight rl_lab8 (v1): rerun_w_max,0.0026852,,gazebo/eight_rl_lab8
+gazebo eight rl_lab8 (v1): ref_recon_max,1.0372e-05,,gazebo/eight_rl_lab8
+gazebo eight lab8: jitter (mean |change of w| per step),0.0134,rad/s,runs/gazebo/eight_lab8.csv
+policy rl_lab8: checkpoint step (npz 'steps'),47513600,steps,dv=0.05; dw=0.5; smooth=0; late=False; obs_version=1; val_rms_cm=0.00995
+policy rl_lab8_op: checkpoint step (npz 'steps'),19660800,steps,dv=0.037; dw=0.467; smooth=0.00948; val_rms_cm=0.01566
+policy rl_lab8_smo: checkpoint step (npz 'steps'),13107200,steps,dv=0.02896; dw=0.08409; smooth=0.03961; late=True; val_rms_cm=0.2142
+policy rl_lab8_v5: checkpoint step (npz 'steps'),44236800,steps,dv=0.05; dw=0.5; smooth=0; late=False; obs_version=2; val_rms_cm=0.03128
+policy rl_pp: checkpoint step (npz 'steps'),49938432,steps,dv=0.05; dw=0.5; smooth=0; late=False; obs_version=1; val_rms_cm=0.3384
+policy rl_pp_op: checkpoint step (npz 'steps'),16384000,steps,dv=0.0552; dw=0.575; smooth=0.00419; val_rms_cm=0.2999
+policy rl_pp_smo: checkpoint step (npz 'steps'),3276800,steps,dv=0.04718; dw=0.5789; smooth=0.007854; late=True; val_rms_cm=0.5063
+policy rl_pp_v5: checkpoint step (npz 'steps'),42598400,steps,dv=0.05; dw=0.5; smooth=0; late=False; obs_version=2; val_rms_cm=0.346
+policy rl_pure: checkpoint step (npz 'steps'),42598400,steps,val_rms_cm=0.1024
+policy rl_lab8 @6c32ea0 (v1): checkpoint step (npz 'steps'),18022400,steps,dv=0.05; dw=0.5; val_rms_cm=0.11
+policy rl_pp @6c32ea0 (v1): checkpoint step (npz 'steps'),19660800,steps,dv=0.05; dw=0.5; val_rms_cm=0.954
+rl_lab8_training_log.csv: last logged step,49938432,steps,results/rl_lab8_training_log.csv
+rl_lab8_v5_training_log.csv: last logged step,49938432,steps,results/rl_lab8_v5_training_log.csv
+rl_pp_training_log.csv: last logged step,49938432,steps,results/rl_pp_training_log.csv
+rl_pp_v5_training_log.csv: last logged step,49938432,steps,results/rl_pp_v5_training_log.csv
+rl_pure_training_log.csv: last logged step,49938432,steps,results/rl_pure_training_log.csv
+rl_lab8_training_log.csv @6c32ea0 (v1): last logged step,19988480,steps,git show 6c32ea0:results/rl_lab8_training_log.csv
+rl_pp_training_log.csv @6c32ea0 (v1): last logged step,19988480,steps,git show 6c32ea0:results/rl_pp_training_log.csv
