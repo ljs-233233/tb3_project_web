@@ -5,18 +5,22 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ros2_ws/src/tb3_tracking/package.xml · TurtleBot3 tracking</title>
 <meta name="description" content="Trajectory tracking on a TurtleBot3 (Gazebo or real): Lab 8 controller, later RL policies.">
+<link rel="canonical" href="https://ljs-233233.github.io/tb3_project_fork/code/ros2_ws__src__tb3_tracking__package.xml.html">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="TurtleBot3 tracking">
+<meta property="og:url" content="https://ljs-233233.github.io/tb3_project_fork/code/ros2_ws__src__tb3_tracking__package.xml.html">
 <meta property="og:title" content="ros2_ws/src/tb3_tracking/package.xml · TurtleBot3 tracking">
 <meta property="og:description" content="Trajectory tracking on a TurtleBot3 (Gazebo or real): Lab 8 controller, later RL policies.">
 <meta property="og:image" content="https://ljs-233233.github.io/tb3_project_fork/assets/img/social.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Title card: TurtleBot3 trajectory tracking, classical control vs reinforcement learning, with a MuJoCo render of the TurtleBot3 Burger following the figure-eight under the Lab 8 controller">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#13151f">
 <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/inter-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/css/site.css?v=c3b0d30a">
+<link rel="stylesheet" href="../assets/css/site.css?v=6aaacfcc">
 <style>pre { line-height: 125%; }
 td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
 span.linenos { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
@@ -101,7 +105,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
   </div>
 </header>
 <main id="main">
-<section class="band"><div class="wrap"><p class="kicker"><a href="index.html">Source code</a> · Launch file, package and configuration</p><div class="code-head"><h1>ros2_ws/src/tb3_tracking/package.xml</h1><p><a href="raw/ros2_ws/src/tb3_tracking/package.xml" download>Download</a> · 23 lines</p></div><p class="lede">Trajectory tracking on a TurtleBot3 (Gazebo or real): Lab 8 controller, later RL policies.</p><div class="hl"><table class="hltable"><tr><td class="linenos"><div class="linenodiv"><pre><span class="normal"><a href="#L-1"> 1</a></span>
+<section class="band"><div class="wrap"><p class="kicker"><a href="index.html">Source code</a> · Launch file, package and configuration</p><div class="code-head"><h1>ros2_ws/<wbr>src/<wbr>tb3_tracking/<wbr>package.xml</h1><p><a href="raw/ros2_ws/src/tb3_tracking/package.xml" download>Download</a> · 23 lines</p></div><p class="lede">Trajectory tracking on a TurtleBot3 (Gazebo or real): Lab 8 controller, later RL policies.</p><div class="hl"><table class="hltable"><tr><td class="linenos"><div class="linenodiv"><pre><span class="normal"><a href="#L-1"> 1</a></span>
 <span class="normal"><a href="#L-2"> 2</a></span>
 <span class="normal"><a href="#L-3"> 3</a></span>
 <span class="normal"><a href="#L-4"> 4</a></span>
@@ -123,29 +127,29 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 <span class="normal"><a href="#L-20">20</a></span>
 <span class="normal"><a href="#L-21">21</a></span>
 <span class="normal"><a href="#L-22">22</a></span>
-<span class="normal"><a href="#L-23">23</a></span></pre></div></td><td class="code"><div><pre><span></span><a id="L-1" name="L-1"></a><span class="cp">&lt;?xml version="1.0"?&gt;</span>
-<a id="L-2" name="L-2"></a><span class="cp">&lt;?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?&gt;</span>
-<a id="L-3" name="L-3"></a><span class="nt">&lt;package</span><span class="w"> </span><span class="na">format=</span><span class="s">"3"</span><span class="nt">&gt;</span>
-<a id="L-4" name="L-4"></a><span class="w">  </span><span class="nt">&lt;name&gt;</span>tb3_tracking<span class="nt">&lt;/name&gt;</span>
-<a id="L-5" name="L-5"></a><span class="w">  </span><span class="nt">&lt;version&gt;</span>0.1.0<span class="nt">&lt;/version&gt;</span>
-<a id="L-6" name="L-6"></a><span class="w">  </span><span class="nt">&lt;description&gt;</span>Trajectory<span class="w"> </span>tracking<span class="w"> </span>on<span class="w"> </span>a<span class="w"> </span>TurtleBot3<span class="w"> </span>(Gazebo<span class="w"> </span>or<span class="w"> </span>real):<span class="w"> </span>Lab<span class="w"> </span>8<span class="w"> </span>controller,<span class="w"> </span>later<span class="w"> </span>RL<span class="w"> </span>policies.<span class="nt">&lt;/description&gt;</span>
-<a id="L-7" name="L-7"></a><span class="w">  </span><span class="nt">&lt;maintainer</span><span class="w"> </span><span class="na">email=</span><span class="s">"[e-mail removed]"</span><span class="nt">&gt;</span>Xueheng<span class="w"> </span>Zhou<span class="nt">&lt;/maintainer&gt;</span>
-<a id="L-8" name="L-8"></a><span class="w">  </span><span class="nt">&lt;license&gt;</span>MIT<span class="nt">&lt;/license&gt;</span>
-<a id="L-9" name="L-9"></a>
-<a id="L-10" name="L-10"></a><span class="w">  </span><span class="nt">&lt;exec_depend&gt;</span>rclpy<span class="nt">&lt;/exec_depend&gt;</span>
-<a id="L-11" name="L-11"></a><span class="w">  </span><span class="nt">&lt;exec_depend&gt;</span>geometry_msgs<span class="nt">&lt;/exec_depend&gt;</span>
-<a id="L-12" name="L-12"></a><span class="w">  </span><span class="nt">&lt;exec_depend&gt;</span>nav_msgs<span class="nt">&lt;/exec_depend&gt;</span>
-<a id="L-13" name="L-13"></a><span class="w">  </span><span class="nt">&lt;exec_depend&gt;</span>sensor_msgs<span class="nt">&lt;/exec_depend&gt;</span>
-<a id="L-14" name="L-14"></a><span class="w">  </span><span class="nt">&lt;exec_depend&gt;</span>std_msgs<span class="nt">&lt;/exec_depend&gt;</span>
-<a id="L-15" name="L-15"></a><span class="w">  </span><span class="nt">&lt;exec_depend&gt;</span>python3-numpy<span class="nt">&lt;/exec_depend&gt;</span>
-<a id="L-16" name="L-16"></a><span class="w">  </span><span class="nt">&lt;exec_depend&gt;</span>python3-matplotlib<span class="nt">&lt;/exec_depend&gt;</span>
-<a id="L-17" name="L-17"></a><span class="w">  </span><span class="nt">&lt;exec_depend&gt;</span>python3-opencv<span class="nt">&lt;/exec_depend&gt;</span>
-<a id="L-18" name="L-18"></a><span class="w">  </span><span class="nt">&lt;exec_depend&gt;</span>python3-yaml<span class="nt">&lt;/exec_depend&gt;</span>
-<a id="L-19" name="L-19"></a>
-<a id="L-20" name="L-20"></a><span class="w">  </span><span class="nt">&lt;export&gt;</span>
-<a id="L-21" name="L-21"></a><span class="w">    </span><span class="nt">&lt;build_type&gt;</span>ament_python<span class="nt">&lt;/build_type&gt;</span>
-<a id="L-22" name="L-22"></a><span class="w">  </span><span class="nt">&lt;/export&gt;</span>
-<a id="L-23" name="L-23"></a><span class="nt">&lt;/package&gt;</span>
+<span class="normal"><a href="#L-23">23</a></span></pre></div></td><td class="code"><div><pre><span></span><span id="L-1"></span><span class="cp">&lt;?xml version="1.0"?&gt;</span>
+<span id="L-2"></span><span class="cp">&lt;?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?&gt;</span>
+<span id="L-3"></span><span class="nt">&lt;package</span><span class="w"> </span><span class="na">format=</span><span class="s">"3"</span><span class="nt">&gt;</span>
+<span id="L-4"></span><span class="w">  </span><span class="nt">&lt;name&gt;</span>tb3_tracking<span class="nt">&lt;/name&gt;</span>
+<span id="L-5"></span><span class="w">  </span><span class="nt">&lt;version&gt;</span>0.1.0<span class="nt">&lt;/version&gt;</span>
+<span id="L-6"></span><span class="w">  </span><span class="nt">&lt;description&gt;</span>Trajectory<span class="w"> </span>tracking<span class="w"> </span>on<span class="w"> </span>a<span class="w"> </span>TurtleBot3<span class="w"> </span>(Gazebo<span class="w"> </span>or<span class="w"> </span>real):<span class="w"> </span>Lab<span class="w"> </span>8<span class="w"> </span>controller,<span class="w"> </span>later<span class="w"> </span>RL<span class="w"> </span>policies.<span class="nt">&lt;/description&gt;</span>
+<span id="L-7"></span><span class="w">  </span><span class="nt">&lt;maintainer</span><span class="w"> </span><span class="na">email=</span><span class="s">"[e-mail removed]"</span><span class="nt">&gt;</span>Xueheng<span class="w"> </span>Zhou<span class="nt">&lt;/maintainer&gt;</span>
+<span id="L-8"></span><span class="w">  </span><span class="nt">&lt;license&gt;</span>MIT<span class="nt">&lt;/license&gt;</span>
+<span id="L-9"></span>
+<span id="L-10"></span><span class="w">  </span><span class="nt">&lt;exec_depend&gt;</span>rclpy<span class="nt">&lt;/exec_depend&gt;</span>
+<span id="L-11"></span><span class="w">  </span><span class="nt">&lt;exec_depend&gt;</span>geometry_msgs<span class="nt">&lt;/exec_depend&gt;</span>
+<span id="L-12"></span><span class="w">  </span><span class="nt">&lt;exec_depend&gt;</span>nav_msgs<span class="nt">&lt;/exec_depend&gt;</span>
+<span id="L-13"></span><span class="w">  </span><span class="nt">&lt;exec_depend&gt;</span>sensor_msgs<span class="nt">&lt;/exec_depend&gt;</span>
+<span id="L-14"></span><span class="w">  </span><span class="nt">&lt;exec_depend&gt;</span>std_msgs<span class="nt">&lt;/exec_depend&gt;</span>
+<span id="L-15"></span><span class="w">  </span><span class="nt">&lt;exec_depend&gt;</span>python3-numpy<span class="nt">&lt;/exec_depend&gt;</span>
+<span id="L-16"></span><span class="w">  </span><span class="nt">&lt;exec_depend&gt;</span>python3-matplotlib<span class="nt">&lt;/exec_depend&gt;</span>
+<span id="L-17"></span><span class="w">  </span><span class="nt">&lt;exec_depend&gt;</span>python3-opencv<span class="nt">&lt;/exec_depend&gt;</span>
+<span id="L-18"></span><span class="w">  </span><span class="nt">&lt;exec_depend&gt;</span>python3-yaml<span class="nt">&lt;/exec_depend&gt;</span>
+<span id="L-19"></span>
+<span id="L-20"></span><span class="w">  </span><span class="nt">&lt;export&gt;</span>
+<span id="L-21"></span><span class="w">    </span><span class="nt">&lt;build_type&gt;</span>ament_python<span class="nt">&lt;/build_type&gt;</span>
+<span id="L-22"></span><span class="w">  </span><span class="nt">&lt;/export&gt;</span>
+<span id="L-23"></span><span class="nt">&lt;/package&gt;</span>
 </pre></div></td></tr></table></div>
 </div></section>
 </main>
@@ -158,9 +162,8 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 </footer>
 <dialog class="zoom" id="zoom" aria-label="Enlarged figure">
   <button type="button" data-close>Close</button>
-  <img alt="">
 </dialog>
-<script src="../assets/js/site.js?v=c3b0d30a" defer></script>
+<script src="../assets/js/site.js?v=6aaacfcc" defer></script>
 
 </body>
 </html>

@@ -6,6 +6,7 @@ raw copy for download (docs/code/raw/<original path>). The course-provided Lab 8
 """
 import ast
 import html
+import json
 import re
 import shutil
 from pathlib import Path
@@ -113,6 +114,29 @@ def flat(path):
     return path.replace("/", "__") + ".html"
 
 
+def breakable(path):
+    """A file path as HTML that may wrap after a slash (not in the middle of a name)."""
+    return html.escape(path).replace("/", "/<wbr>")
+
+
+def first_sentence(doc):
+    """The docstring's first line if it is a whole sentence, else the first sentence of its first
+    paragraph; a very long sentence is cut at a colon (what follows it is detail)."""
+    first = next((ln.strip() for ln in doc.splitlines() if ln.strip()), "")
+    if not first or re.search(r"[.!?]$", first):
+        return first
+    para = " ".join(doc.strip().split("\n\n")[0].split())
+    m = re.match(r"(.+?[.!?])(?=\s|$)", para)
+    line = m.group(1) if m else para
+    if len(line) > 160:
+        depth = 0
+        for i, ch in enumerate(line):
+            depth += (ch == "(") - (ch == ")")
+            if ch == ":" and depth == 0 and i >= 25 and line[i + 1:i + 2] == " ":
+                return line[:i]
+    return line
+
+
 def describe(path):
     p = ROOT / path
     text = p.read_text(errors="replace")
@@ -121,16 +145,36 @@ def describe(path):
             doc = ast.get_docstring(ast.parse(text)) or ""
         except SyntaxError:
             doc = ""
-        line = next((ln.strip() for ln in doc.splitlines() if ln.strip()), "")
+        line = first_sentence(doc)
     elif p.suffix == ".xml":
         m = re.search(r"<!--\s*(.*?)-->", text, re.S)
-        line = next((ln.strip() for ln in (m.group(1) if m else "").splitlines() if ln.strip()), "")
+        line = first_sentence(m.group(1) if m else "")
         if p.name == "package.xml":
             m = re.search(r"<description>(.*?)</description>", text, re.S)
             line = " ".join(m.group(1).split()) if m else line
-    else:
-        line = next((ln.lstrip("#").strip() for ln in text.splitlines() if ln.strip().startswith("#")), "")
+    else:   # the first block of # comment lines
+        block = []
+        for ln in text.splitlines():
+            if ln.strip().startswith("#"):
+                block.append(ln.strip().lstrip("#").strip())
+            elif block:
+                break
+        line = first_sentence("\n".join(block))
     return line.rstrip(":")
+
+
+def presentation_count():
+    """The team's code size as counted for the project's presentation (website/data/numbers.json)."""
+    try:
+        topics = json.loads((WEB / "data" / "numbers.json").read_text())["topics"]
+        return next(n["display"] for t in topics for n in t["numbers"] if n["key"] == "team_code_lines")
+    except (OSError, KeyError, StopIteration, ValueError):
+        return None
+
+
+# Pygments marks each line with <a id="L-n" name="L-n"></a> (no href, obsolete name attribute);
+# an empty <span id="L-n"> is the same link target.
+LINE_ANCHOR = re.compile(r'<a id="(L-\d+)" name="L-\d+"></a>')
 
 
 def build(page):
@@ -173,24 +217,28 @@ def build(page):
                 lexer = get_lexer_for_filename("x.txt")
             body = (f'<section class="band"><div class="wrap">'
                     f'<p class="kicker"><a href="index.html">Source code</a> · {html.escape(title)}</p>'
-                    f'<div class="code-head"><h1>{html.escape(path)}</h1>'
+                    f'<div class="code-head"><h1>{breakable(path)}</h1>'
                     f'<p><a href="raw/{html.escape(path)}" download>Download</a> · {n} lines</p></div>'
                     + (f'<p class="lede">{html.escape(desc)}</p>' if desc else "")
-                    + highlight(code, lexer, fmt) + "</div></section>")
+                    + LINE_ANCHOR.sub(r'<span id="\1"></span>', highlight(code, lexer, fmt)) + "</div></section>")
             (OUT / flat(path)).write_text(page(body, root="../", title=f"{path} · TurtleBot3 tracking",
-                                               description=desc or path, head=f"<style>{css}</style>"))
-            items.append(f'<li><a href="{flat(path)}">{html.escape(path)}</a>'
-                         f'<span>{html.escape(desc) if desc else "&nbsp;"} · {n} lines</span></li>')
+                                               description=desc or path, head=f"<style>{css}</style>",
+                                               url=f"code/{flat(path)}"))
+            items.append(f'<li><a href="{flat(path)}">{breakable(path)}</a>'
+                         f'<span>{html.escape(desc) + " · " if desc else ""}{n} lines</span></li>')
         hid = ' id="analysis"' if title == SITE_GROUP else ""
         cards.append(f'<h2 class="sub"{hid} style="font-size:clamp(22px,2.4vw,28px);margin-top:1.6em">{html.escape(title)}</h2>'
                      f'<p>{html.escape(blurb)}</p><ul class="files">{"".join(items)}</ul>')
+    counted = presentation_count()
     intro = ('<section class="band"><div class="wrap"><p class="kicker"><a href="../index.html">Project home</a></p>'
              '<h1>Source code</h1>'
-             f'<p class="lede">Everything we wrote for the robot, the simulator and the analysis: {total_lines:,} lines '
-             'across the files below (the last two groups, written for this website, are not counted). '
+             f'<p class="lede">Everything we wrote for the robot, the simulator and the analysis: {total_lines:,} lines, '
+             'blank lines included, across the files below ('
+             + (f"the project's presentation counted {html.escape(counted)}; " if counted else "")
+             + 'the last two groups, written for this website, are not counted). '
              'Each page shows the file with line numbers and a download link. '
              'The Lab 8 trajectory planner provided by the course is not reproduced here.</p>'
              + "".join(cards) + "</div></section>")
     (OUT / "index.html").write_text(page(intro, root="../", title="Source code · TurtleBot3 tracking",
-                                         description="Source code of the TurtleBot3 tracking project."))
+                                         description="Source code of the TurtleBot3 tracking project.", url="code/"))
     print(f"docs/code: {sum(len(f) for _, _, f in GROUPS)} files, {total_lines} lines")

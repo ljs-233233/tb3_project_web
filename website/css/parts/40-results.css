@@ -4,6 +4,8 @@
 
 /* ---------------------------------------------------------------- results section */
 .res-stats { margin: 4px 0 8px; }
+/* a band that starts with its heading: no extra top margin on top of the band's padding (as .deep-band, .concl-band) */
+.res-band h3.sub:first-child { margin-top: 0; }
 .res-takeaways { margin-top: 1em; }
 .res-takeaways li + li { margin-top: 0.45em; }
 .res-pair { margin-block: 1.2em; }

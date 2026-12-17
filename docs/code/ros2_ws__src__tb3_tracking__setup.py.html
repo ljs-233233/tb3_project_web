@@ -5,18 +5,22 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ros2_ws/src/tb3_tracking/setup.py · TurtleBot3 tracking</title>
 <meta name="description" content="ros2_ws/src/tb3_tracking/setup.py">
+<link rel="canonical" href="https://ljs-233233.github.io/tb3_project_fork/code/ros2_ws__src__tb3_tracking__setup.py.html">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="TurtleBot3 tracking">
+<meta property="og:url" content="https://ljs-233233.github.io/tb3_project_fork/code/ros2_ws__src__tb3_tracking__setup.py.html">
 <meta property="og:title" content="ros2_ws/src/tb3_tracking/setup.py · TurtleBot3 tracking">
 <meta property="og:description" content="ros2_ws/src/tb3_tracking/setup.py">
 <meta property="og:image" content="https://ljs-233233.github.io/tb3_project_fork/assets/img/social.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Title card: TurtleBot3 trajectory tracking, classical control vs reinforcement learning, with a MuJoCo render of the TurtleBot3 Burger following the figure-eight under the Lab 8 controller">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#13151f">
 <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/inter-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/css/site.css?v=c3b0d30a">
+<link rel="stylesheet" href="../assets/css/site.css?v=6aaacfcc">
 <style>pre { line-height: 125%; }
 td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
 span.linenos { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
@@ -101,7 +105,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
   </div>
 </header>
 <main id="main">
-<section class="band"><div class="wrap"><p class="kicker"><a href="index.html">Source code</a> · Launch file, package and configuration</p><div class="code-head"><h1>ros2_ws/src/tb3_tracking/setup.py</h1><p><a href="raw/ros2_ws/src/tb3_tracking/setup.py" download>Download</a> · 30 lines</p></div><div class="hl"><table class="hltable"><tr><td class="linenos"><div class="linenodiv"><pre><span class="normal"><a href="#L-1"> 1</a></span>
+<section class="band"><div class="wrap"><p class="kicker"><a href="index.html">Source code</a> · Launch file, package and configuration</p><div class="code-head"><h1>ros2_ws/<wbr>src/<wbr>tb3_tracking/<wbr>setup.py</h1><p><a href="raw/ros2_ws/src/tb3_tracking/setup.py" download>Download</a> · 30 lines</p></div><div class="hl"><table class="hltable"><tr><td class="linenos"><div class="linenodiv"><pre><span class="normal"><a href="#L-1"> 1</a></span>
 <span class="normal"><a href="#L-2"> 2</a></span>
 <span class="normal"><a href="#L-3"> 3</a></span>
 <span class="normal"><a href="#L-4"> 4</a></span>
@@ -130,36 +134,36 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 <span class="normal"><a href="#L-27">27</a></span>
 <span class="normal"><a href="#L-28">28</a></span>
 <span class="normal"><a href="#L-29">29</a></span>
-<span class="normal"><a href="#L-30">30</a></span></pre></div></td><td class="code"><div><pre><span></span><a id="L-1" name="L-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">glob</span><span class="w"> </span><span class="kn">import</span> <span class="n">glob</span>
-<a id="L-2" name="L-2"></a>
-<a id="L-3" name="L-3"></a><span class="kn">from</span><span class="w"> </span><span class="nn">setuptools</span><span class="w"> </span><span class="kn">import</span> <span class="n">setup</span>
-<a id="L-4" name="L-4"></a>
-<a id="L-5" name="L-5"></a><span class="n">package_name</span> <span class="o">=</span> <span class="s2">"tb3_tracking"</span>
-<a id="L-6" name="L-6"></a>
-<a id="L-7" name="L-7"></a><span class="n">setup</span><span class="p">(</span>
-<a id="L-8" name="L-8"></a>    <span class="n">name</span><span class="o">=</span><span class="n">package_name</span><span class="p">,</span>
-<a id="L-9" name="L-9"></a>    <span class="n">version</span><span class="o">=</span><span class="s2">"0.1.0"</span><span class="p">,</span>
-<a id="L-10" name="L-10"></a>    <span class="n">packages</span><span class="o">=</span><span class="p">[</span><span class="n">package_name</span><span class="p">],</span>
-<a id="L-11" name="L-11"></a>    <span class="n">data_files</span><span class="o">=</span><span class="p">[</span>
-<a id="L-12" name="L-12"></a>        <span class="p">(</span><span class="s2">"share/ament_index/resource_index/packages"</span><span class="p">,</span> <span class="p">[</span><span class="s2">"resource/"</span> <span class="o">+</span> <span class="n">package_name</span><span class="p">]),</span>
-<a id="L-13" name="L-13"></a>        <span class="p">(</span><span class="s2">"share/"</span> <span class="o">+</span> <span class="n">package_name</span><span class="p">,</span> <span class="p">[</span><span class="s2">"package.xml"</span><span class="p">]),</span>
-<a id="L-14" name="L-14"></a>        <span class="p">(</span><span class="s2">"share/"</span> <span class="o">+</span> <span class="n">package_name</span> <span class="o">+</span> <span class="s2">"/launch"</span><span class="p">,</span> <span class="n">glob</span><span class="p">(</span><span class="s2">"launch/*.launch.py"</span><span class="p">)),</span>
-<a id="L-15" name="L-15"></a>        <span class="p">(</span><span class="s2">"share/"</span> <span class="o">+</span> <span class="n">package_name</span> <span class="o">+</span> <span class="s2">"/config"</span><span class="p">,</span> <span class="n">glob</span><span class="p">(</span><span class="s2">"config/*.yaml"</span><span class="p">)),</span>
-<a id="L-16" name="L-16"></a>    <span class="p">],</span>
-<a id="L-17" name="L-17"></a>    <span class="n">install_requires</span><span class="o">=</span><span class="p">[</span><span class="s2">"setuptools"</span><span class="p">],</span>
-<a id="L-18" name="L-18"></a>    <span class="n">zip_safe</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
-<a id="L-19" name="L-19"></a>    <span class="n">maintainer</span><span class="o">=</span><span class="s2">"Xueheng Zhou"</span><span class="p">,</span>
-<a id="L-20" name="L-20"></a>    <span class="n">description</span><span class="o">=</span><span class="s2">"Trajectory tracking on a TurtleBot3 (Gazebo or real robot)."</span><span class="p">,</span>
-<a id="L-21" name="L-21"></a>    <span class="n">license</span><span class="o">=</span><span class="s2">"MIT"</span><span class="p">,</span>
-<a id="L-22" name="L-22"></a>    <span class="n">entry_points</span><span class="o">=</span><span class="p">{</span>
-<a id="L-23" name="L-23"></a>        <span class="s2">"console_scripts"</span><span class="p">:</span> <span class="p">[</span>
-<a id="L-24" name="L-24"></a>            <span class="s2">"track = tb3_tracking.track:main"</span><span class="p">,</span>
-<a id="L-25" name="L-25"></a>            <span class="s2">"tag_tools = tb3_tracking.tag_tools:main"</span><span class="p">,</span>
-<a id="L-26" name="L-26"></a>            <span class="s2">"live_plot = tb3_tracking.live_plot:main"</span><span class="p">,</span>
-<a id="L-27" name="L-27"></a>            <span class="s2">"plot_run = tb3_tracking.plot_run:main"</span><span class="p">,</span>
-<a id="L-28" name="L-28"></a>        <span class="p">],</span>
-<a id="L-29" name="L-29"></a>    <span class="p">},</span>
-<a id="L-30" name="L-30"></a><span class="p">)</span>
+<span class="normal"><a href="#L-30">30</a></span></pre></div></td><td class="code"><div><pre><span></span><span id="L-1"></span><span class="kn">from</span><span class="w"> </span><span class="nn">glob</span><span class="w"> </span><span class="kn">import</span> <span class="n">glob</span>
+<span id="L-2"></span>
+<span id="L-3"></span><span class="kn">from</span><span class="w"> </span><span class="nn">setuptools</span><span class="w"> </span><span class="kn">import</span> <span class="n">setup</span>
+<span id="L-4"></span>
+<span id="L-5"></span><span class="n">package_name</span> <span class="o">=</span> <span class="s2">"tb3_tracking"</span>
+<span id="L-6"></span>
+<span id="L-7"></span><span class="n">setup</span><span class="p">(</span>
+<span id="L-8"></span>    <span class="n">name</span><span class="o">=</span><span class="n">package_name</span><span class="p">,</span>
+<span id="L-9"></span>    <span class="n">version</span><span class="o">=</span><span class="s2">"0.1.0"</span><span class="p">,</span>
+<span id="L-10"></span>    <span class="n">packages</span><span class="o">=</span><span class="p">[</span><span class="n">package_name</span><span class="p">],</span>
+<span id="L-11"></span>    <span class="n">data_files</span><span class="o">=</span><span class="p">[</span>
+<span id="L-12"></span>        <span class="p">(</span><span class="s2">"share/ament_index/resource_index/packages"</span><span class="p">,</span> <span class="p">[</span><span class="s2">"resource/"</span> <span class="o">+</span> <span class="n">package_name</span><span class="p">]),</span>
+<span id="L-13"></span>        <span class="p">(</span><span class="s2">"share/"</span> <span class="o">+</span> <span class="n">package_name</span><span class="p">,</span> <span class="p">[</span><span class="s2">"package.xml"</span><span class="p">]),</span>
+<span id="L-14"></span>        <span class="p">(</span><span class="s2">"share/"</span> <span class="o">+</span> <span class="n">package_name</span> <span class="o">+</span> <span class="s2">"/launch"</span><span class="p">,</span> <span class="n">glob</span><span class="p">(</span><span class="s2">"launch/*.launch.py"</span><span class="p">)),</span>
+<span id="L-15"></span>        <span class="p">(</span><span class="s2">"share/"</span> <span class="o">+</span> <span class="n">package_name</span> <span class="o">+</span> <span class="s2">"/config"</span><span class="p">,</span> <span class="n">glob</span><span class="p">(</span><span class="s2">"config/*.yaml"</span><span class="p">)),</span>
+<span id="L-16"></span>    <span class="p">],</span>
+<span id="L-17"></span>    <span class="n">install_requires</span><span class="o">=</span><span class="p">[</span><span class="s2">"setuptools"</span><span class="p">],</span>
+<span id="L-18"></span>    <span class="n">zip_safe</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+<span id="L-19"></span>    <span class="n">maintainer</span><span class="o">=</span><span class="s2">"Xueheng Zhou"</span><span class="p">,</span>
+<span id="L-20"></span>    <span class="n">description</span><span class="o">=</span><span class="s2">"Trajectory tracking on a TurtleBot3 (Gazebo or real robot)."</span><span class="p">,</span>
+<span id="L-21"></span>    <span class="n">license</span><span class="o">=</span><span class="s2">"MIT"</span><span class="p">,</span>
+<span id="L-22"></span>    <span class="n">entry_points</span><span class="o">=</span><span class="p">{</span>
+<span id="L-23"></span>        <span class="s2">"console_scripts"</span><span class="p">:</span> <span class="p">[</span>
+<span id="L-24"></span>            <span class="s2">"track = tb3_tracking.track:main"</span><span class="p">,</span>
+<span id="L-25"></span>            <span class="s2">"tag_tools = tb3_tracking.tag_tools:main"</span><span class="p">,</span>
+<span id="L-26"></span>            <span class="s2">"live_plot = tb3_tracking.live_plot:main"</span><span class="p">,</span>
+<span id="L-27"></span>            <span class="s2">"plot_run = tb3_tracking.plot_run:main"</span><span class="p">,</span>
+<span id="L-28"></span>        <span class="p">],</span>
+<span id="L-29"></span>    <span class="p">},</span>
+<span id="L-30"></span><span class="p">)</span>
 </pre></div></td></tr></table></div>
 </div></section>
 </main>
@@ -172,9 +176,8 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 </footer>
 <dialog class="zoom" id="zoom" aria-label="Enlarged figure">
   <button type="button" data-close>Close</button>
-  <img alt="">
 </dialog>
-<script src="../assets/js/site.js?v=c3b0d30a" defer></script>
+<script src="../assets/js/site.js?v=6aaacfcc" defer></script>
 
 </body>
 </html>

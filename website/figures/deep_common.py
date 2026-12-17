@@ -41,7 +41,7 @@ def csv(name):
 
 
 def check_groups(jit):
-    """The smooth / chattering split must match the data agent's flag (jitter.csv, flat floor)."""
+    """The smooth / chattering split must match the chatters flag in docs/data/jitter.csv (flat floor)."""
     flat = jit[jit.floor == "flat"].set_index("controller_key")
     for k in SMOOTH:
         assert not bool(flat.loc[k, "chatters"]), k

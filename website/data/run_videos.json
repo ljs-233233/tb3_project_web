@@ -6,8 +6,8 @@
  "replays": [
   {
    "gif": "runs/real/eight_lab8.gif",
-   "video": "assets/runs/real/eight_lab8.mp4",
-   "poster": "assets/runs/real/eight_lab8.jpg",
+   "video": "assets/runs/real/eight_rl_20261123-172949.mp4",
+   "poster": "assets/runs/real/eight_rl_20261123-172949.jpg",
    "folder": "real",
    "run_id": "eight_rl_20261123-172949",
    "run_log": "runs/real/eight_rl_20261123-172949.json",
@@ -98,7 +98,7 @@
     }
    ],
    "flag": "mislabeled_gif",
-   "note": "The GIF's file name says lab8, but it shows the pure-RL run eight_rl_20261123-172949 (verified from the path and the text box); no Lab 8 run on the figure-eight was logged in runs/real."
+   "note": "The GIF's file name says lab8, but it shows the pure-RL run eight_rl_20261123-172949 (verified from the path and the text box); no Lab 8 run on the figure-eight was logged in runs/real. The replay is named after the run it shows."
   },
   {
    "gif": "runs/real/sine_lab8.gif",

@@ -14,6 +14,7 @@ footer that says it is an odometry plot. Numbers are read from the logs at build
     python website/media/real_videos.py curated            # the curated set -> docs/assets/video/
     python website/media/real_videos.py curated real_one_run
     python website/media/real_videos.py replays            # all 110 -> docs/assets/runs/<folder>/<gif stem>.mp4|.jpg
+                                                           #   (the misnamed eight_lab8.gif: <run id>.mp4|.jpg)
                                                            #           + website/data/run_videos.json
 
 Encoding: H.264 (libx264, yuv420p, faststart, no audio). Posters: JPG of the last frame (the whole
@@ -216,6 +217,15 @@ def build_curated(name, spec, tmp, crf=26):
     return infos, outs
 
 
+# The one misnamed GIF: its replay is named after the run it shows, so the file name does not say Lab 8.
+MISLABELED = {"runs/real/eight_lab8.gif": "eight_rl_20261123-172949"}
+
+
+def replay_out(gif, inf):
+    """docs/assets/runs/<folder>/<name>.mp4: the GIF's name, or the shown run's for the misnamed GIF."""
+    return RUNS_OUT / inf["folder"] / f"{MISLABELED.get(gif, Path(gif).stem)}.mp4"
+
+
 def build_replay(gif, tmp, crf=28):
     inf = run_info(gif)
     r1, r2 = right_texts(inf, "goal")
@@ -224,7 +234,7 @@ def build_replay(gif, tmp, crf=28):
     im, pos = canvas([dict(strip=(inf["strip"], detail, r1, r2, inf["family"]))], 1, S.REAL_LABEL, "", 15)
     png = Path(tmp) / f"{inf['folder']}_{Path(gif).stem}.png"
     im.save(png)
-    out = RUNS_OUT / inf["folder"] / f"{Path(gif).stem}.mp4"
+    out = replay_out(gif, inf)
     out.parent.mkdir(parents=True, exist_ok=True)
     encode([gif], png, pos, out, crf=crf, poster_width=480, poster_q=5)
     return inf, out
@@ -269,10 +279,11 @@ def replay_entry(inf, out):
              same_config_runs=inf["same_config"])
     if inf["floor_note"]:
         e["floor_note"] = inf["floor_note"]
-    if gif == "runs/real/eight_lab8.gif":
+    if gif in MISLABELED:
         e["flag"] = "mislabeled_gif"
-        e["note"] = ("The GIF's file name says lab8, but it shows the pure-RL run eight_rl_20261123-172949 "
-                     "(verified from the path and the text box); no Lab 8 run on the figure-eight was logged in runs/real.")
+        e["note"] = (f"The GIF's file name says lab8, but it shows the pure-RL run {MISLABELED[gif]} "
+                     "(verified from the path and the text box); no Lab 8 run on the figure-eight was logged in runs/real. "
+                     "The replay is named after the run it shows.")
     elif inf["folder"] == "slow_uneven" and inf["log"].startswith("runs/real/"):
         e["note"] = "The run's log was filed in runs/real; the GIF in runs/slow_uneven (committed together)."
     if not e["shown_is_last"]:
@@ -307,7 +318,7 @@ def main():
             for k, g in enumerate(gifs, 1):
                 if a.json_only:
                     inf = run_info(g)
-                    out = RUNS_OUT / inf["folder"] / f"{Path(g).stem}.mp4"
+                    out = replay_out(g, inf)
                 else:
                     inf, out = build_replay(g, tmp, crf=a.crf)
                 entries.append(replay_entry(inf, out))

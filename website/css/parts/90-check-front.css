@@ -1,4 +1,4 @@
-/* Front-section QA fixes (key check-front). Scoped to the design section's equation grid. */
+/* Phones: make the design section's equation grid fit. */
 
 /* On phones the pure-pursuit speed equation was 14 px wider than the column; shrink only the
    equation grid's maths slightly below 440 px so every equation fits without scrolling. */

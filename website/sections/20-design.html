@@ -9,12 +9,19 @@
     <header class="section-head">
       <p class="kicker">2 · Design</p>
       <h2 id="design-h">Design</h2>
-      <p class="lede">Every controller gets the same task, limits, paths and score, and runs from one code base in the simulators and on the robot. The learning sits on top of a trusted classical controller as a bounded correction, trained in a fast GPU simulator; that choice, and what the simulator leaves out, shaped most of what followed.</p>
+      <p class="lede">Every controller gets the same task, limits, paths and score, and runs from one code base in the simulators and on the robot. Most of the learned controllers are bounded corrections on top of a trusted classical controller (residual RL), trained in a fast GPU simulator; that choice, and what the simulator leaves out, shaped most of what followed.</p>
     </header>
 
     <h3 id="design-criteria" class="sub">Design criteria and desired functionality</h3>
     <div class="prose">
-      <p><strong>What the system must do.</strong> Follow a <em>timed</em> reference (positions and velocities every 50 ms, not just a shape) with the tracked point, using any controller chosen by name at the start of a run; start wherever the robot stands; stop on its own at the end and at once on Ctrl+C; log every run with the simulator's metrics and show it live; and run the identical controller code in simulation and on the robot. Extension: cross uneven ground, sensing slopes only through the IMU, without tipping.</p>
+      <p><strong>What the system must do.</strong></p>
+      <ul>
+        <li>Follow a <em>timed</em> reference (positions and velocities every 50 ms, not just a shape) with the tracked point, using any controller chosen by name at the start of a run.</li>
+        <li>Start wherever the robot stands; stop on its own at the end, and at once on Ctrl+C.</li>
+        <li>Log every run with the simulator's metrics and show it live.</li>
+        <li>Run the identical controller code in simulation and on the robot.</li>
+        <li>Extension: cross uneven ground, sensing slopes only through the IMU, without tipping.</li>
+      </ul>
       <p><strong>How we judge it.</strong> The criteria below come from the team's code and lab guide; where the team set no number, the table says so. The <a href="#concl-criteria">conclusion's scorecard</a> holds each one against the results.</p>
     </div>
     <div class="table-wrap">
@@ -72,7 +79,7 @@
 
     <h4 class="design-sub">Lab 8: feedback linearisation of the tracked point</h4>
     <div class="prose">
-      <p>Because the tracked point sits ahead of the axle, its velocity is an invertible linear function of the two commands. Lab 8 chooses the velocity it wants the point to have, the reference velocity plus a correction toward the reference, and inverts that map:</p>
+      <p>Because the tracked point sits ahead of the axle, its velocity is an invertible linear function of the two commands. Lab 8 chooses the velocity it wants the point to have, the reference velocity plus a correction towards the reference, and inverts that map:</p>
     </div>
     <div class="design-eqs">
     \[ \dot p = \underbrace{\begin{bmatrix}\cos\theta & -l\sin\theta\\ \sin\theta & l\cos\theta\end{bmatrix}}_{A(\theta),\ \det A = l}\begin{bmatrix} v\\ \omega\end{bmatrix} \]
@@ -88,12 +95,12 @@
       <p>Textbook pure pursuit follows a geometric path at a set speed; it has no notion of time, so it cannot do this task unmodified and was never run. The team's version (<a href="code/ros2_ws__src__tb3_tracking__tb3_tracking__pure_pursuit.py.html">pure_pursuit.py</a>) first computes, once per path, the centre path \(c(t)\) that would keep the tracked point on the reference, then every 50 ms aims at a carrot on that path 0.4 s ahead in time:</p>
     </div>
     <div class="design-eqs">
-    \[ \kappa = \frac{2\,y_b}{\max\!\left(L_d^2,\ L_{\min}^2\right)} \]
+    \[ \kappa = \frac{2\,y_b}{\max\!\left(L_d^2,\ L_{\mathrm{min}}^2\right)} \]
     \[ v = \operatorname{clip}\!\big(v_c(t) + k_v\,d,\ \pm 0.22\big),\quad |v| \le \frac{2.0}{|\kappa|} \]
     \[ \omega = v\,\kappa \]
     </div>
     <div class="prose">
-      <p>Here \(y_b\) is the carrot's sideways offset in the robot's frame, \(L_d\) its distance (never taken below \(L_{\min}\) = 5 cm), \(v_c\) the centre path's speed (negative where the centre must back up) and \(d\) how far the centre is behind \(c(t)\), with \(k_v\) = 4 /s. The speed loop keeps the timetable, the cap keeps the arc when the turn would exceed 2 rad/s (“regulated” pure pursuit), and the robot may reverse. There is no turn-rate feed-forward. The defaults (0.4 s, 4 /s) sit near pure pursuit's best average error in simulation: a fair opponent, not a straw man.</p>
+      <p>Here \(y_b\) is the carrot's sideways offset in the robot's frame, \(L_d\) its distance (never taken below \(L_{\mathrm{min}}\) = 5 cm), \(v_c\) the centre path's speed (negative where the centre must back up) and \(d\) how far the centre is behind \(c(t)\), with \(k_v\) = 4 /s. The speed loop keeps the timetable, the cap keeps the arc when the turn would exceed 2 rad/s (“regulated” pure pursuit), and the robot may reverse. There is no turn-rate feed-forward. The defaults (0.4 s, 4 /s) sit near pure pursuit's best average error in simulation: a fair opponent, not a straw man.</p>
     </div>
     <figure class="fig">
       <div class="diagram-wrap"><!-- include: diagrams/design-lab8-pp.svg --></div>
@@ -110,21 +117,21 @@
     \[ \omega = \operatorname{clip}\!\big(\omega_b + \Delta\omega\,\bar a_1,\ \pm 2.0\big) \]
     </div>
     <div class="prose">
-      <p>where \((v_b, \omega_b)\) is the command of Lab 8 or pure pursuit and the band \((\Delta v, \Delta\omega)\) was ±0.05 m/s and ±0.5 rad/s in the first version, about a quarter of the limits. A residual policy therefore “can never be more than (DV, DW) away from its base controller, so its worst case stays close to the base” (<code>rl_policy.py</code>), and since the network's last layer starts near zero, training starts from the base controller's behaviour.</p>
+      <p>where \((v_b, \omega_b)\) is the command of Lab 8 or pure pursuit and the band \((\Delta v, \Delta\omega)\) was ±0.05 m/s and ±0.5 rad/s in the first version, about a quarter of the limits. A residual policy therefore “can never be more than [the band] away from its base controller, so its worst case stays close to the base” (<code>rl_policy.py</code>), and since the network's last layer starts near zero, training starts from the base controller's behaviour.</p>
     </div>
     <figure class="fig">
       <div class="diagram-wrap"><!-- include: diagrams/design-residual.svg --></div>
       <figcaption><b>Residual RL, one 50 ms tick.</b> The base controller computes its command; the network sees the error, a 1 s preview of the reference and both commands, and may move the base command only within the band; the sum is clipped to the robot's limits and sent on <code>/cmd_vel</code>. Bottom: what changes during training, and the envelope the band guarantees (schematic). Diagram drawn for this site from <code>rl_policy.py</code>, <code>sim/tb3sim/rl.py</code> and <code>sim/train_rl.py</code>.</figcaption>
     </figure>
     <div class="prose">
-      <p><strong>Training.</strong> PPO, written by the team in JAX, in MuJoCo MJX with 2,048 simulated robots at once (pure RL: 4,096); 50 M steps took 15.6 min for the Dec 9 RL + Lab 8 run (the hardware is not logged). The reward per 50 ms step is</p>
+      <p id="design-training"><strong>Training.</strong> The policies were trained with PPO, written by the team in JAX, in MuJoCo MJX with 2,048 simulated robots at once (pure RL: 4,096); 50 M steps took 15.6 min for the Dec 9 RL + Lab 8 run (the hardware is not logged). The reward per 50 ms step is</p>
     </div>
     \[ \begin{aligned} r_t = {} & 0.5\,e^{-\lVert e_{t+1}\rVert/0.05} + 0.5\,e^{-\lVert e_{t+1}\rVert/0.01} \\ & - 0.02\,\lVert c_t - c_{t-1}\rVert^2 \\ & - w_s\,\lVert \bar a_t - \bar a_{t-1}\rVert^2 \end{aligned} \]
     <div class="prose">
-      <p>with the error in metres. The two exponentials pull toward the reference from afar (5 cm scale) and precisely near it (1 cm), keeping each step's reward between 0 and 1; the last terms penalise changes of the command \(c\) (divided by the limits) and of the network output (\(w_s > 0\) only for v2–v4). Training used 2,000 random paths in ten families (the first policies 1,000), never the test paths. For v4, the pose seen by the policy and its base controller was 0–100 ms old and sometimes not updated, like odometry over WiFi; the reward still used the true pose. Details: <a href="#impl-rl">implementation</a>.</p>
-      <p><strong>Tuned classical baselines.</strong> For a fair comparison, Optuna tuned Lab 8's gains and pure pursuit's three settings (60 trials each) on the same training paths and with the same score as the v3 RL settings. Lab 8 ended at gains of about 8.6 along and 8.4 across the heading (instead of 1); pure pursuit at a 0.32 s lookahead, a speed gain of 12.7 /s and a 2 cm lookahead floor.</p>
+      <p>with the error in metres. The two exponentials pull towards the reference from afar (5 cm scale) and precisely near it (1 cm), keeping each step's reward between 0 and 1; the last terms penalise changes of the command \(c\) (divided by the limits) and of the network output (\(w_s > 0\) only for v2–v4 in the versions table below). Training used 2,000 random paths in ten families (the first policies 1,000), never the test paths. For v4, the pose seen by the policy and its base controller was 0–100 ms old and sometimes not updated, like odometry over WiFi; the reward still used the true pose. Details: <a href="#impl-rl">implementation</a>.</p>
+      <p><strong>Tuned classical baselines.</strong> For a fair comparison, Optuna tuned Lab 8's gains and pure pursuit's three settings (60 trials each) on the same training paths and with the same score as the v3 RL settings. Lab 8 ended at gains of about 8.6 along and 8.4 across the heading (instead of 1); pure pursuit at a 0.32 s lookahead, a speed gain of 12.7 /s and a 2.05 cm lookahead floor.</p>
     </div>
-    <div class="table-wrap">
+    <div class="table-wrap" id="design-versions">
       <table class="stack design-table">
         <caption><b>Versions of the learned controllers</b>, as labelled in the results. Every version except v2 exists for RL + Lab 8 and for RL + pure pursuit.</caption>
         <thead><tr><th scope="col" class="l">Version</th><th scope="col" class="l">Date</th><th scope="col" class="l">What changed</th><th scope="col" class="l">Band Δv / Δω</th><th scope="col" class="l">Why</th></tr></thead>
@@ -132,9 +139,9 @@
           <tr><td class="l">Pure RL</td><td class="l">Nov 23</td><td class="l wrap-cell">Network outputs v and ω directly; 1,000 random training paths</td><td class="l wrap-cell">none (full authority)</td><td class="l wrap-cell">First learned tracker</td></tr>
           <tr><td class="l">v1</td><td class="l">Nov 24</td><td class="l wrap-cell">Residual on Lab 8 or pure pursuit; 20 M steps</td><td class="l wrap-cell">±0.05 m/s / ±0.5 rad/s</td><td class="l wrap-cell">Pure RL had over-fitted MuJoCo: 1.82 cm in Gazebo against Lab 8's 0.54 cm</td></tr>
           <tr><td class="l">v2 (RL + Lab 8 only)</td><td class="l">Dec 6</td><td class="l wrap-cell">Smaller band and a smoothness penalty, set by hand</td><td class="l wrap-cell">±0.02 / ±0.15</td><td class="l wrap-cell">A first attempt against the zigzag</td></tr>
-          <tr><td class="l">v3 · Optuna settings</td><td class="l">Dec 6</td><td class="l wrap-cell">Band, smoothness weight and learning rate chosen by Optuna; 2,000 new training paths</td><td class="l wrap-cell">Lab 8: ±0.037 / ±0.467; PP: ±0.055 / ±0.575</td><td class="l wrap-cell">The best settings by the simulated score</td></tr>
-          <tr><td class="l">v4 · late-pose data</td><td class="l">Dec 6</td><td class="l wrap-cell">Trained on poses 0–100 ms old, sometimes not updated; checkpoint chosen with a jitter limit</td><td class="l wrap-cell">Lab 8: ±0.029 / ±0.084; PP: ±0.047 / ±0.579</td><td class="l wrap-cell">The zigzag seen in Gazebo, which late poses reproduce in simulation</td></tr>
-          <tr><td class="l">Dec 9 retrain</td><td class="l">Dec 9</td><td class="l wrap-cell">v1's hand-set settings retrained on the 2,000 new paths for 50 M steps; replaced v1 under the same file names</td><td class="l wrap-cell">±0.05 / ±0.5</td><td class="l wrap-cell">Not recorded; the most accurate controller in MuJoCo (0.015 cm on 50 held-out paths)</td></tr>
+          <tr><td class="l">v3 · Optuna settings</td><td class="l">Dec 6</td><td class="l wrap-cell">Band, smoothness weight and learning rate chosen by Optuna; 2,000 new training paths</td><td class="l wrap-cell">Lab 8: ±0.037 / ±0.467; pure pursuit: ±0.055 / ±0.575</td><td class="l wrap-cell">The best settings by the simulated score</td></tr>
+          <tr><td class="l">v4 · late-pose data</td><td class="l">Dec 6</td><td class="l wrap-cell">Trained on poses 0–100 ms old, sometimes not updated; checkpoint chosen with a jitter limit</td><td class="l wrap-cell">Lab 8: ±0.029 / ±0.084; pure pursuit: ±0.047 / ±0.579</td><td class="l wrap-cell">The zigzag seen in Gazebo, which late poses reproduce in simulation</td></tr>
+          <tr><td class="l">Dec 9 retrain</td><td class="l">Dec 9</td><td class="l wrap-cell">v1's hand-set settings retrained on the 2,000 new paths for 50 M steps; replaced v1 under the same file names</td><td class="l wrap-cell">±0.05 / ±0.5</td><td class="l wrap-cell">Not recorded; RL + Lab 8 Dec 9 is the most accurate controller in MuJoCo (0.015 cm on 50 held-out paths)</td></tr>
           <tr><td class="l">v5 · terrain-trained</td><td class="l">Dec 9</td><td class="l wrap-cell">Trained on uneven terrain, with the IMU tilt and the measured speed as extra inputs and a randomised robot (including 0–50 ms of latency)</td><td class="l wrap-cell">±0.05 / ±0.5</td><td class="l wrap-cell">The terrain extension; simulation only</td></tr>
         </tbody>
       </table>
@@ -155,15 +162,15 @@
         <caption><b>The main design choices.</b> Numbers are from the simulations and the robot logs; real-robot errors are by wheel odometry.</caption>
         <thead><tr><th scope="col" class="l">Choice</th><th scope="col" class="l">Alternatives</th><th scope="col" class="l">Why we chose it</th><th scope="col" class="l">What it cost</th></tr></thead>
         <tbody>
-          <tr><td class="l wrap-cell">Track a point 0.10 m ahead of the axle, for every controller (the Lab 8 convention)</td><td class="l wrap-cell">Track the axle midpoint</td><td class="l wrap-cell">The point can be steered in any direction, and one score fits all controllers</td><td class="l wrap-cell">The heading is left free; at the star's tips the centre must back up, 17 % of the time</td></tr>
-          <tr><td class="l wrap-cell">Lab 8 gain k = 1 /s, the course default</td><td class="l wrap-cell">Higher gains: k = 8 in the first sweep, ≈8.5 from Optuna</td><td class="l wrap-cell">Gentle, 1 s time constant; tolerates ≈1.6 s of loop delay by the textbook rule</td><td class="l wrap-cell">In MuJoCo k = 8 is more accurate (0.11 vs 0.30 cm), but with 150 ms of delay it reaches 5.76 cm, and the tuned gains chattered on the robot</td></tr>
+          <tr><td class="l wrap-cell">Track a point 0.10 m ahead of the axle, for every controller (the Lab 8 convention)</td><td class="l wrap-cell">Track the axle midpoint</td><td class="l wrap-cell">The point can be steered in any direction, and one score fits all controllers</td><td class="l wrap-cell">The heading is left free; at the star's tips the centre must back up, for 17 % of the star's duration</td></tr>
+          <tr><td class="l wrap-cell">Lab 8 gain k = 1 /s, the course default</td><td class="l wrap-cell">Higher gains: k = 8 in the first sweep, ≈8.4–8.6 from Optuna</td><td class="l wrap-cell">Gentle, 1 s time constant; tolerates ≈1.6 s of loop delay by the textbook rule</td><td class="l wrap-cell">In MuJoCo k = 8 is more accurate (0.11 vs 0.30 cm), but with 150 ms of delay it reaches 5.76 cm, and the tuned gains chattered on the robot</td></tr>
           <tr><td class="l wrap-cell">Adapt pure pursuit to timed paths</td><td class="l wrap-cell">Textbook pure pursuit, which has no notion of time</td><td class="l wrap-cell">The only way to give it the same task and score</td><td class="l wrap-cell">\(\omega = v\kappa\): no turning while v passes through zero; no feed-forward; one 5 cm lookahead floor for every path</td></tr>
-          <tr><td class="l wrap-cell">Residual RL with a bounded band (±0.05 m/s, ±0.5 rad/s by hand; later chosen per policy)</td><td class="l wrap-cell">Pure RL with full authority; a wider band</td><td class="l wrap-cell">The worst case stays near a trusted controller, and training starts there: the logged flat-floor residual trainings ended 0–21 episodes by the 0.5 m failure rule, pure RL 22,095</td><td class="l wrap-cell">The band caps the benefit too, and bounded is not smooth: on the robot v1 sat at its band's edges</td></tr>
+          <tr><td class="l wrap-cell">Residual RL with a bounded band (±0.05 m/s, ±0.5 rad/s by hand; later chosen per policy)</td><td class="l wrap-cell">Pure RL with full authority; a wider band</td><td class="l wrap-cell">The worst case stays near a trusted controller, and training starts there: in the logged flat-floor trainings, 0–21 episodes per residual policy ended early because the tracked point strayed more than 0.5 m, against 22,095 for pure RL</td><td class="l wrap-cell">The band caps the benefit too, and bounded is not smooth: on the robot v1 sat at its band's edges</td></tr>
           <tr><td class="l wrap-cell">Observation in the robot's frame with a 1 s preview, the last command and the base command</td><td class="l wrap-cell">Absolute positions; no preview</td><td class="l wrap-cell">Works anywhere on the floor; the preview lets the policy anticipate corners</td><td class="l wrap-cell">The reference must be looked up 8 more times per tick (25 µs); more inputs to learn from</td></tr>
           <tr><td class="l wrap-cell">Reward: two exponentials (5 cm and 1 cm scales) minus small penalties on command changes</td><td class="l wrap-cell">Squared error</td><td class="l wrap-cell">A bounded reward per step, with a coarse pull from afar and a fine one near the path</td><td class="l wrap-cell">The change penalty (0.02 × the squared change, against up to 1 for tracking) did not stop the chatter on the robot</td></tr>
-          <tr><td class="l wrap-cell">Train in MuJoCo MJX, with thousands of simulated robots stepped in parallel</td><td class="l wrap-cell">Gazebo, or learning on the robot</td><td class="l wrap-cell">Fast: 50 M steps in about 16 min</td><td class="l wrap-cell">MJX has no ROS or WiFi delay and no late poses: its robot responds to a command in ≈25 ms, the real one in ≈150 ms (fitted for this site). It was 1.6× to 1,094× optimistic</td></tr>
+          <tr><td class="l wrap-cell">Train in MuJoCo MJX, with thousands of simulated robots stepped in parallel</td><td class="l wrap-cell">Gazebo, or learning on the robot</td><td class="l wrap-cell">Fast: 50 M steps in 15.6 min</td><td class="l wrap-cell">MJX has no ROS or WiFi delay and no late poses: its robot responds to a command in ≈25 ms, the real one in ≈150 ms (fitted for this site). On the slow paths, real errors were 1.6× to 1,094× MuJoCo's</td></tr>
           <tr><td class="l wrap-cell">Tune and select in MuJoCo plus a 50 ms delay model, with a jitter penalty</td><td class="l wrap-cell">MuJoCo alone; a model fitted to the robot</td><td class="l wrap-cell">Cheap, and it did penalise jitter</td><td class="l wrap-cell">The 50 ms model showed little or no chatter for most controllers that chattered on the robot (tuned Lab 8: 0.019 there, 0.162 rad/s per step on the robot)</td></tr>
-          <tr><td class="l wrap-cell">Train v4 on late poses</td><td class="l wrap-cell">Fresh, exact poses</td><td class="l wrap-cell">As smooth as Lab 8 on the robot (0.014 rad/s per step); the two v4 policies reached the goal in all 15 of their slow-path runs</td><td class="l wrap-cell">Less accurate in MuJoCo than v3 (0.19 vs 0.008 cm on the same slow paths)</td></tr>
+          <tr><td class="l wrap-cell">Train v4 on late poses</td><td class="l wrap-cell">Fresh, exact poses</td><td class="l wrap-cell">As smooth as their base controllers on the robot (RL + Lab 8 v4: 0.014 rad/s per step, Lab 8: 0.017); the two v4 policies reached the goal in all 15 of their slow-path runs (both floors)</td><td class="l wrap-cell">Less accurate in MuJoCo than v3 (RL + Lab 8: 0.19 vs 0.008 cm on the same slow paths)</td></tr>
           <tr><td class="l wrap-cell">Run the node off-board on the lab PC, over WiFi, with the robot's stock software</td><td class="l wrap-cell">Run it on the robot's own computer</td><td class="l wrap-cell">No changes to the robot; a live view; one machine for every run</td><td class="l wrap-cell">WiFi is part of a loop that responds ≈150 ms late; the odometry froze for 0.25 s or more in 111 of 161 runs</td></tr>
           <tr><td class="l wrap-cell">Wheel odometry as the only pose on the robot</td><td class="l wrap-cell">External ground truth: AR tags or an overhead camera</td><td class="l wrap-cell">No extra hardware; 20 Hz</td><td class="l wrap-cell">Every real error is an odometry error and wheel slip is invisible; the AR-tag code was built but never used on the robot</td></tr>
           <tr><td class="l wrap-cell">Slow copies of the paths (no wheel above 0.17 m/s)</td><td class="l wrap-cell">Only the full-speed paths</td><td class="l wrap-cell">Separates control error from the wheel limit (≈0.19 m/s on the robot, up to 0.248 m/s needed)</td><td class="l wrap-cell">Slower runs (the star takes 62 s instead of 42 s); the full-speed paths stay limited by the wheels</td></tr>
@@ -173,8 +180,8 @@
       <p class="tnote">Sources: <code>results/benchmark_lab8_summary.md</code> and <code>results/controllers_compare.md</code> (gain and delay), the training logs <code>results/*_training_log.csv</code> (failed episodes), <a href="data/real_slow_flat.csv">real_slow_flat.csv</a>, <a href="data/jitter.csv">jitter.csv</a>, <a href="data/sim_benchmark.csv">sim_benchmark.csv</a>, <a href="data/compute_cost.csv">compute_cost.csv</a> and <a href="data/facts.csv">facts.csv</a> (computed for this site from the team's logs and code).</p>
     </div>
     <figure class="fig deck design-narrow">
-      <img src="assets/deck/sim_gain_sweep.webp" width="1000" height="662" alt="Lab 8's mean error over the 4 test paths against its feedback gain, log scales: in MuJoCo and on an ideal unicycle the error keeps falling as the gain rises, but with 100 or 150 ms of command delay it jumps above a gain of about 5 to 8, reaching over 5 cm at k = 8 with 150 ms." loading="lazy" data-zoom>
-      <figcaption><b>More gain helps only while the delay is small.</b> Mean RMS error of Lab 8 over the 4 test paths (with the full-size star) against its gain, on a unicycle with 0–150 ms of command delay (lines) and in MuJoCo (dots). With 150 ms, about the robot's delay, the best gain is about 5, and k = 8 jumps to 5.76 cm. Simulation, not the robot; MuJoCo dots from <code>results/benchmark_lab8_summary.md</code>, delay curves computed with the team's simulator. Figure from the project's presentation.</figcaption>
+      <img src="assets/deck/sim_gain_sweep.webp" width="1000" height="662" alt="Lab 8's mean error over the four paths of the Nov 22–24 benchmarks (figure-eight, sine, spiral and the full-size star) against its feedback gain, log scales: in MuJoCo and on an ideal unicycle the error keeps falling as the gain rises, but with 100 or 150 ms of command delay it jumps above a gain of about 5 to 8, reaching over 5 cm at k = 8 with 150 ms." loading="lazy" data-zoom>
+      <figcaption><b>More gain helps only while the delay is small.</b> Mean RMS error of Lab 8 over the four paths of the Nov 22–24 benchmarks (figure-eight, sine, spiral and the full-size star) against its gain, on a unicycle with 0–150 ms of command delay (lines) and in MuJoCo (dots). With 150 ms, about the robot's delay, the best gain is about 5, and k = 8 jumps to 5.76 cm. Simulation, not the robot; MuJoCo dots from <code>results/benchmark_lab8_summary.md</code>, delay curves computed with the team's simulator. Figure from the project's presentation.</figcaption>
     </figure>
   </div></div>
 
@@ -187,9 +194,9 @@
       <div class="note">
         <h4>Robustness</h4>
         <ul>
-          <li><strong>Gentle gains survive delay.</strong> By the textbook rule (oscillation once k × delay exceeds π/2), Lab 8 with k = 1 tolerates ≈1.6 s of delay; the Optuna gains (≈8.4) only ≈0.19 s, barely above the robot's ≈0.15 s. They chattered.</li>
+          <li><strong>Gentle gains survive delay.</strong> By the textbook rule (oscillation once k × delay exceeds π/2), Lab 8 with k = 1 tolerates ≈1.6 s of delay; the Optuna gains (≈8.4&nbsp;/s across the heading) only ≈0.19&nbsp;s, barely above the robot's ≈0.15&nbsp;s. They chattered.</li>
           <li><strong>Bounded learning.</strong> A residual policy cannot leave its band, and its training starts at the base's level (first-iteration reward 0.51–0.55, pure RL 0.08). Bounded is not smooth, though (figure below).</li>
-          <li><strong>Train for the timing you will get.</strong> Late-pose training made the correction robust to stale odometry: jitter 0.153 → 0.014 rad/s per step on Lab 8 (whose v4 band is also much narrower) and 0.139 → 0.045 on pure pursuit (same band width).</li>
+          <li><strong>Train for the timing you will get.</strong> Late-pose training made the correction robust to stale odometry: from v3 to v4, the jitter of RL + Lab 8 fell from 0.153 to 0.014 rad/s per step (its v4 band is also much narrower), that of RL + pure pursuit from 0.139 to 0.045 (the same turn band).</li>
           <li><strong>Missing for deployment:</strong> no check of the odometry's time stamps and no watchdog; in three runs the node kept commanding for 5.5–13 s on a frozen pose (<a href="#concl-flaws">flaws</a>).</li>
         </ul>
       </div>
@@ -197,7 +204,7 @@
         <h4>Durability</h4>
         <ul>
           <li><strong>Chatter costs hardware for nothing.</strong> Five chattering controllers reversed their turn command 1.1–1.8 times a second (Lab 8: 0.03; the slow paths need at most 0.22); each reversal loads motors and gears (wear was not measured).</li>
-          <li><strong>Margin at the wheels.</strong> On the slow paths pure pursuit asked a wheel for 0.19 m/s or more, about the robot's top speed, on 25 % of ticks; Lab 8 on 1.6 %.</li>
+          <li><strong>Margin at the wheels.</strong> On the slow paths pure pursuit asked a wheel for 0.19 m/s or more, about the robot's top speed, on 25&nbsp;% of ticks; Lab&nbsp;8 on 1.6&nbsp;%.</li>
           <li><strong>Not tipping on slopes.</strong> The tip guard limits braking so the robot cannot pitch onto its nose; in MuJoCo abrupt stops tipped it from 11° downhill, guarded stops never up to 17° (simulation only).</li>
           <li>Nothing on the robot was modified.</li>
         </ul>
@@ -205,10 +212,10 @@
       <div class="note">
         <h4>Efficiency</h4>
         <ul>
-          <li><strong>Compute.</strong> One control step costs 0.8 µs for Lab 8, 9 µs for pure pursuit and about 68 µs for a residual policy with its look-ahead, about 0.14 % of the 50 ms period (measured on this site's build machine, not the lab PC).</li>
+          <li><strong>Compute.</strong> One control step costs 0.8&nbsp;µs for Lab&nbsp;8, 9&nbsp;µs for pure pursuit and about 68&nbsp;µs for a residual policy with its look-ahead, about 0.14 % of the 50 ms period (measured on this site's build machine, not the lab PC).</li>
           <li><strong>Deployment.</strong> The node needs only NumPy; the ≈8 GB of training libraries stay on the laptop.</li>
           <li><strong>Training.</strong> 50 M steps in 15.6 min on 2,048 parallel simulated robots; a residual policy starts from its base controller, not from scratch.</li>
-          <li><strong>Robot time.</strong> 161 runs in 110 min of driving; the slow paths trade time for accuracy (the star: 62 s instead of 42 s).</li>
+          <li><strong>Robot time.</strong> 161 runs in 110 min of driving; the slow paths trade time for accuracy (the star: 62&nbsp;s instead of 42&nbsp;s).</li>
         </ul>
       </div>
     </div>

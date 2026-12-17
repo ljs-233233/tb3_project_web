@@ -1,13 +1,31 @@
-/* data agent: the generated tables (website/partials/tables/*.html, class "gen") and the data page
+/* The generated tables (website/partials/tables/*.html, class "gen") and the data page
    (website/pages/data.html). Headers may wrap so wide tables fit the page; group rows stack cleanly on phones. */
 table.gen th { white-space: normal; vertical-align: bottom; min-width: 4.2em; }
 table.gen td.l:first-child { white-space: normal; min-width: 11em; }
 table.gen td.wrap-cell { min-width: 10em; }
 @media (max-width: 600px) {
-  .stack tr.group td { padding-inline-start: 12px; }
-  .stack tr.group td::before { content: none; }
+  .stack.labelled tr.group td { padding-inline-start: 12px; }
+  .stack.labelled tr.group td::before { content: none; }
   table.gen td.l:first-child { min-width: 0; }
 }
 .data-page h2.sub { font-size: clamp(22px, 2.4vw, 28px); margin-top: 1.8em; }
 .data-page h3 { margin-top: 1.6em; }
 .data-page details.more { margin-top: 0.8em; }
+
+/* Tablets and small laptops (601-1150 px): let table cells wrap so that wide tables fit their card
+   (phones stack them below 600 px; touch screens show no scrollbar). This file is the last of the
+   parts, so it can relax the minimum widths that 10-intro.css, 40-results.css and the rules above
+   give to text cells. */
+@media (min-width: 601px) and (max-width: 1150px) {
+  th, td { white-space: normal; }
+  td.wrap-cell, table.gen td.wrap-cell, .design-table td.wrap-cell { min-width: 8em; }
+  table.gen td.l:first-child { min-width: 8em; }
+  .runs-table td.runs-note { min-width: 8em; }
+}
+@media (min-width: 601px) and (max-width: 1000px) {
+  th, td { padding: 8px 8px; }
+}
+@media (min-width: 601px) and (max-width: 860px) {
+  table { font-size: 14px; }
+  th { font-size: 13px; }
+}

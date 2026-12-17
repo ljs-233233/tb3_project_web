@@ -9,6 +9,12 @@ difference on small text or markers). Figures whose alpha channel is fully opaqu
 warm-paper #F6F5F2 background) are stored as RGB; the 7 transparent ones keep their alpha and are
 stored lossless when that is smaller.
 The sizes go to website/media/renders/deck_sizes.json (read by make_media_json.py).
+
+Each figure also gets a 700 px wide copy, docs/assets/deck/thumb/<name>.webp (quality 82), for the
+gallery under Additional materials: its cards are about 320 CSS px wide, so 700 px is sharp on 2x
+screens at about a quarter of the bytes; a click still opens the full figure (data-zoom).
+
+    python website/media/deck_figures.py --thumbs-only  # only the 700 px copies
 """
 import argparse
 import json
@@ -21,6 +27,7 @@ SRC = ROOT / "presentation" / "out"
 OUT = ROOT / "docs" / "assets" / "deck"
 SIZES = Path(__file__).with_name("renders") / "deck_sizes.json"
 MAX_W = 2000
+THUMB_W, THUMB_Q = 700, 82
 
 
 def convert(png, quality=92, lossless=False, out_dir=OUT):
@@ -52,16 +59,43 @@ def convert(png, quality=92, lossless=False, out_dir=OUT):
                 size_kb=round(out.stat().st_size / 1024, 1))
 
 
+def thumb(png, out_dir=OUT):
+    """The 700 px gallery copy of one figure (same alpha rule as convert)."""
+    import io
+    im = Image.open(png)
+    im.load()
+    transparent = im.mode == "RGBA" and im.getchannel("A").getextrema()[0] < 255
+    im = im.convert("RGBA" if transparent else "RGB")
+    if im.width > THUMB_W:
+        im = im.resize((THUMB_W, round(im.height * THUMB_W / im.width)), Image.LANCZOS)
+    out = out_dir / "thumb" / f"{png.stem}.webp"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    buf = io.BytesIO()
+    im.save(buf, "WEBP", quality=THUMB_Q, alpha_quality=100, method=6)
+    if transparent:
+        alt = io.BytesIO()
+        im.save(alt, "WEBP", lossless=True, quality=100, method=6, exact=False)
+        if alt.tell() <= buf.tell():
+            buf = alt
+    out.write_bytes(buf.getvalue())
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--quality", type=int, default=92)
     ap.add_argument("--lossless", action="store_true")
     ap.add_argument("--only", nargs="*")
     ap.add_argument("--out", type=Path, default=OUT)
+    ap.add_argument("--thumbs-only", action="store_true", help="write only the 700 px gallery copies")
     a = ap.parse_args()
     pngs = sorted(SRC.glob("*.png"))
     if a.only:
         pngs = [p for p in pngs if p.stem in a.only]
+    thumbs = [thumb(p, a.out) for p in pngs]
+    print(f"{len(thumbs)} gallery copies ({THUMB_W} px), {sum(t.stat().st_size for t in thumbs) / 1024 / 1024:.2f} MB")
+    if a.thumbs_only:
+        return
     rows = []
     for p in pngs:
         r = convert(p, a.quality, a.lossless, a.out)

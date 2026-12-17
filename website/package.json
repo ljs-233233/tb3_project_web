@@ -3,7 +3,7 @@
   "private": true,
   "description": "Build tools for the project website in ../docs (3D viewer bundle and self-hosted fonts).",
   "scripts": {
-    "viewer": "esbuild js/viewer.js --bundle --minify --format=esm --target=es2020 --legal-comments=none --outfile=../docs/assets/js/viewer.min.js"
+    "viewer": "esbuild js/viewer.js --bundle --minify --format=esm --target=es2020 --legal-comments=eof --outfile=../docs/assets/js/viewer.min.js"
   },
   "devDependencies": {
     "@fontsource/inter": "5.2.8",

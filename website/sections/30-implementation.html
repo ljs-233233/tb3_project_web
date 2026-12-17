@@ -3,7 +3,7 @@
     <header class="section-head">
       <p class="kicker">3 · Implementation</p>
       <h2 id="implementation-h">Implementation</h2>
-      <p class="lede">The robot is a stock TurtleBot3 Burger; everything we made is software. One ROS 2 node on a lab PC drives the robot over WiFi with any of the controllers, using the same control and network code that trained and tested them in a GPU simulator, and four test scripts check that the two agree.</p>
+      <p class="lede">The robot is a stock TurtleBot3 Burger; everything we made is software. One ROS 2 node on a lab PC drives the robot over WiFi with any of the controllers. It runs the same controller and neural-network code that a GPU simulator used for training and benchmarking, and four test scripts check that the two agree.</p>
     </header>
 
     <h3 id="impl-hardware" class="sub">Hardware used: an unmodified robot, a lab PC and a laptop</h3>
@@ -22,7 +22,7 @@
           <li><strong>The tracked point.</strong> Every controller steers a point 10 cm ahead of the wheel axle (63 mm past the robot's front edge) onto the timed reference.</li>
           <li><strong>Wheels.</strong> Two DYNAMIXEL XL430 servos in velocity mode; radius 33 mm, 160 mm apart. ROBOTIS rates the Burger at 0.22 m/s and 2.84 rad/s; our controllers are clipped at 0.22 m/s and 2.0 rad/s. This robot's wheels topped out near 0.19 m/s (the team's odometry measurement), hence the slow paths.</li>
           <li><strong>Sensing.</strong> The pose comes from wheel odometry only, at 20 Hz. The IMU was logged on Dec 9 (tilt only); the lidar and the camera were not used. So every real-robot error on this site is measured by the robot's own odometry, with no external ground truth.</li>
-          <li><strong>Tipping.</strong> In the simulation model the centre of mass is 30.5 mm behind the axle with nothing in front, so the robot tips forward past 18.2° (a model value, not measured).</li>
+          <li><strong>Tipping.</strong> In the simulation model the centre of mass is 30.5 mm behind the axle with nothing in front, so standing still on a downhill it would tip forward only past 18.2° (a model value, not measured). Braking lowers that: in MuJoCo an abrupt stop from 0.2 m/s tips it on downhills of 11° or more.</li>
         </ul>
       </div>
       <figure class="fig">
@@ -77,8 +77,9 @@
   <div class="band alt"><div class="wrap">
     <h3 id="impl-software" class="sub">Software written</h3>
     <div class="prose">
-      <p>The code is Python apart from the robot model (XML) and the package files: 6,381 non-blank lines in 43 files as counted for the project's presentation, which leaves out the course's Lab 8 planner. One idea shapes it. Pure pursuit, the terrain controllers, the tip guard and the policy network are written once, as functions that take the array library as an argument (<code>xp</code> = NumPy or JAX). The simulator imports these functions from the ROS package and runs them batched under JAX on the GPU; the ROS node calls the same functions with NumPy. Lab 8 is the exception: it exists twice, in plain Python for the node and in JAX for the simulator. So the robot computes what was trained and benchmarked, and <a href="#impl-tests">four test scripts</a> check that it does (the node's and the simulator's Lab 8 give identical commands). Every file is in the <a href="code/index.html">code browser</a>.</p>
+      <p>The code is Python apart from the robot model (XML) and the package files: 6,381 non-blank lines in 43 files as counted for the project's presentation, which leaves out the course's Lab 8 planner (the code browser's 7,394 lines count blank lines too). One idea shapes it. Pure pursuit, the terrain controllers, the tip guard and the policy network are written once, as functions that take the array library as an argument (<code>xp</code> = NumPy or JAX). The simulator imports these functions from the ROS package and runs them batched under JAX on the GPU; the ROS node calls the same functions with NumPy. Lab 8 is the exception: it exists twice, in plain Python for the node and in JAX for the simulator. So the robot computes what was trained and benchmarked, and <a href="#impl-tests">four test scripts</a> check that it does (the node's and the simulator's Lab 8 give identical commands). Every file is in the <a href="code/index.html">code browser</a>.</p>
     </div>
+    <nav class="secnav impl-subnav" aria-label="Parts of Software written"><a href="#impl-pipeline">Pipeline</a><a href="#impl-node">ROS 2 node and graph</a><a href="#impl-loop">Control-loop flowchart</a><a href="#impl-launch">Launch file and commands</a><a href="#impl-model">Robot model (MJCF, no URDF)</a><a href="#impl-sim">Simulator</a><a href="#impl-rl">Reinforcement learning</a><a href="#impl-tuning">Optuna tuning</a><a href="#impl-tests">Tests</a><a href="#impl-logs">Logging</a></nav>
 
     <h4 id="impl-pipeline">How the pieces fit</h4>
     <figure class="fig">
@@ -133,7 +134,7 @@
             <tr><td class="l"><code>preview</code></td><td class="l wrap-cell">tuned Lab 8 only: 0.0011 s</td><td class="l wrap-cell">Aim at the reference this far ahead</td></tr>
             <tr><td class="l"><code>offset_l</code></td><td class="l">0.10 m</td><td class="l wrap-cell">Tracked point ahead of the axle</td></tr>
             <tr><td class="l"><code>w_max</code></td><td class="l">2.0 rad/s</td><td class="l wrap-cell">Turn-rate clip (the robot allows 2.84)</td></tr>
-            <tr><td class="l"><code>pp_tau</code>, <code>pp_kv</code>, <code>pp_ld_min</code></td><td class="l wrap-cell">0.4 s, 4.0 /s, 0.05 m (tuned: 0.317 s, 12.7 /s, 0.020 m)</td><td class="l wrap-cell">Pure pursuit: look-ahead time, speed gain, look-ahead floor</td></tr>
+            <tr><td class="l"><code>pp_tau</code>, <code>pp_kv</code>, <code>pp_ld_min</code></td><td class="l wrap-cell">0.4 s, 4.0 /s, 0.05 m (tuned: 0.317 s, 12.7 /s, 0.0205 m)</td><td class="l wrap-cell">Pure pursuit: look-ahead time, speed gain, look-ahead floor</td></tr>
             <tr><td class="l"><code>settle_time</code></td><td class="l">3.0 s</td><td class="l wrap-cell">Extra time allowed after the path ends</td></tr>
             <tr><td class="l"><code>goal_tol</code></td><td class="l">0.05 m</td><td class="l wrap-cell">The run ends once the tracked point is this close to the goal</td></tr>
             <tr><td class="l"><code>policy</code></td><td class="l wrap-cell"><code>policies/&lt;controller&gt;.npz</code></td><td class="l wrap-cell">RL policy file</td></tr>
@@ -276,33 +277,31 @@ def mlp(layers, x, xp=np):
 <figcaption><b>From network output to wheel command.</b> The same functions run in training (xp = JAX) and on the robot (xp = NumPy). <code>rl_policy.py</code>, lines 134–150; <a href="code/ros2_ws__src__tb3_tracking__tb3_tracking__rl_policy.py.html#L-134">full file in the code browser</a>.</figcaption>
 </figure>
     <div class="prose">
-      <p>The reward per 50 ms step is high when the tracked point sits on the reference, minus small penalties for jerky commands (<a href="code/sim__tb3sim__rl.py.html#L-223"><code>rl.py</code>, line 223</a>):</p>
+      <p>The reward per 50 ms step (its formula is in <a href="#design-training">Design</a>) is high when the tracked point sits on the reference, minus small penalties for jerky commands. It is computed in <a href="code/sim__tb3sim__rl.py.html#L-223"><code>rl.py</code>, line 223</a>, always on the true simulated pose, even for the v4 policies, which see late poses (0–100 ms old). Episodes start at a random moment of a random training path (2,000 paths in 10 families; pure RL and v1: an older set of 1,000; never the test paths), last up to 10 s and end early if the tracked point is more than 0.5 m off. A residual network starts with near-zero output, so training starts from its base controller.</p>
     </div>
-    \[ \begin{aligned} r_t = {} & 0.5\,e^{-\lVert e_{t+1}\rVert / 0.05} + 0.5\,e^{-\lVert e_{t+1}\rVert / 0.01} \\ & - 0.02\,\lVert c_t - c_{t-1}\rVert^2 \\ & - w_s\,\lVert a_t - a_{t-1}\rVert^2 \end{aligned} \]
-    <div class="prose">
-      <p>Here \(e\) is the tracked point's error in metres, always on the true simulated pose; \(c\) is the command divided by the limits, \(a\) the clipped network output and \(w_s\) a smoothness weight (non-zero only for v2, v3 and v4). Episodes start at a random moment of a random training path, last up to 10 s and end early if the point is more than 0.5 m off. A residual network starts with near-zero output, so training starts from its base controller.</p>
-      <p>Training used 2,000 random paths in 10 families (pure RL and v1: an older set of 1,000); the shared test paths are never trained on. The v4 policies were trained on <em>late</em> poses: the pose they and their base controller see is 0–100 ms old and sometimes not updated, like odometry over WiFi, while the reward still uses the true pose.</p>
-    </div>
-    <div class="table-wrap">
-      <table class="stack impl-ppo">
-        <caption><b>PPO settings</b> (defaults of <code>train_rl.py</code>, lines 242–256, used for every policy except where noted).</caption>
-        <thead><tr><th scope="col">Setting</th><th scope="col" class="l">Value</th></tr></thead>
-        <tbody>
-          <tr><td class="l">Robots simulated in parallel</td><td class="l wrap-cell">2,048 (pure RL: 4,096)</td></tr>
-          <tr><td class="l">Steps per robot per iteration</td><td class="l wrap-cell">32, so 65,536 samples per iteration</td></tr>
-          <tr><td class="l">Updates per iteration</td><td class="l wrap-cell">4 epochs × 8 minibatches</td></tr>
-          <tr><td class="l">Learning rate</td><td class="l wrap-cell">3&nbsp;×&nbsp;10⁻⁴ (Adam), decaying linearly to 0</td></tr>
-          <tr><td class="l">Discount γ, GAE λ</td><td class="l wrap-cell">0.98, 0.95</td></tr>
-          <tr><td class="l">Clip range; entropy and value weights</td><td class="l wrap-cell">0.2; 0.001 and 0.5</td></tr>
-          <tr><td class="l">Gradient-norm clip</td><td class="l wrap-cell">0.5</td></tr>
-          <tr><td class="l">Networks</td><td class="l wrap-cell">Actor and critic, each 2 hidden layers of 256, tanh; actor 72,962 weights (25 inputs)</td></tr>
-          <tr><td class="l">Episode</td><td class="l wrap-cell">Up to 200 steps (10 s); ends if the tracked point is more than 0.5 m off</td></tr>
-          <tr><td class="l">Checkpoint kept</td><td class="l wrap-cell">The best on 20 held-out random paths, checked every 25 iterations</td></tr>
-          <tr><td class="l">Length and wall time</td><td class="l wrap-cell">50 M steps (v1: 20 M; v3 and v4 not recorded); 15.6–15.9 min for the Dec 9 residual policies, 12.4 min for pure RL</td></tr>
-        </tbody>
-      </table>
-      <p class="tnote">Wall times are the last entries of the training logs (<code>results/*_training_log.csv</code>); the laptop's GPU model is not recorded. Sources: <code>sim/train_rl.py</code>, <code>sim/tb3sim/rl.py</code>.</p>
-    </div>
+    <details class="more">
+      <summary>More: the PPO settings (batch, learning rate, network, episode length)</summary>
+      <div class="table-wrap">
+        <table class="stack impl-ppo">
+          <caption><b>PPO settings</b> (defaults of <code>train_rl.py</code>, lines 242–256, used for every policy except where noted).</caption>
+          <thead><tr><th scope="col">Setting</th><th scope="col" class="l">Value</th></tr></thead>
+          <tbody>
+            <tr><td class="l">Robots simulated in parallel</td><td class="l wrap-cell">2,048 (pure RL: 4,096)</td></tr>
+            <tr><td class="l">Steps per robot per iteration</td><td class="l wrap-cell">32, so 65,536 samples per iteration</td></tr>
+            <tr><td class="l">Updates per iteration</td><td class="l wrap-cell">4 epochs × 8 minibatches</td></tr>
+            <tr><td class="l">Learning rate</td><td class="l wrap-cell">3&nbsp;×&nbsp;10⁻⁴ (Adam), decaying linearly to 0</td></tr>
+            <tr><td class="l">Discount γ, GAE λ</td><td class="l wrap-cell">0.98, 0.95</td></tr>
+            <tr><td class="l">Clip range; entropy and value weights</td><td class="l wrap-cell">0.2; 0.001 and 0.5</td></tr>
+            <tr><td class="l">Gradient-norm clip</td><td class="l wrap-cell">0.5</td></tr>
+            <tr><td class="l">Networks</td><td class="l wrap-cell">Actor and critic, each 2 hidden layers of 256, tanh; actor 72,962 weights (25 inputs)</td></tr>
+            <tr><td class="l">Episode</td><td class="l wrap-cell">Up to 200 steps (10 s); ends if the tracked point is more than 0.5 m off</td></tr>
+            <tr><td class="l">Checkpoint kept</td><td class="l wrap-cell">The best on 20 held-out random paths, checked every 25 iterations</td></tr>
+            <tr><td class="l">Length and wall time</td><td class="l wrap-cell">50 M steps (v1: 20 M; v3 and v4 not recorded); 15.6–15.9 min for the Dec 9 residual policies, 12.4 min for pure RL</td></tr>
+          </tbody>
+        </table>
+        <p class="tnote">Wall times are the last entries of the training logs (<code>results/*_training_log.csv</code>); the laptop's GPU model is not recorded. Sources: <code>sim/train_rl.py</code>, <code>sim/tb3sim/rl.py</code>.</p>
+      </div>
+    </details>
     <figure class="fig deck">
       <img src="assets/deck/sim_training.webp" width="1000" height="432" alt="PPO learning curves on a log scale for pure RL, three RL plus Lab 8 versions and three RL plus pure pursuit versions: validation error falls fastest early; pure RL reaches 0.10 cm, the Dec 9 RL plus Lab 8 retrain 0.010 cm, RL plus pure pursuit 0.34 cm" loading="lazy" data-zoom>
       <figcaption><b>Training curves (PPO in MuJoCo MJX).</b> Markers: validation RMS on held-out paths; light lines: training-batch error; ring: the checkpoint kept. Pure RL learns from scratch, while residual policies start at their base controller and improve from there. The validation paths differ between versions, so compare the shapes, not the levels. These are simulation numbers; how they transfer to the robot is in <a href="#sim-to-real">Sim-to-real gap</a>. Figure from the project's presentation, made from the training logs.</figcaption>
@@ -327,7 +326,7 @@ def mlp(layers, x, xp=np):
         <tbody>
           <tr><td class="l wrap-cell">Residual RL settings (4 studies: on Lab 8 or pure pursuit, fresh or late poses)</td><td class="l wrap-cell">correction bounds dv, dω; smoothness weight; learning rate; layer width</td><td class="l wrap-cell">16 per study, each an 8 M-step training on 4,096 robots, scored on 50 paths never trained on</td><td class="l wrap-cell">the v3 (fresh) and v4 (late) policies</td></tr>
           <tr><td class="l wrap-cell">Lab 8 gains</td><td class="l wrap-cell">gains along and across the heading, 0.3–10; preview 0–0.3 s</td><td class="l">60</td><td class="l wrap-cell">8.57 and 8.38 (k = 1 untuned); preview 0.0011 s</td></tr>
-          <tr><td class="l wrap-cell">Pure pursuit</td><td class="l wrap-cell">look-ahead time 0.1–0.95 s; speed gain 0.5–20 /s; look-ahead floor 0.02–0.3 m</td><td class="l">60</td><td class="l wrap-cell">0.317 s, 12.7 /s, 0.020 m (untuned 0.4 s, 4 /s, 0.05 m)</td></tr>
+          <tr><td class="l wrap-cell">Pure pursuit</td><td class="l wrap-cell">look-ahead time 0.1–0.95 s; speed gain 0.5–20 /s; look-ahead floor 0.02–0.3 m</td><td class="l">60</td><td class="l wrap-cell">0.317 s, 12.7 /s, 0.0205 m (untuned 0.4 s, 4 /s, 0.05 m)</td></tr>
         </tbody>
       </table>
       <p class="tnote">The two late-pose RL studies replaced the delayed unicycle with a stand-in for late poses. The classical trials were scored on 500 of the 2,000 training paths; the best were re-scored on all 2,000. The tuned numbers are written into the node's <code>controllers.py</code>, and <code>test_node_offline.py</code> fails if they differ from <code>results/tuned_classical.json</code>. Tuning and selection used a simulator with only 50 ms of delay; <a href="#jitter">Jitter</a> explains what that missed on the robot. Sources: <code>sim/tune_rl.py</code>, <code>sim/tune_classical.py</code>, <code>results/optuna_*.md</code>.</p>
@@ -344,7 +343,7 @@ def mlp(layers, x, xp=np):
         <tbody>
           <tr><td class="l"><a href="code/sim__test_controller_parity.py.html">test_controller_parity.py</a></td><td class="l wrap-cell">Lab 8, the terrain controllers and the tip guard: node code (NumPy) vs simulator code (JAX) on random states and references</td><td class="l impl-num">1&nbsp;×&nbsp;10⁻⁹</td><td class="l impl-num">2.7&nbsp;×&nbsp;10⁻¹⁴</td></tr>
           <tr><td class="l"><a href="code/sim__test_rl_parity.py.html">test_rl_parity.py</a></td><td class="l wrap-cell">Policy inputs and network, pure pursuit, the node's reference look-ahead and centre path vs the simulator's</td><td class="l impl-num">1&nbsp;×&nbsp;10⁻⁹; tables 1&nbsp;×&nbsp;10⁻⁴</td><td class="l impl-num">2.00&nbsp;×&nbsp;10⁻¹⁵; tables 4.76&nbsp;×&nbsp;10⁻⁷</td></tr>
-          <tr><td class="l"><a href="code/sim__test_node_offline.py.html">test_node_offline.py</a></td><td class="l wrap-cell">The whole node, with ROS replaced by stand-ins, drives an ideal unicycle on the 4 test paths; its logged RMS vs the simulation's, 17 controllers</td><td class="l impl-num">0.01 cm</td><td class="l impl-num">6.4&nbsp;×&nbsp;10⁻⁵ cm (13 flat controllers); 4.9&nbsp;×&nbsp;10⁻³ cm (4 terrain ones)</td></tr>
+          <tr><td class="l"><a href="code/sim__test_node_offline.py.html">test_node_offline.py</a></td><td class="l wrap-cell">The whole node, with ROS replaced by stand-ins, drives an ideal unicycle on 4 of the test paths (figure-eight, sine, spiral and the half-size star); its logged RMS vs the simulation's, 17 controllers</td><td class="l impl-num">0.01 cm</td><td class="l impl-num">6.4&nbsp;×&nbsp;10⁻⁵ cm (13 flat controllers); 4.9&nbsp;×&nbsp;10⁻³ cm (4 terrain ones)</td></tr>
           <tr><td class="l"><a href="code/sim__test_artag.py.html">test_artag.py</a></td><td class="l wrap-cell">AR-tag pose on synthetic camera images; fusion with simulated drifting odometry</td><td class="l impl-num">median 3 cm; fused RMS 2 cm</td><td class="l impl-num">median 2.31 cm; fused RMS 1.58 cm</td></tr>
         </tbody>
       </table>
@@ -414,7 +413,7 @@ def mlp(layers, x, xp=np):
       </div>
       <figure class="fig">
         <span class="media-label">Real robot · odometry animation</span>
-        <video controls muted playsinline preload="none" poster="assets/video/real_one_run.jpg" width="576" height="696" aria-label="Real-robot odometry animation of one run: residual RL on Lab 8 (v4) following the slow spiral on a flat floor and reaching the goal at 0.70 cm RMS"><source src="assets/video/real_one_run.mp4" type="video/mp4"></video>
+        <video controls muted playsinline preload="metadata" poster="assets/video/real_one_run.jpg" width="576" height="696" aria-label="Real-robot odometry animation of one run: residual RL on Lab 8 (v4) following the slow spiral on a flat floor and reaching the goal at 0.70 cm RMS"><source src="assets/video/real_one_run.mp4" type="video/mp4"></video>
         <figcaption><b>One real run, start to finish</b> (real time, 45 s). RL + Lab 8 v4 · late-pose data, slow spiral, flat floor, Dec 8: 0.70 cm RMS, goal reached. Plot of logged wheel odometry drawn live by the team's <code>live_plot</code> node, not camera video; errors are odometry errors.</figcaption>
       </figure>
     </div>

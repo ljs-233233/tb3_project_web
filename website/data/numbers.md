@@ -196,6 +196,7 @@ Pure pursuit = the team's adapted version (carrot 0.4 s ahead on the centre path
 | `missed_goal.lab8` | 2 of 25 | real runs of Lab 8 (all paths and floors) that missed the goal | 25 | docs/data/runs.csv |
 | `pp_over_lab8_mujoco` | 4.8× (4 shared paths, Nov 24) / 5.5× (4 slow paths) | pure pursuit's mean error ÷ Lab 8's in MuJoCo |  | docs/data/sim_benchmark.csv |
 | `pp_over_lab8_real` | 1.83× | pure pursuit's median ÷ Lab 8's median on the robot (slow paths, flat floor: 2.49 / 1.36 cm) |  | docs/data/real_slow_flat.csv |
+| `pp_over_lab8_mujoco_same_runs` | 3.8× (0.77 / 0.21 cm) | pure pursuit's ÷ Lab 8's MuJoCo prediction for the same runs as pp_over_lab8_real (median over each controller's slow flat-floor runs of the simulated RMS on that run's path): the like-for-like MuJoCo counterpart of the real 1.8× |  | docs/data/real_slow_flat.csv |
 | `delay_tolerance` | PP 1.42 → 1.57 cm, Lab 8 0.15 → 1.10 cm, Lab 8 k = 8 0.07 → 5.76 cm | mean error over the 4 shared paths, ideal model → 150 ms command delay |  | docs/data/sim_benchmark.csv; results/controllers_compare.md:21-29 |
 | `error_decay_lab8` | 0.354 after 1 s | Lab 8: remaining fraction of a 5 cm sideways error after 1 s (theory e^-1 = 0.368; discrete 0.95^20 = 0.358) |  | docs/data/error_decay.csv |
 
@@ -266,7 +267,7 @@ From the team's training logs (results/*_training_log.csv) and sim/train_rl.py.
 |---|---|---|---|---|
 | `team_code_lines` | 6,381 non-blank lines in 43 files | the team's code at 346746b (Dec 9), excluding the course-provided planner |  | presentation/data/history_facts.csv:24 |
 | `team_commits` | 31 commits | team commits Nov 19 - Dec 9 (3 git identities) |  | presentation/data/history_facts.csv:20 |
-| `site_analysis_lines` | 4,570 non-blank lines | the website's own analysis scripts (website/analysis/*.py), written for this site |  | website/analysis/*.py (counted by canonical_numbers.py) |
+| `site_analysis_lines` | 4,592 non-blank lines | the website's own analysis scripts (website/analysis/*.py), written for this site |  | website/analysis/*.py (counted by canonical_numbers.py) |
 | `tests` | 4 test scripts, all pass | sim/test_controller_parity.py, test_rl_parity.py, test_node_offline.py, test_artag.py (re-run by the team on Dec 10: all PASS) |  | presentation/data/history_tests_raw.txt:5 |
 | `parity_controllers` | 2.7e-14 (limit 1e-9) | largest difference between the node's NumPy controllers and the simulator's JAX controllers (sim/test_controller_parity.py) |  | presentation/data/history_tests_raw.txt:3 |
 | `parity_rl` | 2e-15 (limit 1e-9); shared reference tables 7.8e-14 and 4.8e-07 (limit 1e-4) | largest difference between the node's and the simulator's RL policy network, observations and pure pursuit (sim/test_rl_parity.py checks 1, 1b, 1c, 3a); the look-ahead and centre-reference tables (checks 2 and 3b) are compared to 1e-4 |  | presentation/data/history_tests_raw.txt:13 |
@@ -312,7 +313,7 @@ The key claims of the site's story as first drafted, each checked against the da
 | PP asks for > 0.19 m/s on 25 % of ticks (Lab 8: 1.6 %) | confirmed | 25 % vs 1.6 % of ticks |  |
 | 3 of 12 real pure-pursuit runs diverged | confirmed | 3 of 12 missed the goal (Lab 8: 2 of 25, both on the Dec 6 full star) |  |
 | pure pursuit tolerates delay (barely changes from 0 to 150 ms; Lab 8 degrades) | confirmed | PP 1.42 → 1.57 cm, Lab 8 0.15 → 1.10 cm, Lab 8 k = 8 0.07 → 5.76 cm |  |
-| the gap shrinks from ≈5× in MuJoCo to ≈1.2× in the real median | corrected | MuJoCo 4.8× (4 shared paths, Nov 24) / 5.5× (4 slow paths); real 1.83× | 1.2× pooled flat and uneven runs and counted the floor-uncertain runs (presentation/data/real_scorecard.csv: 1.985 / 1.685); on the website's basis (slow paths, flat floor) it is 1.8× |
+| the gap shrinks from ≈5× in MuJoCo to ≈1.2× in the real median | corrected | MuJoCo 4.8× (4 shared paths, Nov 24) / 5.5× (4 slow paths); for the same runs as the real medians 3.8× (0.77 / 0.21 cm); real 1.83× | 1.2× pooled flat and uneven runs and counted the floor-uncertain runs (presentation/data/real_scorecard.csv: 1.985 / 1.685); on the website's basis (slow paths, flat floor) it is 1.8× |
 | abrupt stops flip from 11°, guarded stops never up to 17° | confirmed | 11°; no tip up to 17° |  |
 | AR-tag localisation, synthetic test: 1.58 cm fused | confirmed | 1.58 cm |  |
 | 40 slow runs on the uneven floor; error higher in 20 of 30 cells (weak evidence) | confirmed | 40 runs; 20 of 30 |  |

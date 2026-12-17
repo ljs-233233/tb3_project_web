@@ -1,7 +1,7 @@
 """The team's simulation benchmarks, re-run from the repo's own code with the policy files of the
-time (Gen A, Nov 22-24) and of Dec 9 (Gen B), plus extra metrics. Ported from the simulation fact
-sheet's reproduction scripts; nothing is written into the repo (the path sets are rebuilt in
-memory instead of with the caching helpers rl.make_bank / dataset.make_bank).
+time (Gen A, Nov 22-24) and of Dec 9 (Gen B), plus extra metrics. Nothing is written into the
+repo (the path sets are rebuilt in memory instead of with the caching helpers rl.make_bank /
+dataset.make_bank).
 
 gen_a     results/controllers_compare.md (sim/benchmark_controllers.py, Nov 24): Lab 8 (k = 1 and the
           best k of the grid), pure pursuit (0.4 s, 4 /s and the best of the 40-pair grid), pure RL

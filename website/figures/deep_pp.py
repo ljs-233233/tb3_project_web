@@ -63,7 +63,7 @@ def simulate(ref, ctrl, settle=3.0):
 def star_tip():
     ref = np.load(ROOT / "trajectories" / "star.npz")["ref"].astype(float)
     pp, lab = simulate(ref, "pp"), simulate(ref, "lab8")
-    # same numbers as the data agent's ideal-unicycle analysis (docs/data/lab8_vs_pp_ideal.csv)
+    # same numbers as the ideal-unicycle analysis (docs/data/lab8_vs_pp_ideal.csv)
     ideal = csv("lab8_vs_pp_ideal").set_index(["path", "controller_key"])
     for s, k in ((pp, "pp"), (lab, "lab8")):
         rms = 100 * math.sqrt(np.mean(s["err"] ** 2))

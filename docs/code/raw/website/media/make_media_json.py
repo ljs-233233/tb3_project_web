@@ -431,6 +431,7 @@ def models_cad():
                   "without the 2 mm base), tile size, base, start pose of each path, generator settings",
              made_by="sim/tb3sim/terrain.py make_course (Dec 5)"),
         dict(name="course2_layout", file=co["layout"]["file"], size_kb=co["layout"]["size_kb"],
+             shown_file=co["layout"].get("webp"), shown_kb=co["layout"].get("webp_kb"),
              width=co["layout"]["width"], height=co["layout"]["height"],
              css_width=co["layout"]["width"] // 2, css_height=co["layout"]["height"] // 2,
              what="tile map r<row>c<col> (row 0 = lowest y, as the STL names), height colours with 10 mm contours, "

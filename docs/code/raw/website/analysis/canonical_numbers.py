@@ -397,6 +397,11 @@ N.add("pp_over_lab8_mujoco", [ga_pp / ga_l8, float(mj["pp"] / mj["lab8"])], "x",
       f"{F.ratio(mj['pp'] / mj['lab8'])} (4 slow paths)", "pure pursuit's mean error ÷ Lab 8's in MuJoCo", DD + "sim_benchmark.csv")
 N.add("pp_over_lab8_real", real_ratio, "x", F.ratio(real_ratio), "pure pursuit's median ÷ Lab 8's median on the robot (slow paths, flat "
       f"floor: {F.cm(rsf.loc['pp', 'median_rms_cm'])} / {F.cm(rsf.loc['lab8', 'median_rms_cm'])} cm)", DD + "real_slow_flat.csv")
+same_ratio = float(rsf.loc["pp", "mujoco_pred_cm"] / rsf.loc["lab8", "mujoco_pred_cm"])
+N.add("pp_over_lab8_mujoco_same_runs", same_ratio, "x", f"{F.ratio(same_ratio)} ({F.cm(rsf.loc['pp', 'mujoco_pred_cm'])} / "
+      f"{F.cm(rsf.loc['lab8', 'mujoco_pred_cm'])} cm)", "pure pursuit's ÷ Lab 8's MuJoCo prediction for the same runs as "
+      "pp_over_lab8_real (median over each controller's slow flat-floor runs of the simulated RMS on that run's path): the "
+      "like-for-like MuJoCo counterpart of the real 1.8×", DD + "real_slow_flat.csv")
 gd = gm.set_index(["sim", "controller_key"]).mean_rms_cm
 N.add("delay_tolerance", {k: [float(gd[(s, k)]) for s in ("ideal", "delay 50 ms", "delay 100 ms", "delay 150 ms")] for k in ("pp", "lab8", "lab8_k8")},
       "cm", f"PP {F.cm(gd[('ideal', 'pp')])} → {F.cm(gd[('delay 150 ms', 'pp')])} cm, Lab 8 {F.cm(gd[('ideal', 'lab8')])} → "
@@ -601,7 +606,8 @@ plan("On smooth paths most of the remaining gap is the 5 cm lookahead floor", "c
 plan("PP asks for > 0.19 m/s on 25 % of ticks (Lab 8: 1.6 %)", "confirmed", g("pp_wheel_demand"))
 plan("3 of 12 real pure-pursuit runs diverged", "confirmed", f"{g('missed_goal.pp')} missed the goal (Lab 8: {g('missed_goal.lab8')}, both on the Dec 6 full star)")
 plan("pure pursuit tolerates delay (barely changes from 0 to 150 ms; Lab 8 degrades)", "confirmed", g("delay_tolerance"))
-plan("the gap shrinks from ≈5× in MuJoCo to ≈1.2× in the real median", "corrected", f"MuJoCo {g('pp_over_lab8_mujoco')}; real {g('pp_over_lab8_real')}",
+plan("the gap shrinks from ≈5× in MuJoCo to ≈1.2× in the real median", "corrected", f"MuJoCo {g('pp_over_lab8_mujoco')}; for the "
+     f"same runs as the real medians {g('pp_over_lab8_mujoco_same_runs')}; real {g('pp_over_lab8_real')}",
      "1.2× pooled flat and uneven runs and counted the floor-uncertain runs (presentation/data/real_scorecard.csv: 1.985 / 1.685); "
      "on the website's basis (slow paths, flat floor) it is 1.8×")
 plan("abrupt stops flip from 11°, guarded stops never up to 17°", "confirmed", f"{g('tip_abrupt_flip_deg')}; {g('tip_guard_no_flip_deg')}")

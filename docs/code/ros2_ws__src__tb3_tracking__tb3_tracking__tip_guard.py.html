@@ -5,18 +5,22 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ros2_ws/src/tb3_tracking/tb3_tracking/tip_guard.py · TurtleBot3 tracking</title>
 <meta name="description" content="Tip-over sensing from the IMU, and a command limiter that keeps the Burger upright.">
+<link rel="canonical" href="https://ljs-233233.github.io/tb3_project_fork/code/ros2_ws__src__tb3_tracking__tb3_tracking__tip_guard.py.html">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="TurtleBot3 tracking">
+<meta property="og:url" content="https://ljs-233233.github.io/tb3_project_fork/code/ros2_ws__src__tb3_tracking__tb3_tracking__tip_guard.py.html">
 <meta property="og:title" content="ros2_ws/src/tb3_tracking/tb3_tracking/tip_guard.py · TurtleBot3 tracking">
 <meta property="og:description" content="Tip-over sensing from the IMU, and a command limiter that keeps the Burger upright.">
 <meta property="og:image" content="https://ljs-233233.github.io/tb3_project_fork/assets/img/social.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Title card: TurtleBot3 trajectory tracking, classical control vs reinforcement learning, with a MuJoCo render of the TurtleBot3 Burger following the figure-eight under the Lab 8 controller">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#13151f">
 <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/inter-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/css/site.css?v=c3b0d30a">
+<link rel="stylesheet" href="../assets/css/site.css?v=6aaacfcc">
 <style>pre { line-height: 125%; }
 td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
 span.linenos { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
@@ -101,7 +105,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
   </div>
 </header>
 <main id="main">
-<section class="band"><div class="wrap"><p class="kicker"><a href="index.html">Source code</a> · ROS 2 tracking node</p><div class="code-head"><h1>ros2_ws/src/tb3_tracking/tb3_tracking/tip_guard.py</h1><p><a href="raw/ros2_ws/src/tb3_tracking/tb3_tracking/tip_guard.py" download>Download</a> · 82 lines</p></div><p class="lede">Tip-over sensing from the IMU, and a command limiter that keeps the Burger upright.</p><div class="hl"><table class="hltable"><tr><td class="linenos"><div class="linenodiv"><pre><span class="normal"><a href="#L-1"> 1</a></span>
+<section class="band"><div class="wrap"><p class="kicker"><a href="index.html">Source code</a> · ROS 2 tracking node</p><div class="code-head"><h1>ros2_ws/<wbr>src/<wbr>tb3_tracking/<wbr>tb3_tracking/<wbr>tip_guard.py</h1><p><a href="raw/ros2_ws/src/tb3_tracking/tb3_tracking/tip_guard.py" download>Download</a> · 82 lines</p></div><p class="lede">Tip-over sensing from the IMU, and a command limiter that keeps the Burger upright.</p><div class="hl"><table class="hltable"><tr><td class="linenos"><div class="linenodiv"><pre><span class="normal"><a href="#L-1"> 1</a></span>
 <span class="normal"><a href="#L-2"> 2</a></span>
 <span class="normal"><a href="#L-3"> 3</a></span>
 <span class="normal"><a href="#L-4"> 4</a></span>
@@ -182,88 +186,88 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 <span class="normal"><a href="#L-79">79</a></span>
 <span class="normal"><a href="#L-80">80</a></span>
 <span class="normal"><a href="#L-81">81</a></span>
-<span class="normal"><a href="#L-82">82</a></span></pre></div></td><td class="code"><div><pre><span></span><a id="L-1" name="L-1"></a><span class="sd">"""Tip-over sensing from the IMU, and a command limiter that keeps the Burger upright.</span>
-<a id="L-2" name="L-2"></a>
-<a id="L-3" name="L-3"></a><span class="sd">Same code in the simulation (xp = jax.numpy) and in the ROS node (xp = numpy).</span>
-<a id="L-4" name="L-4"></a>
-<a id="L-5" name="L-5"></a><span class="sd">Why the Burger tips: it stands on its two wheels and a rear ball caster, so its</span>
-<a id="L-6" name="L-6"></a><span class="sd">support is a triangle: wheel contacts (0, +-B) and caster (CASTER_X, 0), robot</span>
-<a id="L-7" name="L-7"></a><span class="sd">frame (x forward, y left), origin on the ground under the wheel axle. The</span>
-<a id="L-8" name="L-8"></a><span class="sd">center of mass is COM_X behind the axle and COM_Z above the ground. Gravity plus</span>
-<a id="L-9" name="L-9"></a><span class="sd">the robot's own acceleration act along f = G * grav - a (grav = IMU gravity</span>
-<a id="L-10" name="L-10"></a><span class="sd">direction, a = acceleration of the robot). The line through the center of mass</span>
-<a id="L-11" name="L-11"></a><span class="sd">along f hits the ground at the "tipping point" p. The robot stays on its three</span>
-<a id="L-12" name="L-12"></a><span class="sd">contacts while p is inside the triangle; once p crosses the front edge (the</span>
-<a id="L-13" name="L-13"></a><span class="sd">wheel axle line) it pitches forward onto its nose (there is no front caster).</span>
-<a id="L-14" name="L-14"></a>
-<a id="L-15" name="L-15"></a><span class="sd">    nose-down slope theta, constant speed:   p_x = COM_X + COM_Z tan(theta)</span>
-<a id="L-16" name="L-16"></a><span class="sd">        -&gt; tips at tan(theta) = -COM_X / COM_Z: 18 deg (17.5 in MuJoCo)</span>
-<a id="L-17" name="L-17"></a><span class="sd">    braking (a_x &lt; 0) pushes p forward:      p_x = COM_X + COM_Z (G sin(theta) - a_x) / (G cos(theta))</span>
-<a id="L-18" name="L-18"></a><span class="sd">        -&gt; on a 15 deg downhill the Burger may brake at only ~0.4 m/s^2</span>
-<a id="L-19" name="L-19"></a><span class="sd">           (MuJoCo: an abrupt stop from 0.2 m/s flips it on any downhill &gt;= 12 deg)</span>
-<a id="L-20" name="L-20"></a>
-<a id="L-21" name="L-21"></a><span class="sd">margin(): signed distance (m) from p to the nearest edge of the triangle</span>
-<a id="L-22" name="L-22"></a><span class="sd">(&lt; 0: tipping), from the IMU alone or with a planned acceleration.</span>
-<a id="L-23" name="L-23"></a>
-<a id="L-24" name="L-24"></a><span class="sd">limit(): applied to a controller's command every control step (20 Hz).</span>
-<a id="L-25" name="L-25"></a><span class="sd">    forward / backward: the change of v from the previous command is bounded so</span>
-<a id="L-26" name="L-26"></a><span class="sd">        that a_x = (v - v_prev) / DT keeps p at least MARGIN inside the front</span>
-<a id="L-27" name="L-27"></a><span class="sd">        (axle) and back (caster) edges. Downhill this means gentle braking; if</span>
-<a id="L-28" name="L-28"></a><span class="sd">        the slope alone already puts p within MARGIN of the edge (beyond ~16.5</span>
-<a id="L-29" name="L-29"></a><span class="sd">        deg nose-down), it refuses to brake at all (and asks for a little</span>
-<a id="L-30" name="L-30"></a><span class="sd">        acceleration, which tips the robot back onto its caster).</span>
-<a id="L-31" name="L-31"></a><span class="sd">    sideways: |turn rate| is bounded so the centripetal acceleration v * w keeps</span>
-<a id="L-32" name="L-32"></a><span class="sd">        p inside the side edges (never binds below ~25 deg of roll).</span>
-<a id="L-33" name="L-33"></a><span class="sd">Only the IMU and the previous command are needed; the terrain is never seen.</span>
-<a id="L-34" name="L-34"></a><span class="sd">"""</span>
-<a id="L-35" name="L-35"></a><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
-<a id="L-36" name="L-36"></a>
-<a id="L-37" name="L-37"></a><span class="n">G</span> <span class="o">=</span> <span class="mf">9.81</span>
-<a id="L-38" name="L-38"></a><span class="n">COM_X</span> <span class="o">=</span> <span class="o">-</span><span class="mf">0.0305</span>        <span class="c1"># m: center of mass relative to the wheel axle (behind = negative), MuJoCo model</span>
-<a id="L-39" name="L-39"></a><span class="n">COM_Z</span> <span class="o">=</span> <span class="mf">0.0928</span>         <span class="c1"># m: center of mass above the ground</span>
-<a id="L-40" name="L-40"></a><span class="n">CASTER_X</span> <span class="o">=</span> <span class="o">-</span><span class="mf">0.081</span>      <span class="c1"># m: rear caster contact</span>
-<a id="L-41" name="L-41"></a><span class="n">B</span> <span class="o">=</span> <span class="mf">0.08</span>               <span class="c1"># m: half the wheel track</span>
-<a id="L-42" name="L-42"></a><span class="n">MARGIN</span> <span class="o">=</span> <span class="mf">0.003</span>         <span class="c1"># m kept between the tipping point and the support edges</span>
-<a id="L-43" name="L-43"></a><span class="n">DT</span> <span class="o">=</span> <span class="mf">0.05</span>              <span class="c1"># s: control period</span>
-<a id="L-44" name="L-44"></a><span class="n">V_MAX</span> <span class="o">=</span> <span class="mf">0.22</span>
-<a id="L-45" name="L-45"></a><span class="n">W_MAX</span> <span class="o">=</span> <span class="mf">2.0</span>
-<a id="L-46" name="L-46"></a><span class="n">_SIDE</span> <span class="o">=</span> <span class="nb">abs</span><span class="p">(</span><span class="n">CASTER_X</span><span class="p">)</span> <span class="o">/</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">hypot</span><span class="p">(</span><span class="n">B</span><span class="p">,</span> <span class="n">CASTER_X</span><span class="p">))</span>    <span class="c1"># perpendicular / along-x distance to a side edge</span>
-<a id="L-47" name="L-47"></a>
-<a id="L-48" name="L-48"></a>
-<a id="L-49" name="L-49"></a><span class="k">def</span><span class="w"> </span><span class="nf">tipping_point</span><span class="p">(</span><span class="n">grav</span><span class="p">,</span> <span class="n">a_x</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">a_y</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">xp</span><span class="o">=</span><span class="n">np</span><span class="p">):</span>
-<a id="L-50" name="L-50"></a><span class="w">    </span><span class="sd">"""(p_x, p_y): where the center of mass presses on the ground plane, robot frame (m).</span>
-<a id="L-51" name="L-51"></a><span class="sd">    grav: unit gravity direction in the robot frame (flat: (0, 0, -1)); a_x, a_y:</span>
-<a id="L-52" name="L-52"></a><span class="sd">    the robot's acceleration forward / to the left (m/s^2)."""</span>
-<a id="L-53" name="L-53"></a>    <span class="n">nz</span> <span class="o">=</span> <span class="n">xp</span><span class="o">.</span><span class="n">maximum</span><span class="p">(</span><span class="o">-</span><span class="n">G</span> <span class="o">*</span> <span class="n">grav</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span> <span class="mf">0.5</span><span class="p">)</span>                   <span class="c1"># normal part of gravity (&gt; 0 unless upside down)</span>
-<a id="L-54" name="L-54"></a>    <span class="n">k</span> <span class="o">=</span> <span class="n">COM_Z</span> <span class="o">/</span> <span class="n">nz</span>
-<a id="L-55" name="L-55"></a>    <span class="k">return</span> <span class="n">COM_X</span> <span class="o">+</span> <span class="n">k</span> <span class="o">*</span> <span class="p">(</span><span class="n">G</span> <span class="o">*</span> <span class="n">grav</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">-</span> <span class="n">a_x</span><span class="p">),</span> <span class="n">k</span> <span class="o">*</span> <span class="p">(</span><span class="n">G</span> <span class="o">*</span> <span class="n">grav</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">-</span> <span class="n">a_y</span><span class="p">)</span>
-<a id="L-56" name="L-56"></a>
-<a id="L-57" name="L-57"></a>
-<a id="L-58" name="L-58"></a><span class="k">def</span><span class="w"> </span><span class="nf">margin</span><span class="p">(</span><span class="n">grav</span><span class="p">,</span> <span class="n">a_x</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">a_y</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">xp</span><span class="o">=</span><span class="n">np</span><span class="p">):</span>
-<a id="L-59" name="L-59"></a><span class="w">    </span><span class="sd">"""Signed distance (m) from the tipping point to the nearest support edge; &lt; 0 = tipping over."""</span>
-<a id="L-60" name="L-60"></a>    <span class="n">px</span><span class="p">,</span> <span class="n">py</span> <span class="o">=</span> <span class="n">tipping_point</span><span class="p">(</span><span class="n">grav</span><span class="p">,</span> <span class="n">a_x</span><span class="p">,</span> <span class="n">a_y</span><span class="p">,</span> <span class="n">xp</span><span class="p">)</span>
-<a id="L-61" name="L-61"></a>    <span class="n">front</span> <span class="o">=</span> <span class="o">-</span><span class="n">px</span>
-<a id="L-62" name="L-62"></a>    <span class="n">back</span> <span class="o">=</span> <span class="n">px</span> <span class="o">-</span> <span class="n">CASTER_X</span>
-<a id="L-63" name="L-63"></a>    <span class="n">side</span> <span class="o">=</span> <span class="p">(</span><span class="n">B</span> <span class="o">*</span> <span class="p">(</span><span class="mf">1.0</span> <span class="o">-</span> <span class="n">px</span> <span class="o">/</span> <span class="n">CASTER_X</span><span class="p">)</span> <span class="o">-</span> <span class="n">xp</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">py</span><span class="p">))</span> <span class="o">*</span> <span class="n">_SIDE</span>
-<a id="L-64" name="L-64"></a>    <span class="k">return</span> <span class="n">xp</span><span class="o">.</span><span class="n">minimum</span><span class="p">(</span><span class="n">xp</span><span class="o">.</span><span class="n">minimum</span><span class="p">(</span><span class="n">front</span><span class="p">,</span> <span class="n">back</span><span class="p">),</span> <span class="n">side</span><span class="p">)</span>
-<a id="L-65" name="L-65"></a>
-<a id="L-66" name="L-66"></a>
-<a id="L-67" name="L-67"></a><span class="k">def</span><span class="w"> </span><span class="nf">limit</span><span class="p">(</span><span class="n">v</span><span class="p">,</span> <span class="n">w</span><span class="p">,</span> <span class="n">v_prev</span><span class="p">,</span> <span class="n">grav</span><span class="p">,</span> <span class="n">xp</span><span class="o">=</span><span class="n">np</span><span class="p">,</span> <span class="n">margin_m</span><span class="o">=</span><span class="n">MARGIN</span><span class="p">):</span>
-<a id="L-68" name="L-68"></a><span class="w">    </span><span class="sd">"""Tip-safe version of the command (v, w), given the previous command v_prev and</span>
-<a id="L-69" name="L-69"></a><span class="sd">    the IMU gravity direction grav. Returns (v, w)."""</span>
-<a id="L-70" name="L-70"></a>    <span class="n">nz</span> <span class="o">=</span> <span class="n">xp</span><span class="o">.</span><span class="n">maximum</span><span class="p">(</span><span class="o">-</span><span class="n">G</span> <span class="o">*</span> <span class="n">grav</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span> <span class="mf">0.5</span><span class="p">)</span>
-<a id="L-71" name="L-71"></a>    <span class="n">a_lo</span> <span class="o">=</span> <span class="n">G</span> <span class="o">*</span> <span class="n">grav</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">-</span> <span class="p">(</span><span class="o">-</span><span class="n">margin_m</span> <span class="o">-</span> <span class="n">COM_X</span><span class="p">)</span> <span class="o">*</span> <span class="n">nz</span> <span class="o">/</span> <span class="n">COM_Z</span>            <span class="c1"># front edge: least acceleration</span>
-<a id="L-72" name="L-72"></a>    <span class="n">a_hi</span> <span class="o">=</span> <span class="n">G</span> <span class="o">*</span> <span class="n">grav</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">+</span> <span class="p">(</span><span class="n">COM_X</span> <span class="o">-</span> <span class="n">CASTER_X</span> <span class="o">-</span> <span class="n">margin_m</span><span class="p">)</span> <span class="o">*</span> <span class="n">nz</span> <span class="o">/</span> <span class="n">COM_Z</span>  <span class="c1"># back edge: most acceleration</span>
-<a id="L-73" name="L-73"></a>    <span class="n">lo</span> <span class="o">=</span> <span class="n">v_prev</span> <span class="o">+</span> <span class="n">a_lo</span> <span class="o">*</span> <span class="n">DT</span>
-<a id="L-74" name="L-74"></a>    <span class="n">hi</span> <span class="o">=</span> <span class="n">xp</span><span class="o">.</span><span class="n">maximum</span><span class="p">(</span><span class="n">v_prev</span> <span class="o">+</span> <span class="n">a_hi</span> <span class="o">*</span> <span class="n">DT</span><span class="p">,</span> <span class="n">lo</span><span class="p">)</span>
-<a id="L-75" name="L-75"></a>    <span class="n">v</span> <span class="o">=</span> <span class="n">xp</span><span class="o">.</span><span class="n">clip</span><span class="p">(</span><span class="n">xp</span><span class="o">.</span><span class="n">clip</span><span class="p">(</span><span class="n">v</span><span class="p">,</span> <span class="n">lo</span><span class="p">,</span> <span class="n">hi</span><span class="p">),</span> <span class="o">-</span><span class="n">V_MAX</span><span class="p">,</span> <span class="n">V_MAX</span><span class="p">)</span>
-<a id="L-76" name="L-76"></a>    <span class="c1"># sideways: |G g_y - v w| &lt;= half-width of the triangle at p_x (less the margin), scaled</span>
-<a id="L-77" name="L-77"></a>    <span class="n">px</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">tipping_point</span><span class="p">(</span><span class="n">grav</span><span class="p">,</span> <span class="p">(</span><span class="n">v</span> <span class="o">-</span> <span class="n">v_prev</span><span class="p">)</span> <span class="o">/</span> <span class="n">DT</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="n">xp</span><span class="p">)</span>
-<a id="L-78" name="L-78"></a>    <span class="n">half</span> <span class="o">=</span> <span class="n">xp</span><span class="o">.</span><span class="n">maximum</span><span class="p">(</span><span class="n">B</span> <span class="o">*</span> <span class="p">(</span><span class="mf">1.0</span> <span class="o">-</span> <span class="n">px</span> <span class="o">/</span> <span class="n">CASTER_X</span><span class="p">)</span> <span class="o">-</span> <span class="n">margin_m</span> <span class="o">/</span> <span class="n">_SIDE</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">)</span>
-<a id="L-79" name="L-79"></a>    <span class="n">y</span> <span class="o">=</span> <span class="n">half</span> <span class="o">*</span> <span class="n">nz</span> <span class="o">/</span> <span class="n">COM_Z</span>
-<a id="L-80" name="L-80"></a>    <span class="n">vw</span> <span class="o">=</span> <span class="n">xp</span><span class="o">.</span><span class="n">clip</span><span class="p">(</span><span class="n">v</span> <span class="o">*</span> <span class="n">w</span><span class="p">,</span> <span class="n">G</span> <span class="o">*</span> <span class="n">grav</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">-</span> <span class="n">y</span><span class="p">,</span> <span class="n">G</span> <span class="o">*</span> <span class="n">grav</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">+</span> <span class="n">y</span><span class="p">)</span>
-<a id="L-81" name="L-81"></a>    <span class="n">w</span> <span class="o">=</span> <span class="n">xp</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">xp</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">v</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mf">1e-3</span><span class="p">,</span> <span class="n">vw</span> <span class="o">/</span> <span class="n">xp</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">xp</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">v</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mf">1e-3</span><span class="p">,</span> <span class="n">v</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">),</span> <span class="n">w</span><span class="p">)</span>
-<a id="L-82" name="L-82"></a>    <span class="k">return</span> <span class="n">v</span><span class="p">,</span> <span class="n">xp</span><span class="o">.</span><span class="n">clip</span><span class="p">(</span><span class="n">w</span><span class="p">,</span> <span class="o">-</span><span class="n">W_MAX</span><span class="p">,</span> <span class="n">W_MAX</span><span class="p">)</span>
+<span class="normal"><a href="#L-82">82</a></span></pre></div></td><td class="code"><div><pre><span></span><span id="L-1"></span><span class="sd">"""Tip-over sensing from the IMU, and a command limiter that keeps the Burger upright.</span>
+<span id="L-2"></span>
+<span id="L-3"></span><span class="sd">Same code in the simulation (xp = jax.numpy) and in the ROS node (xp = numpy).</span>
+<span id="L-4"></span>
+<span id="L-5"></span><span class="sd">Why the Burger tips: it stands on its two wheels and a rear ball caster, so its</span>
+<span id="L-6"></span><span class="sd">support is a triangle: wheel contacts (0, +-B) and caster (CASTER_X, 0), robot</span>
+<span id="L-7"></span><span class="sd">frame (x forward, y left), origin on the ground under the wheel axle. The</span>
+<span id="L-8"></span><span class="sd">center of mass is COM_X behind the axle and COM_Z above the ground. Gravity plus</span>
+<span id="L-9"></span><span class="sd">the robot's own acceleration act along f = G * grav - a (grav = IMU gravity</span>
+<span id="L-10"></span><span class="sd">direction, a = acceleration of the robot). The line through the center of mass</span>
+<span id="L-11"></span><span class="sd">along f hits the ground at the "tipping point" p. The robot stays on its three</span>
+<span id="L-12"></span><span class="sd">contacts while p is inside the triangle; once p crosses the front edge (the</span>
+<span id="L-13"></span><span class="sd">wheel axle line) it pitches forward onto its nose (there is no front caster).</span>
+<span id="L-14"></span>
+<span id="L-15"></span><span class="sd">    nose-down slope theta, constant speed:   p_x = COM_X + COM_Z tan(theta)</span>
+<span id="L-16"></span><span class="sd">        -&gt; tips at tan(theta) = -COM_X / COM_Z: 18 deg (17.5 in MuJoCo)</span>
+<span id="L-17"></span><span class="sd">    braking (a_x &lt; 0) pushes p forward:      p_x = COM_X + COM_Z (G sin(theta) - a_x) / (G cos(theta))</span>
+<span id="L-18"></span><span class="sd">        -&gt; on a 15 deg downhill the Burger may brake at only ~0.4 m/s^2</span>
+<span id="L-19"></span><span class="sd">           (MuJoCo: an abrupt stop from 0.2 m/s flips it on any downhill &gt;= 12 deg)</span>
+<span id="L-20"></span>
+<span id="L-21"></span><span class="sd">margin(): signed distance (m) from p to the nearest edge of the triangle</span>
+<span id="L-22"></span><span class="sd">(&lt; 0: tipping), from the IMU alone or with a planned acceleration.</span>
+<span id="L-23"></span>
+<span id="L-24"></span><span class="sd">limit(): applied to a controller's command every control step (20 Hz).</span>
+<span id="L-25"></span><span class="sd">    forward / backward: the change of v from the previous command is bounded so</span>
+<span id="L-26"></span><span class="sd">        that a_x = (v - v_prev) / DT keeps p at least MARGIN inside the front</span>
+<span id="L-27"></span><span class="sd">        (axle) and back (caster) edges. Downhill this means gentle braking; if</span>
+<span id="L-28"></span><span class="sd">        the slope alone already puts p within MARGIN of the edge (beyond ~16.5</span>
+<span id="L-29"></span><span class="sd">        deg nose-down), it refuses to brake at all (and asks for a little</span>
+<span id="L-30"></span><span class="sd">        acceleration, which tips the robot back onto its caster).</span>
+<span id="L-31"></span><span class="sd">    sideways: |turn rate| is bounded so the centripetal acceleration v * w keeps</span>
+<span id="L-32"></span><span class="sd">        p inside the side edges (never binds below ~25 deg of roll).</span>
+<span id="L-33"></span><span class="sd">Only the IMU and the previous command are needed; the terrain is never seen.</span>
+<span id="L-34"></span><span class="sd">"""</span>
+<span id="L-35"></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span id="L-36"></span>
+<span id="L-37"></span><span class="n">G</span> <span class="o">=</span> <span class="mf">9.81</span>
+<span id="L-38"></span><span class="n">COM_X</span> <span class="o">=</span> <span class="o">-</span><span class="mf">0.0305</span>        <span class="c1"># m: center of mass relative to the wheel axle (behind = negative), MuJoCo model</span>
+<span id="L-39"></span><span class="n">COM_Z</span> <span class="o">=</span> <span class="mf">0.0928</span>         <span class="c1"># m: center of mass above the ground</span>
+<span id="L-40"></span><span class="n">CASTER_X</span> <span class="o">=</span> <span class="o">-</span><span class="mf">0.081</span>      <span class="c1"># m: rear caster contact</span>
+<span id="L-41"></span><span class="n">B</span> <span class="o">=</span> <span class="mf">0.08</span>               <span class="c1"># m: half the wheel track</span>
+<span id="L-42"></span><span class="n">MARGIN</span> <span class="o">=</span> <span class="mf">0.003</span>         <span class="c1"># m kept between the tipping point and the support edges</span>
+<span id="L-43"></span><span class="n">DT</span> <span class="o">=</span> <span class="mf">0.05</span>              <span class="c1"># s: control period</span>
+<span id="L-44"></span><span class="n">V_MAX</span> <span class="o">=</span> <span class="mf">0.22</span>
+<span id="L-45"></span><span class="n">W_MAX</span> <span class="o">=</span> <span class="mf">2.0</span>
+<span id="L-46"></span><span class="n">_SIDE</span> <span class="o">=</span> <span class="nb">abs</span><span class="p">(</span><span class="n">CASTER_X</span><span class="p">)</span> <span class="o">/</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">hypot</span><span class="p">(</span><span class="n">B</span><span class="p">,</span> <span class="n">CASTER_X</span><span class="p">))</span>    <span class="c1"># perpendicular / along-x distance to a side edge</span>
+<span id="L-47"></span>
+<span id="L-48"></span>
+<span id="L-49"></span><span class="k">def</span><span class="w"> </span><span class="nf">tipping_point</span><span class="p">(</span><span class="n">grav</span><span class="p">,</span> <span class="n">a_x</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">a_y</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">xp</span><span class="o">=</span><span class="n">np</span><span class="p">):</span>
+<span id="L-50"></span><span class="w">    </span><span class="sd">"""(p_x, p_y): where the center of mass presses on the ground plane, robot frame (m).</span>
+<span id="L-51"></span><span class="sd">    grav: unit gravity direction in the robot frame (flat: (0, 0, -1)); a_x, a_y:</span>
+<span id="L-52"></span><span class="sd">    the robot's acceleration forward / to the left (m/s^2)."""</span>
+<span id="L-53"></span>    <span class="n">nz</span> <span class="o">=</span> <span class="n">xp</span><span class="o">.</span><span class="n">maximum</span><span class="p">(</span><span class="o">-</span><span class="n">G</span> <span class="o">*</span> <span class="n">grav</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span> <span class="mf">0.5</span><span class="p">)</span>                   <span class="c1"># normal part of gravity (&gt; 0 unless upside down)</span>
+<span id="L-54"></span>    <span class="n">k</span> <span class="o">=</span> <span class="n">COM_Z</span> <span class="o">/</span> <span class="n">nz</span>
+<span id="L-55"></span>    <span class="k">return</span> <span class="n">COM_X</span> <span class="o">+</span> <span class="n">k</span> <span class="o">*</span> <span class="p">(</span><span class="n">G</span> <span class="o">*</span> <span class="n">grav</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">-</span> <span class="n">a_x</span><span class="p">),</span> <span class="n">k</span> <span class="o">*</span> <span class="p">(</span><span class="n">G</span> <span class="o">*</span> <span class="n">grav</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">-</span> <span class="n">a_y</span><span class="p">)</span>
+<span id="L-56"></span>
+<span id="L-57"></span>
+<span id="L-58"></span><span class="k">def</span><span class="w"> </span><span class="nf">margin</span><span class="p">(</span><span class="n">grav</span><span class="p">,</span> <span class="n">a_x</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">a_y</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">xp</span><span class="o">=</span><span class="n">np</span><span class="p">):</span>
+<span id="L-59"></span><span class="w">    </span><span class="sd">"""Signed distance (m) from the tipping point to the nearest support edge; &lt; 0 = tipping over."""</span>
+<span id="L-60"></span>    <span class="n">px</span><span class="p">,</span> <span class="n">py</span> <span class="o">=</span> <span class="n">tipping_point</span><span class="p">(</span><span class="n">grav</span><span class="p">,</span> <span class="n">a_x</span><span class="p">,</span> <span class="n">a_y</span><span class="p">,</span> <span class="n">xp</span><span class="p">)</span>
+<span id="L-61"></span>    <span class="n">front</span> <span class="o">=</span> <span class="o">-</span><span class="n">px</span>
+<span id="L-62"></span>    <span class="n">back</span> <span class="o">=</span> <span class="n">px</span> <span class="o">-</span> <span class="n">CASTER_X</span>
+<span id="L-63"></span>    <span class="n">side</span> <span class="o">=</span> <span class="p">(</span><span class="n">B</span> <span class="o">*</span> <span class="p">(</span><span class="mf">1.0</span> <span class="o">-</span> <span class="n">px</span> <span class="o">/</span> <span class="n">CASTER_X</span><span class="p">)</span> <span class="o">-</span> <span class="n">xp</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">py</span><span class="p">))</span> <span class="o">*</span> <span class="n">_SIDE</span>
+<span id="L-64"></span>    <span class="k">return</span> <span class="n">xp</span><span class="o">.</span><span class="n">minimum</span><span class="p">(</span><span class="n">xp</span><span class="o">.</span><span class="n">minimum</span><span class="p">(</span><span class="n">front</span><span class="p">,</span> <span class="n">back</span><span class="p">),</span> <span class="n">side</span><span class="p">)</span>
+<span id="L-65"></span>
+<span id="L-66"></span>
+<span id="L-67"></span><span class="k">def</span><span class="w"> </span><span class="nf">limit</span><span class="p">(</span><span class="n">v</span><span class="p">,</span> <span class="n">w</span><span class="p">,</span> <span class="n">v_prev</span><span class="p">,</span> <span class="n">grav</span><span class="p">,</span> <span class="n">xp</span><span class="o">=</span><span class="n">np</span><span class="p">,</span> <span class="n">margin_m</span><span class="o">=</span><span class="n">MARGIN</span><span class="p">):</span>
+<span id="L-68"></span><span class="w">    </span><span class="sd">"""Tip-safe version of the command (v, w), given the previous command v_prev and</span>
+<span id="L-69"></span><span class="sd">    the IMU gravity direction grav. Returns (v, w)."""</span>
+<span id="L-70"></span>    <span class="n">nz</span> <span class="o">=</span> <span class="n">xp</span><span class="o">.</span><span class="n">maximum</span><span class="p">(</span><span class="o">-</span><span class="n">G</span> <span class="o">*</span> <span class="n">grav</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span> <span class="mf">0.5</span><span class="p">)</span>
+<span id="L-71"></span>    <span class="n">a_lo</span> <span class="o">=</span> <span class="n">G</span> <span class="o">*</span> <span class="n">grav</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">-</span> <span class="p">(</span><span class="o">-</span><span class="n">margin_m</span> <span class="o">-</span> <span class="n">COM_X</span><span class="p">)</span> <span class="o">*</span> <span class="n">nz</span> <span class="o">/</span> <span class="n">COM_Z</span>            <span class="c1"># front edge: least acceleration</span>
+<span id="L-72"></span>    <span class="n">a_hi</span> <span class="o">=</span> <span class="n">G</span> <span class="o">*</span> <span class="n">grav</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">+</span> <span class="p">(</span><span class="n">COM_X</span> <span class="o">-</span> <span class="n">CASTER_X</span> <span class="o">-</span> <span class="n">margin_m</span><span class="p">)</span> <span class="o">*</span> <span class="n">nz</span> <span class="o">/</span> <span class="n">COM_Z</span>  <span class="c1"># back edge: most acceleration</span>
+<span id="L-73"></span>    <span class="n">lo</span> <span class="o">=</span> <span class="n">v_prev</span> <span class="o">+</span> <span class="n">a_lo</span> <span class="o">*</span> <span class="n">DT</span>
+<span id="L-74"></span>    <span class="n">hi</span> <span class="o">=</span> <span class="n">xp</span><span class="o">.</span><span class="n">maximum</span><span class="p">(</span><span class="n">v_prev</span> <span class="o">+</span> <span class="n">a_hi</span> <span class="o">*</span> <span class="n">DT</span><span class="p">,</span> <span class="n">lo</span><span class="p">)</span>
+<span id="L-75"></span>    <span class="n">v</span> <span class="o">=</span> <span class="n">xp</span><span class="o">.</span><span class="n">clip</span><span class="p">(</span><span class="n">xp</span><span class="o">.</span><span class="n">clip</span><span class="p">(</span><span class="n">v</span><span class="p">,</span> <span class="n">lo</span><span class="p">,</span> <span class="n">hi</span><span class="p">),</span> <span class="o">-</span><span class="n">V_MAX</span><span class="p">,</span> <span class="n">V_MAX</span><span class="p">)</span>
+<span id="L-76"></span>    <span class="c1"># sideways: |G g_y - v w| &lt;= half-width of the triangle at p_x (less the margin), scaled</span>
+<span id="L-77"></span>    <span class="n">px</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">tipping_point</span><span class="p">(</span><span class="n">grav</span><span class="p">,</span> <span class="p">(</span><span class="n">v</span> <span class="o">-</span> <span class="n">v_prev</span><span class="p">)</span> <span class="o">/</span> <span class="n">DT</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="n">xp</span><span class="p">)</span>
+<span id="L-78"></span>    <span class="n">half</span> <span class="o">=</span> <span class="n">xp</span><span class="o">.</span><span class="n">maximum</span><span class="p">(</span><span class="n">B</span> <span class="o">*</span> <span class="p">(</span><span class="mf">1.0</span> <span class="o">-</span> <span class="n">px</span> <span class="o">/</span> <span class="n">CASTER_X</span><span class="p">)</span> <span class="o">-</span> <span class="n">margin_m</span> <span class="o">/</span> <span class="n">_SIDE</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">)</span>
+<span id="L-79"></span>    <span class="n">y</span> <span class="o">=</span> <span class="n">half</span> <span class="o">*</span> <span class="n">nz</span> <span class="o">/</span> <span class="n">COM_Z</span>
+<span id="L-80"></span>    <span class="n">vw</span> <span class="o">=</span> <span class="n">xp</span><span class="o">.</span><span class="n">clip</span><span class="p">(</span><span class="n">v</span> <span class="o">*</span> <span class="n">w</span><span class="p">,</span> <span class="n">G</span> <span class="o">*</span> <span class="n">grav</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">-</span> <span class="n">y</span><span class="p">,</span> <span class="n">G</span> <span class="o">*</span> <span class="n">grav</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">+</span> <span class="n">y</span><span class="p">)</span>
+<span id="L-81"></span>    <span class="n">w</span> <span class="o">=</span> <span class="n">xp</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">xp</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">v</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mf">1e-3</span><span class="p">,</span> <span class="n">vw</span> <span class="o">/</span> <span class="n">xp</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">xp</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">v</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mf">1e-3</span><span class="p">,</span> <span class="n">v</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">),</span> <span class="n">w</span><span class="p">)</span>
+<span id="L-82"></span>    <span class="k">return</span> <span class="n">v</span><span class="p">,</span> <span class="n">xp</span><span class="o">.</span><span class="n">clip</span><span class="p">(</span><span class="n">w</span><span class="p">,</span> <span class="o">-</span><span class="n">W_MAX</span><span class="p">,</span> <span class="n">W_MAX</span><span class="p">)</span>
 </pre></div></td></tr></table></div>
 </div></section>
 </main>
@@ -276,9 +280,8 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 </footer>
 <dialog class="zoom" id="zoom" aria-label="Enlarged figure">
   <button type="button" data-close>Close</button>
-  <img alt="">
 </dialog>
-<script src="../assets/js/site.js?v=c3b0d30a" defer></script>
+<script src="../assets/js/site.js?v=6aaacfcc" defer></script>
 
 </body>
 </html>

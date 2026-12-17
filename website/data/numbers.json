@@ -1487,6 +1487,15 @@
      "source": "docs/data/real_slow_flat.csv"
     },
     {
+     "key": "pp_over_lab8_mujoco_same_runs",
+     "value": 3.752318,
+     "unit": "x",
+     "display": "3.8× (0.77 / 0.21 cm)",
+     "definition": "pure pursuit's ÷ Lab 8's MuJoCo prediction for the same runs as pp_over_lab8_real (median over each controller's slow flat-floor runs of the simulated RMS on that run's path): the like-for-like MuJoCo counterpart of the real 1.8×",
+     "n": null,
+     "source": "docs/data/real_slow_flat.csv"
+    },
+    {
      "key": "delay_tolerance",
      "value": {
       "pp": [
@@ -2019,9 +2028,9 @@
     },
     {
      "key": "site_analysis_lines",
-     "value": 4570,
+     "value": 4592,
      "unit": "lines",
-     "display": "4,570 non-blank lines",
+     "display": "4,592 non-blank lines",
      "definition": "the website's own analysis scripts (website/analysis/*.py), written for this site",
      "n": null,
      "source": "website/analysis/*.py (counted by canonical_numbers.py)"
@@ -2289,7 +2298,7 @@
   {
    "claim": "the gap shrinks from ≈5× in MuJoCo to ≈1.2× in the real median",
    "status": "corrected",
-   "canonical": "MuJoCo 4.8× (4 shared paths, Nov 24) / 5.5× (4 slow paths); real 1.83×",
+   "canonical": "MuJoCo 4.8× (4 shared paths, Nov 24) / 5.5× (4 slow paths); for the same runs as the real medians 3.8× (0.77 / 0.21 cm); real 1.83×",
    "note": "1.2× pooled flat and uneven runs and counted the floor-uncertain runs (presentation/data/real_scorecard.csv: 1.985 / 1.685); on the website's basis (slow paths, flat floor) it is 1.8×"
   },
   {

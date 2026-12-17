@@ -8,6 +8,9 @@
 .deep-ask { margin: 0 0 1em; padding-left: 12px; border-left: 3px solid var(--accent); color: var(--text2); font-size: 15.5px; font-style: italic; }
 .deep-answer { margin: 0 0 1.4em; }
 .deep-answer p { margin: 0; max-width: 84ch; }
+/* the short answers: a lead sentence, then labelled points */
+.deep-answer ul { margin: 0.6em 0 0; padding-left: 1.2em; max-width: 84ch; }
+.deep-answer li + li { margin-top: 0.35em; }
 .deep-pair { margin-block: 1.2em; }
 .deep-pair .fig video { max-height: 560px; object-fit: contain; background: #fefefe; }
 .deep-split { align-items: start; margin-block: 1em 1.2em; }

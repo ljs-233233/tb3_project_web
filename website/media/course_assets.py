@@ -13,7 +13,8 @@ Writes
   docs/assets/cad/tile_r7_c5.stl     the tile holding the peak, written by the team's own export code
                                      (terrain.tile_mesh + terrain._write_stl, as `export-tiles` does)
   docs/assets/cad/course2.npz        the design file itself (byte copy of courses/course2.npz)
-  docs/assets/cad/course2_layout.png tile map (r<row>c<col>, row 0 = lowest y, as the STL names),
+  docs/assets/cad/course2_layout.png tile map (r<row>c<col>, row 0 = lowest y, as the STL names; the page
+                                     shows course2_layout.webp, the enlarged view the PNG),
                                      10 mm contours and the robot start pose of each path, deck style
 All 100 tiles: `cd sim && python -m tb3sim.terrain export-tiles course2 --out <folder>`.
 """
@@ -363,7 +364,17 @@ def layout_png(c, out):
     plt.close(fig)
     from PIL import Image
     w, hh = Image.open(out).size
-    return dict(file=f"assets/cad/{out.name}", width=w, height=hh, size_kb=round(out.stat().st_size / 1024, 1))
+    return dict(file=f"assets/cad/{out.name}", width=w, height=hh, size_kb=round(out.stat().st_size / 1024, 1),
+                **layout_webp(out))
+
+
+def layout_webp(png):
+    """The copy the page shows: lossy WebP (quality 85, opaque so RGB), about a third of the PNG's bytes. The PNG
+    stays, lossless, for the enlarged view."""
+    from PIL import Image
+    out = png.with_suffix(".webp")
+    Image.open(png).convert("RGB").save(out, "WEBP", quality=85, method=6)
+    return dict(webp=f"assets/cad/{out.name}", webp_kb=round(out.stat().st_size / 1024, 1))
 
 
 def main():

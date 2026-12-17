@@ -7,10 +7,10 @@ with the simulation venv (`.venv-sim/bin/python -B ...`); MuJoCo renders need `M
 | script | makes | notes |
 |---|---|---|
 | `real_videos.py curated` | `docs/assets/video/real_*.mp4/.jpg` (V1–V6, `real_one_run`) | from the run GIFs (live_plot animations of wheel odometry, not camera video); label strip per panel with the logged RMS from the run JSON; ~1.5 min |
-| `real_videos.py replays` | `docs/assets/runs/<folder>/<gif stem>.mp4/.jpg` (110) + `website/data/run_videos.json` | CRF 28, poster = last frame at 480 px; `--json-only` refreshes the JSON; ~3 min |
+| `real_videos.py replays` | `docs/assets/runs/<folder>/<gif stem>.mp4/.jpg` (110) + `website/data/run_videos.json` | CRF 28, poster = last frame at 480 px; the misnamed `eight_lab8.gif` gives `eight_rl_20261123-172949.mp4/.jpg`, after the run it shows; `--json-only` refreshes the JSON; ~3 min |
 | `render_sim.py` | `docs/assets/video/hero_eight_lab8`, `sim_*` | MuJoCo (CPU, EGL) with the ROS node's NumPy controllers; prints RMS in the repo's benchmark convention; metrics in `renders/<name>.json`; commands below |
-| `deck_figures.py` | `docs/assets/deck/*.webp` (56) | `presentation/out/*.png` scaled to ≤ 2000 px, WebP q92 (transparent ones lossless when smaller) |
-| `course_assets.py` | `docs/assets/model/course2.glb`, `docs/assets/cad/` | course2 at real scale (decimated, baked height texture), the peak tile STL via the team's `terrain.tile_mesh`, the design file, the layout PNG |
+| `deck_figures.py` | `docs/assets/deck/*.webp` (56), `docs/assets/deck/thumb/*.webp` (56) | `presentation/out/*.png` scaled to ≤ 2000 px, WebP q92 (transparent ones lossless when smaller); 700 px copies at q82 for the gallery (`--thumbs-only` writes just those) |
+| `course_assets.py` | `docs/assets/model/course2.glb`, `docs/assets/cad/` | course2 at real scale (decimated, baked height texture), the peak tile STL via the team's `terrain.tile_mesh`, the design file, the layout PNG (and the WebP copy the page shows) |
 | `export_burger_glb.py` | `docs/assets/model/burger.glb` | ROBOTIS meshes as placed in `sim/tb3sim/burger.xml` |
 | `social_image.py` | `docs/assets/img/social.png` | og:image, 1200 × 630 |
 | `make_media_json.py` | `website/data/media.json` | run last: probes every file, reads the run logs, renders and deck manifests, checks each render against `results/*.md` |

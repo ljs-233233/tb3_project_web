@@ -1,6 +1,6 @@
 <svg class="diagram" viewBox="0 0 1200 560" role="img" aria-labelledby="pipe-t pipe-d" xmlns="http://www.w3.org/2000/svg">
   <title id="pipe-t">How the pieces fit together</title>
-  <desc id="pipe-d">Three machines. The laptop with a GPU makes the reference paths (timed x(t), y(t) of the tracked point, plus slow copies), simulates thousands of Burgers in MuJoCo/MJX, trains the RL policies with PPO and tunes gains. The policies and paths go to the lab PC through git. On the lab PC, the ROS 2 node tb3_tracker (package tb3_tracking) runs one controller at 20 Hz: it reads /odom and /imu from the TurtleBot3 and publishes /cmd_vel. Gazebo, on the laptop, can stand in for the robot with the same node. Every run writes a CSV log and a JSON summary, which go back to the laptop through git for comparison with simulation.</desc>
+  <desc id="pipe-d">Three machines. The laptop with a GPU makes the reference paths (the five test paths: timed x(t), y(t) of the tracked point, plus slow copies), simulates thousands of Burgers in MuJoCo/MJX, trains the RL policies with PPO and tunes gains. The policies and paths go to the lab PC through git. On the lab PC, the ROS 2 node tb3_tracker (package tb3_tracking) runs one controller at 20 Hz: it reads /odom and /imu from the TurtleBot3 and publishes /cmd_vel. Gazebo, on the laptop, can stand in for the robot with the same node. Every run writes a CSV log and a JSON summary, which go back to the laptop through git for comparison with simulation.</desc>
   <defs>
     <marker id="pipe-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#5b47e0"/></marker>
     <marker id="pipe-arrow-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#5b6170"/></marker>
@@ -18,7 +18,7 @@
 
   <rect class="d-box" x="22" y="80" width="346" height="78" rx="12"/>
   <text class="d-bt" x="40" y="108">Reference paths</text>
-  <text class="d-bs" x="40" y="128">eight, star, sine, spiral: timed x(t), y(t)</text>
+  <text class="d-bs" x="40" y="128">the five test paths: timed x(t), y(t)</text>
   <text class="d-bs" x="40" y="146">of the tracked point, plus slow copies</text>
 
   <rect class="d-box" x="22" y="176" width="346" height="78" rx="12"/>

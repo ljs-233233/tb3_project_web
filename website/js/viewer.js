@@ -6,7 +6,8 @@
 // Options: data-floor="none" (no floor disc/grid, e.g. for a terrain model),
 //          data-view="top" (start looking down from higher up).
 // The camera frames the model automatically. The model loads only when the viewer scrolls
-// into view (or is clicked).
+// into view (or is clicked). It turns slowly until the visitor drags it or moves the keyboard
+// focus to it (and never for visitors who ask for reduced motion).
 import {
   ACESFilmicToneMapping, AmbientLight, Box3, CircleGeometry, Color, DirectionalLight,
   HemisphereLight, Mesh, MeshStandardMaterial, PerspectiveCamera, Scene, SRGBColorSpace,
@@ -31,8 +32,9 @@ function start(el) {
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
   renderer.outputColorSpace = SRGBColorSpace;
   renderer.toneMapping = ACESFilmicToneMapping;
-  renderer.domElement.setAttribute('aria-label', el.dataset.label || '3D model');
+  renderer.domElement.setAttribute('aria-label', (el.dataset.label || '3D model') + (reduce ? '' : ' (turning; focus or drag it to stop)'));
   renderer.domElement.setAttribute('role', 'img');
+  renderer.domElement.tabIndex = 0;   // so keyboard users can reach it, and stop the turning
   el.prepend(renderer.domElement);
 
   const scene = new Scene();
@@ -105,8 +107,10 @@ function start(el) {
     if (status) status.textContent = 'Could not load the 3D model.';
   });
 
-  // stop auto-rotate once the visitor takes over
-  renderer.domElement.addEventListener('pointerdown', () => { controls.autoRotate = false; });
+  // stop auto-rotate once the visitor takes over (a drag, or the keyboard focus)
+  const stopTurning = () => { controls.autoRotate = false; };
+  renderer.domElement.addEventListener('pointerdown', stopTurning);
+  renderer.domElement.addEventListener('focus', stopTurning);
 
   let visible = true;
   new IntersectionObserver((entries) => { visible = entries[0].isIntersecting; }).observe(el);

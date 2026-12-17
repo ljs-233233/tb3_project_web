@@ -16,9 +16,9 @@ made by the scripts in this folder. They only **read** the rest of the repositor
 | `partials/tables/*.html` | the generated results tables (do not edit; see below) |
 | `diagrams/*.svg` | inline diagrams (hardware, ROS graph, control loop, pipeline, task, design, delay loop) |
 | `pages/*.html` | extra pages: `data.html` → `docs/data/`, `runs.html` → `docs/runs/` (both generated) |
-| `templates/page.html` | the page shell: header, navigation, footer |
+| `templates/page.html` | the page shell: head (description, canonical link, social preview), header, navigation, footer |
 | `css/site.css`, `css/parts/*.css` | styles; the parts are appended in file-name order |
-| `js/site.js`, `js/viewer.js` | small page script (phone table labels, current-section highlight, figure zoom, one video at a time); the three.js 3D viewer |
+| `js/site.js`, `js/viewer.js` | small page script (phone table labels, current-section highlight, figure zoom, one video at a time, video posters loaded on approach, reduced motion, scroll hints); the three.js 3D viewer |
 | `analysis/` | the analysis behind every table and number: see `analysis/README.md` |
 | `figures/` | scripts for the site's own figures (`docs/assets/fig/*.png`) and the intro/design diagrams |
 | `media/` | scripts for the videos, run replays, presentation-figure WebPs, 3D models and CAD files: see `media/README.md` |
@@ -64,7 +64,15 @@ Run `website/build.py` again afterwards.
 ## Editing the text
 
 - Write plain HTML in `sections/` and `parts/`. `<!-- include: path -->` pulls in another file
-  (the path is relative to `website/`). Comments are removed from the published pages.
+  (the path is relative to `website/`). Comments are removed from the published pages. A page in
+  `pages/` may start with `<!-- title: … -->` and `<!-- description: … -->` (its link-preview text).
+- The build keeps a number and its unit (`0.97 cm`, `150 ms`, `0.19 m/s`) and "Lab 8" on one line by
+  turning the space between them into a no-break space, in text only (not in code, maths or SVG).
+- Videos: write `poster="…"` as usual. On the home page the build moves the posters of the gallery
+  videos (every video without `autoplay`) to `data-poster`, and `js/site.js` loads each poster, and the
+  video's metadata, when the video comes near the screen. Without JavaScript those videos show no poster.
+- Phone tables (`class="stack"`) stack into label/value rows only after `js/site.js` has labelled the
+  cells; without JavaScript they keep their header row and scroll sideways.
 - Math: `\( inline \)` and `\[ display \]` are rendered with KaTeX at build time, so the browser needs
   no script.
 - Numbers: quote them from `data/numbers.md` or the CSVs in `docs/data/`. Use cm with 2 decimals (1 decimal from 10 cm up).
@@ -74,8 +82,9 @@ Run `website/build.py` again afterwards.
   the tip guard, the v5 policies and the AR tags were tested in simulation only. Keep these labels
   when you edit.
 - The course-provided Lab 8 planner (`sim/tb3sim/lab8_ref/`) is deliberately not published.
-- `SITE_URL` in `build.py` must point at the published site, because the social-preview image needs an
-  absolute URL.
+- `SITE_URL` in `build.py` must point at the published site: the social-preview image, the canonical
+  links (`<link rel="canonical">`, `og:url`) and `docs/404.html` (which GitHub Pages serves at any
+  depth) use absolute URLs made from it.
 
 ## Placeholders for the team
 

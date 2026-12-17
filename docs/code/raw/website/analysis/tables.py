@@ -122,12 +122,14 @@ unc = RUNS[RUNS.floor == "flat-uncertain"].sort_values("start_time")
 smooth_rank = RSF[~RSF.chatters & (RSF.runs >= 3)].sort_values("median_rms_cm")
 write("real_slow_flat", "Results on the real robot: the slow paths on the flat floor.",
       f"Every logged run of each controller version on the four slow paths (Dec 8–9; {int(RSF.runs.sum())} runs), with "
-      "what MuJoCo predicted for the same runs. Lower is better; the best median is in bold.",
+      "what MuJoCo and a model fitted to the robot's logs for this site predicted for the same runs. Lower is better; the best "
+      "median is in bold.",
       ["Controller", "Runs", "Reached goal", "Median RMS error (cm)", "Range (cm)", "Turn jitter (rad/s per step)",
        "MuJoCo prediction (cm)", "Real ÷ MuJoCo", "Identified-model prediction (cm)"],
       rows,
       f"RMS error = root-mean-square distance between the tracked point (10 cm ahead of the wheel axle) and the timed reference "
-      f"point over the whole path. {ODOM} Range = best–worst run. Reached goal = error below 5 cm within 3 s after the path ended. "
+      f"point over the whole path. {ODOM} Short names: PP = pure pursuit; RL+Lab 8 and RL+PP = residual RL on Lab 8 and on "
+      "pure pursuit. Range = best–worst run. Reached goal = error below 5 cm within 3 s after the path ended. "
       "Turn jitter = mean change of the turn-rate command between consecutive 50 ms commands (median over runs); "
       f"“chatters” marks a median above 0.06 (every chattering controller is at {F.jit(RSF[RSF.chatters].median_jitter_rad_s_per_step.min())} "
       f"or more, every smooth one at {F.jit(RSF[~RSF.chatters].median_jitter_rad_s_per_step.max())} or less). "
@@ -136,7 +138,8 @@ write("real_slow_flat", "Results on the real robot: the slow paths on the flat f
       "logs for this site (150 ms delay, 50 ms lag, wheels reach 94 % of the command, 0.19 m/s wheel cap). "
       f"n is small (1–{int(RUNS[(RUNS.env == 'real') & (RUNS.speed == 'slow') & (RUNS.floor == 'flat')].groupby(['controller_key', 'path']).size().max())} "
       "runs per controller and path); repeat runs of the same configuration differ by a median factor of "
-      f"{REPEAT:.1f}, so the top rows cannot be ranked against each other. Smooth controllers, best median first: "
+      f"{REPEAT:.1f}, so medians that differ by less than that factor cannot be ranked against each other. Smooth "
+      "controllers, best median first: "
       + ", ".join(f"{C.SHORT[r.controller_key]} {F.cm(r.median_rms_cm)} cm" for r in smooth_rank.itertuples()) + ". "
       f"Not counted: {len(unc)} Lab 8 sine runs whose floor is uncertain ({', '.join(F.cm(x) for x in unc.rms_cm)} cm); "
       f"with them Lab 8's median is {F.cm(lab.rms_cm.median())} cm (n = {len(lab)}). No pure-RL run used the slow paths.",
@@ -165,12 +168,19 @@ write("sim_to_real", "How much worse the robot was than each simulator predicted
 
 # ================================================================== sim_rank
 RK = read("sim_rank")
+
+
+def pval(p):
+    """p-value: 2 decimals, 3 below 0.01 (so 0.005 is not shown as 0.00)"""
+    return F.num(p, 3 if p < 0.01 else 2)
+
+
 rows = []
 for _, r in RK.iterrows():
     if r.sim == "identified_b":
         continue
-    rows.append([e(r.sim_label[0].upper() + r.sim_label[1:]), f"{F.num(r.error_spearman)} (p = {F.num(r.error_p_value, 2)})",
-                 f"{F.num(r.error_spearman_path_matched)} (p = {F.num(r.error_p_value_path_matched, 2)})",
+    rows.append([e(r.sim_label[0].upper() + r.sim_label[1:]), f"{F.num(r.error_spearman)} (p = {pval(r.error_p_value)})",
+                 f"{F.num(r.error_spearman_path_matched)} (p = {pval(r.error_p_value_path_matched)})",
                  F.num(r.jitter_log_corr), F.num(r.jitter_spearman)])
 write("sim_rank", "Which simulator predicts the robot?",
       f"Agreement between each simulator and the real robot over the {int(RK.controllers.iloc[0])} controller versions with "
@@ -180,7 +190,7 @@ write("sim_rank", "Which simulator predicts the robot?",
       rows,
       "Spearman ρ = rank correlation between the controllers' real median RMS errors and the simulator's errors (first column: "
       "mean over the 4 slow paths; second: the path-matched prediction of the results table). 1 = same order, 0 = unrelated. "
-      "With 10 controllers, ρ needs about 0.64 to reach p < 0.05. Jitter: correlation of the logarithms of simulated and real "
+      "With 10 controllers, ρ needs about 0.64 to reach p &lt; 0.05. Jitter: correlation of the logarithms of simulated and real "
       "median jitter. MuJoCo, where every policy was trained and tuned, predicts neither the error ranking nor the jitter; the "
       "identified model, with the robot's measured delay, predicts both.",
       ["sim_rank"])
@@ -340,9 +350,10 @@ write("jitter", "Who chatters: turn-command jitter on the real robot.",
       "the turn command per second (the slow paths themselves need at most 0.22 per second, on the sine). Heading wobble = RMS "
       "of the odometry heading around its 1 s moving average. Band edge: the residual policies may add at most ±Δω to their "
       "base controller's turn command; a policy that sits at +Δω or −Δω most of the time acts like a switch. Simulated jitter: "
-      "median over the 4 slow paths. Six of the eight chattering controllers swing the turn command at about 1 Hz (spectral peak 1.09–1.41 Hz; tuned pure pursuit and RL+PP v1 wobble without a clear peak); MuJoCo shows no "
-      "chatter for any of them, the identified model (150 ms delay) shows it for exactly these. Uneven-floor values are in "
-      "data/jitter.csv.",
+      "median over the 4 slow paths. Five of the six chattering controllers with 3 or more runs swing the turn command at "
+      "about 1 Hz (spectral peak 1.09–1.25 Hz; the single RL+Lab 8 v1 run: 1.41 Hz); tuned pure pursuit and RL+PP v1 wobble "
+      "without a clear peak. MuJoCo shows no chatter for any controller; the identified model (150 ms delay) shows it for "
+      "exactly the ones that chatter on the robot. PP = pure pursuit. Uneven-floor values are in data/jitter.csv.",
       ["jitter"])
 JG = read("jitter_groups")
 jg = JG[JG.run_set != "all slow runs"]
@@ -442,9 +453,10 @@ write("lab8_vs_pp_robot", "Lab 8 vs pure pursuit on the robot.",
 
 # ================================================================== plant_id
 PI = read("plant_id")
+SPD = PI.set_index("source").loc[["real_flat", "real_unsaturated"]]     # the two real-robot rows the text quotes
 rows = []
 for _, r in PI.iterrows():
-    rows.append([e(r.source_label), str(int(r.turn_fits)),
+    rows.append([e(r.source_label.replace("~", "≈")), str(int(r.turn_fits)),
                  f"{F.ms(r.turn_delay_plus_lag_ms)} ({F.ms(r.turn_delay_plus_lag_q1_ms)}{F.DASH}{F.ms(r.turn_delay_plus_lag_q3_ms)})",
                  F.ms(r.turn_delay_ms), F.ms(r.turn_lag_ms), F.num(r.turn_gain), F.num(r.speed_gain) + f" ({int(r.speed_fits)})"])
 write("plant_id", "How late the robot responds to a command.",
@@ -459,7 +471,10 @@ write("plant_id", "How late the robot responds to a command.",
       "commanded rate; saturated runs cannot turn as commanded, so the unsaturated runs (a wheel asked for ≥ 0.19 m/s on "
       f"fewer than 10 % of ticks) give the plant's own gain, ≈{F.num(PI.set_index('source').loc['real_unsaturated', 'turn_gain'])} "
       f"for turning and ≈{F.num(PI.set_index('source').loc['real_unsaturated', 'speed_gain'])} for speed (few speed fits). "
-      "Measured through odometry: the delay includes the WiFi link, the motors and the odometry publication.",
+      "Measured through odometry: the delay includes the WiFi link, the motors and the odometry publication. The speed "
+      f"command shows an extra first-order lag (speed fits: {F.rng(*SPD.speed_delay_ms.agg(['min', 'max']), f=F.ms)} ms "
+      f"of delay plus {F.rng(*SPD.speed_lag_ms.agg(['min', 'max']), f=lambda x: f'{x:g}')} ms of lag), which the identified model uses "
+      "as its 50 ms wheel lag.",
       ["plant_id"])
 
 # ================================================================== ablation

@@ -5,18 +5,22 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>website/figures/deep_common.py · TurtleBot3 tracking</title>
 <meta name="description" content="Shared bits for the deep-dive figures (deep_*.py): controller order, labels and data paths.">
+<link rel="canonical" href="https://ljs-233233.github.io/tb3_project_fork/code/website__figures__deep_common.py.html">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="TurtleBot3 tracking">
+<meta property="og:url" content="https://ljs-233233.github.io/tb3_project_fork/code/website__figures__deep_common.py.html">
 <meta property="og:title" content="website/figures/deep_common.py · TurtleBot3 tracking">
 <meta property="og:description" content="Shared bits for the deep-dive figures (deep_*.py): controller order, labels and data paths.">
 <meta property="og:image" content="https://ljs-233233.github.io/tb3_project_fork/assets/img/social.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Title card: TurtleBot3 trajectory tracking, classical control vs reinforcement learning, with a MuJoCo render of the TurtleBot3 Burger following the figure-eight under the Lab 8 controller">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#13151f">
 <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/inter-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/css/site.css?v=c3b0d30a">
+<link rel="stylesheet" href="../assets/css/site.css?v=6aaacfcc">
 <style>pre { line-height: 125%; }
 td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
 span.linenos { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
@@ -101,7 +105,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
   </div>
 </header>
 <main id="main">
-<section class="band"><div class="wrap"><p class="kicker"><a href="index.html">Source code</a> · Figures, videos and pages of this website</p><div class="code-head"><h1>website/figures/deep_common.py</h1><p><a href="raw/website/figures/deep_common.py" download>Download</a> · 63 lines</p></div><p class="lede">Shared bits for the deep-dive figures (deep_*.py): controller order, labels and data paths.</p><div class="hl"><table class="hltable"><tr><td class="linenos"><div class="linenodiv"><pre><span class="normal"><a href="#L-1"> 1</a></span>
+<section class="band"><div class="wrap"><p class="kicker"><a href="index.html">Source code</a> · Figures, videos and pages of this website</p><div class="code-head"><h1>website/<wbr>figures/<wbr>deep_common.py</h1><p><a href="raw/website/figures/deep_common.py" download>Download</a> · 63 lines</p></div><p class="lede">Shared bits for the deep-dive figures (deep_*.py): controller order, labels and data paths.</p><div class="hl"><table class="hltable"><tr><td class="linenos"><div class="linenodiv"><pre><span class="normal"><a href="#L-1"> 1</a></span>
 <span class="normal"><a href="#L-2"> 2</a></span>
 <span class="normal"><a href="#L-3"> 3</a></span>
 <span class="normal"><a href="#L-4"> 4</a></span>
@@ -163,69 +167,69 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 <span class="normal"><a href="#L-60">60</a></span>
 <span class="normal"><a href="#L-61">61</a></span>
 <span class="normal"><a href="#L-62">62</a></span>
-<span class="normal"><a href="#L-63">63</a></span></pre></div></td><td class="code"><div><pre><span></span><a id="L-1" name="L-1"></a><span class="sd">"""Shared bits for the deep-dive figures (deep_*.py): controller order, labels and data paths.</span>
-<a id="L-2" name="L-2"></a>
-<a id="L-3" name="L-3"></a><span class="sd">The deep dives answer the course staff's feedback (sim-to-real gap, jitter, Lab 8 vs pure pursuit).</span>
-<a id="L-4" name="L-4"></a><span class="sd">Every number is read from docs/data/*.csv (made by website/analysis/) or from the team's run logs.</span>
-<a id="L-5" name="L-5"></a><span class="sd">"""</span>
-<a id="L-6" name="L-6"></a><span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
-<a id="L-7" name="L-7"></a>
-<a id="L-8" name="L-8"></a><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
-<a id="L-9" name="L-9"></a>
-<a id="L-10" name="L-10"></a><span class="kn">import</span><span class="w"> </span><span class="nn">webstyle</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">W</span>
-<a id="L-11" name="L-11"></a>
-<a id="L-12" name="L-12"></a><span class="n">ROOT</span> <span class="o">=</span> <span class="n">W</span><span class="o">.</span><span class="n">ROOT</span>
-<a id="L-13" name="L-13"></a><span class="n">DATA</span> <span class="o">=</span> <span class="n">ROOT</span> <span class="o">/</span> <span class="s2">"docs"</span> <span class="o">/</span> <span class="s2">"data"</span>
-<a id="L-14" name="L-14"></a><span class="n">RUNS</span> <span class="o">=</span> <span class="n">ROOT</span> <span class="o">/</span> <span class="s2">"runs"</span>
-<a id="L-15" name="L-15"></a>
-<a id="L-16" name="L-16"></a><span class="c1"># controller_key -&gt; logged controller name (for the team's style.controller_meta: colour + marker)</span>
-<a id="L-17" name="L-17"></a><span class="n">LOG_NAME</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"lab8"</span><span class="p">:</span> <span class="s2">"lab8"</span><span class="p">,</span> <span class="s2">"lab8_tuned"</span><span class="p">:</span> <span class="s2">"lab8_tuned"</span><span class="p">,</span> <span class="s2">"pp"</span><span class="p">:</span> <span class="s2">"pp"</span><span class="p">,</span> <span class="s2">"pp_tuned"</span><span class="p">:</span> <span class="s2">"pp_tuned"</span><span class="p">,</span>
-<a id="L-18" name="L-18"></a>            <span class="s2">"rl_lab8_dec9"</span><span class="p">:</span> <span class="s2">"rl_lab8"</span><span class="p">,</span> <span class="s2">"rl_lab8_op"</span><span class="p">:</span> <span class="s2">"rl_lab8_op"</span><span class="p">,</span> <span class="s2">"rl_lab8_smo"</span><span class="p">:</span> <span class="s2">"rl_lab8_smo"</span><span class="p">,</span>
-<a id="L-19" name="L-19"></a>            <span class="s2">"rl_pp_dec9"</span><span class="p">:</span> <span class="s2">"rl_pp"</span><span class="p">,</span> <span class="s2">"rl_pp_op"</span><span class="p">:</span> <span class="s2">"rl_pp_op"</span><span class="p">,</span> <span class="s2">"rl_pp_smo"</span><span class="p">:</span> <span class="s2">"rl_pp_smo"</span><span class="p">,</span>
-<a id="L-20" name="L-20"></a>            <span class="s2">"rl_lab8_v1"</span><span class="p">:</span> <span class="s2">"rl_lab8"</span><span class="p">,</span> <span class="s2">"rl_pp_v1"</span><span class="p">:</span> <span class="s2">"rl_pp"</span><span class="p">}</span>
-<a id="L-21" name="L-21"></a><span class="c1"># short names used on the site (the deck's names, presentation/figures/style.py)</span>
-<a id="L-22" name="L-22"></a><span class="n">SHORT</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"lab8"</span><span class="p">:</span> <span class="s2">"Lab 8"</span><span class="p">,</span> <span class="s2">"lab8_tuned"</span><span class="p">:</span> <span class="s2">"Lab 8 tuned"</span><span class="p">,</span> <span class="s2">"pp"</span><span class="p">:</span> <span class="s2">"Pure pursuit"</span><span class="p">,</span> <span class="s2">"pp_tuned"</span><span class="p">:</span> <span class="s2">"PP tuned"</span><span class="p">,</span>
-<a id="L-23" name="L-23"></a>         <span class="s2">"rl_lab8_dec9"</span><span class="p">:</span> <span class="s2">"RL+Lab 8 Dec 9"</span><span class="p">,</span> <span class="s2">"rl_lab8_op"</span><span class="p">:</span> <span class="s2">"RL+Lab 8 v3"</span><span class="p">,</span> <span class="s2">"rl_lab8_smo"</span><span class="p">:</span> <span class="s2">"RL+Lab 8 v4"</span><span class="p">,</span>
-<a id="L-24" name="L-24"></a>         <span class="s2">"rl_pp_dec9"</span><span class="p">:</span> <span class="s2">"RL+PP Dec 9"</span><span class="p">,</span> <span class="s2">"rl_pp_op"</span><span class="p">:</span> <span class="s2">"RL+PP v3"</span><span class="p">,</span> <span class="s2">"rl_pp_smo"</span><span class="p">:</span> <span class="s2">"RL+PP v4"</span><span class="p">,</span>
-<a id="L-25" name="L-25"></a>         <span class="s2">"rl_lab8_v1"</span><span class="p">:</span> <span class="s2">"RL+Lab 8 v1"</span><span class="p">,</span> <span class="s2">"rl_pp_v1"</span><span class="p">:</span> <span class="s2">"RL+PP v1"</span><span class="p">}</span>
-<a id="L-26" name="L-26"></a><span class="c1"># rows of the per-controller dot plots: the 10 versions with 3+ slow-path runs on the flat floor,</span>
-<a id="L-27" name="L-27"></a><span class="c1"># split by whether their turn command chatters on the robot (docs/data/jitter.csv, column chatters)</span>
-<a id="L-28" name="L-28"></a><span class="n">SMOOTH</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"lab8"</span><span class="p">,</span> <span class="s2">"pp"</span><span class="p">,</span> <span class="s2">"rl_lab8_smo"</span><span class="p">,</span> <span class="s2">"rl_pp_smo"</span><span class="p">]</span>
-<a id="L-29" name="L-29"></a><span class="n">CHATTER</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"lab8_tuned"</span><span class="p">,</span> <span class="s2">"pp_tuned"</span><span class="p">,</span> <span class="s2">"rl_lab8_dec9"</span><span class="p">,</span> <span class="s2">"rl_lab8_op"</span><span class="p">,</span> <span class="s2">"rl_pp_dec9"</span><span class="p">,</span> <span class="s2">"rl_pp_op"</span><span class="p">]</span>
-<a id="L-30" name="L-30"></a>
-<a id="L-31" name="L-31"></a>
-<a id="L-32" name="L-32"></a><span class="k">def</span><span class="w"> </span><span class="nf">meta</span><span class="p">(</span><span class="n">key</span><span class="p">):</span>
-<a id="L-33" name="L-33"></a><span class="w">    </span><span class="sd">"""colour / marker of a controller version, from the team's deck style."""</span>
-<a id="L-34" name="L-34"></a>    <span class="kn">from</span><span class="w"> </span><span class="nn">datetime</span><span class="w"> </span><span class="kn">import</span> <span class="n">datetime</span>
-<a id="L-35" name="L-35"></a>    <span class="n">when</span> <span class="o">=</span> <span class="n">datetime</span><span class="p">(</span><span class="mi">2026</span><span class="p">,</span> <span class="mi">12</span><span class="p">,</span> <span class="mi">9</span><span class="p">,</span> <span class="mi">13</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span> <span class="k">if</span> <span class="n">key</span><span class="o">.</span><span class="n">endswith</span><span class="p">(</span><span class="s2">"dec9"</span><span class="p">)</span> <span class="k">else</span> <span class="n">datetime</span><span class="p">(</span><span class="mi">2026</span><span class="p">,</span> <span class="mi">11</span><span class="p">,</span> <span class="mi">24</span><span class="p">,</span> <span class="mi">12</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
-<a id="L-36" name="L-36"></a>    <span class="k">return</span> <span class="n">W</span><span class="o">.</span><span class="n">controller_meta</span><span class="p">(</span><span class="n">LOG_NAME</span><span class="p">[</span><span class="n">key</span><span class="p">],</span> <span class="n">when</span><span class="p">)</span>
-<a id="L-37" name="L-37"></a>
-<a id="L-38" name="L-38"></a>
-<a id="L-39" name="L-39"></a><span class="k">def</span><span class="w"> </span><span class="nf">csv</span><span class="p">(</span><span class="n">name</span><span class="p">):</span>
-<a id="L-40" name="L-40"></a>    <span class="k">return</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">DATA</span> <span class="o">/</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">.csv"</span><span class="p">)</span>
-<a id="L-41" name="L-41"></a>
-<a id="L-42" name="L-42"></a>
-<a id="L-43" name="L-43"></a><span class="k">def</span><span class="w"> </span><span class="nf">check_groups</span><span class="p">(</span><span class="n">jit</span><span class="p">):</span>
-<a id="L-44" name="L-44"></a><span class="w">    </span><span class="sd">"""The smooth / chattering split must match the data agent's flag (jitter.csv, flat floor)."""</span>
-<a id="L-45" name="L-45"></a>    <span class="n">flat</span> <span class="o">=</span> <span class="n">jit</span><span class="p">[</span><span class="n">jit</span><span class="o">.</span><span class="n">floor</span> <span class="o">==</span> <span class="s2">"flat"</span><span class="p">]</span><span class="o">.</span><span class="n">set_index</span><span class="p">(</span><span class="s2">"controller_key"</span><span class="p">)</span>
-<a id="L-46" name="L-46"></a>    <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">SMOOTH</span><span class="p">:</span>
-<a id="L-47" name="L-47"></a>        <span class="k">assert</span> <span class="ow">not</span> <span class="nb">bool</span><span class="p">(</span><span class="n">flat</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">k</span><span class="p">,</span> <span class="s2">"chatters"</span><span class="p">]),</span> <span class="n">k</span>
-<a id="L-48" name="L-48"></a>    <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">CHATTER</span><span class="p">:</span>
-<a id="L-49" name="L-49"></a>        <span class="k">assert</span> <span class="nb">bool</span><span class="p">(</span><span class="n">flat</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">k</span><span class="p">,</span> <span class="s2">"chatters"</span><span class="p">]),</span> <span class="n">k</span>
-<a id="L-50" name="L-50"></a>
-<a id="L-51" name="L-51"></a>
-<a id="L-52" name="L-52"></a><span class="k">def</span><span class="w"> </span><span class="nf">run_log</span><span class="p">(</span><span class="n">folder</span><span class="p">,</span> <span class="n">run_id</span><span class="p">):</span>
-<a id="L-53" name="L-53"></a><span class="w">    </span><span class="sd">"""A real-robot run log with the tracked-point error (odometry-measured), via the team's loader."""</span>
-<a id="L-54" name="L-54"></a>    <span class="k">return</span> <span class="n">W</span><span class="o">.</span><span class="n">load_run</span><span class="p">(</span><span class="n">RUNS</span> <span class="o">/</span> <span class="n">folder</span> <span class="o">/</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">run_id</span><span class="si">}</span><span class="s2">.csv"</span><span class="p">)</span>
-<a id="L-55" name="L-55"></a>
-<a id="L-56" name="L-56"></a>
-<a id="L-57" name="L-57"></a><span class="k">def</span><span class="w"> </span><span class="nf">fmt_cm</span><span class="p">(</span><span class="n">x</span><span class="p">):</span>
-<a id="L-58" name="L-58"></a><span class="w">    </span><span class="sd">"""site number style: 2 decimals below 10 cm, 1 decimal at 10 cm and above."""</span>
-<a id="L-59" name="L-59"></a>    <span class="k">return</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">x</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2">"</span> <span class="k">if</span> <span class="n">x</span> <span class="o">&gt;=</span> <span class="mi">10</span> <span class="k">else</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">x</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">"</span>
-<a id="L-60" name="L-60"></a>
-<a id="L-61" name="L-61"></a>
-<a id="L-62" name="L-62"></a><span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"W"</span><span class="p">,</span> <span class="s2">"ROOT"</span><span class="p">,</span> <span class="s2">"DATA"</span><span class="p">,</span> <span class="s2">"RUNS"</span><span class="p">,</span> <span class="s2">"SHORT"</span><span class="p">,</span> <span class="s2">"SMOOTH"</span><span class="p">,</span> <span class="s2">"CHATTER"</span><span class="p">,</span> <span class="s2">"meta"</span><span class="p">,</span> <span class="s2">"csv"</span><span class="p">,</span> <span class="s2">"check_groups"</span><span class="p">,</span> <span class="s2">"run_log"</span><span class="p">,</span>
-<a id="L-63" name="L-63"></a>           <span class="s2">"fmt_cm"</span><span class="p">,</span> <span class="s2">"Path"</span><span class="p">]</span>
+<span class="normal"><a href="#L-63">63</a></span></pre></div></td><td class="code"><div><pre><span></span><span id="L-1"></span><span class="sd">"""Shared bits for the deep-dive figures (deep_*.py): controller order, labels and data paths.</span>
+<span id="L-2"></span>
+<span id="L-3"></span><span class="sd">The deep dives answer the course staff's feedback (sim-to-real gap, jitter, Lab 8 vs pure pursuit).</span>
+<span id="L-4"></span><span class="sd">Every number is read from docs/data/*.csv (made by website/analysis/) or from the team's run logs.</span>
+<span id="L-5"></span><span class="sd">"""</span>
+<span id="L-6"></span><span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+<span id="L-7"></span>
+<span id="L-8"></span><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<span id="L-9"></span>
+<span id="L-10"></span><span class="kn">import</span><span class="w"> </span><span class="nn">webstyle</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">W</span>
+<span id="L-11"></span>
+<span id="L-12"></span><span class="n">ROOT</span> <span class="o">=</span> <span class="n">W</span><span class="o">.</span><span class="n">ROOT</span>
+<span id="L-13"></span><span class="n">DATA</span> <span class="o">=</span> <span class="n">ROOT</span> <span class="o">/</span> <span class="s2">"docs"</span> <span class="o">/</span> <span class="s2">"data"</span>
+<span id="L-14"></span><span class="n">RUNS</span> <span class="o">=</span> <span class="n">ROOT</span> <span class="o">/</span> <span class="s2">"runs"</span>
+<span id="L-15"></span>
+<span id="L-16"></span><span class="c1"># controller_key -&gt; logged controller name (for the team's style.controller_meta: colour + marker)</span>
+<span id="L-17"></span><span class="n">LOG_NAME</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"lab8"</span><span class="p">:</span> <span class="s2">"lab8"</span><span class="p">,</span> <span class="s2">"lab8_tuned"</span><span class="p">:</span> <span class="s2">"lab8_tuned"</span><span class="p">,</span> <span class="s2">"pp"</span><span class="p">:</span> <span class="s2">"pp"</span><span class="p">,</span> <span class="s2">"pp_tuned"</span><span class="p">:</span> <span class="s2">"pp_tuned"</span><span class="p">,</span>
+<span id="L-18"></span>            <span class="s2">"rl_lab8_dec9"</span><span class="p">:</span> <span class="s2">"rl_lab8"</span><span class="p">,</span> <span class="s2">"rl_lab8_op"</span><span class="p">:</span> <span class="s2">"rl_lab8_op"</span><span class="p">,</span> <span class="s2">"rl_lab8_smo"</span><span class="p">:</span> <span class="s2">"rl_lab8_smo"</span><span class="p">,</span>
+<span id="L-19"></span>            <span class="s2">"rl_pp_dec9"</span><span class="p">:</span> <span class="s2">"rl_pp"</span><span class="p">,</span> <span class="s2">"rl_pp_op"</span><span class="p">:</span> <span class="s2">"rl_pp_op"</span><span class="p">,</span> <span class="s2">"rl_pp_smo"</span><span class="p">:</span> <span class="s2">"rl_pp_smo"</span><span class="p">,</span>
+<span id="L-20"></span>            <span class="s2">"rl_lab8_v1"</span><span class="p">:</span> <span class="s2">"rl_lab8"</span><span class="p">,</span> <span class="s2">"rl_pp_v1"</span><span class="p">:</span> <span class="s2">"rl_pp"</span><span class="p">}</span>
+<span id="L-21"></span><span class="c1"># short names used on the site (the deck's names, presentation/figures/style.py)</span>
+<span id="L-22"></span><span class="n">SHORT</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"lab8"</span><span class="p">:</span> <span class="s2">"Lab 8"</span><span class="p">,</span> <span class="s2">"lab8_tuned"</span><span class="p">:</span> <span class="s2">"Lab 8 tuned"</span><span class="p">,</span> <span class="s2">"pp"</span><span class="p">:</span> <span class="s2">"Pure pursuit"</span><span class="p">,</span> <span class="s2">"pp_tuned"</span><span class="p">:</span> <span class="s2">"PP tuned"</span><span class="p">,</span>
+<span id="L-23"></span>         <span class="s2">"rl_lab8_dec9"</span><span class="p">:</span> <span class="s2">"RL+Lab 8 Dec 9"</span><span class="p">,</span> <span class="s2">"rl_lab8_op"</span><span class="p">:</span> <span class="s2">"RL+Lab 8 v3"</span><span class="p">,</span> <span class="s2">"rl_lab8_smo"</span><span class="p">:</span> <span class="s2">"RL+Lab 8 v4"</span><span class="p">,</span>
+<span id="L-24"></span>         <span class="s2">"rl_pp_dec9"</span><span class="p">:</span> <span class="s2">"RL+PP Dec 9"</span><span class="p">,</span> <span class="s2">"rl_pp_op"</span><span class="p">:</span> <span class="s2">"RL+PP v3"</span><span class="p">,</span> <span class="s2">"rl_pp_smo"</span><span class="p">:</span> <span class="s2">"RL+PP v4"</span><span class="p">,</span>
+<span id="L-25"></span>         <span class="s2">"rl_lab8_v1"</span><span class="p">:</span> <span class="s2">"RL+Lab 8 v1"</span><span class="p">,</span> <span class="s2">"rl_pp_v1"</span><span class="p">:</span> <span class="s2">"RL+PP v1"</span><span class="p">}</span>
+<span id="L-26"></span><span class="c1"># rows of the per-controller dot plots: the 10 versions with 3+ slow-path runs on the flat floor,</span>
+<span id="L-27"></span><span class="c1"># split by whether their turn command chatters on the robot (docs/data/jitter.csv, column chatters)</span>
+<span id="L-28"></span><span class="n">SMOOTH</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"lab8"</span><span class="p">,</span> <span class="s2">"pp"</span><span class="p">,</span> <span class="s2">"rl_lab8_smo"</span><span class="p">,</span> <span class="s2">"rl_pp_smo"</span><span class="p">]</span>
+<span id="L-29"></span><span class="n">CHATTER</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"lab8_tuned"</span><span class="p">,</span> <span class="s2">"pp_tuned"</span><span class="p">,</span> <span class="s2">"rl_lab8_dec9"</span><span class="p">,</span> <span class="s2">"rl_lab8_op"</span><span class="p">,</span> <span class="s2">"rl_pp_dec9"</span><span class="p">,</span> <span class="s2">"rl_pp_op"</span><span class="p">]</span>
+<span id="L-30"></span>
+<span id="L-31"></span>
+<span id="L-32"></span><span class="k">def</span><span class="w"> </span><span class="nf">meta</span><span class="p">(</span><span class="n">key</span><span class="p">):</span>
+<span id="L-33"></span><span class="w">    </span><span class="sd">"""colour / marker of a controller version, from the team's deck style."""</span>
+<span id="L-34"></span>    <span class="kn">from</span><span class="w"> </span><span class="nn">datetime</span><span class="w"> </span><span class="kn">import</span> <span class="n">datetime</span>
+<span id="L-35"></span>    <span class="n">when</span> <span class="o">=</span> <span class="n">datetime</span><span class="p">(</span><span class="mi">2026</span><span class="p">,</span> <span class="mi">12</span><span class="p">,</span> <span class="mi">9</span><span class="p">,</span> <span class="mi">13</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span> <span class="k">if</span> <span class="n">key</span><span class="o">.</span><span class="n">endswith</span><span class="p">(</span><span class="s2">"dec9"</span><span class="p">)</span> <span class="k">else</span> <span class="n">datetime</span><span class="p">(</span><span class="mi">2026</span><span class="p">,</span> <span class="mi">11</span><span class="p">,</span> <span class="mi">24</span><span class="p">,</span> <span class="mi">12</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
+<span id="L-36"></span>    <span class="k">return</span> <span class="n">W</span><span class="o">.</span><span class="n">controller_meta</span><span class="p">(</span><span class="n">LOG_NAME</span><span class="p">[</span><span class="n">key</span><span class="p">],</span> <span class="n">when</span><span class="p">)</span>
+<span id="L-37"></span>
+<span id="L-38"></span>
+<span id="L-39"></span><span class="k">def</span><span class="w"> </span><span class="nf">csv</span><span class="p">(</span><span class="n">name</span><span class="p">):</span>
+<span id="L-40"></span>    <span class="k">return</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">DATA</span> <span class="o">/</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">.csv"</span><span class="p">)</span>
+<span id="L-41"></span>
+<span id="L-42"></span>
+<span id="L-43"></span><span class="k">def</span><span class="w"> </span><span class="nf">check_groups</span><span class="p">(</span><span class="n">jit</span><span class="p">):</span>
+<span id="L-44"></span><span class="w">    </span><span class="sd">"""The smooth / chattering split must match the chatters flag in docs/data/jitter.csv (flat floor)."""</span>
+<span id="L-45"></span>    <span class="n">flat</span> <span class="o">=</span> <span class="n">jit</span><span class="p">[</span><span class="n">jit</span><span class="o">.</span><span class="n">floor</span> <span class="o">==</span> <span class="s2">"flat"</span><span class="p">]</span><span class="o">.</span><span class="n">set_index</span><span class="p">(</span><span class="s2">"controller_key"</span><span class="p">)</span>
+<span id="L-46"></span>    <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">SMOOTH</span><span class="p">:</span>
+<span id="L-47"></span>        <span class="k">assert</span> <span class="ow">not</span> <span class="nb">bool</span><span class="p">(</span><span class="n">flat</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">k</span><span class="p">,</span> <span class="s2">"chatters"</span><span class="p">]),</span> <span class="n">k</span>
+<span id="L-48"></span>    <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">CHATTER</span><span class="p">:</span>
+<span id="L-49"></span>        <span class="k">assert</span> <span class="nb">bool</span><span class="p">(</span><span class="n">flat</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">k</span><span class="p">,</span> <span class="s2">"chatters"</span><span class="p">]),</span> <span class="n">k</span>
+<span id="L-50"></span>
+<span id="L-51"></span>
+<span id="L-52"></span><span class="k">def</span><span class="w"> </span><span class="nf">run_log</span><span class="p">(</span><span class="n">folder</span><span class="p">,</span> <span class="n">run_id</span><span class="p">):</span>
+<span id="L-53"></span><span class="w">    </span><span class="sd">"""A real-robot run log with the tracked-point error (odometry-measured), via the team's loader."""</span>
+<span id="L-54"></span>    <span class="k">return</span> <span class="n">W</span><span class="o">.</span><span class="n">load_run</span><span class="p">(</span><span class="n">RUNS</span> <span class="o">/</span> <span class="n">folder</span> <span class="o">/</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">run_id</span><span class="si">}</span><span class="s2">.csv"</span><span class="p">)</span>
+<span id="L-55"></span>
+<span id="L-56"></span>
+<span id="L-57"></span><span class="k">def</span><span class="w"> </span><span class="nf">fmt_cm</span><span class="p">(</span><span class="n">x</span><span class="p">):</span>
+<span id="L-58"></span><span class="w">    </span><span class="sd">"""site number style: 2 decimals below 10 cm, 1 decimal at 10 cm and above."""</span>
+<span id="L-59"></span>    <span class="k">return</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">x</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2">"</span> <span class="k">if</span> <span class="n">x</span> <span class="o">&gt;=</span> <span class="mi">10</span> <span class="k">else</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">x</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">"</span>
+<span id="L-60"></span>
+<span id="L-61"></span>
+<span id="L-62"></span><span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"W"</span><span class="p">,</span> <span class="s2">"ROOT"</span><span class="p">,</span> <span class="s2">"DATA"</span><span class="p">,</span> <span class="s2">"RUNS"</span><span class="p">,</span> <span class="s2">"SHORT"</span><span class="p">,</span> <span class="s2">"SMOOTH"</span><span class="p">,</span> <span class="s2">"CHATTER"</span><span class="p">,</span> <span class="s2">"meta"</span><span class="p">,</span> <span class="s2">"csv"</span><span class="p">,</span> <span class="s2">"check_groups"</span><span class="p">,</span> <span class="s2">"run_log"</span><span class="p">,</span>
+<span id="L-63"></span>           <span class="s2">"fmt_cm"</span><span class="p">,</span> <span class="s2">"Path"</span><span class="p">]</span>
 </pre></div></td></tr></table></div>
 </div></section>
 </main>
@@ -238,9 +242,8 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 </footer>
 <dialog class="zoom" id="zoom" aria-label="Enlarged figure">
   <button type="button" data-close>Close</button>
-  <img alt="">
 </dialog>
-<script src="../assets/js/site.js?v=c3b0d30a" defer></script>
+<script src="../assets/js/site.js?v=6aaacfcc" defer></script>
 
 </body>
 </html>

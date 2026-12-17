@@ -73,10 +73,10 @@ dataset("runs", "Every logged run", "one run of the ROS 2 tracking node: 161 on 
          ("start_time", "local time", "start of the run, from the log name (lab PC clock, Pacific time); empty for Gazebo (Nov 24)"),
          ("session", "", "date, plus speed on Dec 8 (nominal / slow) and floor on Dec 9 (flat / uneven); Gazebo Nov 24"),
          ("env", "", "real = the TurtleBot3 Burger; gazebo = Gazebo Classic 11 with the same ROS 2 node"),
-         ("floor", "", "flat, uneven (Dec 9), flat-uncertain (3 Lab 8 sine_slow runs of Dec 8 15:35-15:37, filed as flat but "
+         ("floor", "", "flat, uneven (Dec 9), flat-uncertain (3 Lab 8 sine_slow runs of Dec 8 15:35–15:37, filed as flat but "
                        "committed with a deleted uneven-floor session; left out of every floor statistic) or sim (Gazebo)"),
-         ("path", "", "physical reference path: eight, sine, spiral, star (half size, 1.36 x 0.91 m), star_round, star_full "
-                      "(2.7 x 1.8 m), or a slow copy *_slow (no wheel needs more than 0.17 m/s)"),
+         ("path", "", "physical reference path: eight, sine, spiral, star (half size, 1.36 × 0.91 m), star_round, star_full "
+                      "(2.7 × 1.8 m), or a slow copy *_slow (no wheel needs more than 0.17 m/s)"),
          ("speed", "", "nominal (full-speed paths) or slow"),
          ("controller", "", "controller name as logged by the node (rl_lab8_v3 and rl_lab8_op are the same file, etc.)"),
          ("controller_key", "", "controller with the RL policy version resolved: lab8, lab8_tuned, pp, pp_tuned, rl_pure, "
@@ -112,7 +112,7 @@ dataset("runs", "Every logged run", "one run of the ROS 2 tracking node: 161 on 
          ("odom_stall_pct", "%", "share of moving ticks (|v_cmd| > 0.02 m/s) whose pose is identical to the previous tick's: "
                                  "no new odometry arrived (real robot only)"),
          ("odom_longest_freeze_s", "s", "longest stretch of the whole log (path and settling) in which no new pose arrived while "
-                                        "the robot was commanded to move: number of repeated-pose ticks x 50 ms (real robot only)"),
+                                        "the robot was commanded to move: number of repeated-pose ticks × 50 ms (real robot only)"),
          ("gif", "", "the team's live-plot GIF of this run in the repository, if one exists (each GIF shows the last run of "
                      "its configuration, except runs/slower_real/spiral_rl_lab8_v4.gif: the first of two)"),
          ("replay_mp4", "", "the website's MP4 replay of that GIF (path relative to the site root)")],
@@ -142,7 +142,7 @@ rp = pd.DataFrame({"controller_key": rp.ckey, "label": rp.label, "path": rp.path
                    "min_rms_cm": rp.min_cm, "median_rms_cm": rp.median_cm, "max_rms_cm": rp.max_cm,
                    "worst_over_best": rp.worst_over_best, "goals": rp.goals, "sessions": rp.sessions, "run_ids": rp.run_ids})
 dataset("repeatability", "Repeat runs of the same configuration",
-        "one configuration = controller version x physical path x floor on the real robot", ["15_inventory.py"],
+        "one configuration = controller version × physical path × floor on the real robot", ["15_inventory.py"],
         [("controller_key", "", "controller version (see runs.csv)"), ("label", "", "short name"), ("path", "", "physical path"),
          ("floor", "", "flat or uneven (floor-uncertain runs left out)"), ("runs", "runs", "number of runs"),
          ("min_rms_cm", "cm", "best run"), ("median_rms_cm", "cm", "median run"), ("max_rms_cm", "cm", "worst run"),
@@ -176,7 +176,7 @@ for s, lab in (("mujoco", "MuJoCo"), ("gzlate", "the Gazebo-like stand-in"), ("d
                  (f"real_over_{s}", "x", f"median over runs of (real RMS / {lab}'s RMS on the same path); computed run by run, "
                                          "so it is not the quotient of the two median columns")]
 dataset("real_slow_flat", "Results table: real robot, slow paths, flat floor",
-        "one controller version: all its real-robot runs on the four slow paths on the flat floor (Dec 8-9)",
+        "one controller version: all its real-robot runs on the four slow paths on the flat floor (Dec 8–9)",
         ["01_run_metrics.py", "02_sim_rollouts.py", "07_identified_model.py", "data.py"],
         [("family", "", "controller family"), ("controller_key", "", "controller version (see runs.csv)"),
          ("label", "", "short name"), ("long_label", "", "full name used on the website"),
@@ -190,9 +190,9 @@ dataset("real_slow_flat", "Results table: real robot, slow paths, flat floor",
                           "0.098 or more, the smooth ones at 0.045 or less)"),
          ("median_wheel_ge_0p19_pct", "%", "median over runs of the share of ticks asking a wheel for >= 0.19 m/s"),
          ("paths", "", "slow paths driven and number of runs on each")] + sim_cols,
-        RSF, caveats="Odometry-measured; 1-9 runs per controller (1-2 per path), so differences smaller than the repeat "
+        RSF, caveats="Odometry-measured; 1–7 runs per controller (1–2 per path), so differences smaller than the repeat "
                      "spread cannot be ranked. Floor-uncertain runs are left out (Lab 8 has 3 more sine_slow runs whose floor "
-                     "is uncertain: 12.02, 4.78 and 4.31 cm). The simulations start the robot exactly on the path and use the "
+                     "is uncertain: 12.0, 4.78 and 4.31 cm). The simulations start the robot exactly on the path and use the "
                      "true pose; the real runs start wherever the robot stood.")
 
 # ================================================================== sim_to_real_by_path.csv
@@ -276,7 +276,7 @@ lad["real_n"] = lad.real_n.fillna(0).astype(int)
 lad["real_goals"] = lad.real_goals.fillna(0).astype(int)
 dataset("nominal_ladder", "Full-speed paths: ideal model, MuJoCo, Gazebo, robot",
         "one controller version on one full-speed path", ["02_sim_rollouts.py", "07_identified_model.py", "08_sim2real.py", "data.py"],
-        [("controller_key", "", "controller version"), ("label", "", "short name"), ("path", "", "path (star_full = the 2.7 x 1.8 m star "
+        [("controller_key", "", "controller version"), ("label", "", "short name"), ("path", "", "path (star_full = the 2.7 × 1.8 m star "
                                                                                                   "driven on Nov 19 and Dec 6 and in Gazebo)"),
          ("ideal_cm", "cm", "ideal unicycle (kinematic, wheel cap 0.228 m/s)"), ("mujoco_cm", "cm", "MuJoCo"),
          ("gazebo_cm", "cm", "the one Gazebo run (Nov 24), if any"), ("reallike_cm", "cm", "the team's real-like model"),
@@ -285,7 +285,7 @@ dataset("nominal_ladder", "Full-speed paths: ideal model, MuJoCo, Gazebo, robot"
          ("real_max_cm", "cm", "worst real run"), ("real_goals", "runs", "real runs that reached the goal"),
          ("real_over_mujoco", "x", "real median / MuJoCo"), ("real_over_gazebo", "x", "real median / Gazebo"),
          ("gazebo_over_mujoco", "x", "Gazebo / MuJoCo")],
-        lad, caveats="The full-speed paths ask a wheel for more than the real robot's ~0.19 m/s for much of the path, so "
+        lad, caveats="The full-speed paths ask a wheel for more than the real robot's ≈0.19 m/s for much of the path, so "
                      "every controller is speed-limited on the robot; MuJoCo caps the wheels at 0.228 m/s and Gazebo does not "
                      "cap them. RL+Lab 8 v1 / RL+PP v1 rows use the Nov 24 policy files (the version the robot ran then).")
 
@@ -326,7 +326,7 @@ for (ps, sim, ck), g in GB.groupby(["path_set", "sim", "ckey"], sort=False):
 BEN = pd.DataFrame(bench)
 dataset("sim_benchmark", "Simulation benchmarks (re-run)",
         "one controller in one simulator on one set of paths (mean over the paths)", ["17_sim_benchmarks.py", "data.py"],
-        [("generation", "", "A = the Nov 22-24 benchmarks (full-size star, v1 policies, pure RL); B = the Dec 9 comparison "
+        [("generation", "", "A = the Nov 22–24 benchmarks (full-size star, v1 policies, pure RL); B = the Dec 9 comparison "
                             "(half-size star, Optuna-tuned classical gains, Dec 9 / v3 / v4 policies; v5 and pure RL added here)"),
          ("path_set", "", "which paths: the shared test paths, the slow paths, or held-out random paths never trained on "
                           "(Gen B's 50 held-out paths were used to pick the v3/v4 RL settings, never to fit weights or gains)"),
@@ -403,7 +403,7 @@ dataset("jitter", "Turn-command jitter by controller (slow paths)",
          ("chatters", "", "median jitter above 0.06 rad/s per step"),
          ("turn_reversals_per_s", "1/s", "median sign reversals of the turn command per second (hysteresis +-0.1 rad/s)"),
          ("path_turn_reversals_per_s", "1/s", "the same count on the reference turn rate (what the path itself needs)"),
-         ("osc_0p5_2hz_rad_s", "rad/s", "median RMS amplitude of the turn command between 0.5 and 2 Hz (the ~1 Hz swing)"),
+         ("osc_0p5_2hz_rad_s", "rad/s", "median RMS amplitude of the turn command between 0.5 and 2 Hz (the ≈1 Hz swing)"),
          ("above_2hz_share_pct", "%", "median share of the turn command's variance above 2 Hz"),
          ("peak_hz", "Hz", "median frequency of the largest spectral peak above 0.3 Hz (0.31 = no clear oscillation)"),
          ("heading_wobble_deg", "deg", "median heading wobble (RMS of heading minus its 1 s average)"),
@@ -415,7 +415,7 @@ dataset("jitter", "Turn-command jitter by controller (slow paths)",
          ("residual_at_edge_pct", "%", "residual RL: median share of ticks whose turn correction sits at a band edge"),
          ("residual_edge_flips_per_s", "1/s", "residual RL: median edge-to-edge flips of the turn correction per second"),
          ("lateral_gain_median", "rad/s per cm", "median change of the turn command when the robot is moved 1 cm to its left "
-                                                 "(re-evaluated on the logged states; Lab 8: -0.10)"),
+                                                 "(re-evaluated on the logged states; Lab 8: −0.10)"),
          ("lateral_gain_p90", "rad/s per cm", "90th percentile of the absolute value of that change (high = switches sharply)"),
          ("rms_median_cm", "cm", "median RMS tracking error"), ("goals", "runs", "runs that reached the goal")]
         + [(f"sim_{s}", "rad/s per step", f"jitter of the same controller in the {SIM_LABEL[s]}, median over the 4 slow paths")
@@ -505,18 +505,18 @@ PID = pd.DataFrame({"source": PI.source, "source_label": PI.source.map(PLAB), "t
                     "speed_r2": PI.v_r2_med})
 dataset("plant_id", "How fast the robot responds: fitted delay, lag and gain",
         "one source of runs (simulated runs with a known answer, Gazebo logs, real-robot logs): medians over the runs whose fit "
-        "has r^2 > 0.8", ["03_plant_id.py"],
-        [("source", "", "source key"), ("source_label", "", "what the runs are"), ("turn_fits", "runs", "runs with a turn-rate fit r^2 > 0.8"),
+        "has r² > 0.8", ["03_plant_id.py"],
+        [("source", "", "source key"), ("source_label", "", "what the runs are"), ("turn_fits", "runs", "runs with a turn-rate fit r² > 0.8"),
          ("turn_delay_plus_lag_ms", "ms", "median fitted pure delay + first-order lag, turn command -> odometry heading"),
          ("turn_delay_plus_lag_q1_ms", "ms", "25th percentile"), ("turn_delay_plus_lag_q3_ms", "ms", "75th percentile"),
          ("turn_delay_ms", "ms", "median fitted pure delay"), ("turn_lag_ms", "ms", "median fitted lag time constant"),
          ("turn_phase_at_1hz_deg", "deg", "median phase lag of that model at 1 Hz"),
          ("turn_gain", "", "median achieved / commanded turn rate"), ("turn_r2", "", "median fit quality"),
-         ("speed_fits", "runs", "runs with a speed fit r^2 > 0.8 (windows below 0.16 m/s only)"),
+         ("speed_fits", "runs", "runs with a speed fit r² > 0.8 (windows below 0.16 m/s only)"),
          ("speed_delay_plus_lag_ms", "ms", "median delay + lag, speed command -> odometry distance"),
          ("speed_delay_ms", "ms", "median pure delay (speed)"), ("speed_lag_ms", "ms", "median lag (speed)"),
          ("speed_gain", "", "median achieved / commanded speed"), ("speed_r2", "", "median fit quality (speed)")],
-        PID, about="Model per run: robot rate = gain x first-order lag (time constant tau) of the command delayed by D; D on a "
+        PID, about="Model per run: robot rate = gain × first-order lag (time constant tau) of the command delayed by D; D on a "
                    "10 ms grid up to 400 ms, tau from 0 to 400 ms, gain by least squares; heading (or distance) increments over "
                    "0.2 s windows. The simulated rows check the method: it recovers the delay each model has built in.",
         caveats="Measured through odometry: D includes the network, the motors and the odometry publication. Saturated runs "
@@ -597,7 +597,7 @@ dataset("lab8_vs_pp", "Lab 8 vs pure pursuit: where the error comes from",
          ("pp_centre_ref_backwards_pct", "%", "the share of the same ticks at which the centre reference itself moves backwards"),
          ("pp_lookahead_median_cm", "cm", "real pure pursuit runs: median distance to the carrot (5 cm floor)"),
          ("runs_list", "", "real runs used")],
-        LP, caveats="Real errors by odometry; 1-2 real runs per path. The pure-pursuit internals re-run the node's pure_pursuit() "
+        LP, caveats="Real errors by odometry; 1–2 real runs per path. The pure-pursuit internals re-run the node's pure_pursuit() "
                     "on the logged poses (they reproduce the logged commands to 0.0007 m/s / 0.011 rad/s).")
 
 # ================================================================== lab8_vs_pp_ideal.csv (+ variants, families, tip trace, error decay)
@@ -677,8 +677,8 @@ dataset("error_decay", "How fast each controller removes an error (ideal unicycl
         "one starting error for one controller, on a straight path at 0.15 m/s", ["16_pp_mechanism.py"],
         [("case", "", "starting error"), ("controller_key", "", "lab8 or pp"), ("e0_cm", "cm", "starting error of the tracked point"),
          ("peak_cm", "cm", "largest error during the run"), ("ratio_at_0p5s", "", "error after 0.5 s / starting error (Lab 8 "
-                                                                                 "theory: e^-0.5 = 0.61)"),
-         ("ratio_at_1s", "", "after 1 s (theory e^-1 = 0.37)"), ("ratio_at_2s", "", "after 2 s"), ("ratio_at_3s", "", "after 3 s"),
+                                                                                 "theory: e<sup>−0.5</sup> = 0.61)"),
+         ("ratio_at_1s", "", "after 1 s (theory e<sup>−1</sup> = 0.37)"), ("ratio_at_2s", "", "after 2 s"), ("ratio_at_3s", "", "after 3 s"),
          ("t_to_10pct_s", "s", "time until the error is below 10% of the start")],
         ED, caveats="Computed for this site. The heading case starts with the point on the path, so only the peak is meaningful.")
 
@@ -687,12 +687,12 @@ UC = C.read_out("uneven_cells.csv").rename(columns={"ckey": "controller_key", "f
 dataset("uneven_vs_flat", "Uneven floor vs flat floor (real robot, Dec 9)",
         "one controller version on one slow path that it drove on both floors", ["18_terrain.py"],
         [("controller_key", "", "controller version"), ("label", "", "short name"), ("path", "", "sine_slow, spiral_slow or star_slow"),
-         ("n_flat", "runs", "flat-floor runs (Dec 8-9)"), ("n_uneven", "runs", "uneven-floor runs (Dec 9)"),
+         ("n_flat", "runs", "flat-floor runs (Dec 8–9)"), ("n_uneven", "runs", "uneven-floor runs (Dec 9)"),
          ("flat_median_cm", "cm", "median RMS, flat"), ("flat_min_cm", "cm", "best, flat"), ("flat_max_cm", "cm", "worst, flat"),
          ("uneven_median_cm", "cm", "median RMS, uneven"), ("uneven_min_cm", "cm", "best, uneven"), ("uneven_max_cm", "cm", "worst, uneven"),
          ("flat_goals", "runs", "goals, flat"), ("uneven_goals", "runs", "goals, uneven"),
          ("uneven_over_flat", "x", "uneven median / flat median")],
-        UC, caveats="1-3 runs per cell, different sessions, odometry-measured (wheel slip on the uneven floor is invisible). "
+        UC, caveats="1–3 runs per cell, different sessions, odometry-measured (wheel slip on the uneven floor is invisible). "
                     "The flat-floor controllers ran unchanged; none used the IMU. What the uneven floor was is not documented.")
 IM = C.read_out("imu_runs.csv").rename(columns={"ckey": "controller_key"})
 dataset("imu", "What the IMU recorded on each floor", "one real run with IMU logging (Dec 9 flat and uneven, slow paths)",
@@ -945,6 +945,8 @@ def code_link(script):
 
 
 P = ["<!-- title: Data -->",
+     f"<!-- description: The {len(DATASETS)} CSV files behind the results of the TurtleBot3 tracking project, computed for this "
+     "website from the team's run logs, policy files and simulators, with every column defined. -->",
      "<!-- generated by website/analysis/data.py from the same schema that writes the CSVs; edit data.py, not this file -->",
      '<section class="band data-page"><div class="wrap">',
      '<p class="kicker"><a href="{{root}}index.html">Project home</a></p>',
@@ -960,7 +962,7 @@ P = ["<!-- title: Data -->",
      "the same configuration differ by a median factor of "
      + "{:.1f}".format(float(FT.set_index("key").loc["repeat_median_ratio", "value"])) +
      " (worst / best), so smaller differences cannot be ranked.</li>"
-     "<li><b>One floor rule.</b> Three Lab 8 sine_slow runs of Dec 8 (15:35-15:37) were filed as flat-floor runs but "
+     "<li><b>One floor rule.</b> Three Lab 8 sine_slow runs of Dec 8 (15:35–15:37) were filed as flat-floor runs but "
      "committed together with an uneven-floor session that was later deleted. Their floor is uncertain, so they are left "
      "out of every flat-floor and uneven-floor statistic (floor = flat-uncertain in runs.csv).</li></ul>"
      "<p>Simulated numbers come from the team's simulators re-run for this site with the exact policy file each run used "

@@ -5,18 +5,22 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ros2_ws/src/tb3_tracking/launch/sim_world.launch.py · TurtleBot3 tracking</title>
 <meta name="description" content="Gazebo empty world with a TurtleBot3 Burger, window optional (laptop only).">
+<link rel="canonical" href="https://ljs-233233.github.io/tb3_project_fork/code/ros2_ws__src__tb3_tracking__launch__sim_world.launch.py.html">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="TurtleBot3 tracking">
+<meta property="og:url" content="https://ljs-233233.github.io/tb3_project_fork/code/ros2_ws__src__tb3_tracking__launch__sim_world.launch.py.html">
 <meta property="og:title" content="ros2_ws/src/tb3_tracking/launch/sim_world.launch.py · TurtleBot3 tracking">
 <meta property="og:description" content="Gazebo empty world with a TurtleBot3 Burger, window optional (laptop only).">
 <meta property="og:image" content="https://ljs-233233.github.io/tb3_project_fork/assets/img/social.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Title card: TurtleBot3 trajectory tracking, classical control vs reinforcement learning, with a MuJoCo render of the TurtleBot3 Burger following the figure-eight under the Lab 8 controller">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#13151f">
 <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/inter-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/css/site.css?v=c3b0d30a">
+<link rel="stylesheet" href="../assets/css/site.css?v=6aaacfcc">
 <style>pre { line-height: 125%; }
 td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
 span.linenos { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
@@ -101,7 +105,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
   </div>
 </header>
 <main id="main">
-<section class="band"><div class="wrap"><p class="kicker"><a href="index.html">Source code</a> · Launch file, package and configuration</p><div class="code-head"><h1>ros2_ws/src/tb3_tracking/launch/sim_world.launch.py</h1><p><a href="raw/ros2_ws/src/tb3_tracking/launch/sim_world.launch.py" download>Download</a> · 38 lines</p></div><p class="lede">Gazebo empty world with a TurtleBot3 Burger, window optional (laptop only).</p><div class="hl"><table class="hltable"><tr><td class="linenos"><div class="linenodiv"><pre><span class="normal"><a href="#L-1"> 1</a></span>
+<section class="band"><div class="wrap"><p class="kicker"><a href="index.html">Source code</a> · Launch file, package and configuration</p><div class="code-head"><h1>ros2_ws/<wbr>src/<wbr>tb3_tracking/<wbr>launch/<wbr>sim_world.launch.py</h1><p><a href="raw/ros2_ws/src/tb3_tracking/launch/sim_world.launch.py" download>Download</a> · 38 lines</p></div><p class="lede">Gazebo empty world with a TurtleBot3 Burger, window optional (laptop only).</p><div class="hl"><table class="hltable"><tr><td class="linenos"><div class="linenodiv"><pre><span class="normal"><a href="#L-1"> 1</a></span>
 <span class="normal"><a href="#L-2"> 2</a></span>
 <span class="normal"><a href="#L-3"> 3</a></span>
 <span class="normal"><a href="#L-4"> 4</a></span>
@@ -138,44 +142,44 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 <span class="normal"><a href="#L-35">35</a></span>
 <span class="normal"><a href="#L-36">36</a></span>
 <span class="normal"><a href="#L-37">37</a></span>
-<span class="normal"><a href="#L-38">38</a></span></pre></div></td><td class="code"><div><pre><span></span><a id="L-1" name="L-1"></a><span class="sd">"""Gazebo empty world with a TurtleBot3 Burger, window optional (laptop only).</span>
-<a id="L-2" name="L-2"></a>
-<a id="L-3" name="L-3"></a><span class="sd">    ros2 launch tb3_tracking sim_world.launch.py            # with Gazebo window</span>
-<a id="L-4" name="L-4"></a><span class="sd">    ros2 launch tb3_tracking sim_world.launch.py gui:=false # headless (faster)</span>
-<a id="L-5" name="L-5"></a>
-<a id="L-6" name="L-6"></a><span class="sd">Then, in another terminal:</span>
-<a id="L-7" name="L-7"></a><span class="sd">    ros2 run tb3_tracking track --ros-args -p use_sim_time:=true -p trajectory:=eight</span>
-<a id="L-8" name="L-8"></a><span class="sd">"""</span>
-<a id="L-9" name="L-9"></a><span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
-<a id="L-10" name="L-10"></a>
-<a id="L-11" name="L-11"></a><span class="kn">from</span><span class="w"> </span><span class="nn">ament_index_python.packages</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_package_share_directory</span>
-<a id="L-12" name="L-12"></a><span class="kn">from</span><span class="w"> </span><span class="nn">launch</span><span class="w"> </span><span class="kn">import</span> <span class="n">LaunchDescription</span>
-<a id="L-13" name="L-13"></a><span class="kn">from</span><span class="w"> </span><span class="nn">launch.actions</span><span class="w"> </span><span class="kn">import</span> <span class="n">DeclareLaunchArgument</span><span class="p">,</span> <span class="n">IncludeLaunchDescription</span><span class="p">,</span> <span class="n">SetEnvironmentVariable</span>
-<a id="L-14" name="L-14"></a><span class="kn">from</span><span class="w"> </span><span class="nn">launch.conditions</span><span class="w"> </span><span class="kn">import</span> <span class="n">IfCondition</span>
-<a id="L-15" name="L-15"></a><span class="kn">from</span><span class="w"> </span><span class="nn">launch.launch_description_sources</span><span class="w"> </span><span class="kn">import</span> <span class="n">PythonLaunchDescriptionSource</span>
-<a id="L-16" name="L-16"></a><span class="kn">from</span><span class="w"> </span><span class="nn">launch.substitutions</span><span class="w"> </span><span class="kn">import</span> <span class="n">LaunchConfiguration</span>
-<a id="L-17" name="L-17"></a>
-<a id="L-18" name="L-18"></a>
-<a id="L-19" name="L-19"></a><span class="k">def</span><span class="w"> </span><span class="nf">generate_launch_description</span><span class="p">():</span>
-<a id="L-20" name="L-20"></a>    <span class="n">tb3</span> <span class="o">=</span> <span class="n">get_package_share_directory</span><span class="p">(</span><span class="s2">"turtlebot3_gazebo"</span><span class="p">)</span>
-<a id="L-21" name="L-21"></a>    <span class="n">gz</span> <span class="o">=</span> <span class="n">get_package_share_directory</span><span class="p">(</span><span class="s2">"gazebo_ros"</span><span class="p">)</span>
-<a id="L-22" name="L-22"></a>    <span class="n">world</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">tb3</span><span class="p">,</span> <span class="s2">"worlds"</span><span class="p">,</span> <span class="s2">"empty_world.world"</span><span class="p">)</span>
-<a id="L-23" name="L-23"></a>
-<a id="L-24" name="L-24"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">include</span><span class="p">(</span><span class="n">pkg_dir</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="o">**</span><span class="n">args</span><span class="p">):</span>
-<a id="L-25" name="L-25"></a>        <span class="k">return</span> <span class="n">IncludeLaunchDescription</span><span class="p">(</span>
-<a id="L-26" name="L-26"></a>            <span class="n">PythonLaunchDescriptionSource</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">pkg_dir</span><span class="p">,</span> <span class="s2">"launch"</span><span class="p">,</span> <span class="n">name</span><span class="p">)),</span>
-<a id="L-27" name="L-27"></a>            <span class="n">launch_arguments</span><span class="o">=</span><span class="n">args</span><span class="o">.</span><span class="n">items</span><span class="p">())</span>
-<a id="L-28" name="L-28"></a>
-<a id="L-29" name="L-29"></a>    <span class="k">return</span> <span class="n">LaunchDescription</span><span class="p">([</span>
-<a id="L-30" name="L-30"></a>        <span class="n">DeclareLaunchArgument</span><span class="p">(</span><span class="s2">"gui"</span><span class="p">,</span> <span class="n">default_value</span><span class="o">=</span><span class="s2">"true"</span><span class="p">),</span>
-<a id="L-31" name="L-31"></a>        <span class="n">SetEnvironmentVariable</span><span class="p">(</span><span class="s2">"TURTLEBOT3_MODEL"</span><span class="p">,</span> <span class="s2">"burger"</span><span class="p">),</span>
-<a id="L-32" name="L-32"></a>        <span class="n">include</span><span class="p">(</span><span class="n">gz</span><span class="p">,</span> <span class="s2">"gzserver.launch.py"</span><span class="p">,</span> <span class="n">world</span><span class="o">=</span><span class="n">world</span><span class="p">),</span>
-<a id="L-33" name="L-33"></a>        <span class="n">IncludeLaunchDescription</span><span class="p">(</span>
-<a id="L-34" name="L-34"></a>            <span class="n">PythonLaunchDescriptionSource</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">gz</span><span class="p">,</span> <span class="s2">"launch"</span><span class="p">,</span> <span class="s2">"gzclient.launch.py"</span><span class="p">)),</span>
-<a id="L-35" name="L-35"></a>            <span class="n">condition</span><span class="o">=</span><span class="n">IfCondition</span><span class="p">(</span><span class="n">LaunchConfiguration</span><span class="p">(</span><span class="s2">"gui"</span><span class="p">))),</span>
-<a id="L-36" name="L-36"></a>        <span class="n">include</span><span class="p">(</span><span class="n">tb3</span><span class="p">,</span> <span class="s2">"robot_state_publisher.launch.py"</span><span class="p">,</span> <span class="n">use_sim_time</span><span class="o">=</span><span class="s2">"true"</span><span class="p">),</span>
-<a id="L-37" name="L-37"></a>        <span class="n">include</span><span class="p">(</span><span class="n">tb3</span><span class="p">,</span> <span class="s2">"spawn_turtlebot3.launch.py"</span><span class="p">,</span> <span class="n">x_pose</span><span class="o">=</span><span class="s2">"0.0"</span><span class="p">,</span> <span class="n">y_pose</span><span class="o">=</span><span class="s2">"0.0"</span><span class="p">),</span>
-<a id="L-38" name="L-38"></a>    <span class="p">])</span>
+<span class="normal"><a href="#L-38">38</a></span></pre></div></td><td class="code"><div><pre><span></span><span id="L-1"></span><span class="sd">"""Gazebo empty world with a TurtleBot3 Burger, window optional (laptop only).</span>
+<span id="L-2"></span>
+<span id="L-3"></span><span class="sd">    ros2 launch tb3_tracking sim_world.launch.py            # with Gazebo window</span>
+<span id="L-4"></span><span class="sd">    ros2 launch tb3_tracking sim_world.launch.py gui:=false # headless (faster)</span>
+<span id="L-5"></span>
+<span id="L-6"></span><span class="sd">Then, in another terminal:</span>
+<span id="L-7"></span><span class="sd">    ros2 run tb3_tracking track --ros-args -p use_sim_time:=true -p trajectory:=eight</span>
+<span id="L-8"></span><span class="sd">"""</span>
+<span id="L-9"></span><span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+<span id="L-10"></span>
+<span id="L-11"></span><span class="kn">from</span><span class="w"> </span><span class="nn">ament_index_python.packages</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_package_share_directory</span>
+<span id="L-12"></span><span class="kn">from</span><span class="w"> </span><span class="nn">launch</span><span class="w"> </span><span class="kn">import</span> <span class="n">LaunchDescription</span>
+<span id="L-13"></span><span class="kn">from</span><span class="w"> </span><span class="nn">launch.actions</span><span class="w"> </span><span class="kn">import</span> <span class="n">DeclareLaunchArgument</span><span class="p">,</span> <span class="n">IncludeLaunchDescription</span><span class="p">,</span> <span class="n">SetEnvironmentVariable</span>
+<span id="L-14"></span><span class="kn">from</span><span class="w"> </span><span class="nn">launch.conditions</span><span class="w"> </span><span class="kn">import</span> <span class="n">IfCondition</span>
+<span id="L-15"></span><span class="kn">from</span><span class="w"> </span><span class="nn">launch.launch_description_sources</span><span class="w"> </span><span class="kn">import</span> <span class="n">PythonLaunchDescriptionSource</span>
+<span id="L-16"></span><span class="kn">from</span><span class="w"> </span><span class="nn">launch.substitutions</span><span class="w"> </span><span class="kn">import</span> <span class="n">LaunchConfiguration</span>
+<span id="L-17"></span>
+<span id="L-18"></span>
+<span id="L-19"></span><span class="k">def</span><span class="w"> </span><span class="nf">generate_launch_description</span><span class="p">():</span>
+<span id="L-20"></span>    <span class="n">tb3</span> <span class="o">=</span> <span class="n">get_package_share_directory</span><span class="p">(</span><span class="s2">"turtlebot3_gazebo"</span><span class="p">)</span>
+<span id="L-21"></span>    <span class="n">gz</span> <span class="o">=</span> <span class="n">get_package_share_directory</span><span class="p">(</span><span class="s2">"gazebo_ros"</span><span class="p">)</span>
+<span id="L-22"></span>    <span class="n">world</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">tb3</span><span class="p">,</span> <span class="s2">"worlds"</span><span class="p">,</span> <span class="s2">"empty_world.world"</span><span class="p">)</span>
+<span id="L-23"></span>
+<span id="L-24"></span>    <span class="k">def</span><span class="w"> </span><span class="nf">include</span><span class="p">(</span><span class="n">pkg_dir</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="o">**</span><span class="n">args</span><span class="p">):</span>
+<span id="L-25"></span>        <span class="k">return</span> <span class="n">IncludeLaunchDescription</span><span class="p">(</span>
+<span id="L-26"></span>            <span class="n">PythonLaunchDescriptionSource</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">pkg_dir</span><span class="p">,</span> <span class="s2">"launch"</span><span class="p">,</span> <span class="n">name</span><span class="p">)),</span>
+<span id="L-27"></span>            <span class="n">launch_arguments</span><span class="o">=</span><span class="n">args</span><span class="o">.</span><span class="n">items</span><span class="p">())</span>
+<span id="L-28"></span>
+<span id="L-29"></span>    <span class="k">return</span> <span class="n">LaunchDescription</span><span class="p">([</span>
+<span id="L-30"></span>        <span class="n">DeclareLaunchArgument</span><span class="p">(</span><span class="s2">"gui"</span><span class="p">,</span> <span class="n">default_value</span><span class="o">=</span><span class="s2">"true"</span><span class="p">),</span>
+<span id="L-31"></span>        <span class="n">SetEnvironmentVariable</span><span class="p">(</span><span class="s2">"TURTLEBOT3_MODEL"</span><span class="p">,</span> <span class="s2">"burger"</span><span class="p">),</span>
+<span id="L-32"></span>        <span class="n">include</span><span class="p">(</span><span class="n">gz</span><span class="p">,</span> <span class="s2">"gzserver.launch.py"</span><span class="p">,</span> <span class="n">world</span><span class="o">=</span><span class="n">world</span><span class="p">),</span>
+<span id="L-33"></span>        <span class="n">IncludeLaunchDescription</span><span class="p">(</span>
+<span id="L-34"></span>            <span class="n">PythonLaunchDescriptionSource</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">gz</span><span class="p">,</span> <span class="s2">"launch"</span><span class="p">,</span> <span class="s2">"gzclient.launch.py"</span><span class="p">)),</span>
+<span id="L-35"></span>            <span class="n">condition</span><span class="o">=</span><span class="n">IfCondition</span><span class="p">(</span><span class="n">LaunchConfiguration</span><span class="p">(</span><span class="s2">"gui"</span><span class="p">))),</span>
+<span id="L-36"></span>        <span class="n">include</span><span class="p">(</span><span class="n">tb3</span><span class="p">,</span> <span class="s2">"robot_state_publisher.launch.py"</span><span class="p">,</span> <span class="n">use_sim_time</span><span class="o">=</span><span class="s2">"true"</span><span class="p">),</span>
+<span id="L-37"></span>        <span class="n">include</span><span class="p">(</span><span class="n">tb3</span><span class="p">,</span> <span class="s2">"spawn_turtlebot3.launch.py"</span><span class="p">,</span> <span class="n">x_pose</span><span class="o">=</span><span class="s2">"0.0"</span><span class="p">,</span> <span class="n">y_pose</span><span class="o">=</span><span class="s2">"0.0"</span><span class="p">),</span>
+<span id="L-38"></span>    <span class="p">])</span>
 </pre></div></td></tr></table></div>
 </div></section>
 </main>
@@ -188,9 +192,8 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 </footer>
 <dialog class="zoom" id="zoom" aria-label="Enlarged figure">
   <button type="button" data-close>Close</button>
-  <img alt="">
 </dialog>
-<script src="../assets/js/site.js?v=c3b0d30a" defer></script>
+<script src="../assets/js/site.js?v=6aaacfcc" defer></script>
 
 </body>
 </html>

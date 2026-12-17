@@ -4,19 +4,23 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>website/analysis/fmt.py · TurtleBot3 tracking</title>
-<meta name="description" content="Number formatting shared by tables.py and canonical_numbers.py (the website's number style)">
+<meta name="description" content="Number formatting shared by tables.py and canonical_numbers.py (the website&#x27;s number style)">
+<link rel="canonical" href="https://ljs-233233.github.io/tb3_project_fork/code/website__analysis__fmt.py.html">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="TurtleBot3 tracking">
+<meta property="og:url" content="https://ljs-233233.github.io/tb3_project_fork/code/website__analysis__fmt.py.html">
 <meta property="og:title" content="website/analysis/fmt.py · TurtleBot3 tracking">
-<meta property="og:description" content="Number formatting shared by tables.py and canonical_numbers.py (the website's number style)">
+<meta property="og:description" content="Number formatting shared by tables.py and canonical_numbers.py (the website&#x27;s number style)">
 <meta property="og:image" content="https://ljs-233233.github.io/tb3_project_fork/assets/img/social.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Title card: TurtleBot3 trajectory tracking, classical control vs reinforcement learning, with a MuJoCo render of the TurtleBot3 Burger following the figure-eight under the Lab 8 controller">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#13151f">
 <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/inter-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/css/site.css?v=c3b0d30a">
+<link rel="stylesheet" href="../assets/css/site.css?v=6aaacfcc">
 <style>pre { line-height: 125%; }
 td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
 span.linenos { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
@@ -101,7 +105,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
   </div>
 </header>
 <main id="main">
-<section class="band"><div class="wrap"><p class="kicker"><a href="index.html">Source code</a> · Analysis for this website</p><div class="code-head"><h1>website/analysis/fmt.py</h1><p><a href="raw/website/analysis/fmt.py" download>Download</a> · 66 lines</p></div><p class="lede">Number formatting shared by tables.py and canonical_numbers.py (the website&#x27;s number style)</p><div class="hl"><table class="hltable"><tr><td class="linenos"><div class="linenodiv"><pre><span class="normal"><a href="#L-1"> 1</a></span>
+<section class="band"><div class="wrap"><p class="kicker"><a href="index.html">Source code</a> · Analysis for this website</p><div class="code-head"><h1>website/<wbr>analysis/<wbr>fmt.py</h1><p><a href="raw/website/analysis/fmt.py" download>Download</a> · 66 lines</p></div><p class="lede">Number formatting shared by tables.py and canonical_numbers.py (the website&#x27;s number style)</p><div class="hl"><table class="hltable"><tr><td class="linenos"><div class="linenodiv"><pre><span class="normal"><a href="#L-1"> 1</a></span>
 <span class="normal"><a href="#L-2"> 2</a></span>
 <span class="normal"><a href="#L-3"> 3</a></span>
 <span class="normal"><a href="#L-4"> 4</a></span>
@@ -166,72 +170,72 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 <span class="normal"><a href="#L-63">63</a></span>
 <span class="normal"><a href="#L-64">64</a></span>
 <span class="normal"><a href="#L-65">65</a></span>
-<span class="normal"><a href="#L-66">66</a></span></pre></div></td><td class="code"><div><pre><span></span><a id="L-1" name="L-1"></a><span class="sd">"""Number formatting shared by tables.py and canonical_numbers.py (the website's number style):</span>
-<a id="L-2" name="L-2"></a><span class="sd">errors in cm with 2 decimals (1 decimal at &gt;= 10 cm); jitter in rad/s per 50 ms step with 3 decimals;</span>
-<a id="L-3" name="L-3"></a><span class="sd">percentages as integers (1 decimal below 10 %); ratios with a multiplication sign; a real minus sign</span>
-<a id="L-4" name="L-4"></a><span class="sd">and an en dash for ranges."""</span>
-<a id="L-5" name="L-5"></a><span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
-<a id="L-6" name="L-6"></a>
-<a id="L-7" name="L-7"></a><span class="n">MINUS</span><span class="p">,</span> <span class="n">DASH</span><span class="p">,</span> <span class="n">TIMES</span> <span class="o">=</span> <span class="s2">"</span><span class="se">\u2212</span><span class="s2">"</span><span class="p">,</span> <span class="s2">"</span><span class="se">\u2013</span><span class="s2">"</span><span class="p">,</span> <span class="s2">"</span><span class="se">\u00d7</span><span class="s2">"</span>
-<a id="L-8" name="L-8"></a>
-<a id="L-9" name="L-9"></a>
-<a id="L-10" name="L-10"></a><span class="k">def</span><span class="w"> </span><span class="nf">_num</span><span class="p">(</span><span class="n">x</span><span class="p">):</span>
-<a id="L-11" name="L-11"></a>    <span class="k">return</span> <span class="n">x</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="ow">not</span> <span class="p">(</span><span class="nb">isinstance</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="nb">float</span><span class="p">)</span> <span class="ow">and</span> <span class="n">math</span><span class="o">.</span><span class="n">isnan</span><span class="p">(</span><span class="n">x</span><span class="p">))</span>
-<a id="L-12" name="L-12"></a>
-<a id="L-13" name="L-13"></a>
-<a id="L-14" name="L-14"></a><span class="k">def</span><span class="w"> </span><span class="nf">signed</span><span class="p">(</span><span class="n">s</span><span class="p">):</span>
-<a id="L-15" name="L-15"></a>    <span class="k">return</span> <span class="n">s</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">"-"</span><span class="p">,</span> <span class="n">MINUS</span><span class="p">)</span>
-<a id="L-16" name="L-16"></a>
-<a id="L-17" name="L-17"></a>
-<a id="L-18" name="L-18"></a><span class="k">def</span><span class="w"> </span><span class="nf">cm</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">plus</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
-<a id="L-19" name="L-19"></a><span class="w">    </span><span class="sd">"""error / length in cm: 2 decimals, 1 decimal at &gt;= 10 cm"""</span>
-<a id="L-20" name="L-20"></a>    <span class="k">if</span> <span class="ow">not</span> <span class="n">_num</span><span class="p">(</span><span class="n">x</span><span class="p">):</span>
-<a id="L-21" name="L-21"></a>        <span class="k">return</span> <span class="n">DASH</span>
-<a id="L-22" name="L-22"></a>    <span class="n">s</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">x</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2">"</span> <span class="k">if</span> <span class="nb">abs</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="o">&gt;=</span> <span class="mf">9.995</span> <span class="k">else</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">x</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">"</span>
-<a id="L-23" name="L-23"></a>    <span class="k">if</span> <span class="n">plus</span> <span class="ow">and</span> <span class="n">x</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
-<a id="L-24" name="L-24"></a>        <span class="n">s</span> <span class="o">=</span> <span class="s2">"+"</span> <span class="o">+</span> <span class="n">s</span>
-<a id="L-25" name="L-25"></a>    <span class="k">return</span> <span class="n">signed</span><span class="p">(</span><span class="n">s</span><span class="p">)</span>
-<a id="L-26" name="L-26"></a>
-<a id="L-27" name="L-27"></a>
-<a id="L-28" name="L-28"></a><span class="k">def</span><span class="w"> </span><span class="nf">cm3</span><span class="p">(</span><span class="n">x</span><span class="p">):</span>
-<a id="L-29" name="L-29"></a><span class="w">    </span><span class="sd">"""small simulated errors (&lt; 0.1 cm) keep 3 decimals so they are not shown as 0.00"""</span>
-<a id="L-30" name="L-30"></a>    <span class="k">if</span> <span class="ow">not</span> <span class="n">_num</span><span class="p">(</span><span class="n">x</span><span class="p">):</span>
-<a id="L-31" name="L-31"></a>        <span class="k">return</span> <span class="n">DASH</span>
-<a id="L-32" name="L-32"></a>    <span class="k">return</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">x</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">"</span> <span class="k">if</span> <span class="nb">abs</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mf">0.1</span> <span class="k">else</span> <span class="n">cm</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
-<a id="L-33" name="L-33"></a>
-<a id="L-34" name="L-34"></a>
-<a id="L-35" name="L-35"></a><span class="k">def</span><span class="w"> </span><span class="nf">jit</span><span class="p">(</span><span class="n">x</span><span class="p">):</span>
-<a id="L-36" name="L-36"></a>    <span class="k">return</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">x</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">"</span> <span class="k">if</span> <span class="n">_num</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="k">else</span> <span class="n">DASH</span>
-<a id="L-37" name="L-37"></a>
-<a id="L-38" name="L-38"></a>
-<a id="L-39" name="L-39"></a><span class="k">def</span><span class="w"> </span><span class="nf">pct</span><span class="p">(</span><span class="n">x</span><span class="p">):</span>
-<a id="L-40" name="L-40"></a>    <span class="k">if</span> <span class="ow">not</span> <span class="n">_num</span><span class="p">(</span><span class="n">x</span><span class="p">):</span>
-<a id="L-41" name="L-41"></a>        <span class="k">return</span> <span class="n">DASH</span>
-<a id="L-42" name="L-42"></a>    <span class="k">return</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">x</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2">"</span> <span class="k">if</span> <span class="nb">abs</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mf">9.95</span> <span class="k">else</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">x</span><span class="si">:</span><span class="s2">.0f</span><span class="si">}</span><span class="s2">"</span>
-<a id="L-43" name="L-43"></a>
-<a id="L-44" name="L-44"></a>
-<a id="L-45" name="L-45"></a><span class="k">def</span><span class="w"> </span><span class="nf">ratio</span><span class="p">(</span><span class="n">x</span><span class="p">):</span>
-<a id="L-46" name="L-46"></a>    <span class="k">if</span> <span class="ow">not</span> <span class="n">_num</span><span class="p">(</span><span class="n">x</span><span class="p">):</span>
-<a id="L-47" name="L-47"></a>        <span class="k">return</span> <span class="n">DASH</span>
-<a id="L-48" name="L-48"></a>    <span class="k">if</span> <span class="n">x</span> <span class="o">&gt;=</span> <span class="mf">99.5</span><span class="p">:</span>
-<a id="L-49" name="L-49"></a>        <span class="k">return</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">x</span><span class="si">:</span><span class="s2">,.0f</span><span class="si">}{</span><span class="n">TIMES</span><span class="si">}</span><span class="s2">"</span>
-<a id="L-50" name="L-50"></a>    <span class="k">if</span> <span class="n">x</span> <span class="o">&gt;=</span> <span class="mf">9.95</span><span class="p">:</span>
-<a id="L-51" name="L-51"></a>        <span class="k">return</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">x</span><span class="si">:</span><span class="s2">.0f</span><span class="si">}{</span><span class="n">TIMES</span><span class="si">}</span><span class="s2">"</span>
-<a id="L-52" name="L-52"></a>    <span class="k">if</span> <span class="n">x</span> <span class="o">&gt;=</span> <span class="mf">1.995</span><span class="p">:</span>
-<a id="L-53" name="L-53"></a>        <span class="k">return</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">x</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}{</span><span class="n">TIMES</span><span class="si">}</span><span class="s2">"</span>
-<a id="L-54" name="L-54"></a>    <span class="k">return</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">x</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}{</span><span class="n">TIMES</span><span class="si">}</span><span class="s2">"</span>
-<a id="L-55" name="L-55"></a>
-<a id="L-56" name="L-56"></a>
-<a id="L-57" name="L-57"></a><span class="k">def</span><span class="w"> </span><span class="nf">rng</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">f</span><span class="o">=</span><span class="n">cm</span><span class="p">):</span>
-<a id="L-58" name="L-58"></a>    <span class="k">return</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">f</span><span class="p">(</span><span class="n">a</span><span class="p">)</span><span class="si">}{</span><span class="n">DASH</span><span class="si">}{</span><span class="n">f</span><span class="p">(</span><span class="n">b</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span>
-<a id="L-59" name="L-59"></a>
-<a id="L-60" name="L-60"></a>
-<a id="L-61" name="L-61"></a><span class="k">def</span><span class="w"> </span><span class="nf">num</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">nd</span><span class="o">=</span><span class="mi">2</span><span class="p">):</span>
-<a id="L-62" name="L-62"></a>    <span class="k">return</span> <span class="n">signed</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">x</span><span class="si">:</span><span class="s2">.</span><span class="si">{</span><span class="n">nd</span><span class="si">}</span><span class="s2">f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span> <span class="k">if</span> <span class="n">_num</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="k">else</span> <span class="n">DASH</span>
-<a id="L-63" name="L-63"></a>
-<a id="L-64" name="L-64"></a>
-<a id="L-65" name="L-65"></a><span class="k">def</span><span class="w"> </span><span class="nf">ms</span><span class="p">(</span><span class="n">x</span><span class="p">):</span>
-<a id="L-66" name="L-66"></a>    <span class="k">return</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">x</span><span class="si">:</span><span class="s2">.0f</span><span class="si">}</span><span class="s2">"</span> <span class="k">if</span> <span class="n">_num</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="k">else</span> <span class="n">DASH</span>
+<span class="normal"><a href="#L-66">66</a></span></pre></div></td><td class="code"><div><pre><span></span><span id="L-1"></span><span class="sd">"""Number formatting shared by tables.py and canonical_numbers.py (the website's number style):</span>
+<span id="L-2"></span><span class="sd">errors in cm with 2 decimals (1 decimal at &gt;= 10 cm); jitter in rad/s per 50 ms step with 3 decimals;</span>
+<span id="L-3"></span><span class="sd">percentages as integers (1 decimal below 10 %); ratios with a multiplication sign; a real minus sign</span>
+<span id="L-4"></span><span class="sd">and an en dash for ranges."""</span>
+<span id="L-5"></span><span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
+<span id="L-6"></span>
+<span id="L-7"></span><span class="n">MINUS</span><span class="p">,</span> <span class="n">DASH</span><span class="p">,</span> <span class="n">TIMES</span> <span class="o">=</span> <span class="s2">"</span><span class="se">\u2212</span><span class="s2">"</span><span class="p">,</span> <span class="s2">"</span><span class="se">\u2013</span><span class="s2">"</span><span class="p">,</span> <span class="s2">"</span><span class="se">\u00d7</span><span class="s2">"</span>
+<span id="L-8"></span>
+<span id="L-9"></span>
+<span id="L-10"></span><span class="k">def</span><span class="w"> </span><span class="nf">_num</span><span class="p">(</span><span class="n">x</span><span class="p">):</span>
+<span id="L-11"></span>    <span class="k">return</span> <span class="n">x</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="ow">not</span> <span class="p">(</span><span class="nb">isinstance</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="nb">float</span><span class="p">)</span> <span class="ow">and</span> <span class="n">math</span><span class="o">.</span><span class="n">isnan</span><span class="p">(</span><span class="n">x</span><span class="p">))</span>
+<span id="L-12"></span>
+<span id="L-13"></span>
+<span id="L-14"></span><span class="k">def</span><span class="w"> </span><span class="nf">signed</span><span class="p">(</span><span class="n">s</span><span class="p">):</span>
+<span id="L-15"></span>    <span class="k">return</span> <span class="n">s</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">"-"</span><span class="p">,</span> <span class="n">MINUS</span><span class="p">)</span>
+<span id="L-16"></span>
+<span id="L-17"></span>
+<span id="L-18"></span><span class="k">def</span><span class="w"> </span><span class="nf">cm</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">plus</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+<span id="L-19"></span><span class="w">    </span><span class="sd">"""error / length in cm: 2 decimals, 1 decimal at &gt;= 10 cm"""</span>
+<span id="L-20"></span>    <span class="k">if</span> <span class="ow">not</span> <span class="n">_num</span><span class="p">(</span><span class="n">x</span><span class="p">):</span>
+<span id="L-21"></span>        <span class="k">return</span> <span class="n">DASH</span>
+<span id="L-22"></span>    <span class="n">s</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">x</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2">"</span> <span class="k">if</span> <span class="nb">abs</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="o">&gt;=</span> <span class="mf">9.995</span> <span class="k">else</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">x</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">"</span>
+<span id="L-23"></span>    <span class="k">if</span> <span class="n">plus</span> <span class="ow">and</span> <span class="n">x</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+<span id="L-24"></span>        <span class="n">s</span> <span class="o">=</span> <span class="s2">"+"</span> <span class="o">+</span> <span class="n">s</span>
+<span id="L-25"></span>    <span class="k">return</span> <span class="n">signed</span><span class="p">(</span><span class="n">s</span><span class="p">)</span>
+<span id="L-26"></span>
+<span id="L-27"></span>
+<span id="L-28"></span><span class="k">def</span><span class="w"> </span><span class="nf">cm3</span><span class="p">(</span><span class="n">x</span><span class="p">):</span>
+<span id="L-29"></span><span class="w">    </span><span class="sd">"""small simulated errors (&lt; 0.1 cm) keep 3 decimals so they are not shown as 0.00"""</span>
+<span id="L-30"></span>    <span class="k">if</span> <span class="ow">not</span> <span class="n">_num</span><span class="p">(</span><span class="n">x</span><span class="p">):</span>
+<span id="L-31"></span>        <span class="k">return</span> <span class="n">DASH</span>
+<span id="L-32"></span>    <span class="k">return</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">x</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">"</span> <span class="k">if</span> <span class="nb">abs</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mf">0.1</span> <span class="k">else</span> <span class="n">cm</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+<span id="L-33"></span>
+<span id="L-34"></span>
+<span id="L-35"></span><span class="k">def</span><span class="w"> </span><span class="nf">jit</span><span class="p">(</span><span class="n">x</span><span class="p">):</span>
+<span id="L-36"></span>    <span class="k">return</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">x</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">"</span> <span class="k">if</span> <span class="n">_num</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="k">else</span> <span class="n">DASH</span>
+<span id="L-37"></span>
+<span id="L-38"></span>
+<span id="L-39"></span><span class="k">def</span><span class="w"> </span><span class="nf">pct</span><span class="p">(</span><span class="n">x</span><span class="p">):</span>
+<span id="L-40"></span>    <span class="k">if</span> <span class="ow">not</span> <span class="n">_num</span><span class="p">(</span><span class="n">x</span><span class="p">):</span>
+<span id="L-41"></span>        <span class="k">return</span> <span class="n">DASH</span>
+<span id="L-42"></span>    <span class="k">return</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">x</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2">"</span> <span class="k">if</span> <span class="nb">abs</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mf">9.95</span> <span class="k">else</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">x</span><span class="si">:</span><span class="s2">.0f</span><span class="si">}</span><span class="s2">"</span>
+<span id="L-43"></span>
+<span id="L-44"></span>
+<span id="L-45"></span><span class="k">def</span><span class="w"> </span><span class="nf">ratio</span><span class="p">(</span><span class="n">x</span><span class="p">):</span>
+<span id="L-46"></span>    <span class="k">if</span> <span class="ow">not</span> <span class="n">_num</span><span class="p">(</span><span class="n">x</span><span class="p">):</span>
+<span id="L-47"></span>        <span class="k">return</span> <span class="n">DASH</span>
+<span id="L-48"></span>    <span class="k">if</span> <span class="n">x</span> <span class="o">&gt;=</span> <span class="mf">99.5</span><span class="p">:</span>
+<span id="L-49"></span>        <span class="k">return</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">x</span><span class="si">:</span><span class="s2">,.0f</span><span class="si">}{</span><span class="n">TIMES</span><span class="si">}</span><span class="s2">"</span>
+<span id="L-50"></span>    <span class="k">if</span> <span class="n">x</span> <span class="o">&gt;=</span> <span class="mf">9.95</span><span class="p">:</span>
+<span id="L-51"></span>        <span class="k">return</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">x</span><span class="si">:</span><span class="s2">.0f</span><span class="si">}{</span><span class="n">TIMES</span><span class="si">}</span><span class="s2">"</span>
+<span id="L-52"></span>    <span class="k">if</span> <span class="n">x</span> <span class="o">&gt;=</span> <span class="mf">1.995</span><span class="p">:</span>
+<span id="L-53"></span>        <span class="k">return</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">x</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}{</span><span class="n">TIMES</span><span class="si">}</span><span class="s2">"</span>
+<span id="L-54"></span>    <span class="k">return</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">x</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}{</span><span class="n">TIMES</span><span class="si">}</span><span class="s2">"</span>
+<span id="L-55"></span>
+<span id="L-56"></span>
+<span id="L-57"></span><span class="k">def</span><span class="w"> </span><span class="nf">rng</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">f</span><span class="o">=</span><span class="n">cm</span><span class="p">):</span>
+<span id="L-58"></span>    <span class="k">return</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">f</span><span class="p">(</span><span class="n">a</span><span class="p">)</span><span class="si">}{</span><span class="n">DASH</span><span class="si">}{</span><span class="n">f</span><span class="p">(</span><span class="n">b</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span>
+<span id="L-59"></span>
+<span id="L-60"></span>
+<span id="L-61"></span><span class="k">def</span><span class="w"> </span><span class="nf">num</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">nd</span><span class="o">=</span><span class="mi">2</span><span class="p">):</span>
+<span id="L-62"></span>    <span class="k">return</span> <span class="n">signed</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">x</span><span class="si">:</span><span class="s2">.</span><span class="si">{</span><span class="n">nd</span><span class="si">}</span><span class="s2">f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span> <span class="k">if</span> <span class="n">_num</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="k">else</span> <span class="n">DASH</span>
+<span id="L-63"></span>
+<span id="L-64"></span>
+<span id="L-65"></span><span class="k">def</span><span class="w"> </span><span class="nf">ms</span><span class="p">(</span><span class="n">x</span><span class="p">):</span>
+<span id="L-66"></span>    <span class="k">return</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">x</span><span class="si">:</span><span class="s2">.0f</span><span class="si">}</span><span class="s2">"</span> <span class="k">if</span> <span class="n">_num</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="k">else</span> <span class="n">DASH</span>
 </pre></div></td></tr></table></div>
 </div></section>
 </main>
@@ -244,9 +248,8 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 </footer>
 <dialog class="zoom" id="zoom" aria-label="Enlarged figure">
   <button type="button" data-close>Close</button>
-  <img alt="">
 </dialog>
-<script src="../assets/js/site.js?v=c3b0d30a" defer></script>
+<script src="../assets/js/site.js?v=6aaacfcc" defer></script>
 
 </body>
 </html>

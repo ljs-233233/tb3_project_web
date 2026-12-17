@@ -66,6 +66,7 @@
 
   <text class="d-bt" x="812" y="190">Tuned Lab 8</text>
   <text class="d-bs" x="812" y="208">k ≈ 8.4 /s</text>
+  <text class="d-bs" x="812" y="226">(sideways gain)</text>
   <rect x="931" y="186" width="28" height="20" rx="4" fill="#fcfcfa" stroke="#257de0" stroke-width="2"/>
   <text class="d-bs" x="970" y="201">≈0.19 s: barely above</text>
   <text class="d-bs" x="970" y="219">the measured delay</text>

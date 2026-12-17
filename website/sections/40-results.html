@@ -3,7 +3,7 @@
     <header class="section-head">
       <p class="kicker">4 · Results</p>
       <h2 id="results-h">Results</h2>
-      <p class="lede">On the real robot the best smooth controllers tracked the slow paths to about 1 cm RMS error, as measured by wheel odometry: the two residual RL policies trained on late poses (v4) at 0.97 and 1.01 cm, plain Lab 8 at 1.36 cm. In simulation the best learned controller had been an order of magnitude better than Lab 8 (0.015 vs 0.26 cm on held-out paths in MuJoCo); on the robot most of that edge disappeared.</p>
+      <p class="lede">On the real robot the best smooth controllers tracked the slow paths to about 1 cm RMS error, as measured by wheel odometry: the two residual RL policies trained on late, delayed poses (RL + pure pursuit v4 at 0.97 cm, RL + Lab 8 v4 at 1.01 cm) and plain Lab 8 at 1.36 cm. In simulation the best learned controller had been an order of magnitude better than Lab 8 (0.015 vs 0.26 cm on held-out paths in MuJoCo); on the robot most of that edge disappeared.</p>
     </header>
     <div class="stats res-stats">
       <div class="stat"><b>161</b><span>logged runs on the real robot over 7 days (110 min), plus 20 in Gazebo</span></div>
@@ -14,19 +14,21 @@
     </div>
 
     <h3 id="results-table" class="sub">How well it worked: the results table</h3>
+    <p class="deep-ask">Staff feedback: “your work really lacked a results table …”</p>
     <div class="prose">
-      <p>The fairest comparison in the logs is the slow paths: 12 of the 14 controller versions on the same four paths (sine, spiral, half-size star and rounded star, re-timed so that no wheel needs more than 0.17 m/s; the two v1 policies drove only the sine), on the same flat floor, on two afternoons (Dec 8–9). That is 53 runs. Each row gives what the robot did and what MuJoCo, the simulator the policies were trained in, predicted for the same runs.</p>
+      <p><strong>Here it is.</strong> The fairest comparison in the logs is the slow paths: 53 runs of 12 of the 14 controller versions, on the same flat floor, on two afternoons (Dec 8–9). The four paths are the sine, spiral, half-size star and rounded star, re-timed so that no wheel needs more than 0.17 m/s; the two v1 policies drove only the sine. Each row gives what the robot did and what two simulations predicted for the same runs: MuJoCo, the simulator the policies were trained in, and a model fitted to the robot's logs for this site.</p>
       <p>Two cautions before the numbers. The errors are what the robot's own wheel odometry measured; there is no ground truth, so wheel slip does not show. And the samples are small: one or two runs per controller and path, and repeats of the same configuration differ by a median factor of 2.3.</p>
+      <p><strong>Version names.</strong> “Tuned” = gains tuned by Optuna in simulation; v1 = the first residual RL policies (Nov 24); Dec 9 retrain = v1's hand-set settings retrained on 2,000 new paths; v3 = settings chosen by Optuna; v4 = trained on late poses (0–100 ms old, sometimes not updated, like odometry over WiFi). In the tables PP = pure pursuit, and RL+Lab 8 / RL+PP = residual RL on Lab 8 / on pure pursuit. <a href="#design-versions">All versions</a>.</p>
     </div>
     <!-- include: partials/tables/real_slow_flat.html -->
     <div class="prose">
       <h4>What the table says</h4>
       <ul class="res-takeaways">
         <li><b>The best smooth controllers reach about 1 cm.</b> The two late-pose policies (RL + pure pursuit v4 0.97 cm, RL + Lab 8 v4 1.01 cm) and Lab 8 (1.36 cm) are the most accurate controllers whose turn command stays smooth. Their run ranges overlap, so with 4–6 runs each they cannot be ranked; RL + Lab 8 v4 is the smoothest of all (0.014 rad/s per step).</li>
-        <li><b>The lowest median belongs to a controller that chatters.</b> RL + Lab 8 v3 has the best median (0.86 cm) and the best single run (0.61 cm), but its turn command reverses about twice a second. Chattering versions are also less reliable: over all slow-path runs they missed the goal in 23&nbsp;% of runs, the smooth ones in 3.0&nbsp;% (<a href="#jitter">why it jittered</a>).</li>
-        <li><b>Tuning and retraining in simulation did not carry over.</b> Pure pursuit with Optuna-tuned gains reached the goal in 1 of 7 runs; the Dec 9 retrain, the best controller in MuJoCo, had a 6.31 cm median.</li>
-        <li><b>MuJoCo was optimistic by a factor of 1.6 (pure pursuit) to 1,094 (RL + Lab 8 Dec 9)</b>, and its ranking of the controllers does not predict the robot's (Spearman ρ = 0.12). A simple model fitted to the robot's own logs does (ρ = 0.70): see <a href="#sim-to-real">the sim-to-real gap</a>.</li>
-        <li><b>Lab 8 beat pure pursuit, 1.36 vs 2.49 cm (1.8×)</b>; our pure pursuit is the team's version adapted to timed paths. Why: <a href="#lab8-vs-pp">Lab 8 vs pure pursuit</a>.</li>
+        <li><b>The lowest median belongs to a controller that chatters.</b> RL + Lab 8 v3 has the best median (0.86 cm) and the best single run (0.61 cm), but its turn command reverses about twice a second. Chattering versions are also less reliable: over all slow-path runs (both floors) they missed the goal in 23&nbsp;% of runs, the smooth ones in 3.0&nbsp;% (<a href="#jitter">why it jittered</a>).</li>
+        <li><b>Tuning and retraining in simulation did not carry over.</b> Pure pursuit with Optuna-tuned gains reached the goal in 1 of 7 runs; the RL + Lab 8 Dec 9 retrain, the best controller in MuJoCo, had a 6.31 cm median.</li>
+        <li><b>MuJoCo was optimistic by a factor of 1.6 (pure pursuit) to 1,094 (RL + Lab 8 Dec 9)</b>, and its ranking of the controllers does not predict the robot's (rank correlation, Spearman ρ = 0.12). A simple model fitted to the robot's own logs for this site does (ρ = 0.70): see <a href="#sim-to-real">the sim-to-real gap</a>.</li>
+        <li><b>Lab 8 beat pure pursuit, 1.36 vs 2.49 cm (1.8×)</b>; “pure pursuit” here is the team's version adapted to timed paths. Why: <a href="#lab8-vs-pp">Lab 8 vs pure pursuit</a>.</li>
       </ul>
     </div>
     <figure class="fig">
@@ -42,9 +44,31 @@
   </div></div>
 
   <div class="band"><div class="wrap">
+    <h4 class="res-h4 res-h4-top" id="results-pair">One path, four controllers: the robot and the simulator</h4>
+    <div class="prose">
+      <p>The same four controllers on the same slow star, once on the robot and once in MuJoCo, in the same layout. In simulation RL + Lab 8 v3 is almost perfect (0.01 cm); on the robot every controller is worse, by very different factors. <a href="#sim-to-real">The next part</a> explains why.</p>
+    </div>
+    <div class="video-grid res-pair">
+      <figure class="fig">
+        <span class="media-label">Real robot · odometry animation (not camera video)</span>
+        <video controls muted playsinline preload="none" poster="assets/video/real_star_slow_4up_3x.jpg" width="1152" height="1320" aria-label="Real-robot odometry animation at 3 times speed: Lab 8, pure pursuit, RL + Lab 8 v3 and RL + pure pursuit v4 on the slow star, one panel each"><source src="assets/video/real_star_slow_4up_3x.mp4" type="video/mp4"></video>
+        <figcaption><b>On the robot, the most accurate run zigzags (slow star, one run per controller, 3× speed).</b> Flat floor, Dec 8. Top: Lab 8 1.67 cm, pure pursuit 2.78 cm; bottom: RL + Lab 8 v3 0.61 cm, RL + pure pursuit v4 1.36 cm. Watch RL + Lab 8 v3: the most accurate run also zigzags on every leg (turn jitter of these two runs: 0.153 vs 0.015 rad/s per step for Lab 8). Single runs, so not a ranking. An animated plot of the logged wheel odometry, not camera video; <a href="assets/video/real_star_slow_4up.mp4">real-time version</a> (64 s).</figcaption>
+      </figure>
+      <figure class="fig">
+        <span class="media-label">MuJoCo simulation</span>
+        <video controls muted playsinline preload="none" poster="assets/video/sim_star_slow_4up.jpg" width="1284" height="892" aria-label="MuJoCo simulation at 3 times speed: the same four controllers on the slow star, one panel each"><source src="assets/video/sim_star_slow_4up.mp4" type="video/mp4"></video>
+        <figcaption><b>In MuJoCo all four do better (same path and layout, 3× speed).</b> In the training simulator RL + Lab 8 v3 is almost perfect (0.01 cm) and pure pursuit is the worst (2.21 cm); Lab 8 0.27 cm, RL + pure pursuit v4 0.88 cm. On the robot the same controllers did 1.3× (pure pursuit) to 50× (RL + Lab 8 v3) worse. Rendered for this site with the node's own controller code; the errors match the team's simulation table to 0.01 cm.</figcaption>
+      </figure>
+    </div>
+
+  </div></div>
+
+  <!-- include: parts/results-deep.html -->
+
+  <div class="band res-band"><div class="wrap">
     <h3 id="results-tasks" class="sub">What tasks it performed: the runs, what went wrong, how repeatable it was</h3>
     <div class="prose">
-      <p>Every run asked the same thing: keep the tracked point, 10 cm ahead of the wheel axle, on a reference point that moves along a path on a timetable. Between Nov 19 and Dec 9 the robot drove <a href="runs/index.html">161 logged runs</a> in 9 sessions, about 820 m by odometry (summed for this site): 10 paths (five shapes at full speed, slow copies of four of them, and an early full-size star), 14 controller versions, 121 runs on the flat lab floor and 40 on an uneven floor. The same ROS 2 node ran 20 times in Gazebo, and the controllers were also benchmarked in simulation on held-out paths, which were never used to train a policy or fit a gain (the v3 and v4 RL settings were, however, chosen by their score on the 50-path set).</p>
+      <p>Every run asked the same thing: keep the tracked point, 10 cm ahead of the wheel axle, on a reference point that moves along a path on a timetable. Between Nov 19 and Dec 9 the robot drove <a href="runs/index.html">161 logged runs</a> in 9 sessions, about 820 m by odometry (summed for this site): 10 paths (five shapes at full speed, slow copies of four of them, and an early full-size star), 14 controller versions, 121 runs on the flat lab floor and 40 on an uneven floor. The same ROS 2 node also ran in Gazebo (20 logged runs; v3 and v4 were run there too, but those logs are not in the repository), and the controllers were benchmarked in simulation on held-out paths, which were never used to train a policy or fit a gain (although the v3 and v4 RL settings were chosen by their score on the 50 held-out paths).</p>
     </div>
     <figure class="fig deck">
       <img src="assets/deck/real_iterations.webp" width="1000" height="432" alt="All 161 real-robot runs plotted by session from Nov 19 to Dec 9 on a log error axis, coloured by controller family: session medians of 15.5 and 9.84 cm on Dec 6 and 7 at full speed fall to 1.84 cm on the Dec 8 slow paths; most runs that missed the goal used pure pursuit or RL + pure pursuit." loading="lazy" data-zoom>
@@ -54,14 +78,14 @@
 
     <h4 class="res-h4">Full speed vs the slow paths</h4>
     <div class="prose">
-      <p>The full-speed paths ask a wheel for up to 0.248 m/s, and for more than 0.19 m/s during 40–68&nbsp;% of the path, but the robot's wheels top out near 0.19 m/s. That limit dominated the real error on the full-speed paths. The team's answer was the slow paths, which never ask for more than 0.17 m/s. The ladder from simulation to the robot shows the cost on the full-speed figure-eight: Lab 8 0.22 cm in MuJoCo, 0.49 cm in Gazebo, 2.08 cm on the robot (median of 4 runs); pure RL 0.04, 1.81 and 8.56 cm (9 runs). The full ladder for every controller and path is in “More tables” above.</p>
+      <p>The full-speed paths ask a wheel for up to 0.248 m/s, and for more than 0.19 m/s during 40–68&nbsp;% of the path, but the robot's wheels top out near 0.19 m/s. That limit dominated the real error on the full-speed paths. The team's answer was the slow paths, which never ask for more than 0.17 m/s. The ladder from simulation to the robot shows the cost on the full-speed figure-eight: Lab 8 0.22 cm in MuJoCo, 0.49 cm in Gazebo, 2.08 cm on the robot (median of 4 runs); pure RL 0.04, 1.81 and 8.56 cm (9 runs). The full ladder for every controller and path is in “More tables” under the <a href="#results-table">results table</a>.</p>
     </div>
 
     <h4 class="res-h4">In simulation, in brief</h4>
     <div class="prose">
       <ul>
         <li><b>Learning wins by an order of magnitude in MuJoCo.</b> On 50 held-out paths the Dec 9 residual policy on Lab 8 averaged 0.015 cm against 0.26 cm for Lab 8 (17×) and 0.061 cm for Lab 8 with Optuna-tuned gains. The first (v1) residual policies beat their base controller on all 100 of another set of held-out paths (Lab 8 0.37 → 0.10 cm, pure pursuit 2.35 → 0.82 cm).</li>
-        <li><b>The edge shrinks with every step towards the robot.</b> In Gazebo, running the real ROS 2 node, Lab 8's mean error over four paths went from 0.30 cm (MuJoCo) to 0.54 cm and pure RL's from 0.08 to 1.82 cm (23×); all 20 Gazebo runs reached the goal. In a kinematic model with a 150 ms command delay, Lab 8 grew from 0.15 to 1.10 cm, while pure pursuit barely changed (1.42 → 1.57 cm).</li>
+        <li><b>The edge shrinks with every step towards the robot.</b> In Gazebo, running the real ROS 2 node, Lab 8's mean error over the four test paths of the Nov 24 benchmark (with the full-size star) went from 0.30 cm (MuJoCo) to 0.54 cm and pure RL's from 0.08 to 1.82 cm (23×); all 20 Gazebo runs reached the goal. In a kinematic model with a 150 ms command delay, Lab 8 grew from 0.15 to 1.10 cm, while pure pursuit barely changed (1.42 → 1.57 cm).</li>
         <li><b>The simulation tables are reproducible.</b> Re-running the team's benchmarks for this site with the original policy files matched 445 of the 455 numbers in their result tables to the printed digits; the other 10 differ by at most 0.034 cm (<a href="data/index.html#csv-reproduction">data</a>).</li>
       </ul>
     </div>
@@ -81,7 +105,10 @@
       </ul>
       <p>Reaching the goal is not the same as being accurate: all 11 pure-RL runs on the robot reached it, at 5.45–17.6 cm.</p>
     </div>
-    <!-- include: partials/tables/failures.html -->
+    <details class="more">
+      <summary>More: the 28 missed runs, by controller</summary>
+      <!-- include: partials/tables/failures.html -->
+    </details>
 
     <h4 class="res-h4">Repeatability</h4>
     <div class="prose">
@@ -89,42 +116,23 @@
     </div>
     <figure class="fig">
       <img src="assets/fig/results-repeatability.png" width="1000" height="254" alt="Dot plot of the 29 configurations run two or more times, at their worst-to-best error ratio on a log axis from 1 to 50: the median is 2.3, 16 of 29 are at 2 or more, the most repeatable is Lab 8 on the slow sine at 1.06 and the least is RL+PP v4 on the full-speed spiral at 36.7." loading="lazy" data-zoom>
-      <figcaption><b>How much repeat runs differ.</b> One dot per configuration run two or more times, at the ratio of its worst to its best run (log scale); the shaded area is 2× or more. Real robot, wheel odometry, the three floor-uncertain runs left out. Drawn for this site from <a href="data/repeatability.csv">data/repeatability.csv</a>.</figcaption>
+      <figcaption><b>Repeat runs differ by a median 2.3×.</b> One dot per configuration run two or more times, at the ratio of its worst to its best run (log scale); the shaded area is 2× or more. Real robot, wheel odometry, the three floor-uncertain runs left out. Drawn for this site from <a href="data/repeatability.csv">data/repeatability.csv</a>.</figcaption>
     </figure>
   </div></div>
 
-  <div class="band alt"><div class="wrap">
-    <h4 class="res-h4 res-h4-top">One path, four controllers: the robot and the simulator</h4>
-    <div class="prose">
-      <p>The same four controllers on the same slow star, once on the robot and once in MuJoCo, in the same layout. In simulation the learned policy is almost perfect; on the robot every controller is worse, by very different factors. <a href="#sim-to-real">The next part</a> explains why.</p>
-    </div>
-    <div class="video-grid res-pair">
-      <figure class="fig">
-        <span class="media-label">Real robot · odometry animation (not camera video)</span>
-        <video controls muted playsinline preload="none" poster="assets/video/real_star_slow_4up_3x.jpg" width="1152" height="1320" aria-label="Real-robot odometry animation at 3 times speed: Lab 8, pure pursuit, RL + Lab 8 v3 and RL + pure pursuit v4 on the slow star, one panel each"><source src="assets/video/real_star_slow_4up_3x.mp4" type="video/mp4"></video>
-        <figcaption><b>Real robot, slow star, one run per controller (3× speed).</b> Flat floor, Dec 8. Top: Lab 8 1.67 cm, pure pursuit 2.78 cm; bottom: RL + Lab 8 v3 0.61 cm, RL + pure pursuit v4 1.36 cm. Watch RL + Lab 8 v3: the most accurate run also zigzags on every leg (turn jitter 0.153 vs 0.015 rad/s per step for Lab 8). Single runs, so not a ranking. An animated plot of the logged wheel odometry, not camera video; <a href="assets/video/real_star_slow_4up.mp4">real-time version</a> (64 s).</figcaption>
-      </figure>
-      <figure class="fig">
-        <span class="media-label">MuJoCo simulation</span>
-        <video controls muted playsinline preload="none" poster="assets/video/sim_star_slow_4up.jpg" width="1284" height="892" aria-label="MuJoCo simulation at 3 times speed: the same four controllers on the slow star, one panel each"><source src="assets/video/sim_star_slow_4up.mp4" type="video/mp4"></video>
-        <figcaption><b>The same four in MuJoCo, same path and layout (3× speed).</b> In the training simulator RL + Lab 8 v3 is almost perfect (0.01 cm) and pure pursuit is the worst (2.21 cm); Lab 8 0.27 cm, RL + pure pursuit v4 0.88 cm. On the robot the same controllers did 1.3× (pure pursuit) to 50× (RL + Lab 8 v3) worse. Rendered for this site with the node's own controller code; the errors match the team's simulation table to 0.01 cm.</figcaption>
-      </figure>
-    </div>
-
-  </div></div>
-
-  <!-- include: parts/results-deep.html -->
-
-  <div class="band alt"><div class="wrap">
+  <div class="band alt res-band"><div class="wrap">
     <h3 id="results-terrain" class="sub">On an uneven floor, and the terrain work</h3>
     <div class="prose">
-      <p>On the evening of Dec 9 the robot drove 40 slow-path runs on an uneven floor, with the flat-floor controllers unchanged (none of them uses the IMU) and the IMU logged. <b>36 of the 40 reached the goal</b>, at a median of 2.59 cm against 1.92 cm for the 41 flat-floor runs of the same controllers and paths. The uneven floor was worse in 20 of 30 controller-and-path cells (median ratio 1.28), which is weak evidence: a sign test gives p = 0.10, with 1–3 runs per cell from different sessions. Lab 8 and RL + Lab 8 v4 stayed between 1.2 and 2.5 cm; the worst uneven-floor runs came from chattering versions (RL + pure pursuit v3 74.7 cm, RL + Lab 8 v3 40.4 cm, both on the spiral).</p>
+      <p>On the evening of Dec 9 the robot drove 40 slow-path runs on an uneven floor, with the flat-floor controllers unchanged (none of them uses the IMU) and the IMU logged. <b>36 of the 40 reached the goal</b>, at a median of 2.59 cm against 1.92 cm for the 41 flat-floor runs of the same controllers and paths. The uneven floor was worse in 20 of 30 controller-and-path cells (median ratio 1.28×), which is weak evidence: a sign test gives p = 0.10, with 1–3 runs per cell from different sessions. Lab 8 and RL + Lab 8 v4 stayed between 1.2 and 2.5 cm; the worst uneven-floor runs came from chattering versions (RL + pure pursuit v3 74.7 cm, RL + Lab 8 v3 40.4 cm, both on the spiral).</p>
       <p>What the floor was is not documented. The robot rolled far less on it than it would have on the terrain course the team designed (median largest roll change 3.2° against 10.1° predicted for the course on the same paths), so it was very probably not that course, which, as far as the repository shows, was designed but never printed (<a href="#mat-cad">CAD</a>).</p>
     </div>
-    <!-- include: partials/tables/uneven_vs_flat.html -->
+    <details class="more">
+      <summary>More: uneven vs flat floor, cell by cell (30 cells)</summary>
+      <!-- include: partials/tables/uneven_vs_flat.html -->
+    </details>
     <figure class="fig deck">
       <img src="assets/deck/terrain_real_uneven.webp" width="1000" height="432" alt="Real-robot error per controller on the slow sine, spiral and star, flat-floor runs in grey and uneven-floor runs in the controller colour, medians joined by a line: most lines point to higher error on the uneven floor, but not all; Lab 8 and RL + Lab 8 v4 stay below 2.5 cm on both floors." loading="lazy" data-zoom>
-      <figcaption><b>Flat vs uneven floor, run by run.</b> Grey: flat-floor runs; colour: uneven-floor runs of the same controller and path; the line joins the two medians. Worse on the uneven floor in 20 of 30 cells, but with 1–3 runs per cell. Real robot, wheel odometry, which cannot see wheel slip on bumps; figure from the project's presentation.</figcaption>
+      <figcaption><b>Mostly worse on the uneven floor, but weak evidence.</b> Grey: flat-floor runs; colour: uneven-floor runs of the same controller and path; the line joins the two medians. Worse on the uneven floor in 20 of 30 cells, but with 1–3 runs per cell. Real robot, wheel odometry, which cannot see wheel slip on bumps; figure from the project's presentation.</figcaption>
     </figure>
     <div class="split res-two">
       <figure class="fig">
@@ -151,7 +159,7 @@
     </figure>
   </div></div>
 
-  <div class="band"><div class="wrap">
+  <div class="band res-band"><div class="wrap">
     <h3 id="results-media" class="sub">Pictures and videos</h3>
     <div class="prose">
       <p>Every video is labelled. <b>“Real robot · odometry animation”</b> is the team's live plot of a run: the robot's logged wheel odometry drawn over the reference while it drove, not camera video. <b>“MuJoCo simulation”</b> is a render of the simulator. No camera footage or photo of the robot is in the project's repository. All 110 run replays, one per surviving GIF, are on the <a href="runs/index.html">every-run page</a>.</p>
@@ -159,9 +167,9 @@
     <div class="placeholder">Team: add your camera footage of the demo here (and photos of the robot and the lab), with the date and which controller and path each clip shows.</div>
     <div class="video-grid res-wall">
       <figure class="fig">
-        <span class="media-label">Real robot · odometry animation</span>
+        <span class="media-label">Real robot · odometry animation (not camera video)</span>
         <video controls muted playsinline preload="none" poster="assets/video/real_star_slow_4up.jpg" width="1152" height="1320" aria-label="Real-robot odometry animation in real time: Lab 8, pure pursuit, RL + Lab 8 v3 and RL + pure pursuit v4 on the slow star"><source src="assets/video/real_star_slow_4up.mp4" type="video/mp4"></video>
-        <figcaption><b>Slow star, four controllers, real time.</b> Dec 8: Lab 8 1.67, pure pursuit 2.78, RL + Lab 8 v3 0.61, RL + pure pursuit v4 1.36 cm. <a class="res-where" href="#results-tasks">With its MuJoCo twin: What tasks it performed</a></figcaption>
+        <figcaption><b>Slow star, four controllers, real time.</b> Dec 8: Lab 8 1.67, pure pursuit 2.78, RL + Lab 8 v3 0.61, RL + pure pursuit v4 1.36 cm. <a class="res-where" href="#results-pair">Discussed in: one path, four controllers</a></figcaption>
       </figure>
       <figure class="fig">
         <span class="media-label">MuJoCo simulation</span>
@@ -169,27 +177,27 @@
         <figcaption><b>The same four in MuJoCo (3× speed).</b> 0.27, 2.21, 0.01 and 0.88 cm. <a class="res-where" href="#sim-to-real">Discussed in: the sim-to-real gap</a></figcaption>
       </figure>
       <figure class="fig">
-        <span class="media-label">Real robot · odometry animation</span>
+        <span class="media-label">Real robot · odometry animation (not camera video)</span>
         <video controls muted playsinline preload="none" poster="assets/video/real_star_lab8_vs_pp.jpg" width="1152" height="680" aria-label="Real-robot odometry animation: Lab 8 and pure pursuit side by side on the half-size star at full speed"><source src="assets/video/real_star_lab8_vs_pp.mp4" type="video/mp4"></video>
         <figcaption><b>Lab 8 vs pure pursuit, half-size star at full speed.</b> Dec 7: Lab 8 lags at the tips but reaches the goal (9.28 cm); pure pursuit falls behind at each tip and misses it (29.7 cm). <a class="res-where" href="#lab8-vs-pp">Discussed in: Lab 8 vs pure pursuit</a></figcaption>
       </figure>
       <figure class="fig">
         <span class="media-label">MuJoCo simulation</span>
         <video controls muted playsinline preload="none" poster="assets/video/sim_star_corner_lab8_vs_pp.jpg" width="1284" height="606" aria-label="MuJoCo simulation, close-up of one tip of the half-size star: Lab 8 stays on the reference, pure pursuit falls behind and swings wide"><source src="assets/video/sim_star_corner_lab8_vs_pp.mp4" type="video/mp4"></video>
-        <figcaption><b>One star tip, close up (half speed).</b> Lab 8's error peaks at 1.90 cm; pure pursuit falls behind and swings wide, to 11.2 cm. <a class="res-where" href="#lab8-vs-pp">Discussed in: Lab 8 vs pure pursuit</a></figcaption>
+        <figcaption><b>One star tip, close up (half speed).</b> Lab 8's error at this tip peaks at 1.90 cm; pure pursuit falls behind and swings wide, to 11.2 cm (median over all the star's tips: 1.56 vs 9.85 cm). <a class="res-where" href="#lab8-vs-pp">Discussed in: Lab 8 vs pure pursuit</a></figcaption>
       </figure>
       <figure class="fig">
-        <span class="media-label">Real robot · odometry animation</span>
+        <span class="media-label">Real robot · odometry animation (not camera video)</span>
         <video controls muted playsinline preload="none" poster="assets/video/real_spiral_slow_tuned_vs_default.jpg" width="1152" height="680" aria-label="Real-robot odometry animation: Lab 8 with default gains tracks the slow spiral smoothly; with tuned gains it wobbles side to side"><source src="assets/video/real_spiral_slow_tuned_vs_default.mp4" type="video/mp4"></video>
         <figcaption><b>Default vs Optuna-tuned Lab 8 gains, slow spiral.</b> Dec 8: smooth at k = 1 (0.81 cm, jitter 0.010 rad/s per step); with the tuned gains the robot oscillates side to side (1.26 cm, jitter 0.209). <a class="res-where" href="#jitter">Discussed in: why it jittered</a></figcaption>
       </figure>
       <figure class="fig">
-        <span class="media-label">Real robot · odometry animation</span>
+        <span class="media-label">Real robot · odometry animation (not camera video)</span>
         <video controls muted playsinline preload="none" poster="assets/video/real_star_slow_rl_v3_vs_v4.jpg" width="1152" height="680" aria-label="Real-robot odometry animation: residual policy v3 zigzags along every leg of the slow star, v4 drives smoothly"><source src="assets/video/real_star_slow_rl_v3_vs_v4.mp4" type="video/mp4"></video>
         <figcaption><b>RL + Lab 8 v3 vs v4, slow star.</b> Dec 8: v3 zigzags (0.61 cm, jitter 0.153); v4, trained on late poses, is smooth (1.33 cm, jitter 0.014). <a class="res-where" href="#jitter">Discussed in: why it jittered</a></figcaption>
       </figure>
       <figure class="fig">
-        <span class="media-label">Real robot · odometry animation</span>
+        <span class="media-label">Real robot · odometry animation (not camera video)</span>
         <video controls muted playsinline preload="none" poster="assets/video/real_spiral_lab8_vs_pure_rl.jpg" width="1152" height="680" aria-label="Real-robot odometry animation: Lab 8 follows the spiral closely, pure RL wobbles on the inner loops and cuts the outer loop"><source src="assets/video/real_spiral_lab8_vs_pure_rl.mp4" type="video/mp4"></video>
         <figcaption><b>Lab 8 vs pure RL, spiral at full speed.</b> Dec 6: Lab 8 0.80 cm; pure RL wobbles and cuts the outer loop, 15.5 cm. <a class="res-where" href="#sim-to-real">Discussed in: the sim-to-real gap</a></figcaption>
       </figure>
@@ -199,12 +207,12 @@
         <figcaption><b>The same pair in MuJoCo.</b> Here pure RL is the better one: 0.04 vs 0.12 cm. <a class="res-where" href="#sim-to-real">Discussed in: the sim-to-real gap</a></figcaption>
       </figure>
       <figure class="fig">
-        <span class="media-label">Real robot · odometry animation</span>
+        <span class="media-label">Real robot · odometry animation (not camera video)</span>
         <video controls muted playsinline preload="none" poster="assets/video/real_spiral_slow_flat_vs_uneven.jpg" width="1152" height="1320" aria-label="Real-robot odometry animation: Lab 8 and RL + Lab 8 v4 on the slow spiral, flat floor on the left, uneven floor on the right"><source src="assets/video/real_spiral_slow_flat_vs_uneven.mp4" type="video/mp4"></video>
         <figcaption><b>Flat vs uneven floor, slow spiral.</b> Lab 8 0.81 → 1.68 cm, RL + Lab 8 v4 0.70 → 1.24 cm. <a class="res-where" href="#results-terrain">Discussed in: on an uneven floor</a></figcaption>
       </figure>
       <figure class="fig">
-        <span class="media-label">Real robot · odometry animation</span>
+        <span class="media-label">Real robot · odometry animation (not camera video)</span>
         <video controls muted playsinline preload="none" poster="assets/video/real_one_run.jpg" width="576" height="696" aria-label="Real-robot odometry animation of one run: residual RL on Lab 8 (v4) following the slow spiral"><source src="assets/video/real_one_run.mp4" type="video/mp4"></video>
         <figcaption><b>One run on its own.</b> RL + Lab 8 v4 on the slow spiral, Dec 8: 0.70 cm, reached the goal. <a class="res-where" href="#impl-system">Discussed in: how the system works</a></figcaption>
       </figure>
@@ -219,15 +227,15 @@
     <div class="figs two res-gallery">
       <figure class="fig deck">
         <img src="assets/deck/real_overlay_star.webp" width="1000" height="662" alt="Paths of four real runs on the slow star with a zoom on one tip: RL + Lab 8 v3 hugs the reference with a small zigzag, Lab 8 cuts slightly inside, pure pursuit and RL + pure pursuit v4 swing off the reference after the tip." loading="lazy" data-zoom>
-        <figcaption><b>Where the robot went: the four runs of the video above.</b> Slow star, flat floor; zoom on one tip, 5 cm scale bar. Lab 8 1.67 cm vs RL + Lab 8 v3 0.61 cm (top), pure pursuit 2.78 cm vs RL + pure pursuit v4 1.36 cm (bottom); single runs. Real robot, wheel odometry; from the project's presentation.</figcaption>
+        <figcaption><b>Where the robot went: the four runs of the first video above.</b> Slow star, flat floor; zoom on one tip, 5 cm scale bar. Lab 8 1.67 cm vs RL + Lab 8 v3 0.61 cm (top), pure pursuit 2.78 cm vs RL + pure pursuit v4 1.36 cm (bottom); single runs. In the legend, “op” and “smo” are the team's file names for v3 and v4. Real robot, wheel odometry; from the project's presentation.</figcaption>
       </figure>
       <figure class="fig deck">
         <img src="assets/deck/real_err_time_star.webp" width="1000" height="360" alt="Tracking error over time for the same four slow-star runs: the errors of Lab 8 and pure pursuit peak after each corner, RL + Lab 8 v3 stays low with a fast ripple, and narrow spikes mark moments when the odometry pose froze." loading="lazy" data-zoom>
-        <figcaption><b>The same runs over time.</b> Grey bands: the reference turns at a corner. Lab 8's and pure pursuit's errors peak within about 2 s after each corner; the narrow spikes are moments when the logged odometry pose froze (0.15–0.4 s). Real robot, wheel odometry; from the project's presentation.</figcaption>
+        <figcaption><b>The same runs over time.</b> Grey bands: the reference turns at a corner. Lab 8's and pure pursuit's errors peak within about 2 s after each corner; the narrow spikes are moments when the logged odometry pose froze (0.15–0.4 s). In the legend, “op” and “smo” are the team's file names for v3 and v4. Real robot, wheel odometry; from the project's presentation.</figcaption>
       </figure>
       <figure class="fig deck">
         <img src="assets/deck/real_pure_rl.webp" width="1000" height="432" alt="Why pure RL failed on the real figure-eight: its paths overshoot the reference, its speed command sits at the 0.22 metres per second limit much of the time, and the robot turns far less than it commands; in Gazebo its turn command flips between plus and minus 2 radians per second." loading="lazy" data-zoom>
-        <figcaption><b>Pure RL on the real figure-eight.</b> Best and worst of 9 runs (5.5 and 17.6 cm) against Lab 8; pure RL asks for the speed limit much of the time, and the robot achieved only a third of its commanded turn rate in the worst run. Bottom right: its bang-bang turn command in Gazebo. Real robot, wheel odometry, and Gazebo; from the project's presentation.</figcaption>
+        <figcaption><b>Pure RL on the real figure-eight.</b> Best and worst of 9 runs (5.45 and 17.6 cm) against Lab 8; pure RL asks for the speed limit much of the time, and the robot achieved only a third of its commanded turn rate in the worst run. Bottom right: its bang-bang turn command in Gazebo. Real robot, wheel odometry, and Gazebo; from the project's presentation.</figcaption>
       </figure>
       <figure class="fig deck">
         <img src="assets/deck/real_turn_follow.webp" width="1000" height="662" alt="Two scatter plots of all 161 real runs: runs that commanded the speed limit more often achieved less of their commanded turn rate, and runs with a low achieved turn ratio had larger errors and most of the missed goals." loading="lazy" data-zoom>

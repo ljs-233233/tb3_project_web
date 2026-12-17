@@ -31,7 +31,9 @@
   "file": "assets/cad/course2_layout.png",
   "width": 1600,
   "height": 1380,
-  "size_kb": 476.0
+  "size_kb": 476.0,
+  "webp": "assets/cad/course2_layout.webp",
+  "webp_kb": 104.6
  },
  "glb": {
   "file": "assets/model/course2.glb",

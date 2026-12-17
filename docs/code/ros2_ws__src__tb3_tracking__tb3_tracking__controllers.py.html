@@ -5,18 +5,22 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ros2_ws/src/tb3_tracking/tb3_tracking/controllers.py · TurtleBot3 tracking</title>
 <meta name="description" content="Controllers for the ROS node, in plain Python/NumPy (no JAX on the robot side).">
+<link rel="canonical" href="https://ljs-233233.github.io/tb3_project_fork/code/ros2_ws__src__tb3_tracking__tb3_tracking__controllers.py.html">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="TurtleBot3 tracking">
+<meta property="og:url" content="https://ljs-233233.github.io/tb3_project_fork/code/ros2_ws__src__tb3_tracking__tb3_tracking__controllers.py.html">
 <meta property="og:title" content="ros2_ws/src/tb3_tracking/tb3_tracking/controllers.py · TurtleBot3 tracking">
 <meta property="og:description" content="Controllers for the ROS node, in plain Python/NumPy (no JAX on the robot side).">
 <meta property="og:image" content="https://ljs-233233.github.io/tb3_project_fork/assets/img/social.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Title card: TurtleBot3 trajectory tracking, classical control vs reinforcement learning, with a MuJoCo render of the TurtleBot3 Burger following the figure-eight under the Lab 8 controller">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#13151f">
 <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/inter-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/css/site.css?v=c3b0d30a">
+<link rel="stylesheet" href="../assets/css/site.css?v=6aaacfcc">
 <style>pre { line-height: 125%; }
 td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
 span.linenos { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
@@ -101,7 +105,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
   </div>
 </header>
 <main id="main">
-<section class="band"><div class="wrap"><p class="kicker"><a href="index.html">Source code</a> · ROS 2 tracking node</p><div class="code-head"><h1>ros2_ws/src/tb3_tracking/tb3_tracking/controllers.py</h1><p><a href="raw/ros2_ws/src/tb3_tracking/tb3_tracking/controllers.py" download>Download</a> · 59 lines</p></div><p class="lede">Controllers for the ROS node, in plain Python/NumPy (no JAX on the robot side).</p><div class="hl"><table class="hltable"><tr><td class="linenos"><div class="linenodiv"><pre><span class="normal"><a href="#L-1"> 1</a></span>
+<section class="band"><div class="wrap"><p class="kicker"><a href="index.html">Source code</a> · ROS 2 tracking node</p><div class="code-head"><h1>ros2_ws/<wbr>src/<wbr>tb3_tracking/<wbr>tb3_tracking/<wbr>controllers.py</h1><p><a href="raw/ros2_ws/src/tb3_tracking/tb3_tracking/controllers.py" download>Download</a> · 59 lines</p></div><p class="lede">Controllers for the ROS node, in plain Python/NumPy (no JAX on the robot side).</p><div class="hl"><table class="hltable"><tr><td class="linenos"><div class="linenodiv"><pre><span class="normal"><a href="#L-1"> 1</a></span>
 <span class="normal"><a href="#L-2"> 2</a></span>
 <span class="normal"><a href="#L-3"> 3</a></span>
 <span class="normal"><a href="#L-4"> 4</a></span>
@@ -159,65 +163,65 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 <span class="normal"><a href="#L-56">56</a></span>
 <span class="normal"><a href="#L-57">57</a></span>
 <span class="normal"><a href="#L-58">58</a></span>
-<span class="normal"><a href="#L-59">59</a></span></pre></div></td><td class="code"><div><pre><span></span><a id="L-1" name="L-1"></a><span class="sd">"""Controllers for the ROS node, in plain Python/NumPy (no JAX on the robot side).</span>
-<a id="L-2" name="L-2"></a>
-<a id="L-3" name="L-3"></a><span class="sd">Must match sim/tb3sim/controllers.py exactly; sim/test_controller_parity.py</span>
-<a id="L-4" name="L-4"></a><span class="sd">checks this.</span>
-<a id="L-5" name="L-5"></a><span class="sd">"""</span>
-<a id="L-6" name="L-6"></a><span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
-<a id="L-7" name="L-7"></a>
-<a id="L-8" name="L-8"></a><span class="n">V_LIMIT</span> <span class="o">=</span> <span class="mf">0.22</span>
-<a id="L-9" name="L-9"></a>
-<a id="L-10" name="L-10"></a>
-<a id="L-11" name="L-11"></a><span class="k">def</span><span class="w"> </span><span class="nf">_clip</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">lim</span><span class="p">):</span>
-<a id="L-12" name="L-12"></a>    <span class="k">return</span> <span class="nb">max</span><span class="p">(</span><span class="o">-</span><span class="n">lim</span><span class="p">,</span> <span class="nb">min</span><span class="p">(</span><span class="n">lim</span><span class="p">,</span> <span class="n">x</span><span class="p">))</span>
-<a id="L-13" name="L-13"></a>
-<a id="L-14" name="L-14"></a>
-<a id="L-15" name="L-15"></a><span class="k">def</span><span class="w"> </span><span class="nf">lab8_point_offset</span><span class="p">(</span><span class="n">state</span><span class="p">,</span> <span class="n">ref</span><span class="p">,</span> <span class="n">k1</span><span class="p">,</span> <span class="n">k2</span><span class="p">,</span> <span class="n">l</span><span class="p">,</span> <span class="n">shift_ref</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">w_max</span><span class="o">=</span><span class="mf">2.0</span><span class="p">):</span>
-<a id="L-16" name="L-16"></a><span class="w">    </span><span class="sd">"""Lab 8 point-offset control (handout eq. 15-21, class turtlebot_control.py).</span>
-<a id="L-17" name="L-17"></a>
-<a id="L-18" name="L-18"></a><span class="sd">    state = (x, y, theta); ref = (x_d, y_d, xdot_d, ydot_d, theta_d, thetadot_d).</span>
-<a id="L-19" name="L-19"></a><span class="sd">    shift_ref=False: the class code (offset point tracks the reference).</span>
-<a id="L-20" name="L-20"></a><span class="sd">    shift_ref=True:  offset point tracks the reference's own offset point, so</span>
-<a id="L-21" name="L-21"></a><span class="sd">                     the robot center follows the reference.</span>
-<a id="L-22" name="L-22"></a><span class="sd">    """</span>
-<a id="L-23" name="L-23"></a>    <span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">th</span> <span class="o">=</span> <span class="n">state</span>
-<a id="L-24" name="L-24"></a>    <span class="n">xd</span><span class="p">,</span> <span class="n">yd</span><span class="p">,</span> <span class="n">vxd</span><span class="p">,</span> <span class="n">vyd</span><span class="p">,</span> <span class="n">thd</span><span class="p">,</span> <span class="n">wd</span> <span class="o">=</span> <span class="n">ref</span>
-<a id="L-25" name="L-25"></a>    <span class="k">if</span> <span class="n">shift_ref</span><span class="p">:</span>
-<a id="L-26" name="L-26"></a>        <span class="n">ad</span> <span class="o">=</span> <span class="n">xd</span> <span class="o">+</span> <span class="n">l</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">thd</span><span class="p">)</span>
-<a id="L-27" name="L-27"></a>        <span class="n">bd</span> <span class="o">=</span> <span class="n">yd</span> <span class="o">+</span> <span class="n">l</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">thd</span><span class="p">)</span>
-<a id="L-28" name="L-28"></a>        <span class="n">vad</span> <span class="o">=</span> <span class="n">vxd</span> <span class="o">-</span> <span class="n">l</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">thd</span><span class="p">)</span> <span class="o">*</span> <span class="n">wd</span>
-<a id="L-29" name="L-29"></a>        <span class="n">vbd</span> <span class="o">=</span> <span class="n">vyd</span> <span class="o">+</span> <span class="n">l</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">thd</span><span class="p">)</span> <span class="o">*</span> <span class="n">wd</span>
-<a id="L-30" name="L-30"></a>    <span class="k">else</span><span class="p">:</span>
-<a id="L-31" name="L-31"></a>        <span class="n">ad</span><span class="p">,</span> <span class="n">bd</span><span class="p">,</span> <span class="n">vad</span><span class="p">,</span> <span class="n">vbd</span> <span class="o">=</span> <span class="n">xd</span><span class="p">,</span> <span class="n">yd</span><span class="p">,</span> <span class="n">vxd</span><span class="p">,</span> <span class="n">vyd</span>
-<a id="L-32" name="L-32"></a>    <span class="n">a</span> <span class="o">=</span> <span class="n">x</span> <span class="o">+</span> <span class="n">l</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">th</span><span class="p">)</span>
-<a id="L-33" name="L-33"></a>    <span class="n">b</span> <span class="o">=</span> <span class="n">y</span> <span class="o">+</span> <span class="n">l</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">th</span><span class="p">)</span>
-<a id="L-34" name="L-34"></a>    <span class="n">ua</span> <span class="o">=</span> <span class="n">vad</span> <span class="o">+</span> <span class="n">k1</span> <span class="o">*</span> <span class="p">(</span><span class="n">ad</span> <span class="o">-</span> <span class="n">a</span><span class="p">)</span>
-<a id="L-35" name="L-35"></a>    <span class="n">ub</span> <span class="o">=</span> <span class="n">vbd</span> <span class="o">+</span> <span class="n">k2</span> <span class="o">*</span> <span class="p">(</span><span class="n">bd</span> <span class="o">-</span> <span class="n">b</span><span class="p">)</span>
-<a id="L-36" name="L-36"></a>    <span class="n">v</span> <span class="o">=</span> <span class="n">math</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">th</span><span class="p">)</span> <span class="o">*</span> <span class="n">ua</span> <span class="o">+</span> <span class="n">math</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">th</span><span class="p">)</span> <span class="o">*</span> <span class="n">ub</span>
-<a id="L-37" name="L-37"></a>    <span class="n">w</span> <span class="o">=</span> <span class="p">(</span><span class="o">-</span><span class="n">math</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">th</span><span class="p">)</span> <span class="o">*</span> <span class="n">ua</span> <span class="o">+</span> <span class="n">math</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">th</span><span class="p">)</span> <span class="o">*</span> <span class="n">ub</span><span class="p">)</span> <span class="o">/</span> <span class="n">l</span>
-<a id="L-38" name="L-38"></a>    <span class="k">return</span> <span class="n">_clip</span><span class="p">(</span><span class="n">v</span><span class="p">,</span> <span class="n">V_LIMIT</span><span class="p">),</span> <span class="n">_clip</span><span class="p">(</span><span class="n">w</span><span class="p">,</span> <span class="n">w_max</span><span class="p">)</span>
-<a id="L-39" name="L-39"></a>
-<a id="L-40" name="L-40"></a>
-<a id="L-41" name="L-41"></a><span class="c1"># Lab 8 and pure pursuit tuned with Optuna on the v3 RL training data and score</span>
-<a id="L-42" name="L-42"></a><span class="c1"># (sim/tune_classical.py -&gt; results/tuned_classical.json; sim/test_node_offline.py</span>
-<a id="L-43" name="L-43"></a><span class="c1"># checks these numbers are the ones in that file).</span>
-<a id="L-44" name="L-44"></a><span class="n">LAB8_TUNED</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">k_fwd</span><span class="o">=</span><span class="mf">8.56950967734843</span><span class="p">,</span> <span class="n">k_side</span><span class="o">=</span><span class="mf">8.384673365761715</span><span class="p">,</span> <span class="n">preview</span><span class="o">=</span><span class="mf">0.0011358459270616522</span><span class="p">)</span>
-<a id="L-45" name="L-45"></a><span class="n">PP_TUNED</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">tau</span><span class="o">=</span><span class="mf">0.31708019789032704</span><span class="p">,</span> <span class="n">kv</span><span class="o">=</span><span class="mf">12.737225759981074</span><span class="p">,</span> <span class="n">ld_min</span><span class="o">=</span><span class="mf">0.020482094088449924</span><span class="p">)</span>
-<a id="L-46" name="L-46"></a>
-<a id="L-47" name="L-47"></a>
-<a id="L-48" name="L-48"></a><span class="k">def</span><span class="w"> </span><span class="nf">lab8_tuned</span><span class="p">(</span><span class="n">state</span><span class="p">,</span> <span class="n">ref</span><span class="p">,</span> <span class="n">k_fwd</span><span class="p">,</span> <span class="n">k_side</span><span class="p">,</span> <span class="n">l</span><span class="p">,</span> <span class="n">w_max</span><span class="o">=</span><span class="mf">2.0</span><span class="p">):</span>
-<a id="L-49" name="L-49"></a><span class="w">    </span><span class="sd">"""Lab 8 (class code, offset point tracks the reference) with separate gains on the</span>
-<a id="L-50" name="L-50"></a><span class="sd">    error along the robot heading (k_fwd) and across it (k_side); = sim/tune_classical.py</span>
-<a id="L-51" name="L-51"></a><span class="sd">    lab8_tuned. With k_fwd = k_side = k it is exactly lab8_point_offset(k, k).</span>
-<a id="L-52" name="L-52"></a><span class="sd">    ref: the reference row to aim at (the node samples it `preview` s ahead)."""</span>
-<a id="L-53" name="L-53"></a>    <span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">th</span> <span class="o">=</span> <span class="n">state</span>
-<a id="L-54" name="L-54"></a>    <span class="n">xd</span><span class="p">,</span> <span class="n">yd</span><span class="p">,</span> <span class="n">vxd</span><span class="p">,</span> <span class="n">vyd</span> <span class="o">=</span> <span class="n">ref</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">ref</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">ref</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span> <span class="n">ref</span><span class="p">[</span><span class="mi">3</span><span class="p">]</span>
-<a id="L-55" name="L-55"></a>    <span class="n">c</span><span class="p">,</span> <span class="n">s</span> <span class="o">=</span> <span class="n">math</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">th</span><span class="p">),</span> <span class="n">math</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">th</span><span class="p">)</span>
-<a id="L-56" name="L-56"></a>    <span class="n">ex</span><span class="p">,</span> <span class="n">ey</span> <span class="o">=</span> <span class="n">xd</span> <span class="o">-</span> <span class="p">(</span><span class="n">x</span> <span class="o">+</span> <span class="n">l</span> <span class="o">*</span> <span class="n">c</span><span class="p">),</span> <span class="n">yd</span> <span class="o">-</span> <span class="p">(</span><span class="n">y</span> <span class="o">+</span> <span class="n">l</span> <span class="o">*</span> <span class="n">s</span><span class="p">)</span>
-<a id="L-57" name="L-57"></a>    <span class="n">v</span> <span class="o">=</span> <span class="n">c</span> <span class="o">*</span> <span class="n">vxd</span> <span class="o">+</span> <span class="n">s</span> <span class="o">*</span> <span class="n">vyd</span> <span class="o">+</span> <span class="n">k_fwd</span> <span class="o">*</span> <span class="p">(</span><span class="n">c</span> <span class="o">*</span> <span class="n">ex</span> <span class="o">+</span> <span class="n">s</span> <span class="o">*</span> <span class="n">ey</span><span class="p">)</span>
-<a id="L-58" name="L-58"></a>    <span class="n">w</span> <span class="o">=</span> <span class="p">(</span><span class="o">-</span><span class="n">s</span> <span class="o">*</span> <span class="n">vxd</span> <span class="o">+</span> <span class="n">c</span> <span class="o">*</span> <span class="n">vyd</span> <span class="o">+</span> <span class="n">k_side</span> <span class="o">*</span> <span class="p">(</span><span class="o">-</span><span class="n">s</span> <span class="o">*</span> <span class="n">ex</span> <span class="o">+</span> <span class="n">c</span> <span class="o">*</span> <span class="n">ey</span><span class="p">))</span> <span class="o">/</span> <span class="n">l</span>
-<a id="L-59" name="L-59"></a>    <span class="k">return</span> <span class="n">_clip</span><span class="p">(</span><span class="n">v</span><span class="p">,</span> <span class="n">V_LIMIT</span><span class="p">),</span> <span class="n">_clip</span><span class="p">(</span><span class="n">w</span><span class="p">,</span> <span class="n">w_max</span><span class="p">)</span>
+<span class="normal"><a href="#L-59">59</a></span></pre></div></td><td class="code"><div><pre><span></span><span id="L-1"></span><span class="sd">"""Controllers for the ROS node, in plain Python/NumPy (no JAX on the robot side).</span>
+<span id="L-2"></span>
+<span id="L-3"></span><span class="sd">Must match sim/tb3sim/controllers.py exactly; sim/test_controller_parity.py</span>
+<span id="L-4"></span><span class="sd">checks this.</span>
+<span id="L-5"></span><span class="sd">"""</span>
+<span id="L-6"></span><span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
+<span id="L-7"></span>
+<span id="L-8"></span><span class="n">V_LIMIT</span> <span class="o">=</span> <span class="mf">0.22</span>
+<span id="L-9"></span>
+<span id="L-10"></span>
+<span id="L-11"></span><span class="k">def</span><span class="w"> </span><span class="nf">_clip</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">lim</span><span class="p">):</span>
+<span id="L-12"></span>    <span class="k">return</span> <span class="nb">max</span><span class="p">(</span><span class="o">-</span><span class="n">lim</span><span class="p">,</span> <span class="nb">min</span><span class="p">(</span><span class="n">lim</span><span class="p">,</span> <span class="n">x</span><span class="p">))</span>
+<span id="L-13"></span>
+<span id="L-14"></span>
+<span id="L-15"></span><span class="k">def</span><span class="w"> </span><span class="nf">lab8_point_offset</span><span class="p">(</span><span class="n">state</span><span class="p">,</span> <span class="n">ref</span><span class="p">,</span> <span class="n">k1</span><span class="p">,</span> <span class="n">k2</span><span class="p">,</span> <span class="n">l</span><span class="p">,</span> <span class="n">shift_ref</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">w_max</span><span class="o">=</span><span class="mf">2.0</span><span class="p">):</span>
+<span id="L-16"></span><span class="w">    </span><span class="sd">"""Lab 8 point-offset control (handout eq. 15-21, class turtlebot_control.py).</span>
+<span id="L-17"></span>
+<span id="L-18"></span><span class="sd">    state = (x, y, theta); ref = (x_d, y_d, xdot_d, ydot_d, theta_d, thetadot_d).</span>
+<span id="L-19"></span><span class="sd">    shift_ref=False: the class code (offset point tracks the reference).</span>
+<span id="L-20"></span><span class="sd">    shift_ref=True:  offset point tracks the reference's own offset point, so</span>
+<span id="L-21"></span><span class="sd">                     the robot center follows the reference.</span>
+<span id="L-22"></span><span class="sd">    """</span>
+<span id="L-23"></span>    <span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">th</span> <span class="o">=</span> <span class="n">state</span>
+<span id="L-24"></span>    <span class="n">xd</span><span class="p">,</span> <span class="n">yd</span><span class="p">,</span> <span class="n">vxd</span><span class="p">,</span> <span class="n">vyd</span><span class="p">,</span> <span class="n">thd</span><span class="p">,</span> <span class="n">wd</span> <span class="o">=</span> <span class="n">ref</span>
+<span id="L-25"></span>    <span class="k">if</span> <span class="n">shift_ref</span><span class="p">:</span>
+<span id="L-26"></span>        <span class="n">ad</span> <span class="o">=</span> <span class="n">xd</span> <span class="o">+</span> <span class="n">l</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">thd</span><span class="p">)</span>
+<span id="L-27"></span>        <span class="n">bd</span> <span class="o">=</span> <span class="n">yd</span> <span class="o">+</span> <span class="n">l</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">thd</span><span class="p">)</span>
+<span id="L-28"></span>        <span class="n">vad</span> <span class="o">=</span> <span class="n">vxd</span> <span class="o">-</span> <span class="n">l</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">thd</span><span class="p">)</span> <span class="o">*</span> <span class="n">wd</span>
+<span id="L-29"></span>        <span class="n">vbd</span> <span class="o">=</span> <span class="n">vyd</span> <span class="o">+</span> <span class="n">l</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">thd</span><span class="p">)</span> <span class="o">*</span> <span class="n">wd</span>
+<span id="L-30"></span>    <span class="k">else</span><span class="p">:</span>
+<span id="L-31"></span>        <span class="n">ad</span><span class="p">,</span> <span class="n">bd</span><span class="p">,</span> <span class="n">vad</span><span class="p">,</span> <span class="n">vbd</span> <span class="o">=</span> <span class="n">xd</span><span class="p">,</span> <span class="n">yd</span><span class="p">,</span> <span class="n">vxd</span><span class="p">,</span> <span class="n">vyd</span>
+<span id="L-32"></span>    <span class="n">a</span> <span class="o">=</span> <span class="n">x</span> <span class="o">+</span> <span class="n">l</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">th</span><span class="p">)</span>
+<span id="L-33"></span>    <span class="n">b</span> <span class="o">=</span> <span class="n">y</span> <span class="o">+</span> <span class="n">l</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">th</span><span class="p">)</span>
+<span id="L-34"></span>    <span class="n">ua</span> <span class="o">=</span> <span class="n">vad</span> <span class="o">+</span> <span class="n">k1</span> <span class="o">*</span> <span class="p">(</span><span class="n">ad</span> <span class="o">-</span> <span class="n">a</span><span class="p">)</span>
+<span id="L-35"></span>    <span class="n">ub</span> <span class="o">=</span> <span class="n">vbd</span> <span class="o">+</span> <span class="n">k2</span> <span class="o">*</span> <span class="p">(</span><span class="n">bd</span> <span class="o">-</span> <span class="n">b</span><span class="p">)</span>
+<span id="L-36"></span>    <span class="n">v</span> <span class="o">=</span> <span class="n">math</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">th</span><span class="p">)</span> <span class="o">*</span> <span class="n">ua</span> <span class="o">+</span> <span class="n">math</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">th</span><span class="p">)</span> <span class="o">*</span> <span class="n">ub</span>
+<span id="L-37"></span>    <span class="n">w</span> <span class="o">=</span> <span class="p">(</span><span class="o">-</span><span class="n">math</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">th</span><span class="p">)</span> <span class="o">*</span> <span class="n">ua</span> <span class="o">+</span> <span class="n">math</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">th</span><span class="p">)</span> <span class="o">*</span> <span class="n">ub</span><span class="p">)</span> <span class="o">/</span> <span class="n">l</span>
+<span id="L-38"></span>    <span class="k">return</span> <span class="n">_clip</span><span class="p">(</span><span class="n">v</span><span class="p">,</span> <span class="n">V_LIMIT</span><span class="p">),</span> <span class="n">_clip</span><span class="p">(</span><span class="n">w</span><span class="p">,</span> <span class="n">w_max</span><span class="p">)</span>
+<span id="L-39"></span>
+<span id="L-40"></span>
+<span id="L-41"></span><span class="c1"># Lab 8 and pure pursuit tuned with Optuna on the v3 RL training data and score</span>
+<span id="L-42"></span><span class="c1"># (sim/tune_classical.py -&gt; results/tuned_classical.json; sim/test_node_offline.py</span>
+<span id="L-43"></span><span class="c1"># checks these numbers are the ones in that file).</span>
+<span id="L-44"></span><span class="n">LAB8_TUNED</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">k_fwd</span><span class="o">=</span><span class="mf">8.56950967734843</span><span class="p">,</span> <span class="n">k_side</span><span class="o">=</span><span class="mf">8.384673365761715</span><span class="p">,</span> <span class="n">preview</span><span class="o">=</span><span class="mf">0.0011358459270616522</span><span class="p">)</span>
+<span id="L-45"></span><span class="n">PP_TUNED</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">tau</span><span class="o">=</span><span class="mf">0.31708019789032704</span><span class="p">,</span> <span class="n">kv</span><span class="o">=</span><span class="mf">12.737225759981074</span><span class="p">,</span> <span class="n">ld_min</span><span class="o">=</span><span class="mf">0.020482094088449924</span><span class="p">)</span>
+<span id="L-46"></span>
+<span id="L-47"></span>
+<span id="L-48"></span><span class="k">def</span><span class="w"> </span><span class="nf">lab8_tuned</span><span class="p">(</span><span class="n">state</span><span class="p">,</span> <span class="n">ref</span><span class="p">,</span> <span class="n">k_fwd</span><span class="p">,</span> <span class="n">k_side</span><span class="p">,</span> <span class="n">l</span><span class="p">,</span> <span class="n">w_max</span><span class="o">=</span><span class="mf">2.0</span><span class="p">):</span>
+<span id="L-49"></span><span class="w">    </span><span class="sd">"""Lab 8 (class code, offset point tracks the reference) with separate gains on the</span>
+<span id="L-50"></span><span class="sd">    error along the robot heading (k_fwd) and across it (k_side); = sim/tune_classical.py</span>
+<span id="L-51"></span><span class="sd">    lab8_tuned. With k_fwd = k_side = k it is exactly lab8_point_offset(k, k).</span>
+<span id="L-52"></span><span class="sd">    ref: the reference row to aim at (the node samples it `preview` s ahead)."""</span>
+<span id="L-53"></span>    <span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">th</span> <span class="o">=</span> <span class="n">state</span>
+<span id="L-54"></span>    <span class="n">xd</span><span class="p">,</span> <span class="n">yd</span><span class="p">,</span> <span class="n">vxd</span><span class="p">,</span> <span class="n">vyd</span> <span class="o">=</span> <span class="n">ref</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">ref</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">ref</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span> <span class="n">ref</span><span class="p">[</span><span class="mi">3</span><span class="p">]</span>
+<span id="L-55"></span>    <span class="n">c</span><span class="p">,</span> <span class="n">s</span> <span class="o">=</span> <span class="n">math</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">th</span><span class="p">),</span> <span class="n">math</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">th</span><span class="p">)</span>
+<span id="L-56"></span>    <span class="n">ex</span><span class="p">,</span> <span class="n">ey</span> <span class="o">=</span> <span class="n">xd</span> <span class="o">-</span> <span class="p">(</span><span class="n">x</span> <span class="o">+</span> <span class="n">l</span> <span class="o">*</span> <span class="n">c</span><span class="p">),</span> <span class="n">yd</span> <span class="o">-</span> <span class="p">(</span><span class="n">y</span> <span class="o">+</span> <span class="n">l</span> <span class="o">*</span> <span class="n">s</span><span class="p">)</span>
+<span id="L-57"></span>    <span class="n">v</span> <span class="o">=</span> <span class="n">c</span> <span class="o">*</span> <span class="n">vxd</span> <span class="o">+</span> <span class="n">s</span> <span class="o">*</span> <span class="n">vyd</span> <span class="o">+</span> <span class="n">k_fwd</span> <span class="o">*</span> <span class="p">(</span><span class="n">c</span> <span class="o">*</span> <span class="n">ex</span> <span class="o">+</span> <span class="n">s</span> <span class="o">*</span> <span class="n">ey</span><span class="p">)</span>
+<span id="L-58"></span>    <span class="n">w</span> <span class="o">=</span> <span class="p">(</span><span class="o">-</span><span class="n">s</span> <span class="o">*</span> <span class="n">vxd</span> <span class="o">+</span> <span class="n">c</span> <span class="o">*</span> <span class="n">vyd</span> <span class="o">+</span> <span class="n">k_side</span> <span class="o">*</span> <span class="p">(</span><span class="o">-</span><span class="n">s</span> <span class="o">*</span> <span class="n">ex</span> <span class="o">+</span> <span class="n">c</span> <span class="o">*</span> <span class="n">ey</span><span class="p">))</span> <span class="o">/</span> <span class="n">l</span>
+<span id="L-59"></span>    <span class="k">return</span> <span class="n">_clip</span><span class="p">(</span><span class="n">v</span><span class="p">,</span> <span class="n">V_LIMIT</span><span class="p">),</span> <span class="n">_clip</span><span class="p">(</span><span class="n">w</span><span class="p">,</span> <span class="n">w_max</span><span class="p">)</span>
 </pre></div></td></tr></table></div>
 </div></section>
 </main>
@@ -230,9 +234,8 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 </footer>
 <dialog class="zoom" id="zoom" aria-label="Enlarged figure">
   <button type="button" data-close>Close</button>
-  <img alt="">
 </dialog>
-<script src="../assets/js/site.js?v=c3b0d30a" defer></script>
+<script src="../assets/js/site.js?v=6aaacfcc" defer></script>
 
 </body>
 </html>
