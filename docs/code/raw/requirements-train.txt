@@ -1,0 +1,4 @@
+# RL training extras, LAPTOP ONLY. MuJoCo Playground pulls in torch, warp and
+# CUDA libraries (~8 GB); do not install this on the lab PC (disk quota).
+#   uv pip install -r requirements-train.txt
+playground

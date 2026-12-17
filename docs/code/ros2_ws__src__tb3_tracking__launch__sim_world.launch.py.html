@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ros2_ws/src/tb3_tracking/launch/sim_world.launch.py · TurtleBot3 tracking</title>
+<meta name="description" content="Gazebo empty world with a TurtleBot3 Burger, window optional (laptop only).">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ros2_ws/src/tb3_tracking/launch/sim_world.launch.py · TurtleBot3 tracking">
+<meta property="og:description" content="Gazebo empty world with a TurtleBot3 Burger, window optional (laptop only).">
+<meta property="og:image" content="https://ljs-233233.github.io/tb3_project_fork/assets/img/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#13151f">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/inter-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/site.css?v=c3b0d30a">
+<style>pre { line-height: 125%; }
+td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+span.linenos { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+.hl .hll { background-color: #efecfd }
+.hl { background: #fcfcfa; color: #1C1F2A }
+.hl .c { color: #6B7080; font-style: italic } /* Comment */
+.hl .err { color: #A3262A } /* Error */
+.hl .k { color: #4A37C7 } /* Keyword */
+.hl .n { color: #1C1F2A } /* Name */
+.hl .o { color: #5B6170 } /* Operator */
+.hl .p { color: #5B6170 } /* Punctuation */
+.hl .ch { color: #6B7080; font-style: italic } /* Comment.Hashbang */
+.hl .cm { color: #6B7080; font-style: italic } /* Comment.Multiline */
+.hl .cp { color: #6B7080 } /* Comment.Preproc */
+.hl .cpf { color: #6B7080; font-style: italic } /* Comment.PreprocFile */
+.hl .c1 { color: #6B7080; font-style: italic } /* Comment.Single */
+.hl .cs { color: #6B7080; font-style: italic } /* Comment.Special */
+.hl .ge { font-style: italic } /* Generic.Emph */
+.hl .gs { font-weight: bold } /* Generic.Strong */
+.hl .kc { color: #4A37C7 } /* Keyword.Constant */
+.hl .kd { color: #4A37C7 } /* Keyword.Declaration */
+.hl .kn { color: #4A37C7 } /* Keyword.Namespace */
+.hl .kp { color: #4A37C7 } /* Keyword.Pseudo */
+.hl .kr { color: #4A37C7 } /* Keyword.Reserved */
+.hl .kt { color: #1B64BE } /* Keyword.Type */
+.hl .m { color: #A8461A } /* Literal.Number */
+.hl .s { color: #0A6E4C } /* Literal.String */
+.hl .na { color: #1B64BE } /* Name.Attribute */
+.hl .nb { color: #1B64BE } /* Name.Builtin */
+.hl .nc { color: #0F4A96 } /* Name.Class */
+.hl .no { color: #1C1F2A } /* Name.Constant */
+.hl .nd { color: #8A4B00 } /* Name.Decorator */
+.hl .ni { color: #1C1F2A } /* Name.Entity */
+.hl .ne { color: #A3262A } /* Name.Exception */
+.hl .nf { color: #0F4A96 } /* Name.Function */
+.hl .nl { color: #1C1F2A } /* Name.Label */
+.hl .nn { color: #1C1F2A } /* Name.Namespace */
+.hl .nx { color: #1C1F2A } /* Name.Other */
+.hl .py { color: #1C1F2A } /* Name.Property */
+.hl .nt { color: #4A37C7 } /* Name.Tag */
+.hl .nv { color: #1C1F2A } /* Name.Variable */
+.hl .ow { color: #4A37C7 } /* Operator.Word */
+.hl .pm { color: #5B6170 } /* Punctuation.Marker */
+.hl .w { color: #1C1F2A } /* Text.Whitespace */
+.hl .mb { color: #A8461A } /* Literal.Number.Bin */
+.hl .mf { color: #A8461A } /* Literal.Number.Float */
+.hl .mh { color: #A8461A } /* Literal.Number.Hex */
+.hl .mi { color: #A8461A } /* Literal.Number.Integer */
+.hl .mo { color: #A8461A } /* Literal.Number.Oct */
+.hl .sa { color: #0A6E4C } /* Literal.String.Affix */
+.hl .sb { color: #0A6E4C } /* Literal.String.Backtick */
+.hl .sc { color: #0A6E4C } /* Literal.String.Char */
+.hl .dl { color: #0A6E4C } /* Literal.String.Delimiter */
+.hl .sd { color: #6B7080; font-style: italic } /* Literal.String.Doc */
+.hl .s2 { color: #0A6E4C } /* Literal.String.Double */
+.hl .se { color: #8A4B00 } /* Literal.String.Escape */
+.hl .sh { color: #0A6E4C } /* Literal.String.Heredoc */
+.hl .si { color: #0A6E4C } /* Literal.String.Interpol */
+.hl .sx { color: #0A6E4C } /* Literal.String.Other */
+.hl .sr { color: #0A6E4C } /* Literal.String.Regex */
+.hl .s1 { color: #0A6E4C } /* Literal.String.Single */
+.hl .ss { color: #0A6E4C } /* Literal.String.Symbol */
+.hl .bp { color: #4A37C7 } /* Name.Builtin.Pseudo */
+.hl .fm { color: #0F4A96 } /* Name.Function.Magic */
+.hl .vc { color: #1C1F2A } /* Name.Variable.Class */
+.hl .vg { color: #1C1F2A } /* Name.Variable.Global */
+.hl .vi { color: #1C1F2A } /* Name.Variable.Instance */
+.hl .vm { color: #1C1F2A } /* Name.Variable.Magic */
+.hl .il { color: #A8461A } /* Literal.Number.Integer.Long */</style>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../index.html">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#13151f"/><path d="M6 22c4-9 8-12 11-8s6 1 9-6" fill="none" stroke="#a99cff" stroke-width="2.4" stroke-linecap="round"/><circle cx="26" cy="8" r="3" fill="#fff"/></svg>
+      TurtleBot3 tracking
+    </a>
+    <nav class="nav" aria-label="Sections"><a href="../index.html#intro">Introduction</a><a href="../index.html#design">Design</a><a href="../index.html#implementation">Implementation</a><a href="../index.html#results">Results</a><a href="../index.html#conclusion">Conclusion</a><a href="../index.html#team">Team</a><a href="../index.html#materials">Materials</a></nav>
+  </div>
+</header>
+<main id="main">
+<section class="band"><div class="wrap"><p class="kicker"><a href="index.html">Source code</a> · Launch file, package and configuration</p><div class="code-head"><h1>ros2_ws/src/tb3_tracking/launch/sim_world.launch.py</h1><p><a href="raw/ros2_ws/src/tb3_tracking/launch/sim_world.launch.py" download>Download</a> · 38 lines</p></div><p class="lede">Gazebo empty world with a TurtleBot3 Burger, window optional (laptop only).</p><div class="hl"><table class="hltable"><tr><td class="linenos"><div class="linenodiv"><pre><span class="normal"><a href="#L-1"> 1</a></span>
+<span class="normal"><a href="#L-2"> 2</a></span>
+<span class="normal"><a href="#L-3"> 3</a></span>
+<span class="normal"><a href="#L-4"> 4</a></span>
+<span class="normal"><a href="#L-5"> 5</a></span>
+<span class="normal"><a href="#L-6"> 6</a></span>
+<span class="normal"><a href="#L-7"> 7</a></span>
+<span class="normal"><a href="#L-8"> 8</a></span>
+<span class="normal"><a href="#L-9"> 9</a></span>
+<span class="normal"><a href="#L-10">10</a></span>
+<span class="normal"><a href="#L-11">11</a></span>
+<span class="normal"><a href="#L-12">12</a></span>
+<span class="normal"><a href="#L-13">13</a></span>
+<span class="normal"><a href="#L-14">14</a></span>
+<span class="normal"><a href="#L-15">15</a></span>
+<span class="normal"><a href="#L-16">16</a></span>
+<span class="normal"><a href="#L-17">17</a></span>
+<span class="normal"><a href="#L-18">18</a></span>
+<span class="normal"><a href="#L-19">19</a></span>
+<span class="normal"><a href="#L-20">20</a></span>
+<span class="normal"><a href="#L-21">21</a></span>
+<span class="normal"><a href="#L-22">22</a></span>
+<span class="normal"><a href="#L-23">23</a></span>
+<span class="normal"><a href="#L-24">24</a></span>
+<span class="normal"><a href="#L-25">25</a></span>
+<span class="normal"><a href="#L-26">26</a></span>
+<span class="normal"><a href="#L-27">27</a></span>
+<span class="normal"><a href="#L-28">28</a></span>
+<span class="normal"><a href="#L-29">29</a></span>
+<span class="normal"><a href="#L-30">30</a></span>
+<span class="normal"><a href="#L-31">31</a></span>
+<span class="normal"><a href="#L-32">32</a></span>
+<span class="normal"><a href="#L-33">33</a></span>
+<span class="normal"><a href="#L-34">34</a></span>
+<span class="normal"><a href="#L-35">35</a></span>
+<span class="normal"><a href="#L-36">36</a></span>
+<span class="normal"><a href="#L-37">37</a></span>
+<span class="normal"><a href="#L-38">38</a></span></pre></div></td><td class="code"><div><pre><span></span><a id="L-1" name="L-1"></a><span class="sd">"""Gazebo empty world with a TurtleBot3 Burger, window optional (laptop only).</span>
+<a id="L-2" name="L-2"></a>
+<a id="L-3" name="L-3"></a><span class="sd">    ros2 launch tb3_tracking sim_world.launch.py            # with Gazebo window</span>
+<a id="L-4" name="L-4"></a><span class="sd">    ros2 launch tb3_tracking sim_world.launch.py gui:=false # headless (faster)</span>
+<a id="L-5" name="L-5"></a>
+<a id="L-6" name="L-6"></a><span class="sd">Then, in another terminal:</span>
+<a id="L-7" name="L-7"></a><span class="sd">    ros2 run tb3_tracking track --ros-args -p use_sim_time:=true -p trajectory:=eight</span>
+<a id="L-8" name="L-8"></a><span class="sd">"""</span>
+<a id="L-9" name="L-9"></a><span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+<a id="L-10" name="L-10"></a>
+<a id="L-11" name="L-11"></a><span class="kn">from</span><span class="w"> </span><span class="nn">ament_index_python.packages</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_package_share_directory</span>
+<a id="L-12" name="L-12"></a><span class="kn">from</span><span class="w"> </span><span class="nn">launch</span><span class="w"> </span><span class="kn">import</span> <span class="n">LaunchDescription</span>
+<a id="L-13" name="L-13"></a><span class="kn">from</span><span class="w"> </span><span class="nn">launch.actions</span><span class="w"> </span><span class="kn">import</span> <span class="n">DeclareLaunchArgument</span><span class="p">,</span> <span class="n">IncludeLaunchDescription</span><span class="p">,</span> <span class="n">SetEnvironmentVariable</span>
+<a id="L-14" name="L-14"></a><span class="kn">from</span><span class="w"> </span><span class="nn">launch.conditions</span><span class="w"> </span><span class="kn">import</span> <span class="n">IfCondition</span>
+<a id="L-15" name="L-15"></a><span class="kn">from</span><span class="w"> </span><span class="nn">launch.launch_description_sources</span><span class="w"> </span><span class="kn">import</span> <span class="n">PythonLaunchDescriptionSource</span>
+<a id="L-16" name="L-16"></a><span class="kn">from</span><span class="w"> </span><span class="nn">launch.substitutions</span><span class="w"> </span><span class="kn">import</span> <span class="n">LaunchConfiguration</span>
+<a id="L-17" name="L-17"></a>
+<a id="L-18" name="L-18"></a>
+<a id="L-19" name="L-19"></a><span class="k">def</span><span class="w"> </span><span class="nf">generate_launch_description</span><span class="p">():</span>
+<a id="L-20" name="L-20"></a>    <span class="n">tb3</span> <span class="o">=</span> <span class="n">get_package_share_directory</span><span class="p">(</span><span class="s2">"turtlebot3_gazebo"</span><span class="p">)</span>
+<a id="L-21" name="L-21"></a>    <span class="n">gz</span> <span class="o">=</span> <span class="n">get_package_share_directory</span><span class="p">(</span><span class="s2">"gazebo_ros"</span><span class="p">)</span>
+<a id="L-22" name="L-22"></a>    <span class="n">world</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">tb3</span><span class="p">,</span> <span class="s2">"worlds"</span><span class="p">,</span> <span class="s2">"empty_world.world"</span><span class="p">)</span>
+<a id="L-23" name="L-23"></a>
+<a id="L-24" name="L-24"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">include</span><span class="p">(</span><span class="n">pkg_dir</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="o">**</span><span class="n">args</span><span class="p">):</span>
+<a id="L-25" name="L-25"></a>        <span class="k">return</span> <span class="n">IncludeLaunchDescription</span><span class="p">(</span>
+<a id="L-26" name="L-26"></a>            <span class="n">PythonLaunchDescriptionSource</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">pkg_dir</span><span class="p">,</span> <span class="s2">"launch"</span><span class="p">,</span> <span class="n">name</span><span class="p">)),</span>
+<a id="L-27" name="L-27"></a>            <span class="n">launch_arguments</span><span class="o">=</span><span class="n">args</span><span class="o">.</span><span class="n">items</span><span class="p">())</span>
+<a id="L-28" name="L-28"></a>
+<a id="L-29" name="L-29"></a>    <span class="k">return</span> <span class="n">LaunchDescription</span><span class="p">([</span>
+<a id="L-30" name="L-30"></a>        <span class="n">DeclareLaunchArgument</span><span class="p">(</span><span class="s2">"gui"</span><span class="p">,</span> <span class="n">default_value</span><span class="o">=</span><span class="s2">"true"</span><span class="p">),</span>
+<a id="L-31" name="L-31"></a>        <span class="n">SetEnvironmentVariable</span><span class="p">(</span><span class="s2">"TURTLEBOT3_MODEL"</span><span class="p">,</span> <span class="s2">"burger"</span><span class="p">),</span>
+<a id="L-32" name="L-32"></a>        <span class="n">include</span><span class="p">(</span><span class="n">gz</span><span class="p">,</span> <span class="s2">"gzserver.launch.py"</span><span class="p">,</span> <span class="n">world</span><span class="o">=</span><span class="n">world</span><span class="p">),</span>
+<a id="L-33" name="L-33"></a>        <span class="n">IncludeLaunchDescription</span><span class="p">(</span>
+<a id="L-34" name="L-34"></a>            <span class="n">PythonLaunchDescriptionSource</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">gz</span><span class="p">,</span> <span class="s2">"launch"</span><span class="p">,</span> <span class="s2">"gzclient.launch.py"</span><span class="p">)),</span>
+<a id="L-35" name="L-35"></a>            <span class="n">condition</span><span class="o">=</span><span class="n">IfCondition</span><span class="p">(</span><span class="n">LaunchConfiguration</span><span class="p">(</span><span class="s2">"gui"</span><span class="p">))),</span>
+<a id="L-36" name="L-36"></a>        <span class="n">include</span><span class="p">(</span><span class="n">tb3</span><span class="p">,</span> <span class="s2">"robot_state_publisher.launch.py"</span><span class="p">,</span> <span class="n">use_sim_time</span><span class="o">=</span><span class="s2">"true"</span><span class="p">),</span>
+<a id="L-37" name="L-37"></a>        <span class="n">include</span><span class="p">(</span><span class="n">tb3</span><span class="p">,</span> <span class="s2">"spawn_turtlebot3.launch.py"</span><span class="p">,</span> <span class="n">x_pose</span><span class="o">=</span><span class="s2">"0.0"</span><span class="p">,</span> <span class="n">y_pose</span><span class="o">=</span><span class="s2">"0.0"</span><span class="p">),</span>
+<a id="L-38" name="L-38"></a>    <span class="p">])</span>
+</pre></div></td></tr></table></div>
+</div></section>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <p>EECS C106A final project, UC Berkeley, Fall 2026.<br>
+      <span class="foot-small">Site assembled with Claude Code from the project's repository, run logs and the analysis scripts in <a href="../code/index.html#analysis">website/analysis</a>.</span></p>
+    <p><a href="../index.html#team">Team</a> · <a href="../code/index.html">Source code</a> · <a href="../data/index.html">Data</a> · <a href="../runs/index.html">Every run</a> · <a href="../index.html#materials">Materials</a> · <a href="#top">Back to top</a></p>
+  </div>
+</footer>
+<dialog class="zoom" id="zoom" aria-label="Enlarged figure">
+  <button type="button" data-close>Close</button>
+  <img alt="">
+</dialog>
+<script src="../assets/js/site.js?v=c3b0d30a" defer></script>
+
+</body>
+</html>

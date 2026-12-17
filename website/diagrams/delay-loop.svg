@@ -1,0 +1,88 @@
+<svg class="diagram" viewBox="0 0 1200 480" role="img" aria-labelledby="dl-t dl-d" xmlns="http://www.w3.org/2000/svg">
+  <title id="dl-t">Why a strong controller chatters on the real robot: the loop is about 150 ms late</title>
+  <desc id="dl-d">Left: the control loop on the robot. Every 50 ms the controller compares where the tracked point should be (the reference) with where the newest odometry pose says it is, and sends a speed and turn command. Between the command and the pose that comes back lie the WiFi link, the motors and the odometry: about 150 ms, measured from the logs (MuJoCo, where the policies were trained, responds in about 25 ms with no delay). The robot's wheels also top out near 0.19 m/s. A strong correction therefore acts on an old error: by the time a hard turn takes effect the error has already changed sign, so the controller over-corrects the other way and the turn command swings side to side, about once per second on the robot: a limit cycle. Right: how much delay the loop tolerates, by the textbook rule for the delayed error loop de/dt = -k e(t - D), which oscillates once k times D exceeds pi over 2. Lab 8 with gain k = 1 per second tolerates about 1.6 s of delay, far more than the measured 0.15 s. Optuna-tuned Lab 8, whose sideways gain is about 8.4 per second, tolerates only about 0.19 s, barely more than the measured delay. The residual RL policies trained on fresh poses behave like a switch: their turn correction sits at the edge of its allowed band on 44 to 80 percent of ticks, and a late switch swings from edge to edge. The v4 policies, trained on late poses (0 to 100 ms old, at times older), never reach the edge and are as smooth as Lab 8.</desc>
+  <defs>
+    <marker id="dl-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#5b47e0"/></marker>
+  </defs>
+
+  <!-- lanes -->
+  <rect class="d-lane" x="0" y="0" width="770" height="480" rx="16"/>
+  <rect class="d-lane" x="790" y="0" width="410" height="480" rx="16"/>
+  <text class="d-lt" x="22" y="34">The control loop on the robot</text>
+  <text class="d-ls" x="22" y="54">every 50 ms the node turns the newest odometry pose into a command</text>
+  <text class="d-lt" x="812" y="34">How much delay the loop tolerates</text>
+  <text class="d-ls" x="812" y="54">rule of thumb: ė(t) = −k e(t − D) oscillates once kD &gt; π/2</text>
+
+  <!-- the loop -->
+  <rect class="d-box" x="22" y="92" width="150" height="78" rx="12"/>
+  <text class="d-bt" x="38" y="120">Reference</text>
+  <text class="d-bs" x="38" y="140">where the point</text>
+  <text class="d-bs" x="38" y="158">should be at time t</text>
+
+  <circle class="d-box" cx="212" cy="131" r="14"/>
+  <path d="M205 131 H219" stroke="#5b6170" stroke-width="1.6"/>
+  <text class="d-small" x="180" y="122">+</text>
+  <text class="d-small" x="220" y="164">−</text>
+  <path class="d-flow" d="M172 131 H196" marker-end="url(#dl-arrow)"/>
+
+  <rect class="d-box" x="250" y="92" width="196" height="78" rx="12"/>
+  <text class="d-bt" x="266" y="120">Controller, gain k</text>
+  <text class="d-bs" x="266" y="140">Lab 8 (k = 1), tuned Lab 8</text>
+  <text class="d-bs" x="266" y="158">(k ≈ 8.4) or an RL residual</text>
+  <path class="d-flow" d="M226 131 H248" marker-end="url(#dl-arrow)"/>
+
+  <rect class="d-box d-hot" x="524" y="92" width="224" height="78" rx="12"/>
+  <text class="d-bt" x="540" y="120">≈150 ms late (measured)</text>
+  <text class="d-bs" x="540" y="140">WiFi, motors and odometry</text>
+  <text class="d-bs" x="540" y="158">MuJoCo: ≈25 ms, no delay</text>
+  <path class="d-flow" d="M446 131 H522" marker-end="url(#dl-arrow)"/>
+  <text class="d-fl" x="456" y="121">/cmd_vel</text>
+
+  <rect class="d-box" x="524" y="214" width="224" height="78" rx="12"/>
+  <text class="d-bt" x="540" y="242">TurtleBot3 Burger</text>
+  <text class="d-bs" x="540" y="262">turns and drives; wheels</text>
+  <text class="d-bs" x="540" y="280">top out near 0.19 m/s</text>
+  <path class="d-flow" d="M636 170 V212" marker-end="url(#dl-arrow)"/>
+
+  <path class="d-flow" d="M524 253 H212 V147" marker-end="url(#dl-arrow)"/>
+  <text class="d-fl" x="232" y="243">/odom pose, ≈150 ms old</text>
+
+  <!-- what the loop does -->
+  <rect class="d-box" x="22" y="318" width="726" height="142" rx="12"/>
+  <text class="d-bt" x="38" y="346">A strong correction acts on an old error</text>
+  <text class="d-bs" x="38" y="368">By the time a hard turn takes effect, the error has already changed sign, so the</text>
+  <text class="d-bs" x="38" y="386">controller over-corrects the other way: the turn command swings side to side.</text>
+  <path class="d-dim" d="M40 424 H556"/>
+  <path d="M40 424 c 20 -26 44 -26 64 0 s 44 26 64 0 s 44 -26 64 0 s 44 26 64 0 s 44 -26 64 0 s 44 26 64 0 s 44 -26 64 0 s 44 26 64 0" fill="none" stroke="#5b6170" stroke-width="2"/>
+  <text class="d-bs" x="580" y="412">turn command:</text>
+  <text class="d-bs" x="580" y="430">≈1 swing per second</text>
+  <text class="d-bs" x="580" y="448">on the robot (limit cycle)</text>
+
+  <!-- delay margins: bars on a linear scale, 0 to 1.6 s over 246 px from x = 930 (153.75 px per s) -->
+  <text class="d-bt" x="812" y="110">Lab 8</text>
+  <text class="d-bs" x="812" y="128">k = 1 /s</text>
+  <rect x="930" y="104" width="246" height="22" rx="4" fill="#257de0"/>
+  <text class="d-bs" x="1176" y="146" text-anchor="end">≈1.6 s</text>
+
+  <text class="d-bt" x="812" y="190">Tuned Lab 8</text>
+  <text class="d-bs" x="812" y="208">k ≈ 8.4 /s</text>
+  <rect x="931" y="186" width="28" height="20" rx="4" fill="#fcfcfa" stroke="#257de0" stroke-width="2"/>
+  <text class="d-bs" x="970" y="201">≈0.19 s: barely above</text>
+  <text class="d-bs" x="970" y="219">the measured delay</text>
+
+  <path class="d-dim" d="M953 90 V230"/>
+  <text class="d-small" x="930" y="82">measured ≈0.15 s</text>
+  <path d="M930 238 H1176" stroke="#c4c1b9" stroke-width="1.2"/>
+  <text class="d-small" x="926" y="254">0</text>
+  <text class="d-small" x="1176" y="254" text-anchor="end">1.6 s</text>
+
+  <text class="d-bt" x="812" y="298">Residual RL, fresh poses</text>
+  <text class="d-bs" x="812" y="318">acts like a switch: its turn correction sits at</text>
+  <text class="d-bs" x="812" y="336">the edge of its band on 44–80 % of ticks, and</text>
+  <text class="d-bs" x="812" y="354">a late switch swings from edge to edge</text>
+
+  <text class="d-bt" x="812" y="394">Residual RL v4, late poses</text>
+  <text class="d-bs" x="812" y="414">trained on poses 0–100 ms old (at times</text>
+  <text class="d-bs" x="812" y="432">older): never at the edge (0 %) and as</text>
+  <text class="d-bs" x="812" y="450">smooth as Lab 8</text>
+</svg>

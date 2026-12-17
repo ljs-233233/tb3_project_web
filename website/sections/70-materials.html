@@ -1,0 +1,102 @@
+<section id="materials" class="sec" aria-labelledby="materials-h">
+  <div class="band"><div class="wrap">
+    <header class="section-head">
+      <p class="kicker">7 · Additional materials</p>
+      <h2 id="materials-h">Additional materials</h2>
+      <p class="lede">The code with the robot model and launch file, the terrain design files, data sheets for the parts, extra videos and data, and links.</p>
+    </header>
+
+    <h3 id="mat-code" class="sub">Code, robot model and launch files</h3>
+    <div class="prose">
+      <p>Every source file the team wrote is in the <a href="code/index.html">code browser</a>, with line numbers and a download link (the course-provided Lab 8 planner is left out). There is no URDF: the robot model is the MuJoCo file below, and Gazebo used ROBOTIS's own Burger model. Start with these:</p>
+    </div>
+    <ul class="files impl-files">
+      <li><a href="code/ros2_ws__src__tb3_tracking__tb3_tracking__track.py.html">track.py</a><span>The ROS 2 node: every controller, the 20 Hz loop, the logs</span></li>
+      <li><a href="code/ros2_ws__src__tb3_tracking__tb3_tracking__controllers.py.html">controllers.py</a> · <a href="code/ros2_ws__src__tb3_tracking__tb3_tracking__pure_pursuit.py.html">pure_pursuit.py</a><span>Lab 8 and pure pursuit as the node runs them; pure pursuit is shared with the simulator</span></li>
+      <li><a href="code/ros2_ws__src__tb3_tracking__tb3_tracking__rl_policy.py.html">rl_policy.py</a><span>What an RL policy sees, its network, its command</span></li>
+      <li><a href="code/ros2_ws__src__tb3_tracking__launch__sim_world.launch.py.html">launch/sim_world.launch.py</a><span>The launch file: Gazebo world with a Burger</span></li>
+      <li><a href="code/sim__tb3sim__burger.xml.html">sim/tb3sim/burger.xml</a><span>The robot model (MJCF) for MuJoCo and MJX</span></li>
+      <li><a href="code/sim__tb3sim__sim.py.html">sim/tb3sim/sim.py</a><span>Simulators and batched GPU rollouts</span></li>
+      <li><a href="code/sim__train_rl.py.html">sim/train_rl.py</a> · <a href="code/sim__tb3sim__rl.py.html">rl.py</a><span>PPO training; the environment and reward</span></li>
+      <li><a href="code/sim__tune_classical.py.html">sim/tune_classical.py</a> · <a href="code/sim__tune_rl.py.html">tune_rl.py</a><span>Optuna tuning of gains and RL settings</span></li>
+      <li><a href="code/sim__test_node_offline.py.html">sim/test_node_offline.py</a><span>The whole node run offline against the simulator (one of the four tests)</span></li>
+      <li><a href="code/ros2_ws__src__tb3_tracking__package.xml.html">package.xml</a> · <a href="code/ros2_ws__src__tb3_tracking__setup.py.html">setup.py</a><span>The ROS 2 package (ament_python, MIT licence)</span></li>
+    </ul>
+    <div class="prose">
+      <p>The data files stay in the repository: path tables (<code>trajectories/*.npz</code>), policy weights (<code>policies/*.npz</code>, about 300 KB each) and every run log (<code>runs/</code>). This site's own analysis, which recomputes its tables and measured numbers from them, is in <code>website/analysis/</code>, the last group of the code browser.</p>
+    </div>
+
+    <h3 id="mat-cad" class="sub">CAD models</h3>
+    <div class="prose">
+      <p><strong>Robot.</strong> No hardware was designed; the Burger is stock. Its 3D model (in <a href="#impl-hardware">Hardware</a>) is built from ROBOTIS's meshes (Apache-2.0) as placed in the team's MuJoCo model.</p>
+      <p><strong>Terrain course: designed, not printed.</strong> The terrain work designed a 3D-printable course, "course2": 2.5 × 2.5 m in 10 × 10 tiles of 250 mm, smooth bumps up to 95 mm on a 2 mm base plate (97 mm above the floor), slopes of at most 15°. Nothing in the repository shows it was printed or driven on; the "uneven floor" of the Dec 9 runs was very probably something else (<a href="#results-terrain">Results</a>).</p>
+    </div>
+    <div class="split impl-cad">
+      <figure class="fig deck">
+        <img src="assets/cad/course2_layout.png" width="800" height="690" alt="Top view of the 2.5 by 2.5 metre terrain course design split into 10 by 10 numbered tiles, with height colours, 10 mm contour lines, the 97 mm peak in tile r7c5 and arrows for the robot start pose of each path" loading="lazy" data-zoom>
+        <figcaption><b>Tile layout of course2 (design, not printed).</b> Tile names match the STL files; colours show height, with 10 mm contours; violet arrows are the recorded robot start poses (the star's was set for the full-size star, before the star was halved). Drawn for this site from <code>courses/course2.npz</code>.</figcaption>
+      </figure>
+      <figure class="fig">
+        <div class="viewer" data-model="assets/model/course2.glb" data-floor="none" data-view="top" data-label="3D model of the terrain course2 design at real scale, 2.5 by 2.5 metres with bumps up to 97 mm"><p class="viewer-status">Loading 3D model…</p></div>
+        <figcaption><b>course2 in 3D, at real scale</b> (drag to turn). 97 mm of relief over 2.5 m looks almost flat, so the colours carry the height. A design: never printed.</figcaption>
+      </figure>
+    </div>
+    <ul class="files impl-files">
+      <li><a href="assets/cad/tile_r7_c5.stl" download>tile_r7_c5.stl</a><span>One printable tile, the one with the peak (STL in mm, 10,400 triangles, 508 KB)</span></li>
+      <li><a href="assets/cad/course2.npz" download>course2.npz</a><span>The design file: height map on a 5 mm grid, tiles, start poses (883 KB)</span></li>
+      <li><a href="assets/model/course2.glb" download>course2.glb</a> · <a href="assets/model/burger.glb" download>burger.glb</a><span>The two 3D models on this page (glTF)</span></li>
+    </ul>
+    <div class="prose">
+      <p>All 100 tiles can be regenerated with the team's code: <code>cd sim &amp;&amp; python -m tb3sim.terrain export-tiles course2 --out &lt;folder&gt;</code> writes 100 watertight STL files, a layout image and a README with the start poses. Solid, the course would take about 172 L of material; the team's README suggests hollow shells (2–3 walls, 0–5 % infill).</p>
+      <p><strong>AR-tag boards.</strong> No board design is committed. <code>ros2 run tb3_tracking tag_tools sheet</code> prints the tags (ArUco, 300 dpi) and a tag-map template; <code>config/arena_tags.yaml</code> is an example map of 12 tags of 15 cm around an older, smaller course, marked "EXAMPLE: replace with the measured positions". Never used on the robot.</p>
+    </div>
+
+    <h3 id="mat-datasheets" class="sub">Data sheets</h3>
+    <div class="table-wrap">
+      <table class="stack impl-sheets">
+        <caption><b>Data sheets and manuals of the parts</b> (ROBOTIS e-Manual unless noted). None of them is in the repository.</caption>
+        <thead><tr><th scope="col">Part</th><th scope="col" class="l">Document</th><th scope="col" class="l">Relevant here</th></tr></thead>
+        <tbody>
+          <tr><td class="l">TurtleBot3 Burger</td><td class="l"><a href="https://emanual.robotis.com/docs/en/platform/turtlebot3/features/">Features and specifications</a></td><td class="l wrap-cell">Speed limits (0.22 m/s, 2.84 rad/s), battery, the computer ROBOTIS ships</td></tr>
+          <tr><td class="l">DYNAMIXEL XL430-W250 (2)</td><td class="l"><a href="https://emanual.robotis.com/docs/en/dxl/x/xl430-w250/">XL430-W250 e-Manual</a></td><td class="l wrap-cell">The wheel servos, run in velocity mode</td></tr>
+          <tr><td class="l">OpenCR 1.0</td><td class="l"><a href="https://emanual.robotis.com/docs/en/parts/controller/opencr10/">OpenCR 1.0 e-Manual</a></td><td class="l wrap-cell">Control board with the IMU (its IMU chip changed in 2020; which one the lab robot has is not recorded)</td></tr>
+          <tr><td class="l">LDS-01 / LDS-02 lidar</td><td class="l"><a href="https://emanual.robotis.com/docs/en/platform/turtlebot3/appendix_lds_01/">LDS-01</a>, <a href="https://emanual.robotis.com/docs/en/platform/turtlebot3/appendix_lds_02/">LDS-02</a></td><td class="l wrap-cell">On the robot but not used</td></tr>
+          <tr><td class="l">Onboard computer</td><td class="l">—</td><td class="l wrap-cell">Model not recorded in the repository, so no data sheet is given</td></tr>
+          <tr><td class="l">TurtleBot3 software and meshes</td><td class="l"><a href="https://github.com/ROBOTIS-GIT/turtlebot3">ROBOTIS-GIT/turtlebot3</a> (GitHub)</td><td class="l wrap-cell">The bringup on the robot; the meshes (Apache-2.0) behind the robot model's looks</td></tr>
+        </tbody>
+      </table>
+      <p class="tnote">Links checked on Dec 17, 2026. ROBOTIS is moving the e-Manual into a new documentation site; if a link has moved, search there for the part name.</p>
+    </div>
+
+    <!-- include: parts/materials-more.html -->
+
+    <h3 id="mat-links" class="sub">Links</h3>
+    <div class="prose">
+      <p><strong>Project repository.</strong> The project's GitHub repository is private; access on request.</p>
+    </div>
+    <div class="placeholder">Team: add the public repository link here (and any other public pages, such as the course project page or a video).</div>
+    <div class="cols two impl-links">
+      <div class="prose">
+        <h4>Software used</h4>
+        <ul>
+          <li><a href="https://docs.ros.org/en/humble/">ROS 2 Humble documentation</a></li>
+          <li><a href="https://classic.gazebosim.org/">Gazebo Classic</a> (version 11 here)</li>
+          <li><a href="https://emanual.robotis.com/docs/en/platform/turtlebot3/features/">TurtleBot3 e-Manual</a> and <a href="https://github.com/ROBOTIS-GIT/turtlebot3">TurtleBot3 source code</a> (ROBOTIS)</li>
+          <li><a href="https://mujoco.org/">MuJoCo</a> and <a href="https://mujoco.readthedocs.io/en/stable/mjx.html">MuJoCo XLA (MJX)</a></li>
+          <li><a href="https://docs.jax.dev/">JAX</a></li>
+          <li><a href="https://optuna.org/">Optuna</a></li>
+        </ul>
+      </div>
+      <div class="prose">
+        <h4>Papers</h4>
+        <ul>
+          <li>Schulman et al., 2017, <a href="https://arxiv.org/abs/1707.06347">Proximal Policy Optimization Algorithms</a>: the training algorithm, cited in <code>train_rl.py</code>.</li>
+          <li>Johannink et al., 2019, <a href="https://arxiv.org/abs/1812.03201">Residual Reinforcement Learning for Robot Control</a>, and Silver et al., 2018, <a href="https://arxiv.org/abs/1812.06298">Residual Policy Learning</a>: a learned correction on top of a fixed controller.</li>
+          <li>Ghignone et al., 2025, <a href="https://arxiv.org/abs/2501.17311">RLPP: A Residual Method for Zero-Shot Real-World Autonomous Racing on Scaled Platforms</a>: residual RL on pure pursuit. The code calls its residual policies "RLPP-style" without a citation.</li>
+          <li>Kunapuli et al., RSS 2025, <a href="https://arxiv.org/abs/2506.17832">Leveling the Playing Field: Carefully Comparing Classical and Learned Controllers for Quadrotor Trajectory Tracking</a>: why the classical gains were tuned too, cited in <code>tune_classical.py</code>.</li>
+          <li>Coulter, 1992, <a href="https://www.ri.cmu.edu/publications/implementation-of-the-pure-pursuit-path-tracking-algorithm/">Implementation of the Pure Pursuit Path Tracking Algorithm</a> (CMU-RI-TR-92-01): the original pure pursuit, which ours adapts to timed paths.</li>
+        </ul>
+      </div>
+    </div>
+  </div></div>
+</section>

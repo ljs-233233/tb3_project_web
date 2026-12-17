@@ -1,0 +1,9 @@
+/* check-results (QA pass): small additions for the results-side sections. */
+.more-gallery-wrap > .more-note { font-size: 14.5px; color: var(--text2); margin: 0.6em 0 0; max-width: none; }
+
+@media (max-width: 600px) {
+  /* Stacked tables on phones: site.css hangs each row label 9.5em left of its value, which puts the label flush
+     against the card's left edge while captions and group rows are inset. Move the label 12px inwards (and make
+     it 12px narrower) so the value column keeps its width. Group rows have no label (90-data.css). */
+  .stack td::before { margin-inline-start: calc(-9.5em + 12px); width: calc(9em - 12px); }
+}

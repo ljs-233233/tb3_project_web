@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>website/figures/results_slow_runs.py · TurtleBot3 tracking</title>
+<meta name="description" content="Every real-robot run on the four slow paths, flat floor, one row per controller version.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="website/figures/results_slow_runs.py · TurtleBot3 tracking">
+<meta property="og:description" content="Every real-robot run on the four slow paths, flat floor, one row per controller version.">
+<meta property="og:image" content="https://ljs-233233.github.io/tb3_project_fork/assets/img/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#13151f">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/inter-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/site.css?v=c3b0d30a">
+<style>pre { line-height: 125%; }
+td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+span.linenos { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+.hl .hll { background-color: #efecfd }
+.hl { background: #fcfcfa; color: #1C1F2A }
+.hl .c { color: #6B7080; font-style: italic } /* Comment */
+.hl .err { color: #A3262A } /* Error */
+.hl .k { color: #4A37C7 } /* Keyword */
+.hl .n { color: #1C1F2A } /* Name */
+.hl .o { color: #5B6170 } /* Operator */
+.hl .p { color: #5B6170 } /* Punctuation */
+.hl .ch { color: #6B7080; font-style: italic } /* Comment.Hashbang */
+.hl .cm { color: #6B7080; font-style: italic } /* Comment.Multiline */
+.hl .cp { color: #6B7080 } /* Comment.Preproc */
+.hl .cpf { color: #6B7080; font-style: italic } /* Comment.PreprocFile */
+.hl .c1 { color: #6B7080; font-style: italic } /* Comment.Single */
+.hl .cs { color: #6B7080; font-style: italic } /* Comment.Special */
+.hl .ge { font-style: italic } /* Generic.Emph */
+.hl .gs { font-weight: bold } /* Generic.Strong */
+.hl .kc { color: #4A37C7 } /* Keyword.Constant */
+.hl .kd { color: #4A37C7 } /* Keyword.Declaration */
+.hl .kn { color: #4A37C7 } /* Keyword.Namespace */
+.hl .kp { color: #4A37C7 } /* Keyword.Pseudo */
+.hl .kr { color: #4A37C7 } /* Keyword.Reserved */
+.hl .kt { color: #1B64BE } /* Keyword.Type */
+.hl .m { color: #A8461A } /* Literal.Number */
+.hl .s { color: #0A6E4C } /* Literal.String */
+.hl .na { color: #1B64BE } /* Name.Attribute */
+.hl .nb { color: #1B64BE } /* Name.Builtin */
+.hl .nc { color: #0F4A96 } /* Name.Class */
+.hl .no { color: #1C1F2A } /* Name.Constant */
+.hl .nd { color: #8A4B00 } /* Name.Decorator */
+.hl .ni { color: #1C1F2A } /* Name.Entity */
+.hl .ne { color: #A3262A } /* Name.Exception */
+.hl .nf { color: #0F4A96 } /* Name.Function */
+.hl .nl { color: #1C1F2A } /* Name.Label */
+.hl .nn { color: #1C1F2A } /* Name.Namespace */
+.hl .nx { color: #1C1F2A } /* Name.Other */
+.hl .py { color: #1C1F2A } /* Name.Property */
+.hl .nt { color: #4A37C7 } /* Name.Tag */
+.hl .nv { color: #1C1F2A } /* Name.Variable */
+.hl .ow { color: #4A37C7 } /* Operator.Word */
+.hl .pm { color: #5B6170 } /* Punctuation.Marker */
+.hl .w { color: #1C1F2A } /* Text.Whitespace */
+.hl .mb { color: #A8461A } /* Literal.Number.Bin */
+.hl .mf { color: #A8461A } /* Literal.Number.Float */
+.hl .mh { color: #A8461A } /* Literal.Number.Hex */
+.hl .mi { color: #A8461A } /* Literal.Number.Integer */
+.hl .mo { color: #A8461A } /* Literal.Number.Oct */
+.hl .sa { color: #0A6E4C } /* Literal.String.Affix */
+.hl .sb { color: #0A6E4C } /* Literal.String.Backtick */
+.hl .sc { color: #0A6E4C } /* Literal.String.Char */
+.hl .dl { color: #0A6E4C } /* Literal.String.Delimiter */
+.hl .sd { color: #6B7080; font-style: italic } /* Literal.String.Doc */
+.hl .s2 { color: #0A6E4C } /* Literal.String.Double */
+.hl .se { color: #8A4B00 } /* Literal.String.Escape */
+.hl .sh { color: #0A6E4C } /* Literal.String.Heredoc */
+.hl .si { color: #0A6E4C } /* Literal.String.Interpol */
+.hl .sx { color: #0A6E4C } /* Literal.String.Other */
+.hl .sr { color: #0A6E4C } /* Literal.String.Regex */
+.hl .s1 { color: #0A6E4C } /* Literal.String.Single */
+.hl .ss { color: #0A6E4C } /* Literal.String.Symbol */
+.hl .bp { color: #4A37C7 } /* Name.Builtin.Pseudo */
+.hl .fm { color: #0F4A96 } /* Name.Function.Magic */
+.hl .vc { color: #1C1F2A } /* Name.Variable.Class */
+.hl .vg { color: #1C1F2A } /* Name.Variable.Global */
+.hl .vi { color: #1C1F2A } /* Name.Variable.Instance */
+.hl .vm { color: #1C1F2A } /* Name.Variable.Magic */
+.hl .il { color: #A8461A } /* Literal.Number.Integer.Long */</style>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../index.html">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#13151f"/><path d="M6 22c4-9 8-12 11-8s6 1 9-6" fill="none" stroke="#a99cff" stroke-width="2.4" stroke-linecap="round"/><circle cx="26" cy="8" r="3" fill="#fff"/></svg>
+      TurtleBot3 tracking
+    </a>
+    <nav class="nav" aria-label="Sections"><a href="../index.html#intro">Introduction</a><a href="../index.html#design">Design</a><a href="../index.html#implementation">Implementation</a><a href="../index.html#results">Results</a><a href="../index.html#conclusion">Conclusion</a><a href="../index.html#team">Team</a><a href="../index.html#materials">Materials</a></nav>
+  </div>
+</header>
+<main id="main">
+<section class="band"><div class="wrap"><p class="kicker"><a href="index.html">Source code</a> · Figures, videos and pages of this website</p><div class="code-head"><h1>website/figures/results_slow_runs.py</h1><p><a href="raw/website/figures/results_slow_runs.py" download>Download</a> · 96 lines</p></div><p class="lede">Every real-robot run on the four slow paths, flat floor, one row per controller version.</p><div class="hl"><table class="hltable"><tr><td class="linenos"><div class="linenodiv"><pre><span class="normal"><a href="#L-1"> 1</a></span>
+<span class="normal"><a href="#L-2"> 2</a></span>
+<span class="normal"><a href="#L-3"> 3</a></span>
+<span class="normal"><a href="#L-4"> 4</a></span>
+<span class="normal"><a href="#L-5"> 5</a></span>
+<span class="normal"><a href="#L-6"> 6</a></span>
+<span class="normal"><a href="#L-7"> 7</a></span>
+<span class="normal"><a href="#L-8"> 8</a></span>
+<span class="normal"><a href="#L-9"> 9</a></span>
+<span class="normal"><a href="#L-10">10</a></span>
+<span class="normal"><a href="#L-11">11</a></span>
+<span class="normal"><a href="#L-12">12</a></span>
+<span class="normal"><a href="#L-13">13</a></span>
+<span class="normal"><a href="#L-14">14</a></span>
+<span class="normal"><a href="#L-15">15</a></span>
+<span class="normal"><a href="#L-16">16</a></span>
+<span class="normal"><a href="#L-17">17</a></span>
+<span class="normal"><a href="#L-18">18</a></span>
+<span class="normal"><a href="#L-19">19</a></span>
+<span class="normal"><a href="#L-20">20</a></span>
+<span class="normal"><a href="#L-21">21</a></span>
+<span class="normal"><a href="#L-22">22</a></span>
+<span class="normal"><a href="#L-23">23</a></span>
+<span class="normal"><a href="#L-24">24</a></span>
+<span class="normal"><a href="#L-25">25</a></span>
+<span class="normal"><a href="#L-26">26</a></span>
+<span class="normal"><a href="#L-27">27</a></span>
+<span class="normal"><a href="#L-28">28</a></span>
+<span class="normal"><a href="#L-29">29</a></span>
+<span class="normal"><a href="#L-30">30</a></span>
+<span class="normal"><a href="#L-31">31</a></span>
+<span class="normal"><a href="#L-32">32</a></span>
+<span class="normal"><a href="#L-33">33</a></span>
+<span class="normal"><a href="#L-34">34</a></span>
+<span class="normal"><a href="#L-35">35</a></span>
+<span class="normal"><a href="#L-36">36</a></span>
+<span class="normal"><a href="#L-37">37</a></span>
+<span class="normal"><a href="#L-38">38</a></span>
+<span class="normal"><a href="#L-39">39</a></span>
+<span class="normal"><a href="#L-40">40</a></span>
+<span class="normal"><a href="#L-41">41</a></span>
+<span class="normal"><a href="#L-42">42</a></span>
+<span class="normal"><a href="#L-43">43</a></span>
+<span class="normal"><a href="#L-44">44</a></span>
+<span class="normal"><a href="#L-45">45</a></span>
+<span class="normal"><a href="#L-46">46</a></span>
+<span class="normal"><a href="#L-47">47</a></span>
+<span class="normal"><a href="#L-48">48</a></span>
+<span class="normal"><a href="#L-49">49</a></span>
+<span class="normal"><a href="#L-50">50</a></span>
+<span class="normal"><a href="#L-51">51</a></span>
+<span class="normal"><a href="#L-52">52</a></span>
+<span class="normal"><a href="#L-53">53</a></span>
+<span class="normal"><a href="#L-54">54</a></span>
+<span class="normal"><a href="#L-55">55</a></span>
+<span class="normal"><a href="#L-56">56</a></span>
+<span class="normal"><a href="#L-57">57</a></span>
+<span class="normal"><a href="#L-58">58</a></span>
+<span class="normal"><a href="#L-59">59</a></span>
+<span class="normal"><a href="#L-60">60</a></span>
+<span class="normal"><a href="#L-61">61</a></span>
+<span class="normal"><a href="#L-62">62</a></span>
+<span class="normal"><a href="#L-63">63</a></span>
+<span class="normal"><a href="#L-64">64</a></span>
+<span class="normal"><a href="#L-65">65</a></span>
+<span class="normal"><a href="#L-66">66</a></span>
+<span class="normal"><a href="#L-67">67</a></span>
+<span class="normal"><a href="#L-68">68</a></span>
+<span class="normal"><a href="#L-69">69</a></span>
+<span class="normal"><a href="#L-70">70</a></span>
+<span class="normal"><a href="#L-71">71</a></span>
+<span class="normal"><a href="#L-72">72</a></span>
+<span class="normal"><a href="#L-73">73</a></span>
+<span class="normal"><a href="#L-74">74</a></span>
+<span class="normal"><a href="#L-75">75</a></span>
+<span class="normal"><a href="#L-76">76</a></span>
+<span class="normal"><a href="#L-77">77</a></span>
+<span class="normal"><a href="#L-78">78</a></span>
+<span class="normal"><a href="#L-79">79</a></span>
+<span class="normal"><a href="#L-80">80</a></span>
+<span class="normal"><a href="#L-81">81</a></span>
+<span class="normal"><a href="#L-82">82</a></span>
+<span class="normal"><a href="#L-83">83</a></span>
+<span class="normal"><a href="#L-84">84</a></span>
+<span class="normal"><a href="#L-85">85</a></span>
+<span class="normal"><a href="#L-86">86</a></span>
+<span class="normal"><a href="#L-87">87</a></span>
+<span class="normal"><a href="#L-88">88</a></span>
+<span class="normal"><a href="#L-89">89</a></span>
+<span class="normal"><a href="#L-90">90</a></span>
+<span class="normal"><a href="#L-91">91</a></span>
+<span class="normal"><a href="#L-92">92</a></span>
+<span class="normal"><a href="#L-93">93</a></span>
+<span class="normal"><a href="#L-94">94</a></span>
+<span class="normal"><a href="#L-95">95</a></span>
+<span class="normal"><a href="#L-96">96</a></span></pre></div></td><td class="code"><div><pre><span></span><a id="L-1" name="L-1"></a><span class="sd">"""Every real-robot run on the four slow paths, flat floor, one row per controller version.</span>
+<a id="L-2" name="L-2"></a>
+<a id="L-3" name="L-3"></a><span class="sd">Reads docs/data/runs.csv (one row per logged run) and docs/data/real_slow_flat.csv (the master table)</span>
+<a id="L-4" name="L-4"></a><span class="sd">and writes docs/assets/fig/results-slow-runs.png. Rows are sorted by median RMS (best on top); the</span>
+<a id="L-5" name="L-5"></a><span class="sd">median tick and the right-hand columns are taken from real_slow_flat.csv, and the script checks that</span>
+<a id="L-6" name="L-6"></a><span class="sd">they match a recomputation from runs.csv. The 3 floor-uncertain Lab 8 runs are drawn hollow grey and</span>
+<a id="L-7" name="L-7"></a><span class="sd">left out of the medians (the site's floor rule).</span>
+<a id="L-8" name="L-8"></a>
+<a id="L-9" name="L-9"></a><span class="sd">    cd website/figures &amp;&amp; ../../.venv-sim/bin/python -B results_slow_runs.py</span>
+<a id="L-10" name="L-10"></a><span class="sd">"""</span>
+<a id="L-11" name="L-11"></a><span class="kn">import</span><span class="w"> </span><span class="nn">csv</span>
+<a id="L-12" name="L-12"></a><span class="kn">from</span><span class="w"> </span><span class="nn">datetime</span><span class="w"> </span><span class="kn">import</span> <span class="n">datetime</span>
+<a id="L-13" name="L-13"></a><span class="kn">from</span><span class="w"> </span><span class="nn">statistics</span><span class="w"> </span><span class="kn">import</span> <span class="n">median</span>
+<a id="L-14" name="L-14"></a>
+<a id="L-15" name="L-15"></a><span class="kn">from</span><span class="w"> </span><span class="nn">matplotlib.lines</span><span class="w"> </span><span class="kn">import</span> <span class="n">Line2D</span>
+<a id="L-16" name="L-16"></a><span class="kn">from</span><span class="w"> </span><span class="nn">matplotlib.patches</span><span class="w"> </span><span class="kn">import</span> <span class="n">Patch</span>
+<a id="L-17" name="L-17"></a>
+<a id="L-18" name="L-18"></a><span class="kn">import</span><span class="w"> </span><span class="nn">webstyle</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">W</span>
+<a id="L-19" name="L-19"></a>
+<a id="L-20" name="L-20"></a><span class="n">DATA</span> <span class="o">=</span> <span class="n">W</span><span class="o">.</span><span class="n">ROOT</span> <span class="o">/</span> <span class="s2">"docs"</span> <span class="o">/</span> <span class="s2">"data"</span>
+<a id="L-21" name="L-21"></a>
+<a id="L-22" name="L-22"></a>
+<a id="L-23" name="L-23"></a><span class="k">def</span><span class="w"> </span><span class="nf">read</span><span class="p">(</span><span class="n">name</span><span class="p">):</span>
+<a id="L-24" name="L-24"></a>    <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">DATA</span> <span class="o">/</span> <span class="n">name</span><span class="p">,</span> <span class="n">newline</span><span class="o">=</span><span class="s2">""</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+<a id="L-25" name="L-25"></a>        <span class="k">return</span> <span class="nb">list</span><span class="p">(</span><span class="n">csv</span><span class="o">.</span><span class="n">DictReader</span><span class="p">(</span><span class="n">f</span><span class="p">))</span>
+<a id="L-26" name="L-26"></a>
+<a id="L-27" name="L-27"></a>
+<a id="L-28" name="L-28"></a><span class="n">runs</span> <span class="o">=</span> <span class="p">[</span><span class="n">r</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">read</span><span class="p">(</span><span class="s2">"runs.csv"</span><span class="p">)</span> <span class="k">if</span> <span class="n">r</span><span class="p">[</span><span class="s2">"env"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"real"</span> <span class="ow">and</span> <span class="n">r</span><span class="p">[</span><span class="s2">"speed"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"slow"</span>
+<a id="L-29" name="L-29"></a>        <span class="ow">and</span> <span class="n">r</span><span class="p">[</span><span class="s2">"floor"</span><span class="p">]</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"flat"</span><span class="p">,</span> <span class="s2">"flat-uncertain"</span><span class="p">)]</span>
+<a id="L-30" name="L-30"></a><span class="n">table</span> <span class="o">=</span> <span class="p">{</span><span class="n">r</span><span class="p">[</span><span class="s2">"controller_key"</span><span class="p">]:</span> <span class="n">r</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">read</span><span class="p">(</span><span class="s2">"real_slow_flat.csv"</span><span class="p">)}</span>
+<a id="L-31" name="L-31"></a>
+<a id="L-32" name="L-32"></a><span class="n">rows</span> <span class="o">=</span> <span class="p">[]</span>
+<a id="L-33" name="L-33"></a><span class="k">for</span> <span class="n">key</span><span class="p">,</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">table</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+<a id="L-34" name="L-34"></a>    <span class="n">rr</span> <span class="o">=</span> <span class="p">[</span><span class="n">r</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">runs</span> <span class="k">if</span> <span class="n">r</span><span class="p">[</span><span class="s2">"controller_key"</span><span class="p">]</span> <span class="o">==</span> <span class="n">key</span> <span class="ow">and</span> <span class="n">r</span><span class="p">[</span><span class="s2">"floor"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"flat"</span><span class="p">]</span>
+<a id="L-35" name="L-35"></a>    <span class="n">unc</span> <span class="o">=</span> <span class="p">[</span><span class="n">r</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">runs</span> <span class="k">if</span> <span class="n">r</span><span class="p">[</span><span class="s2">"controller_key"</span><span class="p">]</span> <span class="o">==</span> <span class="n">key</span> <span class="ow">and</span> <span class="n">r</span><span class="p">[</span><span class="s2">"floor"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"flat-uncertain"</span><span class="p">]</span>
+<a id="L-36" name="L-36"></a>    <span class="n">med</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">t</span><span class="p">[</span><span class="s2">"median_rms_cm"</span><span class="p">])</span>
+<a id="L-37" name="L-37"></a>    <span class="k">assert</span> <span class="nb">abs</span><span class="p">(</span><span class="n">median</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">r</span><span class="p">[</span><span class="s2">"rms_cm"</span><span class="p">])</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">rr</span><span class="p">)</span> <span class="o">-</span> <span class="n">med</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mf">1e-4</span><span class="p">,</span> <span class="n">key</span>
+<a id="L-38" name="L-38"></a>    <span class="k">assert</span> <span class="nb">len</span><span class="p">(</span><span class="n">rr</span><span class="p">)</span> <span class="o">==</span> <span class="nb">int</span><span class="p">(</span><span class="n">t</span><span class="p">[</span><span class="s2">"runs"</span><span class="p">])</span> <span class="ow">and</span> <span class="nb">sum</span><span class="p">(</span><span class="n">r</span><span class="p">[</span><span class="s2">"reached_goal"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"True"</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">rr</span><span class="p">)</span> <span class="o">==</span> <span class="nb">int</span><span class="p">(</span><span class="n">t</span><span class="p">[</span><span class="s2">"goals"</span><span class="p">]),</span> <span class="n">key</span>
+<a id="L-39" name="L-39"></a>    <span class="n">rows</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="nb">dict</span><span class="p">(</span><span class="n">key</span><span class="o">=</span><span class="n">key</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="n">t</span><span class="p">[</span><span class="s2">"label"</span><span class="p">],</span> <span class="n">runs</span><span class="o">=</span><span class="n">rr</span><span class="p">,</span> <span class="n">uncertain</span><span class="o">=</span><span class="n">unc</span><span class="p">,</span> <span class="n">median</span><span class="o">=</span><span class="n">med</span><span class="p">,</span> <span class="n">n</span><span class="o">=</span><span class="nb">len</span><span class="p">(</span><span class="n">rr</span><span class="p">),</span>
+<a id="L-40" name="L-40"></a>                     <span class="n">goals</span><span class="o">=</span><span class="nb">int</span><span class="p">(</span><span class="n">t</span><span class="p">[</span><span class="s2">"goals"</span><span class="p">]),</span> <span class="n">chatters</span><span class="o">=</span><span class="n">t</span><span class="p">[</span><span class="s2">"chatters"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"True"</span><span class="p">))</span>
+<a id="L-41" name="L-41"></a><span class="n">rows</span><span class="o">.</span><span class="n">sort</span><span class="p">(</span><span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">r</span><span class="p">:</span> <span class="n">r</span><span class="p">[</span><span class="s2">"median"</span><span class="p">])</span>
+<a id="L-42" name="L-42"></a><span class="k">assert</span> <span class="nb">sum</span><span class="p">(</span><span class="n">r</span><span class="p">[</span><span class="s2">"n"</span><span class="p">]</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">rows</span><span class="p">)</span> <span class="o">==</span> <span class="mi">53</span><span class="p">,</span> <span class="s2">"53 slow flat-floor runs expected"</span>
+<a id="L-43" name="L-43"></a>
+<a id="L-44" name="L-44"></a><span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">W</span><span class="o">.</span><span class="n">new_fig</span><span class="p">(</span><span class="mi">1040</span><span class="p">,</span> <span class="mi">520</span><span class="p">)</span>
+<a id="L-45" name="L-45"></a><span class="n">ax</span><span class="o">.</span><span class="n">set_xscale</span><span class="p">(</span><span class="s2">"log"</span><span class="p">)</span>
+<a id="L-46" name="L-46"></a><span class="n">ax</span><span class="o">.</span><span class="n">set_xlim</span><span class="p">(</span><span class="mf">0.45</span><span class="p">,</span> <span class="mi">70</span><span class="p">)</span>
+<a id="L-47" name="L-47"></a><span class="n">ax</span><span class="o">.</span><span class="n">set_ylim</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">rows</span><span class="p">)</span> <span class="o">-</span> <span class="mf">0.5</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.5</span><span class="p">)</span>
+<a id="L-48" name="L-48"></a><span class="n">ax</span><span class="o">.</span><span class="n">grid</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="s2">"y"</span><span class="p">,</span> <span class="n">visible</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<a id="L-49" name="L-49"></a><span class="n">ax</span><span class="o">.</span><span class="n">set_xticks</span><span class="p">([</span><span class="mf">0.5</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">50</span><span class="p">])</span>
+<a id="L-50" name="L-50"></a><span class="n">ax</span><span class="o">.</span><span class="n">set_xticklabels</span><span class="p">([</span><span class="s2">"0.5"</span><span class="p">,</span> <span class="s2">"1"</span><span class="p">,</span> <span class="s2">"2"</span><span class="p">,</span> <span class="s2">"5"</span><span class="p">,</span> <span class="s2">"10"</span><span class="p">,</span> <span class="s2">"20"</span><span class="p">,</span> <span class="s2">"50"</span><span class="p">])</span>
+<a id="L-51" name="L-51"></a><span class="n">ax</span><span class="o">.</span><span class="n">set_yticks</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">rows</span><span class="p">)))</span>
+<a id="L-52" name="L-52"></a><span class="n">ax</span><span class="o">.</span><span class="n">set_yticklabels</span><span class="p">([</span><span class="n">r</span><span class="p">[</span><span class="s2">"label"</span><span class="p">]</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">rows</span><span class="p">])</span>
+<a id="L-53" name="L-53"></a><span class="n">ax</span><span class="o">.</span><span class="n">tick_params</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="s2">"y"</span><span class="p">,</span> <span class="n">length</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">labelcolor</span><span class="o">=</span><span class="n">W</span><span class="o">.</span><span class="n">TEXT</span><span class="p">,</span> <span class="n">labelsize</span><span class="o">=</span><span class="n">W</span><span class="o">.</span><span class="n">px</span><span class="p">(</span><span class="mf">13.5</span><span class="p">))</span>
+<a id="L-54" name="L-54"></a><span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">"RMS error of the tracked point (cm, log scale) · measured by wheel odometry"</span><span class="p">)</span>
+<a id="L-55" name="L-55"></a>
+<a id="L-56" name="L-56"></a><span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">r</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">rows</span><span class="p">):</span>
+<a id="L-57" name="L-57"></a>    <span class="k">if</span> <span class="n">r</span><span class="p">[</span><span class="s2">"chatters"</span><span class="p">]:</span>
+<a id="L-58" name="L-58"></a>        <span class="n">ax</span><span class="o">.</span><span class="n">axhspan</span><span class="p">(</span><span class="n">i</span> <span class="o">-</span> <span class="mf">0.46</span><span class="p">,</span> <span class="n">i</span> <span class="o">+</span> <span class="mf">0.46</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">W</span><span class="o">.</span><span class="n">GRID</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.75</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">zorder</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+<a id="L-59" name="L-59"></a>    <span class="c1"># dots: small vertical offsets so repeats on one path stay visible</span>
+<a id="L-60" name="L-60"></a>    <span class="k">for</span> <span class="n">j</span><span class="p">,</span> <span class="n">run</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="nb">sorted</span><span class="p">(</span><span class="n">r</span><span class="p">[</span><span class="s2">"runs"</span><span class="p">],</span> <span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">x</span><span class="p">[</span><span class="s2">"rms_cm"</span><span class="p">]))):</span>
+<a id="L-61" name="L-61"></a>        <span class="n">when</span> <span class="o">=</span> <span class="n">datetime</span><span class="o">.</span><span class="n">strptime</span><span class="p">(</span><span class="n">run</span><span class="p">[</span><span class="s2">"start_time"</span><span class="p">],</span> <span class="s2">"%Y-%m-</span><span class="si">%d</span><span class="s2"> %H:%M:%S"</span><span class="p">)</span>
+<a id="L-62" name="L-62"></a>        <span class="n">meta</span> <span class="o">=</span> <span class="n">W</span><span class="o">.</span><span class="n">controller_meta</span><span class="p">(</span><span class="n">run</span><span class="p">[</span><span class="s2">"controller"</span><span class="p">],</span> <span class="n">when</span><span class="p">)</span>
+<a id="L-63" name="L-63"></a>        <span class="n">y</span> <span class="o">=</span> <span class="n">i</span> <span class="o">+</span> <span class="p">(</span><span class="mf">0.13</span> <span class="k">if</span> <span class="n">j</span> <span class="o">%</span> <span class="mi">2</span> <span class="k">else</span> <span class="o">-</span><span class="mf">0.13</span><span class="p">)</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">r</span><span class="p">[</span><span class="s2">"runs"</span><span class="p">])</span> <span class="o">&gt;</span> <span class="mi">1</span> <span class="k">else</span> <span class="mi">0</span><span class="p">)</span>
+<a id="L-64" name="L-64"></a>        <span class="n">W</span><span class="o">.</span><span class="n">mark</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="p">[</span><span class="nb">float</span><span class="p">(</span><span class="n">run</span><span class="p">[</span><span class="s2">"rms_cm"</span><span class="p">])],</span> <span class="p">[</span><span class="n">y</span><span class="p">],</span> <span class="n">meta</span><span class="p">,</span> <span class="n">size_px</span><span class="o">=</span><span class="mi">10</span><span class="p">)</span>
+<a id="L-65" name="L-65"></a>        <span class="k">if</span> <span class="n">run</span><span class="p">[</span><span class="s2">"reached_goal"</span><span class="p">]</span> <span class="o">!=</span> <span class="s2">"True"</span><span class="p">:</span>
+<a id="L-66" name="L-66"></a>            <span class="n">ax</span><span class="o">.</span><span class="n">scatter</span><span class="p">([</span><span class="nb">float</span><span class="p">(</span><span class="n">run</span><span class="p">[</span><span class="s2">"rms_cm"</span><span class="p">])],</span> <span class="p">[</span><span class="n">y</span><span class="p">],</span> <span class="n">s</span><span class="o">=</span><span class="n">W</span><span class="o">.</span><span class="n">px</span><span class="p">(</span><span class="mi">9</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span> <span class="o">*</span> <span class="mf">1.6</span><span class="p">,</span> <span class="n">marker</span><span class="o">=</span><span class="s2">"x"</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">W</span><span class="o">.</span><span class="n">TEXT</span><span class="p">,</span>
+<a id="L-67" name="L-67"></a>                       <span class="n">linewidths</span><span class="o">=</span><span class="n">W</span><span class="o">.</span><span class="n">px</span><span class="p">(</span><span class="mi">2</span><span class="p">),</span> <span class="n">zorder</span><span class="o">=</span><span class="mi">4</span><span class="p">)</span>
+<a id="L-68" name="L-68"></a>    <span class="k">for</span> <span class="n">run</span> <span class="ow">in</span> <span class="n">r</span><span class="p">[</span><span class="s2">"uncertain"</span><span class="p">]:</span>
+<a id="L-69" name="L-69"></a>        <span class="n">ax</span><span class="o">.</span><span class="n">scatter</span><span class="p">([</span><span class="nb">float</span><span class="p">(</span><span class="n">run</span><span class="p">[</span><span class="s2">"rms_cm"</span><span class="p">])],</span> <span class="p">[</span><span class="n">i</span> <span class="o">+</span> <span class="mf">0.26</span><span class="p">],</span> <span class="n">s</span><span class="o">=</span><span class="n">W</span><span class="o">.</span><span class="n">px</span><span class="p">(</span><span class="mi">9</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span> <span class="o">*</span> <span class="mf">1.9</span><span class="p">,</span> <span class="n">marker</span><span class="o">=</span><span class="s2">"o"</span><span class="p">,</span> <span class="n">facecolor</span><span class="o">=</span><span class="s2">"none"</span><span class="p">,</span>
+<a id="L-70" name="L-70"></a>                   <span class="n">edgecolor</span><span class="o">=</span><span class="n">W</span><span class="o">.</span><span class="n">REF</span><span class="p">,</span> <span class="n">linewidths</span><span class="o">=</span><span class="n">W</span><span class="o">.</span><span class="n">px</span><span class="p">(</span><span class="mf">1.8</span><span class="p">),</span> <span class="n">zorder</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+<a id="L-71" name="L-71"></a>    <span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">([</span><span class="n">r</span><span class="p">[</span><span class="s2">"median"</span><span class="p">]]</span> <span class="o">*</span> <span class="mi">2</span><span class="p">,</span> <span class="p">[</span><span class="n">i</span> <span class="o">-</span> <span class="mf">0.36</span><span class="p">,</span> <span class="n">i</span> <span class="o">+</span> <span class="mf">0.36</span><span class="p">],</span> <span class="n">color</span><span class="o">=</span><span class="n">W</span><span class="o">.</span><span class="n">TEXT</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="n">W</span><span class="o">.</span><span class="n">px</span><span class="p">(</span><span class="mf">2.4</span><span class="p">),</span> <span class="n">solid_capstyle</span><span class="o">=</span><span class="s2">"butt"</span><span class="p">,</span> <span class="n">zorder</span><span class="o">=</span><span class="mi">5</span><span class="p">)</span>
+<a id="L-72" name="L-72"></a>
+<a id="L-73" name="L-73"></a><span class="c1"># right-hand columns: median and goals (text in text colours, never series colours)</span>
+<a id="L-74" name="L-74"></a><span class="n">tr</span> <span class="o">=</span> <span class="n">ax</span><span class="o">.</span><span class="n">get_yaxis_transform</span><span class="p">()</span>
+<a id="L-75" name="L-75"></a><span class="n">ax</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="mf">1.02</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.85</span><span class="p">,</span> <span class="s2">"median"</span><span class="p">,</span> <span class="n">transform</span><span class="o">=</span><span class="n">tr</span><span class="p">,</span> <span class="n">ha</span><span class="o">=</span><span class="s2">"left"</span><span class="p">,</span> <span class="n">va</span><span class="o">=</span><span class="s2">"bottom"</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="n">W</span><span class="o">.</span><span class="n">px</span><span class="p">(</span><span class="mf">12.5</span><span class="p">),</span> <span class="n">color</span><span class="o">=</span><span class="n">W</span><span class="o">.</span><span class="n">TEXT2</span><span class="p">)</span>
+<a id="L-76" name="L-76"></a><span class="n">ax</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="mf">1.115</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.85</span><span class="p">,</span> <span class="s2">"reached goal"</span><span class="p">,</span> <span class="n">transform</span><span class="o">=</span><span class="n">tr</span><span class="p">,</span> <span class="n">ha</span><span class="o">=</span><span class="s2">"left"</span><span class="p">,</span> <span class="n">va</span><span class="o">=</span><span class="s2">"bottom"</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="n">W</span><span class="o">.</span><span class="n">px</span><span class="p">(</span><span class="mf">12.5</span><span class="p">),</span> <span class="n">color</span><span class="o">=</span><span class="n">W</span><span class="o">.</span><span class="n">TEXT2</span><span class="p">)</span>
+<a id="L-77" name="L-77"></a><span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">r</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">rows</span><span class="p">):</span>
+<a id="L-78" name="L-78"></a>    <span class="n">m</span> <span class="o">=</span> <span class="n">r</span><span class="p">[</span><span class="s2">"median"</span><span class="p">]</span>
+<a id="L-79" name="L-79"></a>    <span class="n">ax</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="mf">1.02</span><span class="p">,</span> <span class="n">i</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">m</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2"> cm"</span> <span class="k">if</span> <span class="n">m</span> <span class="o">&gt;=</span> <span class="mi">10</span> <span class="k">else</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">m</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> cm"</span><span class="p">,</span> <span class="n">transform</span><span class="o">=</span><span class="n">tr</span><span class="p">,</span> <span class="n">ha</span><span class="o">=</span><span class="s2">"left"</span><span class="p">,</span> <span class="n">va</span><span class="o">=</span><span class="s2">"center"</span><span class="p">,</span>
+<a id="L-80" name="L-80"></a>            <span class="n">fontsize</span><span class="o">=</span><span class="n">W</span><span class="o">.</span><span class="n">px</span><span class="p">(</span><span class="mi">13</span><span class="p">),</span> <span class="n">color</span><span class="o">=</span><span class="n">W</span><span class="o">.</span><span class="n">TEXT</span><span class="p">)</span>
+<a id="L-81" name="L-81"></a>    <span class="n">ax</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="mf">1.115</span><span class="p">,</span> <span class="n">i</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">r</span><span class="p">[</span><span class="s1">'goals'</span><span class="p">]</span><span class="si">}</span><span class="s2"> of </span><span class="si">{</span><span class="n">r</span><span class="p">[</span><span class="s1">'n'</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="n">transform</span><span class="o">=</span><span class="n">tr</span><span class="p">,</span> <span class="n">ha</span><span class="o">=</span><span class="s2">"left"</span><span class="p">,</span> <span class="n">va</span><span class="o">=</span><span class="s2">"center"</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="n">W</span><span class="o">.</span><span class="n">px</span><span class="p">(</span><span class="mi">13</span><span class="p">),</span>
+<a id="L-82" name="L-82"></a>            <span class="n">color</span><span class="o">=</span><span class="n">W</span><span class="o">.</span><span class="n">TEXT2</span><span class="p">)</span>
+<a id="L-83" name="L-83"></a>
+<a id="L-84" name="L-84"></a><span class="n">lab8</span> <span class="o">=</span> <span class="n">W</span><span class="o">.</span><span class="n">controller_meta</span><span class="p">(</span><span class="s2">"lab8"</span><span class="p">)</span>
+<a id="L-85" name="L-85"></a><span class="n">handles</span> <span class="o">=</span> <span class="p">[</span>
+<a id="L-86" name="L-86"></a>    <span class="n">Line2D</span><span class="p">([],</span> <span class="p">[],</span> <span class="n">ls</span><span class="o">=</span><span class="s2">""</span><span class="p">,</span> <span class="n">marker</span><span class="o">=</span><span class="s2">"o"</span><span class="p">,</span> <span class="n">ms</span><span class="o">=</span><span class="n">W</span><span class="o">.</span><span class="n">px</span><span class="p">(</span><span class="mi">9</span><span class="p">),</span> <span class="n">mfc</span><span class="o">=</span><span class="n">W</span><span class="o">.</span><span class="n">TEXT2</span><span class="p">,</span> <span class="n">mec</span><span class="o">=</span><span class="n">W</span><span class="o">.</span><span class="n">PAPER</span><span class="p">,</span> <span class="n">mew</span><span class="o">=</span><span class="n">W</span><span class="o">.</span><span class="n">px</span><span class="p">(</span><span class="mf">1.5</span><span class="p">),</span>
+<a id="L-87" name="L-87"></a>           <span class="n">label</span><span class="o">=</span><span class="s2">"one run (colour = family, marker = version)"</span><span class="p">),</span>
+<a id="L-88" name="L-88"></a>    <span class="n">Line2D</span><span class="p">([],</span> <span class="p">[],</span> <span class="n">ls</span><span class="o">=</span><span class="s2">""</span><span class="p">,</span> <span class="n">marker</span><span class="o">=</span><span class="s2">"|"</span><span class="p">,</span> <span class="n">ms</span><span class="o">=</span><span class="n">W</span><span class="o">.</span><span class="n">px</span><span class="p">(</span><span class="mi">15</span><span class="p">),</span> <span class="n">mew</span><span class="o">=</span><span class="n">W</span><span class="o">.</span><span class="n">px</span><span class="p">(</span><span class="mf">2.4</span><span class="p">),</span> <span class="n">color</span><span class="o">=</span><span class="n">W</span><span class="o">.</span><span class="n">TEXT</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"median"</span><span class="p">),</span>
+<a id="L-89" name="L-89"></a>    <span class="n">Line2D</span><span class="p">([],</span> <span class="p">[],</span> <span class="n">ls</span><span class="o">=</span><span class="s2">""</span><span class="p">,</span> <span class="n">marker</span><span class="o">=</span><span class="s2">"x"</span><span class="p">,</span> <span class="n">ms</span><span class="o">=</span><span class="n">W</span><span class="o">.</span><span class="n">px</span><span class="p">(</span><span class="mi">9</span><span class="p">),</span> <span class="n">mew</span><span class="o">=</span><span class="n">W</span><span class="o">.</span><span class="n">px</span><span class="p">(</span><span class="mi">2</span><span class="p">),</span> <span class="n">color</span><span class="o">=</span><span class="n">W</span><span class="o">.</span><span class="n">TEXT</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"did not reach the goal"</span><span class="p">),</span>
+<a id="L-90" name="L-90"></a>    <span class="n">Patch</span><span class="p">(</span><span class="n">facecolor</span><span class="o">=</span><span class="n">W</span><span class="o">.</span><span class="n">GRID</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.75</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"turn command chatters"</span><span class="p">),</span>
+<a id="L-91" name="L-91"></a>    <span class="n">Line2D</span><span class="p">([],</span> <span class="p">[],</span> <span class="n">ls</span><span class="o">=</span><span class="s2">""</span><span class="p">,</span> <span class="n">marker</span><span class="o">=</span><span class="s2">"o"</span><span class="p">,</span> <span class="n">ms</span><span class="o">=</span><span class="n">W</span><span class="o">.</span><span class="n">px</span><span class="p">(</span><span class="mi">9</span><span class="p">),</span> <span class="n">mfc</span><span class="o">=</span><span class="s2">"none"</span><span class="p">,</span> <span class="n">mec</span><span class="o">=</span><span class="n">W</span><span class="o">.</span><span class="n">REF</span><span class="p">,</span> <span class="n">mew</span><span class="o">=</span><span class="n">W</span><span class="o">.</span><span class="n">px</span><span class="p">(</span><span class="mf">1.8</span><span class="p">),</span>
+<a id="L-92" name="L-92"></a>           <span class="n">label</span><span class="o">=</span><span class="s2">"floor uncertain, not counted"</span><span class="p">),</span>
+<a id="L-93" name="L-93"></a><span class="p">]</span>
+<a id="L-94" name="L-94"></a><span class="n">fig</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">handles</span><span class="o">=</span><span class="n">handles</span><span class="p">,</span> <span class="n">loc</span><span class="o">=</span><span class="s2">"outside upper center"</span><span class="p">,</span> <span class="n">ncols</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="n">W</span><span class="o">.</span><span class="n">px</span><span class="p">(</span><span class="mf">12.5</span><span class="p">),</span> <span class="n">handletextpad</span><span class="o">=</span><span class="mf">0.4</span><span class="p">,</span>
+<a id="L-95" name="L-95"></a>           <span class="n">columnspacing</span><span class="o">=</span><span class="mf">1.4</span><span class="p">,</span> <span class="n">frameon</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<a id="L-96" name="L-96"></a><span class="n">W</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="n">fig</span><span class="p">,</span> <span class="s2">"results-slow-runs"</span><span class="p">)</span>
+</pre></div></td></tr></table></div>
+</div></section>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <p>EECS C106A final project, UC Berkeley, Fall 2026.<br>
+      <span class="foot-small">Site assembled with Claude Code from the project's repository, run logs and the analysis scripts in <a href="../code/index.html#analysis">website/analysis</a>.</span></p>
+    <p><a href="../index.html#team">Team</a> · <a href="../code/index.html">Source code</a> · <a href="../data/index.html">Data</a> · <a href="../runs/index.html">Every run</a> · <a href="../index.html#materials">Materials</a> · <a href="#top">Back to top</a></p>
+  </div>
+</footer>
+<dialog class="zoom" id="zoom" aria-label="Enlarged figure">
+  <button type="button" data-close>Close</button>
+  <img alt="">
+</dialog>
+<script src="../assets/js/site.js?v=c3b0d30a" defer></script>
+
+</body>
+</html>

@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>requirements-train.txt · TurtleBot3 tracking</title>
+<meta name="description" content="RL training extras, LAPTOP ONLY. MuJoCo Playground pulls in torch, warp and">
+<meta property="og:type" content="website">
+<meta property="og:title" content="requirements-train.txt · TurtleBot3 tracking">
+<meta property="og:description" content="RL training extras, LAPTOP ONLY. MuJoCo Playground pulls in torch, warp and">
+<meta property="og:image" content="https://ljs-233233.github.io/tb3_project_fork/assets/img/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#13151f">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/inter-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/site.css?v=c3b0d30a">
+<style>pre { line-height: 125%; }
+td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+span.linenos { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+.hl .hll { background-color: #efecfd }
+.hl { background: #fcfcfa; color: #1C1F2A }
+.hl .c { color: #6B7080; font-style: italic } /* Comment */
+.hl .err { color: #A3262A } /* Error */
+.hl .k { color: #4A37C7 } /* Keyword */
+.hl .n { color: #1C1F2A } /* Name */
+.hl .o { color: #5B6170 } /* Operator */
+.hl .p { color: #5B6170 } /* Punctuation */
+.hl .ch { color: #6B7080; font-style: italic } /* Comment.Hashbang */
+.hl .cm { color: #6B7080; font-style: italic } /* Comment.Multiline */
+.hl .cp { color: #6B7080 } /* Comment.Preproc */
+.hl .cpf { color: #6B7080; font-style: italic } /* Comment.PreprocFile */
+.hl .c1 { color: #6B7080; font-style: italic } /* Comment.Single */
+.hl .cs { color: #6B7080; font-style: italic } /* Comment.Special */
+.hl .ge { font-style: italic } /* Generic.Emph */
+.hl .gs { font-weight: bold } /* Generic.Strong */
+.hl .kc { color: #4A37C7 } /* Keyword.Constant */
+.hl .kd { color: #4A37C7 } /* Keyword.Declaration */
+.hl .kn { color: #4A37C7 } /* Keyword.Namespace */
+.hl .kp { color: #4A37C7 } /* Keyword.Pseudo */
+.hl .kr { color: #4A37C7 } /* Keyword.Reserved */
+.hl .kt { color: #1B64BE } /* Keyword.Type */
+.hl .m { color: #A8461A } /* Literal.Number */
+.hl .s { color: #0A6E4C } /* Literal.String */
+.hl .na { color: #1B64BE } /* Name.Attribute */
+.hl .nb { color: #1B64BE } /* Name.Builtin */
+.hl .nc { color: #0F4A96 } /* Name.Class */
+.hl .no { color: #1C1F2A } /* Name.Constant */
+.hl .nd { color: #8A4B00 } /* Name.Decorator */
+.hl .ni { color: #1C1F2A } /* Name.Entity */
+.hl .ne { color: #A3262A } /* Name.Exception */
+.hl .nf { color: #0F4A96 } /* Name.Function */
+.hl .nl { color: #1C1F2A } /* Name.Label */
+.hl .nn { color: #1C1F2A } /* Name.Namespace */
+.hl .nx { color: #1C1F2A } /* Name.Other */
+.hl .py { color: #1C1F2A } /* Name.Property */
+.hl .nt { color: #4A37C7 } /* Name.Tag */
+.hl .nv { color: #1C1F2A } /* Name.Variable */
+.hl .ow { color: #4A37C7 } /* Operator.Word */
+.hl .pm { color: #5B6170 } /* Punctuation.Marker */
+.hl .w { color: #1C1F2A } /* Text.Whitespace */
+.hl .mb { color: #A8461A } /* Literal.Number.Bin */
+.hl .mf { color: #A8461A } /* Literal.Number.Float */
+.hl .mh { color: #A8461A } /* Literal.Number.Hex */
+.hl .mi { color: #A8461A } /* Literal.Number.Integer */
+.hl .mo { color: #A8461A } /* Literal.Number.Oct */
+.hl .sa { color: #0A6E4C } /* Literal.String.Affix */
+.hl .sb { color: #0A6E4C } /* Literal.String.Backtick */
+.hl .sc { color: #0A6E4C } /* Literal.String.Char */
+.hl .dl { color: #0A6E4C } /* Literal.String.Delimiter */
+.hl .sd { color: #6B7080; font-style: italic } /* Literal.String.Doc */
+.hl .s2 { color: #0A6E4C } /* Literal.String.Double */
+.hl .se { color: #8A4B00 } /* Literal.String.Escape */
+.hl .sh { color: #0A6E4C } /* Literal.String.Heredoc */
+.hl .si { color: #0A6E4C } /* Literal.String.Interpol */
+.hl .sx { color: #0A6E4C } /* Literal.String.Other */
+.hl .sr { color: #0A6E4C } /* Literal.String.Regex */
+.hl .s1 { color: #0A6E4C } /* Literal.String.Single */
+.hl .ss { color: #0A6E4C } /* Literal.String.Symbol */
+.hl .bp { color: #4A37C7 } /* Name.Builtin.Pseudo */
+.hl .fm { color: #0F4A96 } /* Name.Function.Magic */
+.hl .vc { color: #1C1F2A } /* Name.Variable.Class */
+.hl .vg { color: #1C1F2A } /* Name.Variable.Global */
+.hl .vi { color: #1C1F2A } /* Name.Variable.Instance */
+.hl .vm { color: #1C1F2A } /* Name.Variable.Magic */
+.hl .il { color: #A8461A } /* Literal.Number.Integer.Long */</style>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../index.html">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#13151f"/><path d="M6 22c4-9 8-12 11-8s6 1 9-6" fill="none" stroke="#a99cff" stroke-width="2.4" stroke-linecap="round"/><circle cx="26" cy="8" r="3" fill="#fff"/></svg>
+      TurtleBot3 tracking
+    </a>
+    <nav class="nav" aria-label="Sections"><a href="../index.html#intro">Introduction</a><a href="../index.html#design">Design</a><a href="../index.html#implementation">Implementation</a><a href="../index.html#results">Results</a><a href="../index.html#conclusion">Conclusion</a><a href="../index.html#team">Team</a><a href="../index.html#materials">Materials</a></nav>
+  </div>
+</header>
+<main id="main">
+<section class="band"><div class="wrap"><p class="kicker"><a href="index.html">Source code</a> · Python environment</p><div class="code-head"><h1>requirements-train.txt</h1><p><a href="raw/requirements-train.txt" download>Download</a> · 4 lines</p></div><p class="lede">RL training extras, LAPTOP ONLY. MuJoCo Playground pulls in torch, warp and</p><div class="hl"><table class="hltable"><tr><td class="linenos"><div class="linenodiv"><pre><span class="normal"><a href="#L-1">1</a></span>
+<span class="normal"><a href="#L-2">2</a></span>
+<span class="normal"><a href="#L-3">3</a></span>
+<span class="normal"><a href="#L-4">4</a></span></pre></div></td><td class="code"><div><pre><span></span><a id="L-1" name="L-1"></a># RL training extras, LAPTOP ONLY. MuJoCo Playground pulls in torch, warp and
+<a id="L-2" name="L-2"></a># CUDA libraries (~8 GB); do not install this on the lab PC (disk quota).
+<a id="L-3" name="L-3"></a>#   uv pip install -r requirements-train.txt
+<a id="L-4" name="L-4"></a>playground
+</pre></div></td></tr></table></div>
+</div></section>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <p>EECS C106A final project, UC Berkeley, Fall 2026.<br>
+      <span class="foot-small">Site assembled with Claude Code from the project's repository, run logs and the analysis scripts in <a href="../code/index.html#analysis">website/analysis</a>.</span></p>
+    <p><a href="../index.html#team">Team</a> · <a href="../code/index.html">Source code</a> · <a href="../data/index.html">Data</a> · <a href="../runs/index.html">Every run</a> · <a href="../index.html#materials">Materials</a> · <a href="#top">Back to top</a></p>
+  </div>
+</footer>
+<dialog class="zoom" id="zoom" aria-label="Enlarged figure">
+  <button type="button" data-close>Close</button>
+  <img alt="">
+</dialog>
+<script src="../assets/js/site.js?v=c3b0d30a" defer></script>
+
+</body>
+</html>

@@ -1,0 +1,82 @@
+<svg class="diagram" viewBox="0 0 1200 580" role="img" aria-labelledby="design-lab8-pp-t design-lab8-pp-d" xmlns="http://www.w3.org/2000/svg">
+<title id="design-lab8-pp-t">Lab 8 and our pure pursuit steer different things</title>
+<desc id="design-lab8-pp-d">Two panels, the robot drawn to scale. Left, Lab 8 steers the tracked point p itself. The reference point p_d moves along the point's path with velocity p_d dot. Lab 8 tells the point to move with u = p_d dot + k e: the reference velocity fed forward plus a correction along the error e = p_d - p (with k = 1 per second, u points from p to roughly where the reference will be 1 s later). The part of u along the heading becomes the speed v, the sideways part becomes l omega, so speed and turn rate are chosen independently and the robot can turn on the spot or back up. Right, our pure pursuit steers the robot's centre (the axle midpoint) along a centre path computed in advance, the path that keeps p on the reference. Its target is a carrot on that centre path 0.4 s ahead in time. It drives the circular arc that leaves along the heading and passes through the carrot: curvature kappa = 2 y_b / L_d squared, where L_d is the distance to the carrot (never taken below 5 cm) and y_b its sideways offset. The speed keeps the timetable: the centre reference's speed plus 4 per second times d, how far the centre is behind the centre reference c(t), capped at 0.22 m/s and so that the turn rate stays within 2 rad/s. The turn rate is omega = v kappa, so it cannot turn while v passes through zero, as at the star's sharp tips. The point p is scored but not steered directly.</desc>
+
+<defs>
+<marker id="design-lab8-pp-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#5b47e0"/></marker>
+<marker id="design-lab8-pp-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#5b6170"/></marker>
+<marker id="design-lab8-pp-k" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#1c1f2a"/></marker>
+<marker id="design-lab8-pp-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#257de0"/></marker>
+</defs>
+<rect class="d-lane" x="0" y="0" width="590" height="580" rx="16"/>
+<rect class="d-lane" x="610" y="0" width="590" height="580" rx="16"/>
+<text class="d-lt" x="22" y="34">Lab 8: steer the tracked point itself</text>
+<text class="d-ls" x="22" y="54">feedback linearisation of the point 10 cm ahead, gains k = 1 /s</text>
+<text class="d-lt" x="632" y="34">Pure pursuit (ours): steer the centre along an arc</text>
+<text class="d-ls" x="632" y="54">adapted to timed paths: a carrot 0.4 s ahead on a precomputed centre path</text>
+<path d="M-34.9 449.4 L-33 448.6 L-31.2 447.8 L-29.4 447 L-27.5 446.3 L-25.7 445.5 L-23.9 444.7 L-22 443.9 L-20.2 443 L-18.4 442.2 L-16.5 441.4 L-14.7 440.6 L-12.9 439.8 L-11.1 439 L-9.2 438.1 L-7.4 437.3 L-5.6 436.5 L-3.8 435.6 L-2 434.8 L-0.2 434 L1.7 433.1 L3.5 432.3 L5.3 431.4 L7.1 430.6 L8.9 429.7 L10.7 428.8 L12.5 428 L14.3 427.1 L16.1 426.2 L17.9 425.4 L19.7 424.5 L21.5 423.6 L23.3 422.7 L25.1 421.8 L26.9 421 L28.7 420.1 L30.5 419.2 L32.2 418.3 L34 417.4 L35.8 416.5 L37.6 415.5 L39.4 414.6 L41.1 413.7 L42.9 412.8 L44.7 411.9 L46.5 410.9 L48.2 410 L50 409.1 L51.8 408.1 L53.5 407.2 L55.3 406.3 L57.1 405.3 L58.8 404.4 L60.6 403.4 L62.3 402.5 L64.1 401.5 L65.9 400.6 L67.6 399.6 L69.4 398.6 L71.1 397.7 L72.9 396.7 L74.6 395.7 L76.3 394.7 L78.1 393.7 L79.8 392.8 L81.6 391.8 L83.3 390.8 L85 389.8 L86.8 388.8 L88.5 387.8 L90.2 386.8 L92 385.8 L93.7 384.8 L95.4 383.7 L97.1 382.7 L98.9 381.7 L100.6 380.7 L102.3 379.7 L104 378.6 L105.7 377.6 L107.4 376.6 L109.1 375.5 L110.8 374.5 L112.5 373.4 L114.3 372.4 L116 371.3 L117.7 370.3 L119.4 369.2 L121 368.2 L122.7 367.1 L124.4 366 L126.1 365 L127.8 363.9 L129.5 362.8 L131.2 361.7 L132.9 360.7 L134.5 359.6 L136.2 358.5 L137.9 357.4 L139.6 356.3 L141.2 355.2 L142.9 354.1 L144.6 353 L146.3 351.9 L147.9 350.8 L149.6 349.7 L151.2 348.6 L152.9 347.4 L154.6 346.3 L156.2 345.2 L157.9 344.1 L159.5 342.9 L161.2 341.8 L162.8 340.7 L164.5 339.5 L166.1 338.4 L167.7 337.3 L169.4 336.1 L171 335 L172.6 333.8 L174.3 332.6 L175.9 331.5 L177.5 330.3 L179.2 329.2 L180.8 328 L182.4 326.8 L184 325.7 L185.6 324.5 L187.3 323.3 L188.9 322.1 L190.5 320.9 L192.1 319.7 L193.7 318.5 L195.3 317.4 L196.9 316.2 L198.5 315 L200.1 313.8 L201.7 312.6 L203.3 311.3 L204.9 310.1 L206.5 308.9 L208.1 307.7 L209.6 306.5 L211.2 305.3 L212.8 304 L214.4 302.8 L216 301.6 L217.5 300.3 L219.1 299.1 L220.7 297.9 L222.3 296.6 L223.8 295.4 L225.4 294.1 L226.9 292.9 L228.5 291.6 L230.1 290.4 L231.6 289.1 L233.2 287.8 L234.7 286.6 L236.3 285.3 L237.8 284 L239.3 282.8 L240.9 281.5 L242.4 280.2 L244 278.9 L245.5 277.7 L247 276.4 L248.5 275.1 L250.1 273.8 L251.6 272.5 L253.1 271.2 L254.6 269.9 L256.2 268.6 L257.7 267.3 L259.2 266 L260.7 264.7 L262.2 263.3 L263.7 262 L265.2 260.7 L266.7 259.4 L268.2 258.1 L269.7 256.7 L271.2 255.4 L272.7 254.1 L274.2 252.7 L275.7 251.4 L277.1 250.1 L278.6 248.7 L280.1 247.4 L281.6 246 L283.1 244.7 L284.5 243.3 L286 241.9 L287.5 240.6 L288.9 239.2 L290.4 237.9 L291.8 236.5 L293.3 235.1 L294.8 233.8 L296.2 232.4 L297.7 231 L299.1 229.6 L300.6 228.2 L302 226.8 L303.4 225.5 L304.9 224.1 L306.3 222.7 L307.7 221.3 L309.2 219.9 L310.6 218.5 L312 217.1 L313.4 215.7 L314.9 214.3 L316.3 212.8 L317.7 211.4 L319.1 210 L320.5 208.6 L321.9 207.2 L323.3 205.7 L324.7 204.3 L326.1 202.9 L327.5 201.5 L328.9 200 L330.3 198.6 L331.7 197.1 L333.1 195.7 L334.5 194.3 L335.8 192.8 L337.2 191.4 L338.6 189.9 L340 188.5 L341.3 187 L342.7 185.5 L344.1 184.1 L345.4 182.6 L346.8 181.2 L348.1 179.7 L349.5 178.2 L350.9 176.7 L352.2 175.3 L353.5 173.8 L354.9 172.3 L356.2 170.8 L357.6 169.3 L358.9 167.8 L360.2 166.4 L361.6 164.9 L362.9 163.4 L364.2 161.9 L365.5 160.4 L366.9 158.9 L368.2 157.4 L369.5 155.8 L370.8 154.3 L372.1 152.8 L373.4 151.3 L374.7 149.8 L376 148.3 L377.3 146.8 L378.6 145.2 L379.9 143.7 L381.2 142.2 L382.5 140.6 L383.8 139.1 L385.1 137.6 L386.3 136 L387.6 134.5 L388.9 133 L390.2 131.4 L391.4 129.9 L392.7 128.3 L393.9 126.8 L395.2 125.2 L396.5 123.6 L397.7 122.1 L399 120.5 L400.2 119 L401.5 117.4 L402.7 115.8 L403.9 114.3 L405.2 112.7 L406.4 111.1 L407.6 109.5 L408.9 108 L410.1 106.4 L411.3 104.8 L412.5 103.2 L413.8 101.6 L415 100 L416.2 98.4 L417.4 96.9 L418.6 95.3 L419.8 93.7 L421 92.1 L422.2 90.5 L423.4 88.9 L424.6 87.2 L425.8 85.6 L426.9 84 L428.1 82.4 L429.3 80.8 L430.5 79.2 L431.7 77.6 L432.8 75.9 L434 74.3 L435.2 72.7 L436.3 71.1 L437.5 69.4 L438.6 67.8 L439.8 66.2 L440.9 64.5 L442.1 62.9 L443.2 61.2 L444.4 59.6 L445.5 58 L446.6 56.3" fill="none" stroke="#a3a6ae" stroke-width="3" stroke-linecap="round"/>
+<text class="d-small" x="438.6" y="82.3" text-anchor="end">the point's reference path</text>
+<g transform="translate(150 372) rotate(-20) scale(1.0)">
+<rect x="-33" y="-89" width="66" height="18" rx="5" fill="#2b2f3a"/>
+<rect x="-33" y="71" width="66" height="18" rx="5" fill="#2b2f3a"/>
+<rect x="-102" y="-70" width="140" height="140" rx="20" fill="#e2e0d9" stroke="#5b6170" stroke-width="1.4" vector-effect="non-scaling-stroke"/>
+<circle cx="-32" cy="0" r="35" fill="#cfccc4" stroke="#5b6170" stroke-width="1" vector-effect="non-scaling-stroke"/>
+<circle cx="-81" cy="0" r="10" fill="none" stroke="#5b6170" stroke-width="1.2" stroke-dasharray="3 3" vector-effect="non-scaling-stroke"/>
+<path d="M0 -80 V80" stroke="#5b6170" stroke-width="1.2" stroke-dasharray="5 4" vector-effect="non-scaling-stroke"/>
+</g>
+<circle cx="150" cy="372" r="4.5" fill="#1c1f2a" stroke="#fcfcfa" stroke-width="0"/>
+<path d="M150 372 L244 337.8" fill="none" stroke="#1c1f2a" stroke-width="1.4"/>
+<path d="M397.1 282.1 L360.4 181.2" fill="none" stroke="#257de0" stroke-width="1.8" stroke-dasharray="6 4"/>
+<path d="M244 337.8 L396.2 282.4" fill="none" stroke="#257de0" stroke-width="2.2" marker-end="url(#design-lab8-pp-b)"/>
+<path d="M245.5 277.7 L355.8 185.1" fill="none" stroke="#fcfcfa" stroke-width="7"/>
+<path d="M245.5 277.7 L358.1 183.2" fill="none" stroke="#1c1f2a" stroke-width="2.4" marker-end="url(#design-lab8-pp-k)"/>
+<path d="M244 337.8 L245.3 285.6" fill="none" stroke="#5b47e0" stroke-width="2.2" stroke-dasharray="6 4" marker-end="url(#design-lab8-pp-a)"/>
+<path d="M244 337.8 L359.8 182" fill="none" stroke="#257de0" stroke-width="3.4" marker-end="url(#design-lab8-pp-b)"/>
+<circle cx="245.5" cy="277.7" r="7" fill="#fcfcfa" stroke="#1c1f2a" stroke-width="2.2"/>
+<circle cx="244" cy="337.8" r="6" fill="#5b47e0" stroke="#fcfcfa" stroke-width="2.0"/>
+<text class="d-bt" x="370.4" y="179.2">u = ṗ<tspan dy="4" font-size="12">d</tspan><tspan dy="-4"> + k e</tspan></text>
+<text class="d-small" x="370.4" y="197.2">how the point is told to move</text>
+<text class="d-bs" x="290.9" y="221.4" text-anchor="end">ṗ<tspan dy="4" font-size="12">d</tspan><tspan dy="-4">: reference velocity,</tspan></text>
+<text class="d-bs" x="290.9" y="238.4" text-anchor="end">fed forward</text>
+<text class="d-bt" x="233.5" y="281.7" text-anchor="end">p<tspan dy="4" font-size="12">d</tspan><tspan dy="-4">​</tspan></text>
+<text class="d-fl" x="234.7" y="321.7" text-anchor="end">e</text>
+<text class="d-bt" x="246" y="361.8" text-anchor="middle">p</text>
+<text class="d-bs" x="407.1" y="300.1">v: the part along the heading</text>
+<text class="d-bs" x="390.7" y="235.6">l ω: the sideways part</text>
+<path d="M648.5 361.3 L650.5 361.4 L652.5 361.5 L654.5 361.6 L656.5 361.6 L658.5 361.7 L660.5 361.7 L662.5 361.8 L664.5 361.8 L666.5 361.8 L668.5 361.7 L670.5 361.7 L672.5 361.7 L674.5 361.6 L676.5 361.5 L678.5 361.5 L680.5 361.4 L682.5 361.2 L684.5 361.1 L686.5 361 L688.5 360.8 L690.5 360.7 L692.5 360.5 L694.5 360.3 L696.5 360.1 L698.5 359.9 L700.4 359.6 L702.4 359.4 L704.4 359.1 L706.4 358.8 L708.4 358.6 L710.4 358.3 L712.3 357.9 L714.3 357.6 L716.3 357.3 L718.2 356.9 L720.2 356.6 L722.2 356.2 L724.1 355.8 L726.1 355.4 L728 354.9 L730 354.5 L731.9 354.1 L733.9 353.6 L735.8 353.1 L737.8 352.6 L739.7 352.1 L741.6 351.6 L743.6 351.1 L745.5 350.6 L747.4 350 L749.3 349.4 L751.3 348.9 L753.2 348.3 L755.1 347.7 L757 347 L758.9 346.4 L760.8 345.8 L762.6 345.1 L764.5 344.4 L766.4 343.8 L768.3 343.1 L770.2 342.4 L772 341.6 L773.9 340.9 L775.7 340.1 L777.6 339.4 L779.4 338.6 L781.3 337.8 L783.1 337 L784.9 336.2 L786.8 335.4 L788.6 334.6 L790.4 333.7 L792.2 332.9 L794 332 L795.8 331.1 L797.6 330.2 L799.4 329.3 L801.1 328.4 L802.9 327.5 L804.7 326.5 L806.4 325.6 L808.2 324.6 L809.9 323.6 L811.7 322.6 L813.4 321.6 L815.1 320.6 L816.8 319.6 L818.5 318.5 L820.2 317.5 L821.9 316.4 L823.6 315.4 L825.3 314.3 L827 313.2 L828.7 312.1 L830.3 311 L832 309.8 L833.6 308.7 L835.2 307.5 L836.9 306.4 L838.5 305.2 L840.1 304 L841.7 302.8 L843.3 301.6 L844.9 300.4 L846.5 299.2 L848 297.9 L849.6 296.7 L851.1 295.4 L852.7 294.2 L854.2 292.9 L855.8 291.6 L857.3 290.3 L858.8 289 L860.3 287.6 L861.8 286.3 L863.3 285 L864.7 283.6 L866.2 282.3 L867.6 280.9 L869.1 279.5 L870.5 278.1 L872 276.7 L873.4 275.3 L874.8 273.9 L876.2 272.4 L877.6 271 L878.9 269.5 L880.3 268.1 L881.7 266.6 L883 265.1 L884.4 263.7 L885.7 262.2 L887 260.7 L888.3 259.1 L889.6 257.6 L890.9 256.1 L892.2 254.6 L893.4 253 L894.7 251.4 L895.9 249.9 L897.2 248.3 L898.4 246.7 L899.6 245.1 L900.8 243.5 L902 241.9 L903.2 240.3 L904.3 238.7 L905.5 237.1 L906.6 235.4 L907.8 233.8 L908.9 232.1 L910 230.5 L911.1 228.8 L912.2 227.1 L913.3 225.4 L914.4 223.7 L915.4 222 L916.5 220.3 L917.5 218.6 L918.5 216.9 L919.5 215.2 L920.5 213.4 L921.5 211.7 L922.5 209.9 L923.4 208.2 L924.4 206.4 L925.3 204.7 L926.2 202.9 L927.2 201.1 L928.1 199.3 L928.9 197.5 L929.8 195.7 L930.7 193.9 L931.5 192.1 L932.4 190.3 L933.2 188.5 L934 186.7 L934.8 184.8 L935.6 183 L936.4 181.2 L937.2 179.3 L937.9 177.5 L938.7 175.6 L939.4 173.7 L940.1 171.9 L940.8 170 L941.5 168.1 L942.2 166.2 L942.8 164.3 L943.5 162.5 L944.1 160.6 L944.7 158.7 L945.4 156.8 L946 154.9 L946.5 152.9 L947.1 151 L947.7 149.1 L948.2 147.2 L948.8 145.3" fill="none" stroke="#a3a6ae" stroke-width="3" stroke-dasharray="10 7" stroke-linecap="round"/>
+<text class="d-small" x="936.8" y="151.3" text-anchor="end">centre path, computed in advance</text>
+<g transform="translate(760 372) rotate(-20) scale(1.0)">
+<rect x="-33" y="-89" width="66" height="18" rx="5" fill="#2b2f3a"/>
+<rect x="-33" y="71" width="66" height="18" rx="5" fill="#2b2f3a"/>
+<rect x="-102" y="-70" width="140" height="140" rx="20" fill="#e2e0d9" stroke="#5b6170" stroke-width="1.4" vector-effect="non-scaling-stroke"/>
+<circle cx="-32" cy="0" r="35" fill="#cfccc4" stroke="#5b6170" stroke-width="1" vector-effect="non-scaling-stroke"/>
+<circle cx="-81" cy="0" r="10" fill="none" stroke="#5b6170" stroke-width="1.2" stroke-dasharray="3 3" vector-effect="non-scaling-stroke"/>
+<path d="M0 -80 V80" stroke="#5b6170" stroke-width="1.2" stroke-dasharray="5 4" vector-effect="non-scaling-stroke"/>
+</g>
+<path d="M760 372 A262.6 262.6 0 0 0 912.2 227.1" fill="none" stroke="#f47230" stroke-width="3.2"/>
+<path d="M760 372 L974.8 293.8" fill="none" stroke="#c4c1b9" stroke-width="1.4"/>
+<path d="M760 372 L912.2 227.1" fill="none" stroke="#5b6170" stroke-width="1.4" stroke-dasharray="5 4"/>
+<path d="M941 306.1 L912.2 227.1" stroke="#5b6170" stroke-width="1.4" marker-start="url(#design-lab8-pp-g)" marker-end="url(#design-lab8-pp-g)"/>
+<text class="d-bt" x="936.6" y="274.6">y<tspan dy="4" font-size="12">b</tspan><tspan dy="-4">​</tspan></text>
+<circle cx="794" cy="332" r="6" fill="#fcfcfa" stroke="#5b6170" stroke-width="2"/>
+<circle cx="912.2" cy="227.1" r="8" fill="#fcfcfa" stroke="#f47230" stroke-width="3"/>
+<circle cx="760" cy="372" r="4.5" fill="#1c1f2a" stroke="#fcfcfa" stroke-width="0"/>
+<text class="d-bt" x="926.2" y="219.1">carrot c(t + 0.4 s)</text>
+<text class="d-small" x="926.2" y="237.1">on the centre path</text>
+<text class="d-bs" x="936" y="352">the orange arc through the carrot:</text>
+<text class="d-bt" x="936" y="373">κ = 2 y<tspan dy="4" font-size="12">b</tspan><tspan dy="-4"> / </tspan>L<tspan dy="4" font-size="12">d</tspan><tspan dy="-4">²,  ω = v κ</tspan></text>
+<text class="d-bs" x="936" y="393">L<tspan dy="4" font-size="12">d</tspan><tspan dy="-4"> (dashed): never below 5 cm</tspan></text>
+<circle cx="854" cy="337.8" r="5.5" fill="#fcfcfa" stroke="#5b47e0" stroke-width="2"/>
+<text class="d-small" x="856" y="363.8" text-anchor="middle">p (scored)</text>
+<text class="d-bs" x="632" y="176">c(t): the centre's reference now</text>
+<text class="d-bs" x="632" y="194">d: how far the centre is behind it</text>
+<path d="M728 202 L790 326" fill="none" stroke="#5b6170" stroke-width="1.1"/>
+<rect class="d-box" x="22" y="478" width="546" height="84" rx="12"/>
+<text class="d-bs" x="38" y="503">Exact feed-forward plus feedback: the error decays as e<tspan dy="-6" font-size="12">−kt</tspan><tspan dy="6">​</tspan>, a 1 s</text>
+<text class="d-bs" x="38" y="522">time constant at k = 1, whatever the path's shape. v and ω are set</text>
+<text class="d-bs" x="38" y="541">independently, so the robot can turn on the spot and back up.</text>
+<rect class="d-box" x="632" y="478" width="546" height="84" rx="12"/>
+<text class="d-bs" x="648" y="503">Speed keeps the timetable: v = v<tspan dy="4" font-size="12">c</tspan><tspan dy="-4"> + 4 d (per second), capped at</tspan></text>
+<text class="d-bs" x="648" y="522">0.22 m/s and so that |ω| ≤ 2 rad/s. Turn rate ω = v κ: no turning while</text>
+<text class="d-bs" x="648" y="541">v passes through zero, as at the star's tips. No turn-rate feed-forward.</text>
+</svg>

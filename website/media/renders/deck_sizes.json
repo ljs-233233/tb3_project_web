@@ -1,0 +1,786 @@
+[
+ {
+  "name": "deck_cover_eight_on_dark",
+  "file": "assets/deck/deck_cover_eight_on_dark.webp",
+  "width": 2000,
+  "height": 2000,
+  "source": "presentation/out/deck_cover_eight_on_dark.png",
+  "source_px": [
+   2240,
+   2240
+  ],
+  "transparent": true,
+  "encoding": "lossy q92",
+  "size_kb": 141.6
+ },
+ {
+  "name": "deck_cover_eight_on_light",
+  "file": "assets/deck/deck_cover_eight_on_light.webp",
+  "width": 2000,
+  "height": 2000,
+  "source": "presentation/out/deck_cover_eight_on_light.png",
+  "source_px": [
+   2240,
+   2240
+  ],
+  "transparent": true,
+  "encoding": "lossy q92",
+  "size_kb": 135.8
+ },
+ {
+  "name": "explain_demands",
+  "file": "assets/deck/explain_demands.webp",
+  "width": 2000,
+  "height": 865,
+  "source": "presentation/out/explain_demands.png",
+  "source_px": [
+   3328,
+   1440
+  ],
+  "transparent": false,
+  "encoding": "lossy q92",
+  "size_kb": 168.2
+ },
+ {
+  "name": "explain_offset_geometry",
+  "file": "assets/deck/explain_offset_geometry.webp",
+  "width": 1600,
+  "height": 1440,
+  "source": "presentation/out/explain_offset_geometry.png",
+  "source_px": [
+   1600,
+   1440
+  ],
+  "transparent": false,
+  "encoding": "lossy q92",
+  "size_kb": 96.7
+ },
+ {
+  "name": "explain_pure_pursuit",
+  "file": "assets/deck/explain_pure_pursuit.webp",
+  "width": 2000,
+  "height": 865,
+  "source": "presentation/out/explain_pure_pursuit.png",
+  "source_px": [
+   3328,
+   1440
+  ],
+  "transparent": false,
+  "encoding": "lossy q92",
+  "size_kb": 140.5
+ },
+ {
+  "name": "explain_residual_idea",
+  "file": "assets/deck/explain_residual_idea.webp",
+  "width": 2000,
+  "height": 721,
+  "source": "presentation/out/explain_residual_idea.png",
+  "source_px": [
+   3328,
+   1200
+  ],
+  "transparent": false,
+  "encoding": "lossy q92",
+  "size_kb": 121.4
+ },
+ {
+  "name": "explain_robot",
+  "file": "assets/deck/explain_robot.webp",
+  "width": 2000,
+  "height": 865,
+  "source": "presentation/out/explain_robot.png",
+  "source_px": [
+   3328,
+   1440
+  ],
+  "transparent": false,
+  "encoding": "lossy q92",
+  "size_kb": 74.2
+ },
+ {
+  "name": "explain_robot_bare",
+  "file": "assets/deck/explain_robot_bare.webp",
+  "width": 2000,
+  "height": 1152,
+  "source": "presentation/out/explain_robot_bare.png",
+  "source_px": [
+   3758,
+   2164
+  ],
+  "transparent": true,
+  "encoding": "lossy q92",
+  "size_kb": 88.3
+ },
+ {
+  "name": "explain_robot_bare_10cm_only",
+  "file": "assets/deck/explain_robot_bare_10cm_only.webp",
+  "width": 2000,
+  "height": 1025,
+  "source": "presentation/out/explain_robot_bare_10cm_only.png",
+  "source_px": [
+   3758,
+   1926
+  ],
+  "transparent": true,
+  "encoding": "lossy q92",
+  "size_kb": 83.9
+ },
+ {
+  "name": "explain_trajectories",
+  "file": "assets/deck/explain_trajectories.webp",
+  "width": 2000,
+  "height": 865,
+  "source": "presentation/out/explain_trajectories.png",
+  "source_px": [
+   3328,
+   1440
+  ],
+  "transparent": false,
+  "encoding": "lossy q92",
+  "size_kb": 113.9
+ },
+ {
+  "name": "explain_trajectories_bare",
+  "file": "assets/deck/explain_trajectories_bare.webp",
+  "width": 2000,
+  "height": 865,
+  "source": "presentation/out/explain_trajectories_bare.png",
+  "source_px": [
+   3328,
+   1440
+  ],
+  "transparent": true,
+  "encoding": "lossy q92",
+  "size_kb": 118.3
+ },
+ {
+  "name": "explain_wheel_limit",
+  "file": "assets/deck/explain_wheel_limit.webp",
+  "width": 1600,
+  "height": 1440,
+  "source": "presentation/out/explain_wheel_limit.png",
+  "source_px": [
+   1600,
+   1440
+  ],
+  "transparent": false,
+  "encoding": "lossy q92",
+  "size_kb": 124.0
+ },
+ {
+  "name": "history_data_scope",
+  "file": "assets/deck/history_data_scope.webp",
+  "width": 1600,
+  "height": 1440,
+  "source": "presentation/out/history_data_scope.png",
+  "source_px": [
+   1600,
+   1440
+  ],
+  "transparent": false,
+  "encoding": "lossy q92",
+  "size_kb": 113.9
+ },
+ {
+  "name": "history_growth",
+  "file": "assets/deck/history_growth.webp",
+  "width": 1600,
+  "height": 1440,
+  "source": "presentation/out/history_growth.png",
+  "source_px": [
+   1600,
+   1440
+  ],
+  "transparent": false,
+  "encoding": "lossy q92",
+  "size_kb": 59.7
+ },
+ {
+  "name": "history_runs_by_session",
+  "file": "assets/deck/history_runs_by_session.webp",
+  "width": 2000,
+  "height": 865,
+  "source": "presentation/out/history_runs_by_session.png",
+  "source_px": [
+   3328,
+   1440
+  ],
+  "transparent": false,
+  "encoding": "lossy q92",
+  "size_kb": 61.9
+ },
+ {
+  "name": "history_scope",
+  "file": "assets/deck/history_scope.webp",
+  "width": 1600,
+  "height": 1440,
+  "source": "presentation/out/history_scope.png",
+  "source_px": [
+   1600,
+   1440
+  ],
+  "transparent": false,
+  "encoding": "lossy q92",
+  "size_kb": 97.4
+ },
+ {
+  "name": "history_tests",
+  "file": "assets/deck/history_tests.webp",
+  "width": 2000,
+  "height": 865,
+  "source": "presentation/out/history_tests.png",
+  "source_px": [
+   3328,
+   1440
+  ],
+  "transparent": false,
+  "encoding": "lossy q92",
+  "size_kb": 152.8
+ },
+ {
+  "name": "history_timeline",
+  "file": "assets/deck/history_timeline.webp",
+  "width": 2000,
+  "height": 865,
+  "source": "presentation/out/history_timeline.png",
+  "source_px": [
+   3328,
+   1440
+  ],
+  "transparent": false,
+  "encoding": "lossy q92",
+  "size_kb": 105.0
+ },
+ {
+  "name": "history_validation",
+  "file": "assets/deck/history_validation.webp",
+  "width": 2000,
+  "height": 865,
+  "source": "presentation/out/history_validation.png",
+  "source_px": [
+   3328,
+   1440
+  ],
+  "transparent": false,
+  "encoding": "lossy q92",
+  "size_kb": 130.3
+ },
+ {
+  "name": "real_bag_speed",
+  "file": "assets/deck/real_bag_speed.webp",
+  "width": 1600,
+  "height": 1440,
+  "source": "presentation/out/real_bag_speed.png",
+  "source_px": [
+   1600,
+   1440
+  ],
+  "transparent": false,
+  "encoding": "lossy q92",
+  "size_kb": 129.4
+ },
+ {
+  "name": "real_err_time_star",
+  "file": "assets/deck/real_err_time_star.webp",
+  "width": 2000,
+  "height": 721,
+  "source": "presentation/out/real_err_time_star.png",
+  "source_px": [
+   3328,
+   1200
+  ],
+  "transparent": false,
+  "encoding": "lossy q92",
+  "size_kb": 111.0
+ },
+ {
+  "name": "real_gap_ladder",
+  "file": "assets/deck/real_gap_ladder.webp",
+  "width": 2000,
+  "height": 865,
+  "source": "presentation/out/real_gap_ladder.png",
+  "source_px": [
+   3328,
+   1440
+  ],
+  "transparent": false,
+  "encoding": "lossy q92",
+  "size_kb": 80.1
+ },
+ {
+  "name": "real_iterations",
+  "file": "assets/deck/real_iterations.webp",
+  "width": 2000,
+  "height": 865,
+  "source": "presentation/out/real_iterations.png",
+  "source_px": [
+   3328,
+   1440
+  ],
+  "transparent": false,
+  "encoding": "lossy q92",
+  "size_kb": 91.4
+ },
+ {
+  "name": "real_jitter",
+  "file": "assets/deck/real_jitter.webp",
+  "width": 2000,
+  "height": 865,
+  "source": "presentation/out/real_jitter.png",
+  "source_px": [
+   3328,
+   1440
+  ],
+  "transparent": false,
+  "encoding": "lossy q92",
+  "size_kb": 112.5
+ },
+ {
+  "name": "real_overlay_star",
+  "file": "assets/deck/real_overlay_star.webp",
+  "width": 2000,
+  "height": 1324,
+  "source": "presentation/out/real_overlay_star.png",
+  "source_px": [
+   2176,
+   1440
+  ],
+  "transparent": false,
+  "encoding": "lossy q92",
+  "size_kb": 144.4
+ },
+ {
+  "name": "real_pure_rl",
+  "file": "assets/deck/real_pure_rl.webp",
+  "width": 2000,
+  "height": 865,
+  "source": "presentation/out/real_pure_rl.png",
+  "source_px": [
+   3328,
+   1440
+  ],
+  "transparent": false,
+  "encoding": "lossy q92",
+  "size_kb": 155.8
+ },
+ {
+  "name": "real_repeatability",
+  "file": "assets/deck/real_repeatability.webp",
+  "width": 2000,
+  "height": 865,
+  "source": "presentation/out/real_repeatability.png",
+  "source_px": [
+   3328,
+   1440
+  ],
+  "transparent": false,
+  "encoding": "lossy q92",
+  "size_kb": 143.7
+ },
+ {
+  "name": "real_scorecard",
+  "file": "assets/deck/real_scorecard.webp",
+  "width": 2000,
+  "height": 865,
+  "source": "presentation/out/real_scorecard.png",
+  "source_px": [
+   3328,
+   1440
+  ],
+  "transparent": false,
+  "encoding": "lossy q92",
+  "size_kb": 94.2
+ },
+ {
+  "name": "real_slow_flat",
+  "file": "assets/deck/real_slow_flat.webp",
+  "width": 2000,
+  "height": 865,
+  "source": "presentation/out/real_slow_flat.png",
+  "source_px": [
+   3328,
+   1440
+  ],
+  "transparent": false,
+  "encoding": "lossy q92",
+  "size_kb": 95.8
+ },
+ {
+  "name": "real_slow_uneven",
+  "file": "assets/deck/real_slow_uneven.webp",
+  "width": 2000,
+  "height": 865,
+  "source": "presentation/out/real_slow_uneven.png",
+  "source_px": [
+   3328,
+   1440
+  ],
+  "transparent": false,
+  "encoding": "lossy q92",
+  "size_kb": 83.3
+ },
+ {
+  "name": "real_transfer",
+  "file": "assets/deck/real_transfer.webp",
+  "width": 1600,
+  "height": 1440,
+  "source": "presentation/out/real_transfer.png",
+  "source_px": [
+   1600,
+   1440
+  ],
+  "transparent": false,
+  "encoding": "lossy q92",
+  "size_kb": 103.1
+ },
+ {
+  "name": "real_tuned",
+  "file": "assets/deck/real_tuned.webp",
+  "width": 2000,
+  "height": 1324,
+  "source": "presentation/out/real_tuned.png",
+  "source_px": [
+   2176,
+   1440
+  ],
+  "transparent": false,
+  "encoding": "lossy q92",
+  "size_kb": 135.8
+ },
+ {
+  "name": "real_tuned_trace",
+  "file": "assets/deck/real_tuned_trace.webp",
+  "width": 1600,
+  "height": 1440,
+  "source": "presentation/out/real_tuned_trace.png",
+  "source_px": [
+   1600,
+   1440
+  ],
+  "transparent": false,
+  "encoding": "lossy q92",
+  "size_kb": 164.5
+ },
+ {
+  "name": "real_turn_follow",
+  "file": "assets/deck/real_turn_follow.webp",
+  "width": 2000,
+  "height": 1324,
+  "source": "presentation/out/real_turn_follow.png",
+  "source_px": [
+   2176,
+   1440
+  ],
+  "transparent": false,
+  "encoding": "lossy q92",
+  "size_kb": 143.7
+ },
+ {
+  "name": "sim_classical_vs_rl",
+  "file": "assets/deck/sim_classical_vs_rl.webp",
+  "width": 2000,
+  "height": 865,
+  "source": "presentation/out/sim_classical_vs_rl.png",
+  "source_px": [
+   3328,
+   1440
+  ],
+  "transparent": false,
+  "encoding": "lossy q92",
+  "size_kb": 180.3
+ },
+ {
+  "name": "sim_dataset",
+  "file": "assets/deck/sim_dataset.webp",
+  "width": 2000,
+  "height": 865,
+  "source": "presentation/out/sim_dataset.png",
+  "source_px": [
+   3328,
+   1440
+  ],
+  "transparent": false,
+  "encoding": "lossy q92",
+  "size_kb": 147.3
+ },
+ {
+  "name": "sim_dataset_bare",
+  "file": "assets/deck/sim_dataset_bare.webp",
+  "width": 2000,
+  "height": 865,
+  "source": "presentation/out/sim_dataset_bare.png",
+  "source_px": [
+   3328,
+   1440
+  ],
+  "transparent": true,
+  "encoding": "lossless",
+  "size_kb": 135.2
+ },
+ {
+  "name": "sim_delay",
+  "file": "assets/deck/sim_delay.webp",
+  "width": 2000,
+  "height": 1324,
+  "source": "presentation/out/sim_delay.png",
+  "source_px": [
+   2176,
+   1440
+  ],
+  "transparent": false,
+  "encoding": "lossy q92",
+  "size_kb": 119.0
+ },
+ {
+  "name": "sim_gain_sweep",
+  "file": "assets/deck/sim_gain_sweep.webp",
+  "width": 2000,
+  "height": 1324,
+  "source": "presentation/out/sim_gain_sweep.png",
+  "source_px": [
+   2176,
+   1440
+  ],
+  "transparent": false,
+  "encoding": "lossy q92",
+  "size_kb": 139.2
+ },
+ {
+  "name": "sim_mujoco_bench",
+  "file": "assets/deck/sim_mujoco_bench.webp",
+  "width": 2000,
+  "height": 865,
+  "source": "presentation/out/sim_mujoco_bench.png",
+  "source_px": [
+   3328,
+   1440
+  ],
+  "transparent": false,
+  "encoding": "lossy q92",
+  "size_kb": 84.2
+ },
+ {
+  "name": "sim_obs_vector",
+  "file": "assets/deck/sim_obs_vector.webp",
+  "width": 2000,
+  "height": 721,
+  "source": "presentation/out/sim_obs_vector.png",
+  "source_px": [
+   3328,
+   1200
+  ],
+  "transparent": false,
+  "encoding": "lossy q92",
+  "size_kb": 119.1
+ },
+ {
+  "name": "sim_optuna",
+  "file": "assets/deck/sim_optuna.webp",
+  "width": 2000,
+  "height": 865,
+  "source": "presentation/out/sim_optuna.png",
+  "source_px": [
+   3328,
+   1440
+  ],
+  "transparent": false,
+  "encoding": "lossy q92",
+  "size_kb": 134.6
+ },
+ {
+  "name": "sim_residual_check",
+  "file": "assets/deck/sim_residual_check.webp",
+  "width": 2000,
+  "height": 865,
+  "source": "presentation/out/sim_residual_check.png",
+  "source_px": [
+   3328,
+   1440
+  ],
+  "transparent": false,
+  "encoding": "lossy q92",
+  "size_kb": 125.3
+ },
+ {
+  "name": "sim_to_gazebo",
+  "file": "assets/deck/sim_to_gazebo.webp",
+  "width": 2000,
+  "height": 1324,
+  "source": "presentation/out/sim_to_gazebo.png",
+  "source_px": [
+   2176,
+   1440
+  ],
+  "transparent": true,
+  "encoding": "lossless",
+  "size_kb": 235.1
+ },
+ {
+  "name": "sim_training",
+  "file": "assets/deck/sim_training.webp",
+  "width": 2000,
+  "height": 865,
+  "source": "presentation/out/sim_training.png",
+  "source_px": [
+   3328,
+   1440
+  ],
+  "transparent": false,
+  "encoding": "lossy q92",
+  "size_kb": 161.9
+ },
+ {
+  "name": "terrain_3d",
+  "file": "assets/deck/terrain_3d.webp",
+  "width": 1600,
+  "height": 1440,
+  "source": "presentation/out/terrain_3d.png",
+  "source_px": [
+   1600,
+   1440
+  ],
+  "transparent": false,
+  "encoding": "lossy q92",
+  "size_kb": 124.5
+ },
+ {
+  "name": "terrain_course",
+  "file": "assets/deck/terrain_course.webp",
+  "width": 1600,
+  "height": 1440,
+  "source": "presentation/out/terrain_course.png",
+  "source_px": [
+   1600,
+   1440
+  ],
+  "transparent": false,
+  "encoding": "lossy q92",
+  "size_kb": 126.7
+ },
+ {
+  "name": "terrain_course_paths",
+  "file": "assets/deck/terrain_course_paths.webp",
+  "width": 2000,
+  "height": 721,
+  "source": "presentation/out/terrain_course_paths.png",
+  "source_px": [
+   3328,
+   1200
+  ],
+  "transparent": false,
+  "encoding": "lossy q92",
+  "size_kb": 151.2
+ },
+ {
+  "name": "terrain_imu_stats",
+  "file": "assets/deck/terrain_imu_stats.webp",
+  "width": 2000,
+  "height": 721,
+  "source": "presentation/out/terrain_imu_stats.png",
+  "source_px": [
+   3328,
+   1200
+  ],
+  "transparent": false,
+  "encoding": "lossy q92",
+  "size_kb": 105.2
+ },
+ {
+  "name": "terrain_imu_trace",
+  "file": "assets/deck/terrain_imu_trace.webp",
+  "width": 2000,
+  "height": 865,
+  "source": "presentation/out/terrain_imu_trace.png",
+  "source_px": [
+   3328,
+   1440
+  ],
+  "transparent": false,
+  "encoding": "lossy q92",
+  "size_kb": 164.1
+ },
+ {
+  "name": "terrain_real_uneven",
+  "file": "assets/deck/terrain_real_uneven.webp",
+  "width": 2000,
+  "height": 865,
+  "source": "presentation/out/terrain_real_uneven.png",
+  "source_px": [
+   3328,
+   1440
+  ],
+  "transparent": false,
+  "encoding": "lossy q92",
+  "size_kb": 124.5
+ },
+ {
+  "name": "terrain_slope",
+  "file": "assets/deck/terrain_slope.webp",
+  "width": 2000,
+  "height": 865,
+  "source": "presentation/out/terrain_slope.png",
+  "source_px": [
+   3328,
+   1440
+  ],
+  "transparent": false,
+  "encoding": "lossy q92",
+  "size_kb": 126.6
+ },
+ {
+  "name": "terrain_smoke_table",
+  "file": "assets/deck/terrain_smoke_table.webp",
+  "width": 2000,
+  "height": 865,
+  "source": "presentation/out/terrain_smoke_table.png",
+  "source_px": [
+   3328,
+   1440
+  ],
+  "transparent": false,
+  "encoding": "lossy q92",
+  "size_kb": 134.9
+ },
+ {
+  "name": "terrain_tip",
+  "file": "assets/deck/terrain_tip.webp",
+  "width": 2000,
+  "height": 865,
+  "source": "presentation/out/terrain_tip.png",
+  "source_px": [
+   3328,
+   1440
+  ],
+  "transparent": false,
+  "encoding": "lossy q92",
+  "size_kb": 146.2
+ },
+ {
+  "name": "terrain_tip_sim",
+  "file": "assets/deck/terrain_tip_sim.webp",
+  "width": 2000,
+  "height": 865,
+  "source": "presentation/out/terrain_tip_sim.png",
+  "source_px": [
+   3328,
+   1440
+  ],
+  "transparent": false,
+  "encoding": "lossy q92",
+  "size_kb": 141.6
+ },
+ {
+  "name": "terrain_worlds",
+  "file": "assets/deck/terrain_worlds.webp",
+  "width": 2000,
+  "height": 865,
+  "source": "presentation/out/terrain_worlds.png",
+  "source_px": [
+   3328,
+   1440
+  ],
+  "transparent": false,
+  "encoding": "lossy q92",
+  "size_kb": 100.4
+ }
+]

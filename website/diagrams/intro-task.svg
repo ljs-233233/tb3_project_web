@@ -1,0 +1,75 @@
+<svg class="diagram" viewBox="0 0 1200 520" role="img" aria-labelledby="intro-task-t intro-task-d" xmlns="http://www.w3.org/2000/svg">
+<title id="intro-task-t">The task: keep a point 10 cm ahead of the robot on a timed reference</title>
+<desc id="intro-task-d">Top view of the TurtleBot3 Burger at one moment of a run, drawn to scale from the team's MuJoCo model: two wheels on one axle, a rear ball caster and the lidar on top. The tracked point p sits 0.10 m ahead of the midpoint of the wheel axle, beyond the robot's front edge. A grey reference path shows where p must be and when: the reference point p_d(t) moves along it on a timetable (dots mark where it will be 0.5, 1 and 1.5 s later). The error e(t) is the arrow from p to p_d(t), exaggerated here. The robot has only two commands: forward speed v and turn rate omega; it cannot move sideways. The pose (x, y, heading theta) is the axle midpoint and comes from wheel odometry. Right: what is asked and how it is scored. 1, the reference is a timetable x_d(t), y_d(t) sampled every 50 ms, so being late counts as error just like being off the path. 2, every controller steers and is scored on the same point 10 cm ahead of the axle. 3, the same limits for all: |v| at most 0.22 m/s and |omega| at most 2.0 rad/s, a new command every 50 ms. 4, the score is the RMS of the error over the path in cm; a run reaches the goal if the error is below 5 cm after the path ends.</desc>
+
+<defs>
+<marker id="intro-task-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#5b47e0"/></marker>
+<marker id="intro-task-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#5b6170"/></marker>
+<marker id="intro-task-k" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#1c1f2a"/></marker>
+</defs>
+<rect class="d-lane" x="0" y="0" width="770" height="520" rx="16"/>
+<rect class="d-lane" x="790" y="0" width="410" height="520" rx="16"/>
+<text class="d-lt" x="22" y="34">One moment of a run, seen from above</text>
+<text class="d-ls" x="22" y="54">robot to scale (team's MuJoCo model); the error is exaggerated</text>
+<path d="M-10 369.3 L-8 369.5 L-6 369.6 L-4 369.7 L-2 369.8 L-0 369.9 L2 370 L4 370.1 L6 370.2 L8 370.3 L10 370.4 L12 370.4 L14 370.5 L16 370.5 L18 370.6 L20 370.6 L22 370.6 L24 370.7 L26 370.7 L28 370.7 L30 370.7 L32 370.7 L34 370.7 L36 370.7 L38 370.6 L40 370.6 L42 370.6 L44 370.5 L46 370.5 L48 370.4 L50 370.4 L52 370.3 L54 370.2 L56 370.1 L58 370 L60 369.9 L62 369.8 L64 369.7 L66 369.6 L68 369.5 L69.9 369.3 L71.9 369.2 L73.9 369 L75.9 368.9 L77.9 368.7 L79.9 368.6 L81.9 368.4 L83.9 368.2 L85.9 368 L87.9 367.8 L89.9 367.6 L91.9 367.4 L93.9 367.2 L95.8 367 L97.8 366.8 L99.8 366.5 L101.8 366.3 L103.8 366 L105.8 365.8 L107.7 365.5 L109.7 365.3 L111.7 365 L113.7 364.7 L115.7 364.4 L117.6 364.1 L119.6 363.8 L121.6 363.5 L123.6 363.2 L125.6 362.9 L127.5 362.5 L129.5 362.2 L131.5 361.9 L133.4 361.5 L135.4 361.2 L137.4 360.8 L139.3 360.4 L141.3 360 L143.3 359.7 L145.2 359.3 L147.2 358.9 L149.1 358.5 L151.1 358.1 L153.1 357.7 L155 357.2 L157 356.8 L158.9 356.4 L160.9 355.9 L162.8 355.5 L164.8 355 L166.7 354.6 L168.7 354.1 L170.6 353.6 L172.5 353.1 L174.5 352.6 L176.4 352.1 L178.4 351.6 L180.3 351.1 L182.2 350.6 L184.2 350.1 L186.1 349.6 L188 349 L189.9 348.5 L191.9 347.9 L193.8 347.4 L195.7 346.8 L197.6 346.3 L199.5 345.7 L201.4 345.1 L203.4 344.5 L205.3 343.9 L207.2 343.3 L209.1 342.7 L211 342.1 L212.9 341.5 L214.8 340.9 L216.7 340.2 L218.6 339.6 L220.5 339 L222.4 338.3 L224.3 337.6 L226.1 337 L228 336.3 L229.9 335.6 L231.8 335 L233.7 334.3 L235.5 333.6 L237.4 332.9 L239.3 332.2 L241.1 331.4 L243 330.7 L244.9 330 L246.7 329.3 L248.6 328.5 L250.4 327.8 L252.3 327 L254.2 326.3 L256 325.5 L257.8 324.7 L259.7 323.9 L261.5 323.2 L263.4 322.4 L265.2 321.6 L267 320.8 L268.9 320 L270.7 319.1 L272.5 318.3 L274.3 317.5 L276.1 316.7 L278 315.8 L279.8 315 L281.6 314.1 L283.4 313.3 L285.2 312.4 L287 311.5 L288.8 310.6 L290.6 309.8 L292.4 308.9 L294.2 308 L295.9 307.1 L297.7 306.2 L299.5 305.2 L301.3 304.3 L303.1 303.4 L304.8 302.5 L306.6 301.5 L308.4 300.6 L310.1 299.6 L311.9 298.7 L313.6 297.7 L315.4 296.8 L317.1 295.8 L318.9 294.8 L320.6 293.8 L322.3 292.8 L324.1 291.8 L325.8 290.8 L327.5 289.8 L329.3 288.8 L331 287.8 L332.7 286.7 L334.4 285.7 L336.1 284.7 L337.8 283.6 L339.5 282.6 L341.2 281.5 L342.9 280.5 L344.6 279.4 L346.3 278.3 L348 277.2 L349.7 276.2 L351.3 275.1 L353 274 L354.7 272.9 L356.3 271.8 L358 270.7 L359.7 269.5 L361.3 268.4 L363 267.3 L364.6 266.1 L366.3 265 L367.9 263.9 L369.5 262.7 L371.2 261.5 L372.8 260.4 L374.4 259.2 L376 258 L377.6 256.9 L379.3 255.7 L380.9 254.5 L382.5 253.3 L384.1 252.1 L385.7 250.9 L387.3 249.7 L388.8 248.5 L390.4 247.2 L392 246 L393.6 244.8 L395.2 243.5 L396.7 242.3 L398.3 241.1 L399.9 239.9 L401.5 238.7 L403.1 237.5 L404.7 236.3 L406.4 235.1 L408 234 L409.6 232.8 L411.2 231.6 L412.8 230.5 L414.5 229.3 L416.1 228.1 L417.7 227 L419.4 225.9 L421 224.7 L422.7 223.6 L424.3 222.5 L426 221.3 L427.7 220.2 L429.3 219.1 L431 218 L432.7 216.9 L434.3 215.8 L436 214.8 L437.7 213.7 L439.4 212.6 L441.1 211.5 L442.8 210.5 L444.5 209.4 L446.2 208.4 L447.9 207.3 L449.6 206.3 L451.3 205.3 L453 204.2 L454.7 203.2 L456.5 202.2 L458.2 201.2 L459.9 200.2 L461.7 199.2 L463.4 198.2 L465.1 197.2 L466.9 196.2 L468.6 195.2 L470.4 194.3 L472.1 193.3 L473.9 192.4 L475.6 191.4 L477.4 190.5 L479.2 189.5 L480.9 188.6 L482.7 187.7 L484.5 186.8 L486.3 185.8 L488.1 184.9 L489.8 184 L491.6 183.1 L493.4 182.2 L495.2 181.4 L497 180.5 L498.8 179.6 L500.6 178.7 L502.4 177.9 L504.2 177 L506 176.2 L507.9 175.3 L509.7 174.5 L511.5 173.7 L513.3 172.9 L515.1 172 L517 171.2 L518.8 170.4 L520.6 169.6 L522.5 168.8 L524.3 168.1 L526.2 167.3 L528 166.5 L529.8 165.7 L531.7 165 L533.6 164.2 L535.4 163.5 L537.3 162.7 L539.1 162 L541 161.3 L542.9 160.6 L544.7 159.8 L546.6 159.1 L548.5 158.4 L550.3 157.7 L552.2 157 L554.1 156.4 L556 155.7 L557.9 155 L559.7 154.4 L561.6 153.7 L563.5 153 L565.4 152.4 L567.3 151.8 L569.2 151.1 L571.1 150.5 L573 149.9 L574.9 149.3 L576.8 148.7 L578.7 148.1 L580.6 147.5 L582.6 146.9 L584.5 146.3 L586.4 145.7 L588.3 145.2 L590.2 144.6 L592.1 144.1 L594.1 143.5 L596 143 L597.9 142.4 L599.8 141.9 L601.8 141.4 L603.7 140.9 L605.6 140.4 L607.6 139.9 L609.5 139.4 L611.5 138.9 L613.4 138.4 L615.3 137.9 L617.3 137.4 L619.2 137 L621.2 136.5 L623.1 136.1 L625.1 135.6 L627 135.2 L629 134.8 L630.9 134.3 L632.9 133.9 L634.9 133.5 L636.8 133.1 L638.8 132.7 L640.7 132.3 L642.7 132 L644.7 131.6 L646.6 131.2 L648.6 130.8 L650.6 130.5 L652.5 130.1 L654.5 129.8 L656.5 129.5 L658.4 129.1 L660.4 128.8 L662.4 128.5 L664.4 128.2 L666.4 127.9 L668.3 127.6 L670.3 127.3 L672.3 127 L674.3 126.7 L676.3 126.5 L678.2 126.2 L680.2 126 L682.2 125.7 L684.2 125.5 L686.2 125.2 L688.2 125 L690.1 124.8 L692.1 124.6 L694.1 124.4 L696.1 124.2 L698.1 124 L700.1 123.8 L702.1 123.6 L704.1 123.4 L706.1 123.3 L708.1 123.1 L710.1 123 L712.1 122.8 L714.1 122.7 L716 122.5 L718 122.4 L720 122.3 L722 122.2 L724 122.1 L726 122 L728 121.9 L730 121.8 L732 121.7 L734 121.6 L736 121.6 L738 121.5 L740 121.5 L742 121.4 L744 121.4 L746 121.4 L748 121.3 L750 121.3 L752 121.3 L754 121.3 L756 121.3 L758 121.3 L760 121.3 L762 121.4 L764 121.4" fill="none" stroke="#a3a6ae" stroke-width="3" stroke-linecap="round"/>
+<circle cx="470.4" cy="194.3" r="4.5" fill="#a3a6ae"/>
+<text class="d-small" x="474.4" y="216.3">t + 0.5 s</text>
+<circle cx="557.9" cy="155" r="4.5" fill="#a3a6ae"/>
+<text class="d-small" x="561.9" y="177">t + 1 s</text>
+<circle cx="648.6" cy="130.8" r="4.5" fill="#a3a6ae"/>
+<text class="d-small" x="652.6" y="152.8">t + 1.5 s</text>
+<text class="d-bs" x="762" y="107.4" text-anchor="end">timed reference path</text>
+<g transform="translate(261.3 345.1) rotate(-30) scale(1.2)">
+<rect x="-33" y="-89" width="66" height="18" rx="5" fill="#2b2f3a"/>
+<rect x="-33" y="71" width="66" height="18" rx="5" fill="#2b2f3a"/>
+<rect x="-102" y="-70" width="140" height="140" rx="20" fill="#e2e0d9" stroke="#5b6170" stroke-width="1.4" vector-effect="non-scaling-stroke"/>
+<circle cx="-32" cy="0" r="35" fill="#cfccc4" stroke="#5b6170" stroke-width="1" vector-effect="non-scaling-stroke"/>
+<circle cx="-81" cy="0" r="10" fill="none" stroke="#5b6170" stroke-width="1.2" stroke-dasharray="3 3" vector-effect="non-scaling-stroke"/>
+<path d="M0 -80 V80" stroke="#5b6170" stroke-width="1.2" stroke-dasharray="5 4" vector-effect="non-scaling-stroke"/>
+</g>
+<circle cx="261.3" cy="345.1" r="5" fill="#1c1f2a" stroke="#fcfcfa" stroke-width="0"/>
+<path d="M261.3 345.1 L365.2 285.1" fill="none" stroke="#1c1f2a" stroke-width="1.6"/>
+<path d="M310.8 430.8 L319.8 446.4" fill="none" stroke="#c4c1b9" stroke-width="1.4"/>
+<path d="M414.7 370.8 L423.7 386.4" fill="none" stroke="#c4c1b9" stroke-width="1.4"/>
+<path d="M315.3 438.6 L419.2 378.6" stroke="#5b6170" stroke-width="1.4" marker-start="url(#intro-task-g)" marker-end="url(#intro-task-g)"/>
+<text class="d-bt" x="378.3" y="427.7" text-anchor="middle" transform="rotate(-30 378.3 427.7)">l = 0.10 m</text>
+<path d="M365.2 285.1 L386.9 253.4" fill="none" stroke="#5b47e0" stroke-width="3" marker-end="url(#intro-task-a)"/>
+<circle cx="392" cy="246" r="8" fill="#fcfcfa" stroke="#1c1f2a" stroke-width="2.4"/>
+<circle cx="365.2" cy="285.1" r="6.5" fill="#5b47e0" stroke="#fcfcfa" stroke-width="2.0"/>
+<text class="d-fl" x="392.6" y="271.5">error e(t)</text>
+<text class="d-bt" x="378" y="200" text-anchor="end">reference point p<tspan dy="4" font-size="12">d</tspan><tspan dy="-4">(t)</tspan></text>
+<text class="d-bs" x="378" y="219" text-anchor="end">where p must be at time t</text>
+<path d="M380 224 L387 237" fill="none" stroke="#5b6170" stroke-width="1.2"/>
+<text class="d-bt" x="385.2" y="325.1">tracked point p</text>
+<text class="d-bs" x="385.2" y="343.1">steered and scored, 10 cm</text>
+<text class="d-bs" x="385.2" y="360.1">ahead of the axle</text>
+<path d="M89.4 275.3 L193.3 215.3" fill="none" stroke="#1c1f2a" stroke-width="2.4" marker-end="url(#intro-task-k)"/>
+<text class="d-bt" x="201.3" y="217.3">v</text>
+<text class="d-bs" x="36" y="239.3">forward speed</text>
+<path d="M94.9 368.5 A168 168 0 0 0 157.9 477.5" fill="none" stroke="#1c1f2a" stroke-width="2.4" marker-end="url(#intro-task-k)"/>
+<text class="d-bt" x="101.8" y="431.1" text-anchor="end">ω</text>
+<text class="d-bs" x="101.8" y="449.1" text-anchor="end">turn rate</text>
+<path d="M264.3 350.1 L306 484" fill="none" stroke="#5b6170" stroke-width="1.2"/>
+<text class="d-bs" x="300" y="500">axle midpoint (x, y) and heading θ: the pose from wheel odometry</text>
+<text class="d-lt" x="812" y="34">What is asked, and how it is scored</text>
+<text class="d-ls" x="812" y="54">the same for every controller, simulator and the robot</text>
+<rect class="d-box" x="812" y="74" width="366" height="97" rx="12"/>
+<text class="d-bt" x="830" y="101">1 · A timetable, not just a shape</text>
+<text class="d-bs" x="830" y="122">the reference gives x<tspan dy="4" font-size="12">d</tspan><tspan dy="-4">(t), </tspan>y<tspan dy="4" font-size="12">d</tspan><tspan dy="-4">(t) every 50 ms,</tspan></text>
+<text class="d-bs" x="830" y="141">so being late counts as error, just like</text>
+<text class="d-bs" x="830" y="160">being off the path</text>
+<rect class="d-box" x="812" y="183" width="366" height="78" rx="12"/>
+<text class="d-bt" x="830" y="210">2 · One point for everyone</text>
+<text class="d-bs" x="830" y="231">every controller steers and is scored on</text>
+<text class="d-bs" x="830" y="250">the point p, 10 cm ahead of the wheel axle</text>
+<rect class="d-box" x="812" y="273" width="366" height="97" rx="12"/>
+<text class="d-bt" x="830" y="300">3 · Two commands, the same limits</text>
+<text class="d-bs" x="830" y="321">forward speed |v| ≤ 0.22 m/s and turn rate</text>
+<text class="d-bs" x="830" y="340">|ω| ≤ 2.0 rad/s, a new command every 50 ms;</text>
+<text class="d-bs" x="830" y="359">the robot cannot move sideways</text>
+<rect class="d-box" x="812" y="382" width="366" height="97" rx="12"/>
+<text class="d-bt" x="830" y="409">4 · One score</text>
+<text class="d-bs" x="830" y="430">RMS of the error |e| over the path, in cm;</text>
+<text class="d-bs" x="830" y="449">the goal is reached if |e| &lt; 5 cm after the</text>
+<text class="d-bs" x="830" y="468">path ends</text>
+</svg>

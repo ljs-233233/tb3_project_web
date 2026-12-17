@@ -1,0 +1,7 @@
+case,controller_key,e0_cm,peak_cm,ratio_at_0p5s,ratio_at_1s,ratio_at_2s,ratio_at_3s,t_to_10pct_s
+point 5 cm to the side,lab8,5,5,0.590949,0.353567,0.129798,0.0486342,2.3
+point 5 cm to the side,pp,5,5,0.38058,0.233672,0.015779,0.000825693,1.25
+point 5 cm behind,lab8,5,5,0.598737,0.358486,0.128512,0.0460698,2.25
+point 5 cm behind,pp,5,5,0.3,0.0322123,0.000371382,4.28174e-06,0.75
+"heading +20 deg, point on the path",lab8,0,0.0592721,,,,,
+"heading +20 deg, point on the path",pp,0,2.37681,,,,,

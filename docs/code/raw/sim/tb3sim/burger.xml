@@ -1,0 +1,92 @@
+<!--
+  TurtleBot3 Burger, simplified for fast MJX simulation.
+  Dimensions from the ROBOTIS spec: wheel radius 0.033 m, wheel separation 0.160 m,
+  total mass ~1 kg. The base body origin sits on the wheel axle (like base_link).
+  Wheels are spheres (one contact point each, which is all a flat floor needs);
+  the rear caster is a ball on a ball joint. Only wheels and caster collide.
+  Wheel motors are velocity servos (Dynamixel XL430 in velocity mode): the
+  gain kv and armature set the motor response time (~25 ms); these are the
+  first things to randomize for sim-to-real.
+
+  Looks: the official ROBOTIS meshes (assets/*.stl, Apache-2.0, from
+  turtlebot3_description) are drawn as visual-only geoms (group 2: no mass, no
+  collisions), placed as in turtlebot3_burger.urdf. The simple physics shapes
+  are in group 3, hidden in the viewer by default (press 3 to show them).
+  The floor/sky/light are MuJoCo Menagerie's standard scene.
+-->
+<mujoco model="turtlebot3_burger">
+  <compiler angle="radian" meshdir="assets"/>
+  <option timestep="0.005" integrator="Euler"/>
+
+  <visual>
+    <headlight diffuse="0.6 0.6 0.6" ambient="0.3 0.3 0.3" specular="0 0 0"/>
+    <rgba haze="0.15 0.25 0.35 1"/>
+    <global azimuth="140" elevation="-30"/>
+    <quality shadowsize="4096"/>
+  </visual>
+
+  <asset>
+    <texture type="skybox" builtin="gradient" rgb1="0.3 0.5 0.7" rgb2="0 0 0" width="512" height="3072"/>
+    <texture type="2d" name="groundplane" builtin="checker" mark="edge" rgb1="0.16 0.38 0.65" rgb2="0.08 0.24 0.46"
+             markrgb="0.9 0.9 0.9" width="300" height="300"/>
+    <material name="groundplane" texture="groundplane" texuniform="true" texrepeat="5 5" reflectance="0.2"/>
+    <material name="tb3_body" rgba="0.12 0.12 0.13 1" specular="0.4" shininess="0.4"/>
+    <material name="tb3_tire" rgba="0.05 0.05 0.05 1" specular="0.1"/>
+    <material name="tb3_lds" rgba="0.3 0.3 0.32 1" specular="0.5" shininess="0.6"/>
+    <mesh name="burger_base" file="burger_base.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="left_tire" file="left_tire.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="right_tire" file="right_tire.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="lds" file="lds.stl" scale="0.001 0.001 0.001"/>
+  </asset>
+
+  <default>
+    <geom contype="0" conaffinity="0" group="3" rgba="0.2 0.2 0.2 1"/>
+    <joint damping="0.0"/>
+    <default class="visual">
+      <geom type="mesh" group="2" density="0" contype="0" conaffinity="0"/>
+    </default>
+  </default>
+
+  <worldbody>
+    <geom name="floor" type="plane" size="0 0 0.05" group="0" material="groundplane" contype="1" conaffinity="1"
+          friction="1.0 0.005 0.0001"/>
+    <light pos="0 0 1.5" dir="0 0 -1" directional="true" diffuse="0.8 0.8 0.8"/>
+
+    <body name="base" pos="0 0 0.033">
+      <freejoint name="root"/>
+      <!-- physics: chassis + boards + battery + lidar, lumped (hidden, group 3) -->
+      <geom name="chassis" type="box" pos="-0.032 0 0.06" size="0.07 0.07 0.07" mass="0.85"/>
+      <geom name="lidar" type="cylinder" pos="-0.032 0 0.145" size="0.035 0.015" mass="0.05"/>
+      <geom name="front_marker" type="box" pos="0.03 0 0.06" size="0.005 0.02 0.02" mass="0.001"/>
+      <!-- looks: base_link is 0.023 m below the axle; base_scan is 0.172 m above base_link -->
+      <geom class="visual" mesh="burger_base" material="tb3_body" pos="-0.032 0 -0.023"/>
+      <geom class="visual" mesh="lds" material="tb3_lds" pos="-0.032 0 0.149"/>
+      <!-- IMU on the OpenCR board (imu_link in turtlebot3_burger.urdf: base_link + (-0.032, 0, 0.068)) -->
+      <site name="imu" pos="-0.032 0 0.045" size="0.005"/>
+
+      <body name="wheel_left" pos="0 0.08 0">
+        <joint name="wheel_left" type="hinge" axis="0 1 0" armature="0.002"/>
+        <geom name="wheel_left" type="sphere" size="0.033" mass="0.03" contype="1" conaffinity="1" condim="3" friction="1.0 0.005 0.0001"/>
+        <geom class="visual" mesh="left_tire" material="tb3_tire"/>
+      </body>
+      <body name="wheel_right" pos="0 -0.08 0">
+        <joint name="wheel_right" type="hinge" axis="0 1 0" armature="0.002"/>
+        <geom name="wheel_right" type="sphere" size="0.033" mass="0.03" contype="1" conaffinity="1" condim="3" friction="1.0 0.005 0.0001"/>
+        <geom class="visual" mesh="right_tire" material="tb3_tire"/>
+      </body>
+      <!-- rear ball caster: a ball on a free-spinning joint, so it rolls instead of dragging
+           (MuJoCo takes the larger friction of the two surfaces, so a "frictionless" geom
+           alone does not work against the floor) -->
+      <body name="caster" pos="-0.081 0 -0.023">
+        <joint name="caster" type="ball" armature="0.00001" damping="0.000001"/>
+        <geom name="caster" type="sphere" size="0.01" mass="0.01" contype="1" conaffinity="1" condim="3" friction="1.0 0.005 0.0001"/>
+      </body>
+    </body>
+  </worldbody>
+
+  <actuator>
+    <!-- ctrl = wheel angular velocity (rad/s); +-6.9 rad/s = +-0.228 m/s at the rim -->
+    <velocity name="left"  joint="wheel_left"  kv="0.1" ctrlrange="-6.9 6.9" forcerange="-1.4 1.4"/>
+    <velocity name="right" joint="wheel_right" kv="0.1" ctrlrange="-6.9 6.9" forcerange="-1.4 1.4"/>
+  </actuator>
+</mujoco>

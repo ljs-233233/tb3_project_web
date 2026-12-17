@@ -1,0 +1,91 @@
+<svg class="diagram" viewBox="0 0 1200 560" role="img" aria-labelledby="pipe-t pipe-d" xmlns="http://www.w3.org/2000/svg">
+  <title id="pipe-t">How the pieces fit together</title>
+  <desc id="pipe-d">Three machines. The laptop with a GPU makes the reference paths (timed x(t), y(t) of the tracked point, plus slow copies), simulates thousands of Burgers in MuJoCo/MJX, trains the RL policies with PPO and tunes gains. The policies and paths go to the lab PC through git. On the lab PC, the ROS 2 node tb3_tracker (package tb3_tracking) runs one controller at 20 Hz: it reads /odom and /imu from the TurtleBot3 and publishes /cmd_vel. Gazebo, on the laptop, can stand in for the robot with the same node. Every run writes a CSV log and a JSON summary, which go back to the laptop through git for comparison with simulation.</desc>
+  <defs>
+    <marker id="pipe-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#5b47e0"/></marker>
+    <marker id="pipe-arrow-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#5b6170"/></marker>
+  </defs>
+
+  <rect class="d-lane" x="0" y="0" width="390" height="560" rx="16"/>
+  <rect class="d-lane" x="420" y="0" width="390" height="560" rx="16"/>
+  <rect class="d-lane" x="910" y="0" width="290" height="560" rx="16"/>
+  <text class="d-lt" x="22" y="34">Laptop with GPU</text>
+  <text class="d-ls" x="22" y="54">Python · JAX · MuJoCo / MJX</text>
+  <text class="d-lt" x="442" y="34">Lab PC</text>
+  <text class="d-ls" x="442" y="54">ROS 2 Humble · the node needs only NumPy</text>
+  <text class="d-lt" x="932" y="34">Robot</text>
+  <text class="d-ls" x="932" y="54">TurtleBot3 Burger over WiFi</text>
+
+  <rect class="d-box" x="22" y="80" width="346" height="78" rx="12"/>
+  <text class="d-bt" x="40" y="108">Reference paths</text>
+  <text class="d-bs" x="40" y="128">eight, star, sine, spiral: timed x(t), y(t)</text>
+  <text class="d-bs" x="40" y="146">of the tracked point, plus slow copies</text>
+
+  <rect class="d-box" x="22" y="176" width="346" height="78" rx="12"/>
+  <text class="d-bt" x="40" y="204">MuJoCo / MJX simulator</text>
+  <text class="d-bs" x="40" y="224">Burger model with velocity-servo wheels;</text>
+  <text class="d-bs" x="40" y="242">thousands of robots stepped in parallel</text>
+
+  <rect class="d-box" x="22" y="272" width="166" height="96" rx="12"/>
+  <text class="d-bt" x="40" y="300">PPO training</text>
+  <text class="d-bs" x="40" y="320">pure RL and residual</text>
+  <text class="d-bs" x="40" y="338">RL on random paths</text>
+
+  <rect class="d-box" x="202" y="272" width="166" height="96" rx="12"/>
+  <text class="d-bt" x="220" y="300">Tuning and</text>
+  <text class="d-bt" x="220" y="319">benchmarks</text>
+  <text class="d-bs" x="220" y="339">Optuna gains,</text>
+  <text class="d-bs" x="220" y="357">every controller</text>
+
+  <rect class="d-box" x="22" y="386" width="346" height="78" rx="12"/>
+  <text class="d-bt" x="40" y="414">Analysis</text>
+  <text class="d-bs" x="40" y="434">logged runs replayed next to MuJoCo and</text>
+  <text class="d-bs" x="40" y="452">an ideal unicycle on the same path</text>
+
+  <rect class="d-box" x="442" y="80" width="346" height="78" rx="12"/>
+  <text class="d-bt" x="460" y="108">Same files on both machines</text>
+  <text class="d-bs" x="460" y="128">trajectories/*.npz and policies/*.npz; parity</text>
+  <text class="d-bs" x="460" y="146">tests check the node equals the simulator</text>
+
+  <rect class="d-box d-hot" x="442" y="176" width="346" height="192" rx="12"/>
+  <text class="d-bt" x="460" y="204">Tracking node tb3_tracker</text>
+  <text class="d-bs" x="460" y="224">anchors the path at the tracked point,</text>
+  <text class="d-bs" x="460" y="242">then every 50 ms (20 Hz):</text>
+  <text class="d-bs" x="474" y="266">1. reference point for time t</text>
+  <text class="d-bs" x="474" y="286">2. Lab 8, pure pursuit or an RL policy</text>
+  <text class="d-bs" x="474" y="306">3. clip to |v| ≤ 0.22 m/s, |ω| ≤ 2.0 rad/s</text>
+  <text class="d-bs" x="474" y="326">4. publish the command, log the row</text>
+  <text class="d-mono" x="460" y="352">ros2 run tb3_tracking track</text>
+
+  <rect class="d-box" x="442" y="386" width="346" height="78" rx="12"/>
+  <text class="d-bt" x="460" y="414">Run logs</text>
+  <text class="d-bs" x="460" y="434">runs/&lt;folder&gt;/&lt;run&gt;.csv (every tick) and</text>
+  <text class="d-bs" x="460" y="452">.json (RMS error, outcome, time at limits)</text>
+
+  <rect class="d-box" x="932" y="176" width="246" height="192" rx="12"/>
+  <text class="d-bt" x="950" y="204">Robot bringup</text>
+  <text class="d-bs" x="950" y="226">stock ROBOTIS software:</text>
+  <text class="d-bs" x="950" y="246">OpenCR board, 2 Dynamixel</text>
+  <text class="d-bs" x="950" y="266">wheel servos, odometry, IMU</text>
+  <text class="d-bs" x="950" y="300">Gazebo, on the laptop, can</text>
+  <text class="d-bs" x="950" y="318">stand in: same node and</text>
+  <text class="d-bs" x="950" y="336">topics, simulated time</text>
+
+  <path class="d-flow" d="M195 158 V176" marker-end="url(#pipe-arrow)"/>
+  <path class="d-flow" d="M105 254 V272" marker-end="url(#pipe-arrow)"/>
+  <path class="d-flow" d="M285 254 V272" marker-end="url(#pipe-arrow)"/>
+  <path class="d-flow" d="M368 119 H442" marker-end="url(#pipe-arrow)"/>
+  <text class="d-fl" x="391" y="110">git</text>
+  <path class="d-flow" d="M615 158 V176" marker-end="url(#pipe-arrow)"/>
+  <path class="d-flow" d="M788 246 H932" marker-end="url(#pipe-arrow)"/>
+  <text class="d-fl" x="822" y="236">/cmd_vel</text>
+  <path class="d-flow" d="M932 300 H788" marker-end="url(#pipe-arrow)"/>
+  <text class="d-fl" x="814" y="290">/odom, /imu</text>
+  <path class="d-flow" d="M615 368 V386" marker-end="url(#pipe-arrow)"/>
+  <path class="d-flow d-dim" d="M442 425 H368" marker-end="url(#pipe-arrow-g)"/>
+  <text class="d-fl d-dim" x="391" y="416">git</text>
+  <path class="d-flow d-dim" d="M105 368 V386" marker-end="url(#pipe-arrow-g)"/>
+
+  <text class="d-bs" x="22" y="508">Policies trained on the laptop run on the robot unchanged: the network is exported as NumPy arrays</text>
+  <text class="d-bs" x="22" y="528">and evaluated by the same rl_policy.py in training and in the ROS node.</text>
+</svg>

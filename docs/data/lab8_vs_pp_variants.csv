@@ -1,0 +1,81 @@
+study,path,variant,rms_cm,max_cm
+ablation,star,Lab 8 (as built),0.430693,1.26856
+ablation,star,PP (as built),5.34977,11.4495
+ablation,star,"PP tuned (tau 0.317 s, kv 12.7 /s, floor 2.05 cm)",2.81821,6.87759
+ablation,star,"Lab 8, no wheel cap",0.252372,0.579971
+ablation,star,"PP, no wheel cap",2.61986,9.33552
+ablation,star,"Lab 8, k = 8",0.252826,0.928818
+ablation,star,"Lab 8, 1-step (50 ms) delay",1.00002,2.49418
+ablation,star,"PP, 1-step (50 ms) delay",5.06637,10.7159
+ablation,star_round,Lab 8 (as built),0.320209,0.93801
+ablation,star_round,PP (as built),1.10778,2.50012
+ablation,star_round,"PP tuned (tau 0.317 s, kv 12.7 /s, floor 2.05 cm)",0.428151,1.36077
+ablation,star_round,"Lab 8, no wheel cap",0.142304,0.379438
+ablation,star_round,"PP, no wheel cap",0.746342,2.35143
+ablation,star_round,"Lab 8, k = 8",0.256604,0.918466
+ablation,star_round,"Lab 8, 1-step (50 ms) delay",0.579811,1.40245
+ablation,star_round,"PP, 1-step (50 ms) delay",1.20083,2.68834
+ablation,sine,Lab 8 (as built),0.146624,0.311777
+ablation,sine,PP (as built),0.564656,2.49645
+ablation,sine,"PP tuned (tau 0.317 s, kv 12.7 /s, floor 2.05 cm)",0.0631601,0.256215
+ablation,sine,"Lab 8, no wheel cap",0.146624,0.311777
+ablation,sine,"PP, no wheel cap",0.54581,2.49645
+ablation,sine,"Lab 8, k = 8",0.032396,0.194185
+ablation,sine,"Lab 8, 1-step (50 ms) delay",0.465766,1.03108
+ablation,sine,"PP, 1-step (50 ms) delay",0.674624,2.8805
+ablation,eight,Lab 8 (as built),0.0939087,0.332642
+ablation,eight,PP (as built),0.133976,0.410707
+ablation,eight,"PP tuned (tau 0.317 s, kv 12.7 /s, floor 2.05 cm)",0.0288357,0.113577
+ablation,eight,"Lab 8, no wheel cap",0.0939087,0.332642
+ablation,eight,"PP, no wheel cap",0.133976,0.410707
+ablation,eight,"Lab 8, k = 8",0.0243361,0.159531
+ablation,eight,"Lab 8, 1-step (50 ms) delay",0.302207,1.16182
+ablation,eight,"PP, 1-step (50 ms) delay",0.192273,0.800699
+ablation,spiral,Lab 8 (as built),0.0335842,0.346961
+ablation,spiral,PP (as built),0.196386,0.974339
+ablation,spiral,"PP tuned (tau 0.317 s, kv 12.7 /s, floor 2.05 cm)",0.0475061,0.480485
+ablation,spiral,"Lab 8, no wheel cap",0.0335842,0.346961
+ablation,spiral,"PP, no wheel cap",0.196386,0.974339
+ablation,spiral,"Lab 8, k = 8",0.0136263,0.171129
+ablation,spiral,"Lab 8, 1-step (50 ms) delay",0.11058,0.99448
+ablation,spiral,"PP, 1-step (50 ms) delay",0.207629,1.00928
+lookahead floor,eight,"PP, lookahead floor 5 cm (as built)",0.133976,
+lookahead floor,sine,"PP, lookahead floor 5 cm (as built)",0.564656,
+lookahead floor,spiral,"PP, lookahead floor 5 cm (as built)",0.196386,
+lookahead floor,star,"PP, lookahead floor 5 cm (as built)",5.34977,
+lookahead floor,star_round,"PP, lookahead floor 5 cm (as built)",1.10778,
+lookahead floor,sine_slow,"PP, lookahead floor 5 cm (as built)",0.751557,
+lookahead floor,spiral_slow,"PP, lookahead floor 5 cm (as built)",0.248612,
+lookahead floor,star_slow,"PP, lookahead floor 5 cm (as built)",2.21041,
+lookahead floor,star_round_slow,"PP, lookahead floor 5 cm (as built)",0.904939,
+lookahead floor,50 tuning paths (mean),"PP, lookahead floor 5 cm (as built)",1.42312,
+lookahead floor,eight,"PP, lookahead floor 2.05 cm",0.0746,
+lookahead floor,sine,"PP, lookahead floor 2.05 cm",0.160108,
+lookahead floor,spiral,"PP, lookahead floor 2.05 cm",0.0485433,
+lookahead floor,star,"PP, lookahead floor 2.05 cm",5.92987,
+lookahead floor,star_round,"PP, lookahead floor 2.05 cm",0.628175,
+lookahead floor,sine_slow,"PP, lookahead floor 2.05 cm",0.0752534,
+lookahead floor,spiral_slow,"PP, lookahead floor 2.05 cm",0.0468116,
+lookahead floor,star_slow,"PP, lookahead floor 2.05 cm",0.936063,
+lookahead floor,star_round_slow,"PP, lookahead floor 2.05 cm",0.106315,
+lookahead floor,50 tuning paths (mean),"PP, lookahead floor 2.05 cm",0.779035,
+lookahead floor,eight,"PP, lookahead floor 0.1 cm",0.0748749,
+lookahead floor,sine,"PP, lookahead floor 0.1 cm",0.165785,
+lookahead floor,spiral,"PP, lookahead floor 0.1 cm",0.0483231,
+lookahead floor,star,"PP, lookahead floor 0.1 cm",10.518,
+lookahead floor,star_round,"PP, lookahead floor 0.1 cm",0.628175,
+lookahead floor,sine_slow,"PP, lookahead floor 0.1 cm",0.0765377,
+lookahead floor,spiral_slow,"PP, lookahead floor 0.1 cm",0.0465518,
+lookahead floor,star_slow,"PP, lookahead floor 0.1 cm",2.27732,
+lookahead floor,star_round_slow,"PP, lookahead floor 0.1 cm",0.0914362,
+lookahead floor,50 tuning paths (mean),"PP, lookahead floor 0.1 cm",1.57308,
+lookahead floor,eight,Lab 8 (as built),0.0939087,
+lookahead floor,sine,Lab 8 (as built),0.146624,
+lookahead floor,spiral,Lab 8 (as built),0.0335842,
+lookahead floor,star,Lab 8 (as built),0.430693,
+lookahead floor,star_round,Lab 8 (as built),0.320209,
+lookahead floor,sine_slow,Lab 8 (as built),0.0941978,
+lookahead floor,spiral_slow,Lab 8 (as built),0.0279765,
+lookahead floor,star_slow,Lab 8 (as built),0.133549,
+lookahead floor,star_round_slow,Lab 8 (as built),0.0771181,
+lookahead floor,50 tuning paths (mean),Lab 8 (as built),0.12104,

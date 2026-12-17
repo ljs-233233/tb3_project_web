@@ -1,0 +1,5 @@
+group,run_set,runs,controllers,jitter_median,rms_median_cm,runs_over_5cm,runs_over_5cm_pct,no_goal,no_goal_pct,wheel_ge_0p19_median_pct,v_at_limit_median_pct,heading_wobble_median_deg,turn_reversals_median_per_s,odom_stall_median_pct
+chattering,all slow runs,60,"Lab 8 tuned, PP tuned, RL+Lab 8 Dec 9, RL+Lab 8 v3, RL+Lab 8 v1, RL+PP Dec 9, RL+PP v3, RL+PP v1",0.126071,4.62694,29,48.3333,14,23.3333,63.6528,24.1599,2.91022,1.08795,2.58603
+chattering,floor-uncertain runs left out,60,"Lab 8 tuned, PP tuned, RL+Lab 8 Dec 9, RL+Lab 8 v3, RL+Lab 8 v1, RL+PP Dec 9, RL+PP v3, RL+PP v1",0.126071,4.62694,29,48.3333,14,23.3333,63.6528,24.1599,2.91022,1.08795,2.58603
+smooth,all slow runs,36,"Lab 8, PP, RL+Lab 8 v4, RL+PP v4",0.024003,1.36529,3,8.33333,1,2.77778,13.4814,0,1.43336,0.217392,2.70427
+smooth,floor-uncertain runs left out,33,"Lab 8, PP, RL+Lab 8 v4, RL+PP v4",0.0238256,1.33409,2,6.06061,1,3.0303,13.2007,0,1.42145,0.139372,2.73723

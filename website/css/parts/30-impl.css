@@ -1,0 +1,32 @@
+/* Sections 3 (Implementation) and 7 (Additional materials). Every rule is scoped to an
+   .impl-* class used only in website/sections/30-implementation.html and 70-materials.html. */
+
+/* code excerpts: <figure class="impl-code"><pre><code>…</code></pre><figcaption>…</figcaption></figure> */
+.impl-code { margin: 1.2em 0; }
+.impl-code pre { margin: 0; font-size: 13.5px; line-height: 1.5; font-variant-ligatures: none; }
+.impl-code figcaption { margin-top: 8px; }
+
+/* hardware: text column next to the 3D viewer */
+.impl-hw { align-items: start; margin-block: 1.6em 1.2em; }
+.impl-hw .prose h4 { margin-top: 0; }
+
+/* software stack cards */
+.impl-stack { margin-top: 0.8em; }
+.impl-stack .note b { display: block; margin-bottom: 4px; }
+.impl-stack .note p { margin: 0; font-size: 15.5px; }
+
+/* repo map and tests: file column wraps, file names in mono */
+@media (min-width: 601px) { .impl-repo tr:not(.group) td:first-child { white-space: normal; width: 34%; } }
+.impl-repo td:first-child a, .impl-tests td:first-child a { font-family: var(--mono); font-size: 13.5px; }
+.impl-tests td.impl-num { white-space: normal; min-width: 9em; }
+
+/* one run: text next to the portrait video */
+.impl-onerun { align-items: start; margin-top: 2em; }
+.impl-onerun .prose h4 { margin-top: 0; }
+.impl-onerun .fig video { max-width: 460px; margin-inline: auto; }
+
+/* materials: layout image next to the 3D viewer, lists of files and links */
+.impl-cad { align-items: start; margin-block: 1.2em; }
+.impl-files { margin-block: 1em 1.2em; }
+.impl-links { margin-top: 1em; }
+.impl-links h4 { margin-top: 0.4em; }

@@ -1,0 +1,41 @@
+/* The three deep dives (website/parts/results-deep.html, inside #results) and section 5,
+   Conclusion (website/sections/50-conclusion.html). Every rule is scoped to a .deep-* or .concl-* class
+   used only in those two files. */
+
+/* ---------------------------------------------------------------- deep dives */
+.deep-band h3.sub:first-child { margin-top: 0; }
+.deep-band h4 { margin-top: 2em; }
+.deep-ask { margin: 0 0 1em; padding-left: 12px; border-left: 3px solid var(--accent); color: var(--text2); font-size: 15.5px; font-style: italic; }
+.deep-answer { margin: 0 0 1.4em; }
+.deep-answer p { margin: 0; max-width: 84ch; }
+.deep-pair { margin-block: 1.2em; }
+.deep-pair .fig video { max-height: 560px; object-fit: contain; background: #fefefe; }
+.deep-split { align-items: start; margin-block: 1em 1.2em; }
+.deep-split .prose > p:first-child { margin-top: 0; }
+.deep-cols { margin-block: 0.6em 1.2em; }
+.deep-cols .prose > p:first-child { margin-top: 0; }
+.deep-caveat { margin-top: 1.6em; }
+.deep-caveat p { margin: 0; max-width: none; font-size: 15.5px; }
+
+/* ---------------------------------------------------------------- conclusion */
+/* the scorecard is a light card inside the dark first band: give it the light band's inks */
+.dark .concl-wrap { color: var(--text); }
+.dark .concl-wrap a { color: var(--accent-ink); }
+.concl-score td.wrap-cell { min-width: 12em; }
+.concl-score td.wrap-cell:nth-child(2) { min-width: 22em; }
+.concl-score th { white-space: normal; }
+.concl-takeaways { margin-top: 1.4em; }
+.concl-takeaways > p { margin-bottom: 0.2em; }
+.concl-ph { margin-top: 1.4em; }
+.concl-cards { margin-top: 1em; gap: 14px; }
+.concl-cards .note h4 { margin: 0 0 6px; font-size: 17px; }
+.concl-cards .note p { margin: 0; font-size: 15.5px; max-width: none; }
+.concl-lists h4 { margin-top: 0.4em; }
+@media (max-width: 600px) {
+  .concl-score td.wrap-cell, .concl-score td.wrap-cell:nth-child(2) { min-width: 0; }
+}
+
+/* site.css adds margin-top to a .fig that follows a .fig; side-by-side videos must start level */
+.deep-pair .fig + .fig { margin-top: 0; }
+.concl-band h3.sub:first-child { margin-top: 0; }
+.concl-cards { align-items: stretch; }

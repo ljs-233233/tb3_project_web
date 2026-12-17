@@ -1,0 +1,35 @@
+/* Hero, introduction and design. Every rule is scoped to an intro-* or design-* class. */
+
+/* hero: keep the 16:9 render uncropped (its own label sits in the top-left corner, the controls at the bottom) */
+.intro-hero .hero-media.intro-hero-media { aspect-ratio: 16 / 9; }
+.intro-hero .intro-hero-fig .media-label { margin-bottom: 10px; }
+.intro-hero .intro-ph { display: inline-block; font-size: 13px; padding: 2px 9px; margin-left: 10px; vertical-align: 1px; border-radius: 999px; }
+.intro-hero .intro-stats .stat b { font-size: clamp(26px, 2.8vw, 34px); }
+.intro-hero .intro-new-h { font-size: clamp(22px, 2.2vw, 27px); margin: 1.7em 0 0.35em; }
+.intro-hero .intro-new-lede { color: var(--on-ink2); margin: 0; max-width: 78ch; }
+.intro-hero .intro-answers { grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); }
+.intro-hero .intro-answers li a { font-size: 17px; }
+
+/* introduction: problem cards and applications */
+.intro-cards { margin-top: 1.2em; }
+.intro-cards .note h4 { margin: 0 0 0.4em; font-size: 17px; }
+.intro-cards .note p { margin: 0; font-size: 15.5px; line-height: 1.55; }
+.intro-apps { list-style: none; padding: 0; margin: 1em 0 0; display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); }
+.intro-apps li { max-width: none; background: var(--card); border: 1px solid var(--grid); border-radius: 12px; padding: 14px 16px; font-size: 15.5px; line-height: 1.55; }
+.intro-apps li b { display: block; color: var(--text); margin-bottom: 2px; }
+.intro-tested { margin-top: 1em; }
+
+/* design: tables with long text, the three engineering cards */
+.design-table td.wrap-cell { min-width: 12em; }
+.design-table td:first-child { font-weight: 600; color: var(--text); }
+.design-table tr.group td { font-weight: 700; }
+.design-cards .note h4 { margin: 0 0 0.5em; }
+.design-cards .note ul { margin: 0; padding-left: 1.1em; font-size: 15.5px; line-height: 1.55; }
+.design-cards .note li + li { margin-top: 0.45em; }
+.design-controllers { list-style: none; padding: 0; margin: 0.6em 0 0; }
+.design-controllers li { margin-top: 0.35em; }
+.design-sub { margin-top: 1.6em; }
+.design-narrow { max-width: 760px; margin-inline: auto; }
+.design-cards + .fig, .intro-cards + .fig { margin-top: 1.4em; }
+.design-eqs { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 0 28px; align-items: center; margin-block: 0.4em; }
+.design-eqs .eq { padding: 2px 0; }

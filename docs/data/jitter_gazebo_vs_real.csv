@@ -1,0 +1,6 @@
+controller_key,label,gazebo_runs,gazebo_jitter_per_row,gazebo_jitter_per_0p1s,gazebo_within_pair_change,gazebo_turn_reversals_per_s,gazebo_heading_wobble_deg,gazebo_rms_cm,real_runs,real_paths,real_jitter_per_50ms,real_jitter_per_0p1s,real_turn_reversals_per_s,real_heading_wobble_deg,real_rms_cm
+lab8,Lab 8,4,0.0137972,0.0274009,0.000183043,0.0206612,1.22598,0.558136,10,"eight, sine, spiral, star_full",0.0176158,0.0289477,0.0406989,1.22249,2.26891
+pp,PP,4,0.0201175,0.03984,0.000165058,0.0742805,1.49879,0.521186,2,"sine, spiral",0.0517007,0.0934941,0.169926,1.85425,3.35243
+rl_lab8_v1,RL+Lab 8 v1,4,0.286689,0.411515,0.08347,2.33972,2.68294,0.573945,4,"eight, sine, spiral",0.0778439,0.139944,0.441719,2.30623,6.82032
+rl_pp_v1,RL+PP v1,4,0.142717,0.109839,0.0766077,0.197001,1.12798,0.226761,2,"sine, spiral",0.0895158,0.16621,0.382777,2.40874,14.7528
+rl_pure,Pure RL,4,0.603434,0.738826,0.22392,2.35219,9.26098,1.83123,11,"eight, sine, spiral",0.110013,0.144513,0.329898,1.96269,8.63824

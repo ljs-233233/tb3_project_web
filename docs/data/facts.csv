@@ -1,0 +1,187 @@
+topic,key,value,unit,definition,script
+runs,real_runs,161,runs,"real-robot run logs in runs/{ros,real,slower_real,slow_uneven}",15_inventory.py
+runs,real_runs_flat,121,runs,real runs filed as flat floor (includes the 3 floor-uncertain runs),15_inventory.py
+runs,real_runs_flat_certain,118,runs,"flat-floor runs, floor-uncertain runs excluded",15_inventory.py
+runs,real_runs_floor_uncertain,3,runs,"Lab 8 sine_slow, Dec 8 15:35-15:37",15_inventory.py
+runs,real_runs_uneven,40,runs,Dec 9 uneven-floor runs (39 in runs/slow_uneven + 1 by IMU),15_inventory.py
+runs,gazebo_runs,20,runs,"runs/gazebo (Nov 24, 5 controllers x 4 paths)",15_inventory.py
+runs,real_days,7,days,"distinct dates of real runs: Nov 19, Nov 23, Nov 24, Dec 6, Dec 7, Dec 8, Dec 9",15_inventory.py
+runs,real_first_day,2026-11-19,date,first real run,15_inventory.py
+runs,real_last_day,2026-12-09,date,last real run,15_inventory.py
+runs,real_minutes,110.26,min,"sum of logged run durations (run_duration_s), real runs",15_inventory.py
+runs,real_distance_m,820.1,m,sum over real runs of the robot centre's path length by odometry (whole log),15_inventory.py
+runs,real_goal,133,runs,real runs that ended 'goal reached',15_inventory.py
+runs,real_goal_flat,97,runs,"goal reached, flat floor (incl. floor-uncertain)",15_inventory.py
+runs,real_goal_uneven,36,runs,"goal reached, uneven floor",15_inventory.py
+runs,real_no_goal,28,runs,real runs that ended 'settle time over',15_inventory.py
+runs,gazebo_goal,20,runs,Gazebo runs that reached the goal,15_inventory.py
+runs,real_controller_versions,14,versions,"controller versions driven on the robot: Lab 8, Lab 8 tuned, PP, PP tuned, RL+Lab 8 v1, RL+Lab 8 Dec 9, RL+Lab 8 v2, RL+Lab 8 v3, RL+Lab 8 v4, RL+PP v1, RL+PP Dec 9, RL+PP v3, RL+PP v4, Pure RL",15_inventory.py
+runs,real_paths,10,paths,"physical paths driven on the robot: eight, sine, sine_slow, spiral, spiral_slow, star, star_full, star_round, star_round_slow, star_slow",15_inventory.py
+runs,real_slow_runs,96,runs,real runs on the slow paths (flat + uneven + uncertain),15_inventory.py
+runs,real_slow_flat_runs,53,runs,"real runs on the slow paths, flat floor, floor-uncertain excluded",15_inventory.py
+runs,best_real_run_cm,0.61,cm,lowest RMS of any real run: star_slow_rl_lab8_v3_20261208-141649 (RL+Lab 8 v3),15_inventory.py
+runs,worst_real_run_cm,111.64,cm,highest RMS: spiral_rl_pp_v3_20261206-145709,15_inventory.py
+runs,pose_source_odom_runs,51,runs,real runs whose log records pose_source (all say 'odom'; the older logs have no such field),15_inventory.py
+runs,gifs,110,files,run GIF animations in runs/ (each maps to one logged run),15_inventory.py
+runs,real_sessions,9,sessions,"sessions = date (+ speed on Dec 8, + floor on Dec 9)",15_inventory.py
+runs,configurations,114,configurations,"controller version x physical path x floor, real runs (floor-uncertain excluded)",15_inventory.py
+runs,configurations_single_run,85,configurations,configurations run once,15_inventory.py
+runs,configurations_3plus,8,configurations,configurations run 3 or more times,15_inventory.py
+runs,repeat_configurations,29,configurations,configurations run 2 or more times,15_inventory.py
+runs,repeat_median_ratio,2.33,x,median over configurations run 2+ times of (worst RMS / best RMS),15_inventory.py
+runs,repeat_2x_or_more,16,configurations,configurations run 2+ times whose worst run is 2x the best or more,15_inventory.py
+runs,slow_flat_configurations,42,configurations,"slow paths, flat floor",15_inventory.py
+runs,slow_flat_configurations_single,31,configurations,slow flat configurations run once,15_inventory.py
+runs,slow_flat_configurations_3plus,0,configurations,slow flat configurations run 3+ times,15_inventory.py
+runs,repeat_median_ratio_incl_uncertain,2.59,x,"same, floor-uncertain runs counted as flat (29 configurations; the presentation's definition)",15_inventory.py
+runs,repeat_configurations_incl_uncertain,29,configurations,"configurations run 2+ times, uncertain runs counted as flat",15_inventory.py
+runs,repeat_2x_or_more_incl_uncertain,17,configurations,"configurations run 2+ times whose worst run is 2x the best or more, uncertain runs counted as flat",15_inventory.py
+runs,configurations_incl_uncertain,114,configurations,"configurations, uncertain runs counted as flat",15_inventory.py
+runs,configurations_single_run_incl_uncertain,85,configurations,"configurations run once, uncertain runs counted as flat",15_inventory.py
+runs,configurations_3plus_incl_uncertain,9,configurations,"configurations run 3+ times, uncertain runs counted as flat",15_inventory.py
+runs,failed_pp_family,24,runs,runs that missed the goal and used pure pursuit or RL + pure pursuit,15_inventory.py
+runs,failed_slow,15,runs,missed-goal runs on slow paths,15_inventory.py
+runs,failed_nominal,13,runs,missed-goal runs on nominal paths,15_inventory.py
+runs,runs_lab8,25,runs,real runs of Lab 8 (all paths and floors),15_inventory.py
+runs,failed_lab8,2,runs,real runs of Lab 8 that missed the goal,15_inventory.py
+runs,runs_pp,12,runs,real runs of PP (all paths and floors),15_inventory.py
+runs,failed_pp,3,runs,real runs of PP that missed the goal,15_inventory.py
+runs,runs_pp_tuned,10,runs,real runs of PP tuned (all paths and floors),15_inventory.py
+runs,failed_pp_tuned,7,runs,real runs of PP tuned that missed the goal,15_inventory.py
+odometry and timing,real runs,161,,,13_odom_timing_stats.py
+odometry and timing,"stale-pose ticks, median % of moving ticks",2.5,,"pose identical to previous tick, |v_cmd| > 0.02",13_odom_timing_stats.py
+odometry and timing,"stale-pose ticks, IQR %",1.33-5.70,,,13_odom_timing_stats.py
+odometry and timing,"stale-pose ticks, max % (run)",38.2,,star_rl_pp_v3_20261207-135332,13_odom_timing_stats.py
+odometry and timing,runs with a stale streak >= 0.25 s (5 ticks),111,,,13_odom_timing_stats.py
+odometry and timing,loop period median (s),0.05,,all 132294 logged tick intervals of the real runs,13_odom_timing_stats.py
+odometry and timing,loop period mean (s),0.05,,same intervals,13_odom_timing_stats.py
+odometry and timing,"loop period, per-run standard deviation, median over runs (ms)",0.17,,,13_odom_timing_stats.py
+odometry and timing,"Gazebo logs: share of time stamps with exactly 2 rows, lowest over the 20 runs",0.992,,the 20 Hz node runs twice per 0.1 s jump of the simulated clock,13_odom_timing_stats.py
+odometry and timing,Gazebo logs: median step between time stamps (s),0.1,,,13_odom_timing_stats.py
+odometry and timing,"largest gap between logged ticks, ros (s)",0.0507,,,13_odom_timing_stats.py
+odometry and timing,"largest gap between logged ticks, real (s)",0.0733,,,13_odom_timing_stats.py
+odometry and timing,"largest gap between logged ticks, slower_real (s)",0.1008,,,13_odom_timing_stats.py
+odometry and timing,"largest gap between logged ticks, slow_uneven (s)",0.4492,,,13_odom_timing_stats.py
+odometry and timing,runs whose largest tick gap > 0.1 s,6,,,13_odom_timing_stats.py
+odometry and timing,runs with >= 1 isolated backward pose jump > 3 mm,118 of 161,,"forward motion commanded for 0.5 s, forward displacement on the ticks before and after",13_odom_timing_stats.py
+odometry and timing,"isolated backward pose jumps, total",229,,,13_odom_timing_stats.py
+odometry and timing,"isolated backward pose jumps, size range (mm)",3.2-12.8,,,13_odom_timing_stats.py
+odometry and timing,"command jump after an odometry stall / other ticks, median ratio (all real runs)",2.75,,,13_odom_timing_stats.py
+odometry and timing,"mean |dw| on the tick after a stall, lab8, slow paths (rad/s), median over runs",0.062,,other ticks 0.017; n runs 13,13_odom_timing_stats.py
+odometry and timing,"mean |dw| on the tick after a stall, lab8_tuned, slow paths (rad/s), median over runs",0.296,,other ticks 0.136; n runs 12,13_odom_timing_stats.py
+odometry and timing,"mean |dw| on the tick after a stall, rl_lab8_op, slow paths (rad/s), median over runs",0.34,,other ticks 0.138; n runs 10,13_odom_timing_stats.py
+odometry and timing,"mean |dw| on the tick after a stall, rl_lab8_smo, slow paths (rad/s), median over runs",0.064,,other ticks 0.016; n runs 8,13_odom_timing_stats.py
+odometry and timing,"mean |dw| on the tick after a stall, pp, slow paths (rad/s), median over runs",0.282,,other ticks 0.053; n runs 8,13_odom_timing_stats.py
+jitter,spearman jit_mean vs wheel019 (all),0.50119738,,"Spearman correlation over 93 real slow-path runs (floor-uncertain left out), p = 3.1e-07",10_jitter_effects.py
+jitter,spearman jit_mean vs wheel019 (chattering),-0.54918796,,"Spearman correlation over 60 real slow-path runs (floor-uncertain left out), p = 5.5e-06",10_jitter_effects.py
+jitter,spearman jit_mean vs wheel019 (smooth),0.71557487,,"Spearman correlation over 33 real slow-path runs (floor-uncertain left out), p = 2.9e-06",10_jitter_effects.py
+jitter,spearman jit_mean vs rms_cm (all),0.063471696,,"Spearman correlation over 93 real slow-path runs (floor-uncertain left out), p = 0.55",10_jitter_effects.py
+jitter,spearman jit_mean vs rms_cm (chattering),-0.70125035,,"Spearman correlation over 60 real slow-path runs (floor-uncertain left out), p = 4.4e-10",10_jitter_effects.py
+jitter,spearman jit_mean vs rms_cm (smooth),0.26470588,,"Spearman correlation over 33 real slow-path runs (floor-uncertain left out), p = 0.14",10_jitter_effects.py
+jitter,spearman wheel019 vs rms_cm (all),0.78345009,,"Spearman correlation over 93 real slow-path runs (floor-uncertain left out), p = 1.7e-20",10_jitter_effects.py
+jitter,spearman wheel019 vs rms_cm (chattering),0.81796079,,"Spearman correlation over 60 real slow-path runs (floor-uncertain left out), p = 1.5e-15",10_jitter_effects.py
+jitter,spearman wheel019 vs rms_cm (smooth),0.6006016,,"Spearman correlation over 33 real slow-path runs (floor-uncertain left out), p = 0.00022",10_jitter_effects.py
+jitter,spearman jit_mean vs heading_wobble_deg (all),0.87984542,,"Spearman correlation over 93 real slow-path runs (floor-uncertain left out), p = 3.8e-31",10_jitter_effects.py
+jitter,spearman jit_mean vs heading_wobble_deg (chattering),0.68419005,,"Spearman correlation over 60 real slow-path runs (floor-uncertain left out), p = 1.7e-09",10_jitter_effects.py
+jitter,spearman jit_mean vs heading_wobble_deg (smooth),0.66076203,,"Spearman correlation over 33 real slow-path runs (floor-uncertain left out), p = 2.8e-05",10_jitter_effects.py
+jitter,spearman stale_pct vs jit_mean (all),0.11735128,,"Spearman correlation over 93 real slow-path runs (floor-uncertain left out), p = 0.26",10_jitter_effects.py
+jitter,spearman stale_pct vs jit_mean (chattering),0.21294804,,"Spearman correlation over 60 real slow-path runs (floor-uncertain left out), p = 0.1",10_jitter_effects.py
+jitter,spearman stale_pct vs jit_mean (smooth),0.26639927,,"Spearman correlation over 33 real slow-path runs (floor-uncertain left out), p = 0.13",10_jitter_effects.py
+jitter,spearman jit_mean vs v_lim (all),0.35805475,,"Spearman correlation over 93 real slow-path runs (floor-uncertain left out), p = 0.00043",10_jitter_effects.py
+jitter,spearman jit_mean vs v_lim (chattering),-0.51429288,,"Spearman correlation over 60 real slow-path runs (floor-uncertain left out), p = 2.6e-05",10_jitter_effects.py
+jitter,spearman jit_mean vs v_lim (smooth),0.78840967,,"Spearman correlation over 33 real slow-path runs (floor-uncertain left out), p = 5.1e-08",10_jitter_effects.py
+lab8 vs pp,"sharp corners (point reference speed < 2 cm/s), half star",4.0,,15.05-16.40 s; 24.45-25.80 s; 31.95-33.20 s; 37.50-39.55 s,16_pp_mechanism.py
+lab8 vs pp,"pure pursuit steps with the curvature speed rule active, % of the half star",6.9575472,,,16_pp_mechanism.py
+lab8 vs pp,"share of pure pursuit's squared error in the corner windows + 4 s, %",78.118775,,these windows are 49.2% of the time,16_pp_mechanism.py
+lab8 vs pp,"share of Lab 8's squared error in the same windows, %",76.422246,,,16_pp_mechanism.py
+lab8 vs pp,"reference speed of the tracked point on the half star's legs, m/s",0.19354501,,pure pursuit's command limit is 0.22 m/s,16_pp_mechanism.py
+terrain,cells (controller version x slow path driven on both floors),30.0,,,18_terrain.py
+terrain,cells where the uneven-floor median is higher,20.0,,,18_terrain.py
+terrain,median of uneven / flat median ratios,1.278087,,,18_terrain.py
+terrain,smallest uneven / flat ratio,0.061770254,,,18_terrain.py
+terrain,largest uneven / flat ratio,7.6194671,,,18_terrain.py
+terrain,geometric mean of the ratios,1.1290173,,,18_terrain.py
+terrain,"sign test p, two-sided",0.098737147,,,18_terrain.py
+terrain,"sign test p, one-sided (uneven worse)",0.049368573,,,18_terrain.py
+terrain,"uneven-floor runs (all controllers, sine/spiral/star slow)",40.0,,,18_terrain.py
+terrain,uneven-floor runs that reached the goal,36.0,,,18_terrain.py
+terrain,"median RMS of all uneven-floor runs, cm",2.5878512,,,18_terrain.py
+terrain,flat-floor runs of the same controllers and paths,41.0,,,18_terrain.py
+terrain,"median RMS of those flat-floor runs, cm",1.9166152,,,18_terrain.py
+terrain,"worst uneven-floor run, cm",74.669322,,,18_terrain.py
+terrain,"best uneven-floor run on sine_slow, cm (RL+PP v4, sine_slow_rl_pp_smo_20261209-173616)",0.92678485,,,18_terrain.py
+terrain,"best uneven-floor run on spiral_slow, cm (RL+Lab 8 v4, spiral_slow_rl_lab8_smo_20261209-175514)",1.2423073,,,18_terrain.py
+terrain,"best uneven-floor run on star_slow, cm (RL+Lab 8 v3, star_slow_rl_lab8_op_20261209-181243)",0.99357104,,,18_terrain.py
+terrain,imu flat runs,9,,IMU statistics per floor (imu.csv),18_terrain.py
+terrain,imu flat pitch_change_median_deg,2.24632,,IMU statistics per floor (imu.csv),18_terrain.py
+terrain,imu flat pitch_change_max_deg,3.82649,,IMU statistics per floor (imu.csv),18_terrain.py
+terrain,imu flat roll_change_median_deg,1.52008,,IMU statistics per floor (imu.csv),18_terrain.py
+terrain,imu flat roll_change_max_deg,2.27457,,IMU statistics per floor (imu.csv),18_terrain.py
+terrain,imu flat tip_margin_median_mm,29.32959,,IMU statistics per floor (imu.csv),18_terrain.py
+terrain,imu flat tip_margin_lowest_mm,28.84471,,IMU statistics per floor (imu.csv),18_terrain.py
+terrain,imu uneven runs,40,,IMU statistics per floor (imu.csv),18_terrain.py
+terrain,imu uneven pitch_change_median_deg,6.24182,,IMU statistics per floor (imu.csv),18_terrain.py
+terrain,imu uneven pitch_change_max_deg,9.93,,IMU statistics per floor (imu.csv),18_terrain.py
+terrain,imu uneven roll_change_median_deg,3.21428,,IMU statistics per floor (imu.csv),18_terrain.py
+terrain,imu uneven roll_change_max_deg,4.029295,,IMU statistics per floor (imu.csv),18_terrain.py
+terrain,imu uneven tip_margin_median_mm,25.143195,,IMU statistics per floor (imu.csv),18_terrain.py
+terrain,imu uneven tip_margin_lowest_mm,19.41328,,IMU statistics per floor (imu.csv),18_terrain.py
+reproduction,results/classical_vs_rl.md: cells compared,270,cells,numbers in the team's table compared with the re-run,data.py
+reproduction,results/classical_vs_rl.md: cells that match,262,cells,rounded re-run equals the printed value,data.py
+reproduction,results/classical_vs_rl.md: largest difference where it does not match,0.033574400000000004,cm,largest |re-run - printed value| among the cells whose rounded re-run differs,data.py
+reproduction,results/controllers_compare.md: cells compared,119,cells,numbers in the team's table compared with the re-run,data.py
+reproduction,results/controllers_compare.md: cells that match,118,cells,rounded re-run equals the printed value,data.py
+reproduction,results/controllers_compare.md: largest difference where it does not match,0.005066100000000073,cm,largest |re-run - printed value| among the cells whose rounded re-run differs,data.py
+reproduction,results/controllers_gazebo.md: cells compared,30,cells,numbers in the team's table compared with the re-run,data.py
+reproduction,results/controllers_gazebo.md: cells that match,30,cells,rounded re-run equals the printed value,data.py
+reproduction,results/controllers_gazebo.md: largest difference where it does not match,0.0,cm,largest |re-run - printed value| among the cells whose rounded re-run differs,data.py
+reproduction,results/residual_check.md: cells compared,36,cells,numbers in the team's table compared with the re-run,data.py
+reproduction,results/residual_check.md: cells that match,35,cells,rounded re-run equals the printed value,data.py
+reproduction,results/residual_check.md: largest difference where it does not match,0.005326394999999984,cm,largest |re-run - printed value| among the cells whose rounded re-run differs,data.py
+simulation,gen A sweep lab8 gain k (k1 = k2) k=0.25,0.65232015,cm,"mean RMS over the 4 shared paths (full star), MuJoCo",17_sim_benchmarks.py
+simulation,gen A sweep lab8 gain k (k1 = k2) k=0.5,0.44665793,cm,"mean RMS over the 4 shared paths (full star), MuJoCo",17_sim_benchmarks.py
+simulation,gen A sweep lab8 gain k (k1 = k2) k=1,0.29924202,cm,"mean RMS over the 4 shared paths (full star), MuJoCo",17_sim_benchmarks.py
+simulation,gen A sweep lab8 gain k (k1 = k2) k=2,0.19851926,cm,"mean RMS over the 4 shared paths (full star), MuJoCo",17_sim_benchmarks.py
+simulation,gen A sweep lab8 gain k (k1 = k2) k=3,0.16121331,cm,"mean RMS over the 4 shared paths (full star), MuJoCo",17_sim_benchmarks.py
+simulation,gen A sweep lab8 gain k (k1 = k2) k=5,0.12895124,cm,"mean RMS over the 4 shared paths (full star), MuJoCo",17_sim_benchmarks.py
+simulation,gen A sweep lab8 gain k (k1 = k2) k=8,0.10892992,cm,"mean RMS over the 4 shared paths (full star), MuJoCo",17_sim_benchmarks.py
+simulation,"gen A sweep pure pursuit (tau s, kv 1/s) tau=0.1,kv=0.5",3.0053787,cm,"mean RMS over the 4 shared paths (full star), MuJoCo",17_sim_benchmarks.py
+simulation,"gen A sweep pure pursuit (tau s, kv 1/s) tau=0.1,kv=1",2.8171299,cm,"mean RMS over the 4 shared paths (full star), MuJoCo",17_sim_benchmarks.py
+simulation,"gen A sweep pure pursuit (tau s, kv 1/s) tau=0.1,kv=2",2.7540693,cm,"mean RMS over the 4 shared paths (full star), MuJoCo",17_sim_benchmarks.py
+simulation,"gen A sweep pure pursuit (tau s, kv 1/s) tau=0.1,kv=4",2.7909274,cm,"mean RMS over the 4 shared paths (full star), MuJoCo",17_sim_benchmarks.py
+simulation,"gen A sweep pure pursuit (tau s, kv 1/s) tau=0.1,kv=8",3.0455253,cm,"mean RMS over the 4 shared paths (full star), MuJoCo",17_sim_benchmarks.py
+simulation,"gen A sweep pure pursuit (tau s, kv 1/s) tau=0.15,kv=0.5",2.5994968,cm,"mean RMS over the 4 shared paths (full star), MuJoCo",17_sim_benchmarks.py
+simulation,"gen A sweep pure pursuit (tau s, kv 1/s) tau=0.15,kv=1",2.4204652,cm,"mean RMS over the 4 shared paths (full star), MuJoCo",17_sim_benchmarks.py
+simulation,"gen A sweep pure pursuit (tau s, kv 1/s) tau=0.15,kv=2",2.3421702,cm,"mean RMS over the 4 shared paths (full star), MuJoCo",17_sim_benchmarks.py
+simulation,"gen A sweep pure pursuit (tau s, kv 1/s) tau=0.15,kv=4",2.3395233,cm,"mean RMS over the 4 shared paths (full star), MuJoCo",17_sim_benchmarks.py
+simulation,"gen A sweep pure pursuit (tau s, kv 1/s) tau=0.15,kv=8",2.4525509,cm,"mean RMS over the 4 shared paths (full star), MuJoCo",17_sim_benchmarks.py
+simulation,"gen A sweep pure pursuit (tau s, kv 1/s) tau=0.2,kv=0.5",2.290767,cm,"mean RMS over the 4 shared paths (full star), MuJoCo",17_sim_benchmarks.py
+simulation,"gen A sweep pure pursuit (tau s, kv 1/s) tau=0.2,kv=1",2.1235554,cm,"mean RMS over the 4 shared paths (full star), MuJoCo",17_sim_benchmarks.py
+simulation,"gen A sweep pure pursuit (tau s, kv 1/s) tau=0.2,kv=2",2.038161,cm,"mean RMS over the 4 shared paths (full star), MuJoCo",17_sim_benchmarks.py
+simulation,"gen A sweep pure pursuit (tau s, kv 1/s) tau=0.2,kv=4",2.0123138,cm,"mean RMS over the 4 shared paths (full star), MuJoCo",17_sim_benchmarks.py
+simulation,"gen A sweep pure pursuit (tau s, kv 1/s) tau=0.2,kv=8",2.0683944,cm,"mean RMS over the 4 shared paths (full star), MuJoCo",17_sim_benchmarks.py
+simulation,"gen A sweep pure pursuit (tau s, kv 1/s) tau=0.3,kv=0.5",1.8905859,cm,"mean RMS over the 4 shared paths (full star), MuJoCo",17_sim_benchmarks.py
+simulation,"gen A sweep pure pursuit (tau s, kv 1/s) tau=0.3,kv=1",1.7464429,cm,"mean RMS over the 4 shared paths (full star), MuJoCo",17_sim_benchmarks.py
+simulation,"gen A sweep pure pursuit (tau s, kv 1/s) tau=0.3,kv=2",1.6511629,cm,"mean RMS over the 4 shared paths (full star), MuJoCo",17_sim_benchmarks.py
+simulation,"gen A sweep pure pursuit (tau s, kv 1/s) tau=0.3,kv=4",1.5983181,cm,"mean RMS over the 4 shared paths (full star), MuJoCo",17_sim_benchmarks.py
+simulation,"gen A sweep pure pursuit (tau s, kv 1/s) tau=0.3,kv=8",1.5994347,cm,"mean RMS over the 4 shared paths (full star), MuJoCo",17_sim_benchmarks.py
+simulation,"gen A sweep pure pursuit (tau s, kv 1/s) tau=0.4,kv=0.5",1.7759564,cm,"mean RMS over the 4 shared paths (full star), MuJoCo",17_sim_benchmarks.py
+simulation,"gen A sweep pure pursuit (tau s, kv 1/s) tau=0.4,kv=1",1.6335707,cm,"mean RMS over the 4 shared paths (full star), MuJoCo",17_sim_benchmarks.py
+simulation,"gen A sweep pure pursuit (tau s, kv 1/s) tau=0.4,kv=2",1.5161749,cm,"mean RMS over the 4 shared paths (full star), MuJoCo",17_sim_benchmarks.py
+simulation,"gen A sweep pure pursuit (tau s, kv 1/s) tau=0.4,kv=4",1.4283398,cm,"mean RMS over the 4 shared paths (full star), MuJoCo",17_sim_benchmarks.py
+simulation,"gen A sweep pure pursuit (tau s, kv 1/s) tau=0.4,kv=8",1.3918884,cm,"mean RMS over the 4 shared paths (full star), MuJoCo",17_sim_benchmarks.py
+simulation,"gen A sweep pure pursuit (tau s, kv 1/s) tau=0.5,kv=0.5",2.0404279,cm,"mean RMS over the 4 shared paths (full star), MuJoCo",17_sim_benchmarks.py
+simulation,"gen A sweep pure pursuit (tau s, kv 1/s) tau=0.5,kv=1",1.9042171,cm,"mean RMS over the 4 shared paths (full star), MuJoCo",17_sim_benchmarks.py
+simulation,"gen A sweep pure pursuit (tau s, kv 1/s) tau=0.5,kv=2",1.741166,cm,"mean RMS over the 4 shared paths (full star), MuJoCo",17_sim_benchmarks.py
+simulation,"gen A sweep pure pursuit (tau s, kv 1/s) tau=0.5,kv=4",1.588594,cm,"mean RMS over the 4 shared paths (full star), MuJoCo",17_sim_benchmarks.py
+simulation,"gen A sweep pure pursuit (tau s, kv 1/s) tau=0.5,kv=8",1.4946591,cm,"mean RMS over the 4 shared paths (full star), MuJoCo",17_sim_benchmarks.py
+simulation,"gen A sweep pure pursuit (tau s, kv 1/s) tau=0.75,kv=0.5",7.326129,cm,"mean RMS over the 4 shared paths (full star), MuJoCo",17_sim_benchmarks.py
+simulation,"gen A sweep pure pursuit (tau s, kv 1/s) tau=0.75,kv=1",7.3565402,cm,"mean RMS over the 4 shared paths (full star), MuJoCo",17_sim_benchmarks.py
+simulation,"gen A sweep pure pursuit (tau s, kv 1/s) tau=0.75,kv=2",7.6375923,cm,"mean RMS over the 4 shared paths (full star), MuJoCo",17_sim_benchmarks.py
+simulation,"gen A sweep pure pursuit (tau s, kv 1/s) tau=0.75,kv=4",6.1401753,cm,"mean RMS over the 4 shared paths (full star), MuJoCo",17_sim_benchmarks.py
+simulation,"gen A sweep pure pursuit (tau s, kv 1/s) tau=0.75,kv=8",4.4110942,cm,"mean RMS over the 4 shared paths (full star), MuJoCo",17_sim_benchmarks.py
+simulation,"gen A sweep pure pursuit (tau s, kv 1/s) tau=1,kv=0.5",13.258004,cm,"mean RMS over the 4 shared paths (full star), MuJoCo",17_sim_benchmarks.py
+simulation,"gen A sweep pure pursuit (tau s, kv 1/s) tau=1,kv=1",8.5663929,cm,"mean RMS over the 4 shared paths (full star), MuJoCo",17_sim_benchmarks.py
+simulation,"gen A sweep pure pursuit (tau s, kv 1/s) tau=1,kv=2",6.0760193,cm,"mean RMS over the 4 shared paths (full star), MuJoCo",17_sim_benchmarks.py
+simulation,"gen A sweep pure pursuit (tau s, kv 1/s) tau=1,kv=4",4.9075317,cm,"mean RMS over the 4 shared paths (full star), MuJoCo",17_sim_benchmarks.py
+simulation,"gen A sweep pure pursuit (tau s, kv 1/s) tau=1,kv=8",4.3606844,cm,"mean RMS over the 4 shared paths (full star), MuJoCo",17_sim_benchmarks.py

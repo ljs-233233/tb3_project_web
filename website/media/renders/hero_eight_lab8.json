@@ -1,0 +1,17 @@
+{
+ "kind": "mujoco_single",
+ "path": "eight",
+ "speed": 2,
+ "fps": 40,
+ "frames": 526,
+ "note": "Rendered before render_sim.py adopted the benchmark convention; its in-video label card shows no RMS. rms_cm below is recomputed with the benchmark convention (same closed loop); the old sidecar said 0.225 cm (pose after each tick vs the next reference row).",
+ "rms_convention": "tb3sim.sim.metrics: tracked point at the start of control tick i vs reference row i",
+ "runs": [
+  {
+   "controller": "lab8",
+   "policy": null,
+   "rms_cm": 0.2231,
+   "max_cm": 0.745
+  }
+ ]
+}

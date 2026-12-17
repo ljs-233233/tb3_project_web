@@ -1,0 +1,79 @@
+<svg class="diagram" viewBox="0 0 1200 512" role="img" aria-labelledby="design-residual-t design-residual-d" xmlns="http://www.w3.org/2000/svg">
+<title id="design-residual-t">Residual RL: a trusted controller drives, a small network may only nudge it</title>
+<desc id="design-residual-d">Every 50 ms in the ROS node, with plain NumPy: from the odometry pose and the reference (now and 8 points over the next second), the base controller, Lab 8 or pure pursuit, computes its command v_b, omega_b. The policy sees 25 numbers in the robot's frame: the tracking error, a 1 s preview of the reference, the reference velocity, its own last command and the base command. A network with two hidden layers of 256 tanh units (72,962 weights) outputs two numbers, clipped to between -1 and 1 and scaled by the correction band, plus or minus 0.05 m/s and 0.5 rad/s for the first version (each later policy stores its own band). The correction is added to the base command and the sum is clipped to the robot's limits, 0.22 m/s and 2.0 rad/s, then published on /cmd_vel. Pure RL has no base controller: its two outputs are scaled straight to the limits. Bottom left, training only: PPO in MuJoCo MJX with 2,048 simulated robots at once (4,096 for pure RL); the reward is high when the tracked point is on the reference (two exponentials with 5 cm and 1 cm scales) minus small penalties for changing the command; the network starts near zero, so training starts at the base controller; the v4 policies saw poses 0 to 100 ms old, sometimes not updated, while the reward used the true pose. Bottom right: the final command can never leave the band around the base command.</desc>
+
+<defs>
+<marker id="design-residual-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#5b47e0"/></marker>
+</defs>
+<rect class="d-lane" x="0" y="0" width="1200" height="312" rx="16"/>
+<text class="d-lt" x="22" y="34">Every 50 ms in the ROS node (rl_policy.py, plain NumPy)</text>
+<text class="d-ls" x="22" y="54">the same functions run batched under JAX during training</text>
+<rect class="d-box" x="22" y="74" width="168" height="196" rx="12"/>
+<text class="d-bt" x="36" y="100">Inputs</text>
+<text class="d-bs" x="36" y="120">odometry pose</text>
+<text class="d-bs" x="36" y="138">x, y, θ</text>
+<text class="d-bs" x="36" y="156"></text>
+<text class="d-bs" x="36" y="174">reference now</text>
+<text class="d-bs" x="36" y="192">and 8 points over</text>
+<text class="d-bs" x="36" y="210">the next 1 s</text>
+<rect class="d-box" x="226" y="74" width="200" height="78" rx="12"/>
+<text class="d-bt" x="240" y="100">Base controller</text>
+<text class="d-bs" x="240" y="120">Lab 8 or pure pursuit</text>
+<text class="d-bs" x="240" y="138">→ v<tspan dy="4" font-size="12">b</tspan><tspan dy="-4">​</tspan>, ω<tspan dy="4" font-size="12">b</tspan><tspan dy="-4">​</tspan></text>
+<rect class="d-box" x="226" y="182" width="200" height="88" rx="12"/>
+<text class="d-bt" x="240" y="208">Observation</text>
+<text class="d-bs" x="240" y="228">25 numbers, robot frame:</text>
+<text class="d-bs" x="240" y="246">error, 1 s preview, ref. speed,</text>
+<text class="d-bs" x="240" y="264">last and base command</text>
+<rect class="d-box d-hot" x="462" y="182" width="176" height="88" rx="12"/>
+<text class="d-bt" x="476" y="208">Network</text>
+<text class="d-bs" x="476" y="228">25 → 256 → 256 → 2</text>
+<text class="d-bs" x="476" y="246">tanh; 72,962 weights</text>
+<text class="d-bs" x="476" y="264">(the only learned part)</text>
+<rect class="d-box" x="674" y="182" width="138" height="88" rx="12"/>
+<text class="d-bt" x="688" y="208">Squash</text>
+<text class="d-bs" x="688" y="228">a = clip(output,</text>
+<text class="d-bs" x="688" y="246">−1, 1)</text>
+<rect class="d-box" x="848" y="182" width="150" height="88" rx="12"/>
+<text class="d-bt" x="862" y="208">Scale to band</text>
+<text class="d-bs" x="862" y="228">Δv·a₀, Δω·a₁</text>
+<text class="d-bs" x="862" y="246">v1: ±0.05 m/s,</text>
+<text class="d-bs" x="862" y="264">±0.5 rad/s</text>
+<rect class="d-box" x="1034" y="74" width="146" height="78" rx="12"/>
+<text class="d-bt" x="1048" y="100">Clip to limits</text>
+<text class="d-bs" x="1048" y="120">|v| ≤ 0.22 m/s</text>
+<text class="d-bs" x="1048" y="138">|ω| ≤ 2.0 rad/s</text>
+<circle class="d-box" cx="920" cy="113" r="16"/>
+<path d="M912 113 H928 M920 105 V121" stroke="#1c1f2a" stroke-width="2"/>
+<path class="d-flow" d="M190 113 L224 113" marker-end="url(#design-residual-a)"/>
+<path class="d-flow" d="M190 226 L224 226" marker-end="url(#design-residual-a)"/>
+<path class="d-flow" d="M426 113 L902 113" marker-end="url(#design-residual-a)"/>
+<text class="d-fl" x="560" y="104">base command v<tspan dy="4" font-size="12">b</tspan><tspan dy="-4">​</tspan>, ω<tspan dy="4" font-size="12">b</tspan><tspan dy="-4">​</tspan></text>
+<path class="d-flow" d="M326 152 L326 180" marker-end="url(#design-residual-a)"/>
+<text class="d-small" x="334" y="171">base command</text>
+<path class="d-flow" d="M426 226 L460 226" marker-end="url(#design-residual-a)"/>
+<path class="d-flow" d="M638 226 L672 226" marker-end="url(#design-residual-a)"/>
+<path class="d-flow" d="M812 226 L846 226" marker-end="url(#design-residual-a)"/>
+<path class="d-flow" d="M920 182 L920 131" marker-end="url(#design-residual-a)"/>
+<text class="d-fl" x="928" y="160">correction</text>
+<path class="d-flow" d="M936 113 L1032 113" marker-end="url(#design-residual-a)"/>
+<path class="d-flow" d="M1107 152 L1107 222" marker-end="url(#design-residual-a)"/>
+<text class="d-mono" x="1107" y="244" text-anchor="middle">/cmd_vel</text>
+<text class="d-small" x="1107" y="262" text-anchor="middle">to the robot, 20 Hz</text>
+<text class="d-small" x="462" y="298">Pure RL instead: no base controller (23 inputs); v = 0.22 a₀, ω = 2.0 a₁, so the network has full authority.</text>
+<rect class="d-lane" x="0" y="332" width="770" height="180" rx="16"/>
+<text class="d-lt" x="22" y="364">Training only: PPO in MuJoCo MJX, 2,048 robots at once (pure RL 4,096)</text>
+<text class="d-bs" x="22" y="392">Reward per step: high when the tracked point is on the reference</text>
+<text class="d-bs" x="22" y="410">(two exponentials, 5 cm and 1 cm scales), minus small penalties for changing the command.</text>
+<text class="d-bs" x="22" y="436">The network's last layer starts near zero, so training starts from the base controller.</text>
+<text class="d-bs" x="22" y="462">v4 (late-pose data): the pose the policy and its base see is 0–100 ms old and sometimes</text>
+<text class="d-bs" x="22" y="480">not updated, like odometry over WiFi; the reward always uses the true pose.</text>
+<rect class="d-lane" x="790" y="332" width="410" height="180" rx="16"/>
+<text class="d-lt" x="812" y="364">The envelope</text>
+<text class="d-ls" x="812" y="384">the final command can never leave base ± band</text>
+<path d="M812 427 L815 428.7 L818 430.4 L821 432.1 L824 433.7 L827 435.3 L830 436.9 L833 438.5 L836 440 L839 441.4 L842 442.8 L845 444.1 L848 445.3 L851 446.5 L854 447.6 L857 448.6 L860 449.5 L863 450.3 L866 451 L869 451.6 L872 452.1 L875 452.5 L878 452.8 L881 452.9 L884 453 L887 453 L890 452.8 L893 452.5 L896 452.2 L899 451.7 L902 451.1 L905 450.4 L908 449.6 L911 448.7 L914 447.8 L917 446.7 L920 445.5 L923 444.3 L926 443 L929 441.6 L932 440.2 L935 438.7 L938 437.2 L941 435.6 L944 434 L947 432.3 L950 430.7 L953 429 L956 427.3 L959 425.6 L962 423.9 L965 422.2 L968 420.6 L971 418.9 L974 417.4 L977 415.8 L980 414.3 L983 412.8 L986 411.5 L989 410.1 L992 408.9 L995 407.7 L998 406.6 L1001 405.6 L1004 404.7 L1007 403.9 L1010 403.1 L1013 402.5 L1016 402 L1019 401.6 L1022 401.3 L1025 401.1 L1028 401 L1031 401 L1034 401.2 L1037 401.4 L1040 401.8 L1043 402.2 L1046 402.8 L1049 403.5 L1052 404.2 L1055 405.1 L1058 406.1 L1061 407.1 L1064 408.3 L1067 409.5 L1070 410.8 L1073 412.1 L1076 413.5 L1079 415 L1082 416.5 L1085 418.1 L1088 419.7 L1091 421.4 L1094 423 L1097 424.7 L1100 426.4 L1103 428.1 L1106 429.8 L1109 431.5 L1112 433.1 L1115 434.8 L1118 436.4 L1121 437.9 L1124 439.5 L1127 440.9 L1130 442.3 L1133 443.7 L1136 444.9 L1139 446.1 L1142 447.2 L1145 448.2 L1148 449.2 L1151 450 L1154 450.7 L1157 451.4 L1160 451.9 L1163 452.4 L1166 452.7 L1169 452.9 L1172 453 L1172 487 L1169 486.9 L1166 486.7 L1163 486.4 L1160 485.9 L1157 485.4 L1154 484.7 L1151 484 L1148 483.2 L1145 482.2 L1142 481.2 L1139 480.1 L1136 478.9 L1133 477.7 L1130 476.3 L1127 474.9 L1124 473.5 L1121 471.9 L1118 470.4 L1115 468.8 L1112 467.1 L1109 465.5 L1106 463.8 L1103 462.1 L1100 460.4 L1097 458.7 L1094 457 L1091 455.4 L1088 453.7 L1085 452.1 L1082 450.5 L1079 449 L1076 447.5 L1073 446.1 L1070 444.8 L1067 443.5 L1064 442.3 L1061 441.1 L1058 440.1 L1055 439.1 L1052 438.2 L1049 437.5 L1046 436.8 L1043 436.2 L1040 435.8 L1037 435.4 L1034 435.2 L1031 435 L1028 435 L1025 435.1 L1022 435.3 L1019 435.6 L1016 436 L1013 436.5 L1010 437.1 L1007 437.9 L1004 438.7 L1001 439.6 L998 440.6 L995 441.7 L992 442.9 L989 444.1 L986 445.5 L983 446.8 L980 448.3 L977 449.8 L974 451.4 L971 452.9 L968 454.6 L965 456.2 L962 457.9 L959 459.6 L956 461.3 L953 463 L950 464.7 L947 466.3 L944 468 L941 469.6 L938 471.2 L935 472.7 L932 474.2 L929 475.6 L926 477 L923 478.3 L920 479.5 L917 480.7 L914 481.8 L911 482.7 L908 483.6 L905 484.4 L902 485.1 L899 485.7 L896 486.2 L893 486.5 L890 486.8 L887 487 L884 487 L881 486.9 L878 486.8 L875 486.5 L872 486.1 L869 485.6 L866 485 L863 484.3 L860 483.5 L857 482.6 L854 481.6 L851 480.5 L848 479.3 L845 478.1 L842 476.8 L839 475.4 L836 474 L833 472.5 L830 470.9 L827 469.3 L824 467.7 L821 466.1 L818 464.4 L815 462.7 L812 461 Z" fill="#5b47e0" fill-opacity="0.14"/>
+<path d="M812 444 L815 445.7 L818 447.4 L821 449.1 L824 450.7 L827 452.3 L830 453.9 L833 455.5 L836 457 L839 458.4 L842 459.8 L845 461.1 L848 462.3 L851 463.5 L854 464.6 L857 465.6 L860 466.5 L863 467.3 L866 468 L869 468.6 L872 469.1 L875 469.5 L878 469.8 L881 469.9 L884 470 L887 470 L890 469.8 L893 469.5 L896 469.2 L899 468.7 L902 468.1 L905 467.4 L908 466.6 L911 465.7 L914 464.8 L917 463.7 L920 462.5 L923 461.3 L926 460 L929 458.6 L932 457.2 L935 455.7 L938 454.2 L941 452.6 L944 451 L947 449.3 L950 447.7 L953 446 L956 444.3 L959 442.6 L962 440.9 L965 439.2 L968 437.6 L971 435.9 L974 434.4 L977 432.8 L980 431.3 L983 429.8 L986 428.5 L989 427.1 L992 425.9 L995 424.7 L998 423.6 L1001 422.6 L1004 421.7 L1007 420.9 L1010 420.1 L1013 419.5 L1016 419 L1019 418.6 L1022 418.3 L1025 418.1 L1028 418 L1031 418 L1034 418.2 L1037 418.4 L1040 418.8 L1043 419.2 L1046 419.8 L1049 420.5 L1052 421.2 L1055 422.1 L1058 423.1 L1061 424.1 L1064 425.3 L1067 426.5 L1070 427.8 L1073 429.1 L1076 430.5 L1079 432 L1082 433.5 L1085 435.1 L1088 436.7 L1091 438.4 L1094 440 L1097 441.7 L1100 443.4 L1103 445.1 L1106 446.8 L1109 448.5 L1112 450.1 L1115 451.8 L1118 453.4 L1121 454.9 L1124 456.5 L1127 457.9 L1130 459.3 L1133 460.7 L1136 461.9 L1139 463.1 L1142 464.2 L1145 465.2 L1148 466.2 L1151 467 L1154 467.7 L1157 468.4 L1160 468.9 L1163 469.4 L1166 469.7 L1169 469.9 L1172 470" fill="none" stroke="#5b6170" stroke-width="2"/>
+<path d="M812 444 L815 448.8 L818 453.7 L821 458.1 L824 461.7 L827 464.1 L830 465.1 L833 464.7 L836 463 L839 460.3 L842 457.1 L845 454 L848 451.4 L851 449.8 L854 449.7 L857 451.2 L860 454.3 L863 458.6 L866 463.8 L869 469.3 L872 474.5 L875 478.9 L878 482 L881 483.5 L884 483.2 L887 481.5 L890 478.4 L893 474.5 L896 470.2 L899 466 L902 462.4 L905 459.6 L908 457.8 L911 457 L914 457.1 L917 457.8 L920 458.8 L923 459.8 L926 460.6 L929 460.9 L932 460.7 L935 459.8 L938 458.4 L941 456.4 L944 454.1 L947 451.5 L950 448.8 L953 446.1 L956 443.4 L959 440.8 L962 438.4 L965 436.2 L968 434.3 L971 432.7 L974 431.5 L977 430.8 L980 430.5 L983 430.6 L986 430.9 L989 431.3 L992 431.6 L995 431.4 L998 430.7 L1001 429.2 L1004 426.9 L1007 423.7 L1010 420 L1013 416.1 L1016 412.3 L1019 409 L1022 406.8 L1025 405.8 L1028 406.4 L1031 408.5 L1034 412 L1037 416.6 L1040 421.6 L1043 426.6 L1046 431 L1049 434.3 L1052 436.2 L1055 436.5 L1058 435.2 L1061 432.6 L1064 429.3 L1067 425.6 L1070 422.3 L1073 419.8 L1076 418.6 L1079 418.9 L1082 420.8 L1085 424.1 L1088 428.6 L1091 433.7 L1094 439.1 L1097 444.3 L1100 448.8 L1103 452.4 L1106 455 L1109 456.6 L1112 457.2 L1115 457.2 L1118 456.8 L1121 456.2 L1124 455.9 L1127 455.8 L1130 456.1 L1133 456.9 L1136 458.1 L1139 459.6 L1142 461.3 L1145 463.2 L1148 465.1 L1151 466.9 L1154 468.6 L1157 470.2 L1160 471.5 L1163 472.6 L1166 473.2 L1169 473.4 L1172 473.1" fill="none" stroke="#5b47e0" stroke-width="2"/>
+<text class="d-small" x="1176" y="416" text-anchor="end">base</text>
+<text class="d-fl" x="1176" y="498" text-anchor="end">final command</text>
+</svg>

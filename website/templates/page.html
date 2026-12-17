@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{title}}</title>
+<meta name="description" content="{{description}}">
+<meta property="og:type" content="website">
+<meta property="og:title" content="{{title}}">
+<meta property="og:description" content="{{description}}">
+<meta property="og:image" content="{{site}}assets/img/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#13151f">
+<link rel="icon" href="{{root}}assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="{{root}}assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{root}}assets/fonts/inter-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{root}}assets/css/site.css?v={{version}}">
+{{head}}
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="{{root}}index.html">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#13151f"/><path d="M6 22c4-9 8-12 11-8s6 1 9-6" fill="none" stroke="#a99cff" stroke-width="2.4" stroke-linecap="round"/><circle cx="26" cy="8" r="3" fill="#fff"/></svg>
+      TurtleBot3 tracking
+    </a>
+    <nav class="nav" aria-label="Sections">{{nav}}</nav>
+  </div>
+</header>
+<main id="main">
+{{content}}
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <p>EECS C106A final project, UC Berkeley, Fall 2026.<br>
+      <span class="foot-small">Site assembled with Claude Code from the project's repository, run logs and the analysis scripts in <a href="{{root}}code/index.html#analysis">website/analysis</a>.</span></p>
+    <p><a href="{{root}}index.html#team">Team</a> · <a href="{{root}}code/index.html">Source code</a> · <a href="{{root}}data/index.html">Data</a> · <a href="{{root}}runs/index.html">Every run</a> · <a href="{{root}}index.html#materials">Materials</a> · <a href="#top">Back to top</a></p>
+  </div>
+</footer>
+<dialog class="zoom" id="zoom" aria-label="Enlarged figure">
+  <button type="button" data-close>Close</button>
+  <img alt="">
+</dialog>
+<script src="{{root}}assets/js/site.js?v={{version}}" defer></script>
+{{scripts}}
+</body>
+</html>

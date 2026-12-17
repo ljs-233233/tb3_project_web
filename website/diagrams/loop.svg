@@ -1,0 +1,149 @@
+<svg class="diagram" viewBox="0 0 1200 812" role="img" aria-labelledby="loop-t loop-d" xmlns="http://www.w3.org/2000/svg">
+  <title id="loop-t">Control-loop flowchart of the tracking node</title>
+  <desc id="loop-d">Start-up, once: read the parameters (path, controller, gains, log folder); check before driving (an unknown controller is an error; for RL the policy file must exist and match its base controller and its inputs); load the reference, a 20 Hz table of the tracked point (pure pursuit also integrates its centre path); create the topics and a 20 Hz timer and wait for odometry. Every 50 ms the timer runs one tick. If no odometry has arrived yet, the simulated clock has not started (Gazebo) or the run is finished, return and try again at the next tick. Otherwise take the latest odometry pose (x, y, theta) as received; its age is never checked. On the first tick, anchor the path: it starts at the tracked point, along the robot's heading; t0 is set to now and the path is published. Then t = now minus t0 and the reference r is interpolated linearly from the 20 Hz table. The controller computes (v, omega): Lab 8, pure pursuit with its carrot on the centre path at t plus 0.4 s, tuned gains, or RL, where the reference up to 1 s ahead goes into the network and its output is a bounded correction added to the base command; the command is clipped to |v| at most 0.22 m/s and |omega| at most 2.0 rad/s. The error e of the tracked point is computed and /tracking/state is published. If the path is over and e is below 5 cm, or t is more than 3 s past the end of the path, the run ends; otherwise /cmd_vel is published, a 24-value row is added to the log, and the next tick follows 50 ms later. End of the run: finish with the reason goal reached or settle time over; publish three zero Twists so the robot stops; score the run (RMS of the tracked point over the path's duration, which is the score, the share of ticks at a limit and the IMU tilt); write run.csv and run.json, print the RMS and exit. The live plot saves its GIF after 3 s without state. On Ctrl+C the node tries to stop the robot and log the run as interrupted; no run in the repository ended that way.</desc>
+  <defs>
+    <marker id="loop-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#5b47e0"/></marker>
+    <marker id="loop-arrow-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#5b6170"/></marker>
+  </defs>
+
+  <!-- lanes -->
+  <rect class="d-lane" x="0" y="0" width="270" height="812" rx="16"/>
+  <rect class="d-lane" x="300" y="0" width="600" height="812" rx="16"/>
+  <rect class="d-lane" x="920" y="0" width="280" height="812" rx="16"/>
+  <text class="d-lt" x="16" y="34">Start-up (once)</text>
+  <text class="d-ls" x="16" y="54">Tracker constructor</text>
+  <text class="d-lt" x="320" y="34">Every 50 ms (timer tick)</text>
+  <text class="d-ls" x="320" y="54">loop() in track.py</text>
+  <text class="d-lt" x="936" y="34">End of the run</text>
+  <text class="d-ls" x="936" y="54">finish() in track.py</text>
+
+  <!-- start-up -->
+  <rect class="d-box" x="16" y="74" width="238" height="64" rx="12"/>
+  <text class="d-bt" x="32" y="98">Read parameters</text>
+  <text class="d-bs" x="32" y="120">path, controller, gains, logs</text>
+  <path class="d-flow" d="M135 138 V154" marker-end="url(#loop-arrow)"/>
+
+  <rect class="d-box" x="16" y="154" width="238" height="100" rx="12"/>
+  <text class="d-bt" x="32" y="178">Check before driving</text>
+  <text class="d-bs" x="32" y="200">unknown controller: error;</text>
+  <text class="d-bs" x="32" y="219">RL: policy file must exist</text>
+  <text class="d-bs" x="32" y="238">and match base and inputs</text>
+  <path class="d-flow" d="M135 254 V270" marker-end="url(#loop-arrow)"/>
+
+  <rect class="d-box" x="16" y="270" width="238" height="100" rx="12"/>
+  <text class="d-bt" x="32" y="294">Load the reference</text>
+  <text class="d-bs" x="32" y="316">20 Hz table of the tracked</text>
+  <text class="d-bs" x="32" y="335">point; pure pursuit also</text>
+  <text class="d-bs" x="32" y="354">integrates its centre path</text>
+  <path class="d-flow" d="M135 370 V386" marker-end="url(#loop-arrow)"/>
+
+  <rect class="d-box" x="16" y="386" width="238" height="82" rx="12"/>
+  <text class="d-bt" x="32" y="410">Topics and timer</text>
+  <text class="d-bs" x="32" y="432">publishers, subscribers,</text>
+  <text class="d-bs" x="32" y="451">20 Hz timer; wait for /odom</text>
+
+  <!-- entry and loop-back -->
+  <path class="d-flow" d="M254 427 H286"/>
+  <circle cx="286" cy="427" r="4" fill="#5b47e0"/>
+  <path class="d-flow" d="M320 765 H286 V112 H320" marker-end="url(#loop-arrow)"/>
+  <text class="d-small" transform="translate(305 715) rotate(-90)">next tick, 50 ms later</text>
+
+  <!-- tick -->
+  <polygon class="d-box" points="490,76 660,112 490,148 320,112"/>
+  <text class="d-bs" x="490" y="108" text-anchor="middle">odometry received, clock</text>
+  <text class="d-bs" x="490" y="126" text-anchor="middle">running, run not finished?</text>
+  <path class="d-flow d-dim" d="M660 112 H684" marker-end="url(#loop-arrow-g)"/>
+  <text class="d-small" x="664" y="103">no</text>
+  <rect class="d-box" x="684" y="88" width="200" height="48" rx="12"/>
+  <text class="d-bs" x="700" y="108">return; try again at</text>
+  <text class="d-bs" x="700" y="126">the next tick</text>
+  <path class="d-flow" d="M490 148 V168" marker-end="url(#loop-arrow)"/>
+  <text class="d-small" x="498" y="162">yes</text>
+
+  <rect class="d-box" x="320" y="168" width="340" height="54" rx="12"/>
+  <text class="d-bt" x="338" y="192">Pose = latest /odom (x, y, θ)</text>
+  <text class="d-small" x="338" y="211">used as received: its age is never checked</text>
+  <path class="d-flow" d="M490 222 V244" marker-end="url(#loop-arrow)"/>
+
+  <polygon class="d-box" points="490,244 610,278 490,312 370,278"/>
+  <text class="d-bs" x="490" y="283" text-anchor="middle">first tick?</text>
+  <path class="d-flow" d="M610 278 H684" marker-end="url(#loop-arrow)"/>
+  <text class="d-small" x="628" y="270">yes</text>
+  <rect class="d-box" x="684" y="226" width="200" height="108" rx="12"/>
+  <text class="d-bt" x="700" y="250">Anchor the path</text>
+  <text class="d-small" x="700" y="270">it starts at the tracked</text>
+  <text class="d-small" x="700" y="287">point, along the robot's</text>
+  <text class="d-small" x="700" y="304">heading; t0 = now;</text>
+  <text class="d-small" x="700" y="321">publish the path (latched)</text>
+  <path class="d-flow" d="M784 334 V377 H660" marker-end="url(#loop-arrow)"/>
+  <path class="d-flow" d="M490 312 V350" marker-end="url(#loop-arrow)"/>
+  <text class="d-small" x="498" y="336">no</text>
+
+  <rect class="d-box" x="320" y="350" width="340" height="54" rx="12"/>
+  <text class="d-bt" x="338" y="374">t = now − t0;  r = reference(t)</text>
+  <text class="d-small" x="338" y="393">linear interpolation of the 20 Hz table</text>
+  <path class="d-flow" d="M490 404 V424" marker-end="url(#loop-arrow)"/>
+
+  <rect class="d-box d-hot" x="320" y="424" width="340" height="120" rx="12"/>
+  <text class="d-bt" x="338" y="448">(v, ω) = controller(pose, t, r)</text>
+  <text class="d-small" x="338" y="468">Lab 8; pure pursuit (carrot: centre path</text>
+  <text class="d-small" x="338" y="485">at t + 0.4 s); tuned gains; or RL: the</text>
+  <text class="d-small" x="338" y="502">reference up to 1 s ahead → network →</text>
+  <text class="d-small" x="338" y="519">base command + bounded correction.</text>
+  <text class="d-small" x="338" y="536">Clip |v| ≤ 0.22 m/s and |ω| ≤ 2.0 rad/s.</text>
+  <path class="d-flow" d="M490 544 V564" marker-end="url(#loop-arrow)"/>
+
+  <rect class="d-box" x="320" y="564" width="340" height="54" rx="12"/>
+  <text class="d-bt" x="338" y="588">Error of the tracked point</text>
+  <text class="d-small" x="338" y="607">e = |p − r|; publish /tracking/state</text>
+  <path class="d-flow" d="M490 618 V640" marker-end="url(#loop-arrow)"/>
+
+  <polygon class="d-box" points="490,640 670,678 490,716 310,678"/>
+  <text class="d-bs" x="490" y="673" text-anchor="middle">path over, and e &lt; 5 cm</text>
+  <text class="d-bs" x="490" y="691" text-anchor="middle">or t &gt; T + 3 s?</text>
+  <path class="d-flow" d="M670 678 H908 V115 H936" marker-end="url(#loop-arrow)"/>
+  <text class="d-small" x="686" y="670">yes: the run ends</text>
+  <path class="d-flow" d="M490 716 V738" marker-end="url(#loop-arrow)"/>
+  <text class="d-small" x="498" y="732">no</text>
+
+  <rect class="d-box" x="320" y="738" width="340" height="54" rx="12"/>
+  <text class="d-bt" x="338" y="762">Publish /cmd_vel</text>
+  <text class="d-small" x="338" y="781">and add a 24-value row to the log</text>
+
+  <!-- end of the run -->
+  <rect class="d-box" x="936" y="74" width="248" height="82" rx="12"/>
+  <text class="d-bt" x="952" y="98">finish(reason)</text>
+  <text class="d-bs" x="952" y="120">"goal reached" or</text>
+  <text class="d-bs" x="952" y="139">"settle time over"</text>
+  <path class="d-flow" d="M1060 156 V172" marker-end="url(#loop-arrow)"/>
+
+  <rect class="d-box" x="936" y="172" width="248" height="64" rx="12"/>
+  <text class="d-bt" x="952" y="196">Stop the robot</text>
+  <text class="d-bs" x="952" y="218">publish 3 zero Twists</text>
+  <path class="d-flow" d="M1060 236 V252" marker-end="url(#loop-arrow)"/>
+
+  <rect class="d-box" x="936" y="252" width="248" height="100" rx="12"/>
+  <text class="d-bt" x="952" y="276">Score the run</text>
+  <text class="d-bs" x="952" y="298">RMS of the tracked point over</text>
+  <text class="d-bs" x="952" y="317">the path's duration (the score);</text>
+  <text class="d-bs" x="952" y="336">% of ticks at a limit; IMU tilt</text>
+  <path class="d-flow" d="M1060 352 V368" marker-end="url(#loop-arrow)"/>
+
+  <rect class="d-box" x="936" y="368" width="248" height="82" rx="12"/>
+  <text class="d-bt" x="952" y="392">Write the log</text>
+  <text class="d-bs" x="952" y="414">&lt;run&gt;.csv and &lt;run&gt;.json;</text>
+  <text class="d-bs" x="952" y="433">print the RMS, then exit</text>
+  <path class="d-flow d-dim" d="M1060 450 V466" marker-end="url(#loop-arrow-g)"/>
+
+  <rect class="d-box" x="936" y="466" width="248" height="82" rx="12"/>
+  <text class="d-bt" x="952" y="490">Live plot (other node)</text>
+  <text class="d-bs" x="952" y="512">3 s without state: saves</text>
+  <text class="d-bs" x="952" y="531">the GIF and exits</text>
+
+  <text class="d-small" x="936" y="586">Ctrl+C: the node tries to stop the</text>
+  <text class="d-small" x="936" y="604">robot and log the run as</text>
+  <text class="d-small" x="936" y="622">"interrupted". No run in the</text>
+  <text class="d-small" x="936" y="640">repository ended that way.</text>
+  <text class="d-small" x="936" y="676">One ros2 run = one run: the</text>
+  <text class="d-small" x="936" y="694">node exits after writing its log.</text>
+</svg>

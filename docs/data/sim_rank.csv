@@ -1,0 +1,9 @@
+sim,sim_label,controllers,error_spearman,error_p_value,error_spearman_path_matched,error_p_value_path_matched,jitter_log_corr,jitter_spearman
+mujoco,MuJoCo,10,0.115152,0.75142,-0.0909091,0.802772,0.0332649,0.236364
+ideal,ideal unicycle,10,0.345455,0.328227,0.0666667,0.854813,0.461749,0.309091
+delay50,delay 50 ms model,10,0.2,0.579584,0.0424242,0.907364,0.368125,0.454545
+gzlate,Gazebo-like stand-in,10,0.636364,0.0479117,0.660606,0.0375884,0.671178,0.6
+reallike,real-like model,10,0.551515,0.0984012,0.442424,0.200423,0.809883,0.636364
+reallike_d2,"real-like, 100 ms delay",10,0.709091,0.0216659,0.806061,0.00486206,0.927546,0.818182
+identified,identified model,10,0.69697,0.0250967,0.684848,0.0288828,0.983992,0.878788
+identified_b,"identified model, variant b (100 ms delay + 100 ms lag)",10,0.672727,0.0330412,0.539394,0.107593,0.977648,0.854545

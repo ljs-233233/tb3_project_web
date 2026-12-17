@@ -1,0 +1,50 @@
+floor,run_id,controller_key,label,path,pitch_change_deg,roll_change_deg,max_abs_pitch_deg,max_abs_roll_deg,min_tip_margin_mm,imu_rows_dropped
+uneven,star_slow_lab8_20261209-202305,lab8,Lab 8,star_slow,8.46872,3.23533,7.90469,2.8187,22.1421,0
+flat,sine_slow_lab8_20261209-135311,lab8,Lab 8,sine_slow,2.10446,0.94874,3.52804,1.27684,30.9074,0
+flat,sine_slow_rl_lab8_20261209-135035,rl_lab8_dec9,RL+Lab 8 Dec 9,sine_slow,3.14818,1.62612,4.46639,2.03294,29.3296,0
+flat,sine_slow_rl_pp_20261209-135502,rl_pp_dec9,RL+PP Dec 9,sine_slow,2.08528,1.21901,3.673,1.55678,30.2638,0
+flat,sine_slow_rl_pp_20261209-135628,rl_pp_dec9,RL+PP Dec 9,sine_slow,2.96397,1.52008,4.79965,1.56462,28.9845,0
+flat,spiral_slow_rl_lab8_20261209-140041,rl_lab8_dec9,RL+Lab 8 Dec 9,spiral_slow,2.05208,1.41763,4.41101,1.70107,29.63,0
+flat,spiral_slow_rl_lab8_20261209-140219,rl_lab8_dec9,RL+Lab 8 Dec 9,spiral_slow,2.18749,1.70152,4.49311,2.05063,29.145,0
+flat,spiral_slow_rl_pp_20261209-135849,rl_pp_dec9,RL+PP Dec 9,spiral_slow,2.24632,1.84715,4.18285,2.20559,29.0387,0
+flat,star_slow_rl_lab8_20261209-140800,rl_lab8_dec9,RL+Lab 8 Dec 9,star_slow,3.82649,2.27457,4.56295,2.00568,29.6204,0
+flat,star_slow_rl_pp_20261209-141025,rl_pp_dec9,RL+PP Dec 9,star_slow,3.59502,1.36735,4.81894,1.82809,28.8447,0
+uneven,sine_slow_lab8_20261209-172318,lab8,Lab 8,sine_slow,3.96811,1.88846,6.97967,2.12976,27.3593,0
+uneven,sine_slow_lab8_tuned_20261209-172537,lab8_tuned,Lab 8 tuned,sine_slow,5.24948,2.23104,8.15012,2.42728,25.4155,0
+uneven,sine_slow_lab8_tuned_20261209-172651,lab8_tuned,Lab 8 tuned,sine_slow,4.92262,2.12678,8.06977,2.45961,25.4909,0
+uneven,sine_slow_lab8_tuned_20261209-172746,lab8_tuned,Lab 8 tuned,sine_slow,4.50366,2.2083,7.68469,3.10392,25.3466,0
+uneven,sine_slow_pp_20261209-173149,pp,PP,sine_slow,4.45969,2.38914,7.78726,3.08026,26.1638,0
+uneven,sine_slow_pp_tuned_20261209-173259,pp_tuned,PP tuned,sine_slow,5.74303,3.00683,7.62777,2.55815,26.1632,0
+uneven,sine_slow_rl_lab8_20261209-172431,rl_lab8_dec9,RL+Lab 8 Dec 9,sine_slow,4.57568,2.05802,7.57787,1.84683,25.9889,0
+uneven,sine_slow_rl_lab8_op_20261209-172854,rl_lab8_op,RL+Lab 8 v3,sine_slow,4.84606,2.46397,7.90601,2.60352,25.8206,0
+uneven,sine_slow_rl_lab8_smo_20261209-172958,rl_lab8_smo,RL+Lab 8 v4,sine_slow,4.71236,2.04006,7.68893,2.06343,26.298,0
+uneven,sine_slow_rl_pp_20261209-173416,rl_pp_dec9,RL+PP Dec 9,sine_slow,5.50127,2.45797,8.5065,3.17311,25.7185,2
+uneven,sine_slow_rl_pp_op_20261209-173515,rl_pp_op,RL+PP v3,sine_slow,4.04796,2.3173,7.25513,3.20862,25.193,0
+uneven,sine_slow_rl_pp_smo_20261209-173616,rl_pp_smo,RL+PP v4,sine_slow,4.18557,2.5276,7.35781,3.26591,26.141,0
+uneven,spiral_slow_lab8_20261209-173754,lab8,Lab 8,spiral_slow,3.77084,4.0293,5.98177,3.31971,27.1876,0
+uneven,spiral_slow_lab8_20261209-173923,lab8,Lab 8,spiral_slow,4.45326,3.434,6.18225,3.48485,25.1205,0
+uneven,spiral_slow_lab8_tuned_20261209-174042,lab8_tuned,Lab 8 tuned,spiral_slow,6.95745,3.55136,6.65992,3.91004,24.4718,1
+uneven,spiral_slow_lab8_tuned_20261209-174153,lab8_tuned,Lab 8 tuned,spiral_slow,6.18789,3.65829,7.69696,3.55243,23.451,0
+uneven,spiral_slow_pp_20261209-175654,pp,PP,spiral_slow,6.61124,3.19323,7.97468,3.11264,25.8947,0
+uneven,spiral_slow_pp_tuned_20261209-175919,pp_tuned,PP tuned,spiral_slow,6.64337,3.84561,6.71573,3.5106,25.3581,0
+uneven,spiral_slow_rl_lab8_20261209-174312,rl_lab8_dec9,RL+Lab 8 Dec 9,spiral_slow,7.5989,3.69316,7.80547,3.55465,26.1612,0
+uneven,spiral_slow_rl_lab8_op_20261209-174439,rl_lab8_op,RL+Lab 8 v3,spiral_slow,6.46504,3.18768,7.26259,3.56514,24.8362,0
+uneven,spiral_slow_rl_lab8_op_20261209-175025,rl_lab8_op,RL+Lab 8 v3,spiral_slow,5.88666,3.45873,6.95788,3.42264,24.4101,0
+uneven,spiral_slow_rl_lab8_op_20261209-175245,rl_lab8_op,RL+Lab 8 v3,spiral_slow,6.97752,2.62216,6.90745,2.84329,25.7176,0
+uneven,spiral_slow_rl_lab8_smo_20261209-175514,rl_lab8_smo,RL+Lab 8 v4,spiral_slow,6.17386,2.86177,6.519,3.24671,25.1659,0
+uneven,spiral_slow_rl_pp_20261209-180058,rl_pp_dec9,RL+PP Dec 9,spiral_slow,6.29575,3.61456,7.19162,3.31966,26.9231,0
+uneven,spiral_slow_rl_pp_op_20261209-180406,rl_pp_op,RL+PP v3,spiral_slow,7.01018,3.97322,6.72295,3.83152,23.7303,0
+uneven,spiral_slow_rl_pp_op_20261209-180520,rl_pp_op,RL+PP v3,spiral_slow,5.82695,3.50979,6.88212,3.56745,24.9561,0
+uneven,spiral_slow_rl_pp_smo_20261209-180640,rl_pp_smo,RL+PP v4,spiral_slow,7.12974,3.44861,6.93963,3.70946,25.7898,0
+uneven,star_slow_lab8_tuned_20261209-181739,lab8_tuned,Lab 8 tuned,star_slow,7.56641,3.47038,7.43092,3.20506,23.836,0
+uneven,star_slow_lab8_tuned_20261209-182031,lab8_tuned,Lab 8 tuned,star_slow,7.2213,3.30044,8.61936,2.73478,23.0665,0
+uneven,star_slow_pp_20261209-182242,pp,PP,star_slow,7.87924,2.99881,8.46407,2.52548,24.2586,2
+uneven,star_slow_pp_tuned_20261209-182921,pp_tuned,PP tuned,star_slow,9.93,3.71602,7.78476,3.4426,19.4133,0
+uneven,star_slow_rl_lab8_20261209-181509,rl_lab8_dec9,RL+Lab 8 Dec 9,star_slow,6.73124,3.18949,8.69328,3.27586,22.7845,0
+uneven,star_slow_rl_lab8_op_20261209-181243,rl_lab8_op,RL+Lab 8 v3,star_slow,6.11843,3.49991,8.11086,3.05755,24.4298,0
+uneven,star_slow_rl_lab8_smo_20261209-180945,rl_lab8_smo,RL+Lab 8 v4,star_slow,7.33374,3.64319,7.29556,3.19879,23.8231,0
+uneven,star_slow_rl_pp_20261209-183112,rl_pp_dec9,RL+PP Dec 9,star_slow,8.74662,2.80104,8.16643,2.71983,22.2179,0
+uneven,star_slow_rl_pp_20261209-183246,rl_pp_dec9,RL+PP Dec 9,star_slow,5.99798,3.49236,8.0941,2.74424,23.7504,0
+uneven,star_slow_rl_pp_op_20261209-183621,rl_pp_op,RL+PP v3,star_slow,7.7729,3.58053,8.16536,3.22985,23.5425,0
+uneven,star_slow_rl_pp_op_20261209-184438,rl_pp_op,RL+PP v3,star_slow,7.19763,3.45167,8.03439,2.89225,23.2992,0
+uneven,star_slow_rl_pp_smo_20261209-184212,rl_pp_smo,RL+PP v4,star_slow,8.36925,2.94236,7.24928,3.08137,22.7424,0

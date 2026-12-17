@@ -1,0 +1,7 @@
+component,us_per_call,share_of_50ms_pct,machine,python,numpy
+Lab 8 command (lab8_point_offset),0.79908,0.00159816,Intel(R) Xeon(R) Processor @ 2.30GHz,3.13.18,2.5.5
+pure pursuit command (pure_pursuit),8.81942,0.0176388,Intel(R) Xeon(R) Processor @ 2.30GHz,3.13.18,2.5.5
+one reference lookup (Reference.sample),3.07088,0.00614175,Intel(R) Xeon(R) Processor @ 2.30GHz,3.13.18,2.5.5
+8 look-ahead lookups for an RL policy,25.0163,0.0500326,Intel(R) Xeon(R) Processor @ 2.30GHz,3.13.18,2.5.5
+residual RL policy step (observe + MLP + command),42.6514,0.0853029,Intel(R) Xeon(R) Processor @ 2.30GHz,3.13.18,2.5.5
+pure RL policy step (observe + MLP + command),46.2095,0.0924191,Intel(R) Xeon(R) Processor @ 2.30GHz,3.13.18,2.5.5

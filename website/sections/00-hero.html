@@ -1,0 +1,40 @@
+<!-- Hero. Video: MuJoCo render of Lab 8 on the figure-eight (website/data/media.json,
+     hero_eight_lab8). Numbers: website/data/numbers.md (Headline, Simulation benchmarks, Results table,
+     Sim-to-real gap, Jitter, Lab 8 vs pure pursuit). The four cards repeat, in one line each, the answers
+     given at #results-table (sections/40-results.html) and #sim-to-real, #jitter, #lab8-vs-pp
+     (parts/results-deep.html). -->
+<section class="band dark hero intro-hero" aria-labelledby="hero-h">
+  <div class="wrap">
+    <div class="split text-wide">
+      <div>
+        <p class="kicker">EECS C106A final project · UC Berkeley · Fall 2026</p>
+        <h1 id="hero-h">Classical control vs. reinforcement learning on a real TurtleBot3</h1>
+        <p class="lede">We made a TurtleBot3 Burger follow timed paths with the course's Lab 8 controller, an adapted pure pursuit and learned controllers trained in a GPU simulator. In simulation learning won by an order of magnitude; on the real robot most of that edge disappeared.</p>
+        <p class="byline">Xueheng Zhou · Dylan Zu <span class="placeholder intro-ph">Team: add any other members</span></p>
+      </div>
+      <figure class="intro-hero-fig">
+        <span class="media-label">MuJoCo simulation · Lab 8 · figure-eight · 2× speed</span>
+        <div class="hero-media intro-hero-media">
+          <video autoplay muted loop playsinline controls poster="assets/video/hero_eight_lab8.jpg" width="1280" height="720" aria-label="MuJoCo simulation at 2× speed: the TurtleBot3 Burger drives the figure-eight under the Lab 8 controller; the blue line is the tracked point, 10 cm ahead of the axle, on the grey reference"><source src="assets/video/hero_eight_lab8.mp4" type="video/mp4"></video>
+        </div>
+      </figure>
+    </div>
+
+    <div class="stats intro-stats">
+      <div class="stat"><b>161</b><span>real-robot runs on 7 days, 110 min of driving, plus 20 in Gazebo</span></div>
+      <div class="stat"><b>14</b><span>controller versions driven on the robot, classical and learned</span></div>
+      <div class="stat"><b>17×</b><span>the best residual RL policy's lead over Lab 8 in MuJoCo (0.015 vs 0.26 cm, 50 held-out paths)</span></div>
+      <div class="stat"><b>≈1.0 cm</b><span>median error of the best smooth controllers on the robot, slow paths, by wheel odometry (Lab 8: 1.36 cm)</span></div>
+      <div class="stat"><b>≈150 ms</b><span>how late the robot responds to a command, fitted for this site from the run logs (MuJoCo: ≈25 ms)</span></div>
+    </div>
+
+    <h2 class="intro-new-h">New since the demo</h2>
+    <p class="intro-new-lede">The four points the course staff raised after the demo, each answered in its own part of the results (numbers computed for this site from the team's run logs and simulators):</p>
+    <ul class="answer-list intro-answers">
+      <li><a href="#results-table">The results table<span aria-hidden="true">&nbsp;→</span></a><p>Slow paths, by wheel odometry: the late-pose RL policies (v4) 0.97 and 1.01 cm, Lab 8 1.36 cm, pure pursuit 2.49 cm.</p></li>
+      <li><a href="#sim-to-real">The sim-to-real gap<span aria-hidden="true">&nbsp;→</span></a><p>Real errors were 1.6× to 1,094× MuJoCo's: the robot responds ≈150 ms late, gets ≈6 % less speed than commanded and tops out near 0.19 m/s.</p></li>
+      <li><a href="#jitter">Why it jittered<span aria-hidden="true">&nbsp;→</span></a><p>A ≈1 Hz limit cycle: the ≈150 ms delay meets a strong reaction (tuned gains, RL trained on fresh poses). For the RL policies, training on late poses fixed it: 0.139 → 0.045 rad/s per step on pure pursuit, 0.153 → 0.014 on Lab 8.</p></li>
+      <li><a href="#lab8-vs-pp">Why Lab 8 beat pure pursuit<span aria-hidden="true">&nbsp;→</span></a><p>Pure pursuit's \(\omega = v\kappa\) cannot turn while the robot stops to back up at the star's tips, so it falls behind; Lab 8 steers the point itself (MuJoCo, half star: 0.73 vs 5.33 cm).</p></li>
+    </ul>
+  </div>
+</section>

@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ros2_ws/src/tb3_tracking/tb3_tracking/live_plot.py · TurtleBot3 tracking</title>
+<meta name="description" content="Live view of a tracking run: the robot moving over the ideal trajectory, saved as a GIF.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ros2_ws/src/tb3_tracking/tb3_tracking/live_plot.py · TurtleBot3 tracking">
+<meta property="og:description" content="Live view of a tracking run: the robot moving over the ideal trajectory, saved as a GIF.">
+<meta property="og:image" content="https://ljs-233233.github.io/tb3_project_fork/assets/img/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#13151f">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/inter-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/site.css?v=c3b0d30a">
+<style>pre { line-height: 125%; }
+td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+span.linenos { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+.hl .hll { background-color: #efecfd }
+.hl { background: #fcfcfa; color: #1C1F2A }
+.hl .c { color: #6B7080; font-style: italic } /* Comment */
+.hl .err { color: #A3262A } /* Error */
+.hl .k { color: #4A37C7 } /* Keyword */
+.hl .n { color: #1C1F2A } /* Name */
+.hl .o { color: #5B6170 } /* Operator */
+.hl .p { color: #5B6170 } /* Punctuation */
+.hl .ch { color: #6B7080; font-style: italic } /* Comment.Hashbang */
+.hl .cm { color: #6B7080; font-style: italic } /* Comment.Multiline */
+.hl .cp { color: #6B7080 } /* Comment.Preproc */
+.hl .cpf { color: #6B7080; font-style: italic } /* Comment.PreprocFile */
+.hl .c1 { color: #6B7080; font-style: italic } /* Comment.Single */
+.hl .cs { color: #6B7080; font-style: italic } /* Comment.Special */
+.hl .ge { font-style: italic } /* Generic.Emph */
+.hl .gs { font-weight: bold } /* Generic.Strong */
+.hl .kc { color: #4A37C7 } /* Keyword.Constant */
+.hl .kd { color: #4A37C7 } /* Keyword.Declaration */
+.hl .kn { color: #4A37C7 } /* Keyword.Namespace */
+.hl .kp { color: #4A37C7 } /* Keyword.Pseudo */
+.hl .kr { color: #4A37C7 } /* Keyword.Reserved */
+.hl .kt { color: #1B64BE } /* Keyword.Type */
+.hl .m { color: #A8461A } /* Literal.Number */
+.hl .s { color: #0A6E4C } /* Literal.String */
+.hl .na { color: #1B64BE } /* Name.Attribute */
+.hl .nb { color: #1B64BE } /* Name.Builtin */
+.hl .nc { color: #0F4A96 } /* Name.Class */
+.hl .no { color: #1C1F2A } /* Name.Constant */
+.hl .nd { color: #8A4B00 } /* Name.Decorator */
+.hl .ni { color: #1C1F2A } /* Name.Entity */
+.hl .ne { color: #A3262A } /* Name.Exception */
+.hl .nf { color: #0F4A96 } /* Name.Function */
+.hl .nl { color: #1C1F2A } /* Name.Label */
+.hl .nn { color: #1C1F2A } /* Name.Namespace */
+.hl .nx { color: #1C1F2A } /* Name.Other */
+.hl .py { color: #1C1F2A } /* Name.Property */
+.hl .nt { color: #4A37C7 } /* Name.Tag */
+.hl .nv { color: #1C1F2A } /* Name.Variable */
+.hl .ow { color: #4A37C7 } /* Operator.Word */
+.hl .pm { color: #5B6170 } /* Punctuation.Marker */
+.hl .w { color: #1C1F2A } /* Text.Whitespace */
+.hl .mb { color: #A8461A } /* Literal.Number.Bin */
+.hl .mf { color: #A8461A } /* Literal.Number.Float */
+.hl .mh { color: #A8461A } /* Literal.Number.Hex */
+.hl .mi { color: #A8461A } /* Literal.Number.Integer */
+.hl .mo { color: #A8461A } /* Literal.Number.Oct */
+.hl .sa { color: #0A6E4C } /* Literal.String.Affix */
+.hl .sb { color: #0A6E4C } /* Literal.String.Backtick */
+.hl .sc { color: #0A6E4C } /* Literal.String.Char */
+.hl .dl { color: #0A6E4C } /* Literal.String.Delimiter */
+.hl .sd { color: #6B7080; font-style: italic } /* Literal.String.Doc */
+.hl .s2 { color: #0A6E4C } /* Literal.String.Double */
+.hl .se { color: #8A4B00 } /* Literal.String.Escape */
+.hl .sh { color: #0A6E4C } /* Literal.String.Heredoc */
+.hl .si { color: #0A6E4C } /* Literal.String.Interpol */
+.hl .sx { color: #0A6E4C } /* Literal.String.Other */
+.hl .sr { color: #0A6E4C } /* Literal.String.Regex */
+.hl .s1 { color: #0A6E4C } /* Literal.String.Single */
+.hl .ss { color: #0A6E4C } /* Literal.String.Symbol */
+.hl .bp { color: #4A37C7 } /* Name.Builtin.Pseudo */
+.hl .fm { color: #0F4A96 } /* Name.Function.Magic */
+.hl .vc { color: #1C1F2A } /* Name.Variable.Class */
+.hl .vg { color: #1C1F2A } /* Name.Variable.Global */
+.hl .vi { color: #1C1F2A } /* Name.Variable.Instance */
+.hl .vm { color: #1C1F2A } /* Name.Variable.Magic */
+.hl .il { color: #A8461A } /* Literal.Number.Integer.Long */</style>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../index.html">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#13151f"/><path d="M6 22c4-9 8-12 11-8s6 1 9-6" fill="none" stroke="#a99cff" stroke-width="2.4" stroke-linecap="round"/><circle cx="26" cy="8" r="3" fill="#fff"/></svg>
+      TurtleBot3 tracking
+    </a>
+    <nav class="nav" aria-label="Sections"><a href="../index.html#intro">Introduction</a><a href="../index.html#design">Design</a><a href="../index.html#implementation">Implementation</a><a href="../index.html#results">Results</a><a href="../index.html#conclusion">Conclusion</a><a href="../index.html#team">Team</a><a href="../index.html#materials">Materials</a></nav>
+  </div>
+</header>
+<main id="main">
+<section class="band"><div class="wrap"><p class="kicker"><a href="index.html">Source code</a> · ROS 2 tracking node</p><div class="code-head"><h1>ros2_ws/src/tb3_tracking/tb3_tracking/live_plot.py</h1><p><a href="raw/ros2_ws/src/tb3_tracking/tb3_tracking/live_plot.py" download>Download</a> · 120 lines</p></div><p class="lede">Live view of a tracking run: the robot moving over the ideal trajectory, saved as a GIF.</p><div class="hl"><table class="hltable"><tr><td class="linenos"><div class="linenodiv"><pre><span class="normal"><a href="#L-1">  1</a></span>
+<span class="normal"><a href="#L-2">  2</a></span>
+<span class="normal"><a href="#L-3">  3</a></span>
+<span class="normal"><a href="#L-4">  4</a></span>
+<span class="normal"><a href="#L-5">  5</a></span>
+<span class="normal"><a href="#L-6">  6</a></span>
+<span class="normal"><a href="#L-7">  7</a></span>
+<span class="normal"><a href="#L-8">  8</a></span>
+<span class="normal"><a href="#L-9">  9</a></span>
+<span class="normal"><a href="#L-10"> 10</a></span>
+<span class="normal"><a href="#L-11"> 11</a></span>
+<span class="normal"><a href="#L-12"> 12</a></span>
+<span class="normal"><a href="#L-13"> 13</a></span>
+<span class="normal"><a href="#L-14"> 14</a></span>
+<span class="normal"><a href="#L-15"> 15</a></span>
+<span class="normal"><a href="#L-16"> 16</a></span>
+<span class="normal"><a href="#L-17"> 17</a></span>
+<span class="normal"><a href="#L-18"> 18</a></span>
+<span class="normal"><a href="#L-19"> 19</a></span>
+<span class="normal"><a href="#L-20"> 20</a></span>
+<span class="normal"><a href="#L-21"> 21</a></span>
+<span class="normal"><a href="#L-22"> 22</a></span>
+<span class="normal"><a href="#L-23"> 23</a></span>
+<span class="normal"><a href="#L-24"> 24</a></span>
+<span class="normal"><a href="#L-25"> 25</a></span>
+<span class="normal"><a href="#L-26"> 26</a></span>
+<span class="normal"><a href="#L-27"> 27</a></span>
+<span class="normal"><a href="#L-28"> 28</a></span>
+<span class="normal"><a href="#L-29"> 29</a></span>
+<span class="normal"><a href="#L-30"> 30</a></span>
+<span class="normal"><a href="#L-31"> 31</a></span>
+<span class="normal"><a href="#L-32"> 32</a></span>
+<span class="normal"><a href="#L-33"> 33</a></span>
+<span class="normal"><a href="#L-34"> 34</a></span>
+<span class="normal"><a href="#L-35"> 35</a></span>
+<span class="normal"><a href="#L-36"> 36</a></span>
+<span class="normal"><a href="#L-37"> 37</a></span>
+<span class="normal"><a href="#L-38"> 38</a></span>
+<span class="normal"><a href="#L-39"> 39</a></span>
+<span class="normal"><a href="#L-40"> 40</a></span>
+<span class="normal"><a href="#L-41"> 41</a></span>
+<span class="normal"><a href="#L-42"> 42</a></span>
+<span class="normal"><a href="#L-43"> 43</a></span>
+<span class="normal"><a href="#L-44"> 44</a></span>
+<span class="normal"><a href="#L-45"> 45</a></span>
+<span class="normal"><a href="#L-46"> 46</a></span>
+<span class="normal"><a href="#L-47"> 47</a></span>
+<span class="normal"><a href="#L-48"> 48</a></span>
+<span class="normal"><a href="#L-49"> 49</a></span>
+<span class="normal"><a href="#L-50"> 50</a></span>
+<span class="normal"><a href="#L-51"> 51</a></span>
+<span class="normal"><a href="#L-52"> 52</a></span>
+<span class="normal"><a href="#L-53"> 53</a></span>
+<span class="normal"><a href="#L-54"> 54</a></span>
+<span class="normal"><a href="#L-55"> 55</a></span>
+<span class="normal"><a href="#L-56"> 56</a></span>
+<span class="normal"><a href="#L-57"> 57</a></span>
+<span class="normal"><a href="#L-58"> 58</a></span>
+<span class="normal"><a href="#L-59"> 59</a></span>
+<span class="normal"><a href="#L-60"> 60</a></span>
+<span class="normal"><a href="#L-61"> 61</a></span>
+<span class="normal"><a href="#L-62"> 62</a></span>
+<span class="normal"><a href="#L-63"> 63</a></span>
+<span class="normal"><a href="#L-64"> 64</a></span>
+<span class="normal"><a href="#L-65"> 65</a></span>
+<span class="normal"><a href="#L-66"> 66</a></span>
+<span class="normal"><a href="#L-67"> 67</a></span>
+<span class="normal"><a href="#L-68"> 68</a></span>
+<span class="normal"><a href="#L-69"> 69</a></span>
+<span class="normal"><a href="#L-70"> 70</a></span>
+<span class="normal"><a href="#L-71"> 71</a></span>
+<span class="normal"><a href="#L-72"> 72</a></span>
+<span class="normal"><a href="#L-73"> 73</a></span>
+<span class="normal"><a href="#L-74"> 74</a></span>
+<span class="normal"><a href="#L-75"> 75</a></span>
+<span class="normal"><a href="#L-76"> 76</a></span>
+<span class="normal"><a href="#L-77"> 77</a></span>
+<span class="normal"><a href="#L-78"> 78</a></span>
+<span class="normal"><a href="#L-79"> 79</a></span>
+<span class="normal"><a href="#L-80"> 80</a></span>
+<span class="normal"><a href="#L-81"> 81</a></span>
+<span class="normal"><a href="#L-82"> 82</a></span>
+<span class="normal"><a href="#L-83"> 83</a></span>
+<span class="normal"><a href="#L-84"> 84</a></span>
+<span class="normal"><a href="#L-85"> 85</a></span>
+<span class="normal"><a href="#L-86"> 86</a></span>
+<span class="normal"><a href="#L-87"> 87</a></span>
+<span class="normal"><a href="#L-88"> 88</a></span>
+<span class="normal"><a href="#L-89"> 89</a></span>
+<span class="normal"><a href="#L-90"> 90</a></span>
+<span class="normal"><a href="#L-91"> 91</a></span>
+<span class="normal"><a href="#L-92"> 92</a></span>
+<span class="normal"><a href="#L-93"> 93</a></span>
+<span class="normal"><a href="#L-94"> 94</a></span>
+<span class="normal"><a href="#L-95"> 95</a></span>
+<span class="normal"><a href="#L-96"> 96</a></span>
+<span class="normal"><a href="#L-97"> 97</a></span>
+<span class="normal"><a href="#L-98"> 98</a></span>
+<span class="normal"><a href="#L-99"> 99</a></span>
+<span class="normal"><a href="#L-100">100</a></span>
+<span class="normal"><a href="#L-101">101</a></span>
+<span class="normal"><a href="#L-102">102</a></span>
+<span class="normal"><a href="#L-103">103</a></span>
+<span class="normal"><a href="#L-104">104</a></span>
+<span class="normal"><a href="#L-105">105</a></span>
+<span class="normal"><a href="#L-106">106</a></span>
+<span class="normal"><a href="#L-107">107</a></span>
+<span class="normal"><a href="#L-108">108</a></span>
+<span class="normal"><a href="#L-109">109</a></span>
+<span class="normal"><a href="#L-110">110</a></span>
+<span class="normal"><a href="#L-111">111</a></span>
+<span class="normal"><a href="#L-112">112</a></span>
+<span class="normal"><a href="#L-113">113</a></span>
+<span class="normal"><a href="#L-114">114</a></span>
+<span class="normal"><a href="#L-115">115</a></span>
+<span class="normal"><a href="#L-116">116</a></span>
+<span class="normal"><a href="#L-117">117</a></span>
+<span class="normal"><a href="#L-118">118</a></span>
+<span class="normal"><a href="#L-119">119</a></span>
+<span class="normal"><a href="#L-120">120</a></span></pre></div></td><td class="code"><div><pre><span></span><a id="L-1" name="L-1"></a><span class="sd">"""Live view of a tracking run: the robot moving over the ideal trajectory, saved as a GIF.</span>
+<a id="L-2" name="L-2"></a>
+<a id="L-3" name="L-3"></a><span class="sd">Start it first, then the track node in another terminal:</span>
+<a id="L-4" name="L-4"></a>
+<a id="L-5" name="L-5"></a><span class="sd">    ros2 run tb3_tracking live_plot</span>
+<a id="L-6" name="L-6"></a><span class="sd">    ros2 run tb3_tracking track --ros-args -p trajectory:=eight -p controller:=lab8 -p log_dir:=~/tb3_project/runs/real</span>
+<a id="L-7" name="L-7"></a>
+<a id="L-8" name="L-8"></a><span class="sd">It draws exactly what the track node uses (subscribes to /tracking/reference_path</span>
+<a id="L-9" name="L-9"></a><span class="sd">and /tracking/state, which track publishes), so the picture and the logged error</span>
+<a id="L-10" name="L-10"></a><span class="sd">agree. When the run ends (no state for idle_timeout seconds) or on Ctrl+C, it</span>
+<a id="L-11" name="L-11"></a><span class="sd">writes the GIF and exits.</span>
+<a id="L-12" name="L-12"></a>
+<a id="L-13" name="L-13"></a><span class="sd">Parameters</span>
+<a id="L-14" name="L-14"></a><span class="sd">    out             GIF path (default &lt;out_dir&gt;/live_&lt;time&gt;.gif)</span>
+<a id="L-15" name="L-15"></a><span class="sd">    out_dir         default ~/tb3_project/runs/live</span>
+<a id="L-16" name="L-16"></a><span class="sd">    show            open a live window (default true; without a display it only records)</span>
+<a id="L-17" name="L-17"></a><span class="sd">    speed           GIF playback speed, 1.0 = real time (default)</span>
+<a id="L-18" name="L-18"></a><span class="sd">    fps             GIF frames per second (default 10)</span>
+<a id="L-19" name="L-19"></a><span class="sd">    idle_timeout    seconds without state after the run started = run over (default 3.0)</span>
+<a id="L-20" name="L-20"></a><span class="sd">    refresh_hz      live window redraw rate (default 10)</span>
+<a id="L-21" name="L-21"></a><span class="sd">"""</span>
+<a id="L-22" name="L-22"></a><span class="kn">import</span><span class="w"> </span><span class="nn">time</span>
+<a id="L-23" name="L-23"></a><span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+<a id="L-24" name="L-24"></a>
+<a id="L-25" name="L-25"></a><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<a id="L-26" name="L-26"></a><span class="kn">import</span><span class="w"> </span><span class="nn">rclpy</span>
+<a id="L-27" name="L-27"></a><span class="kn">from</span><span class="w"> </span><span class="nn">nav_msgs.msg</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span> <span class="k">as</span> <span class="n">PathMsg</span>
+<a id="L-28" name="L-28"></a><span class="kn">from</span><span class="w"> </span><span class="nn">rclpy.executors</span><span class="w"> </span><span class="kn">import</span> <span class="n">ExternalShutdownException</span>
+<a id="L-29" name="L-29"></a><span class="kn">from</span><span class="w"> </span><span class="nn">rclpy.node</span><span class="w"> </span><span class="kn">import</span> <span class="n">Node</span>
+<a id="L-30" name="L-30"></a><span class="kn">from</span><span class="w"> </span><span class="nn">rclpy.qos</span><span class="w"> </span><span class="kn">import</span> <span class="n">DurabilityPolicy</span><span class="p">,</span> <span class="n">QoSProfile</span>
+<a id="L-31" name="L-31"></a><span class="kn">from</span><span class="w"> </span><span class="nn">std_msgs.msg</span><span class="w"> </span><span class="kn">import</span> <span class="n">Float64MultiArray</span>
+<a id="L-32" name="L-32"></a>
+<a id="L-33" name="L-33"></a><span class="kn">from</span><span class="w"> </span><span class="nn">tb3_tracking</span><span class="w"> </span><span class="kn">import</span> <span class="n">plot_run</span>
+<a id="L-34" name="L-34"></a>
+<a id="L-35" name="L-35"></a>
+<a id="L-36" name="L-36"></a><span class="k">class</span><span class="w"> </span><span class="nc">LivePlot</span><span class="p">(</span><span class="n">Node</span><span class="p">):</span>
+<a id="L-37" name="L-37"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<a id="L-38" name="L-38"></a>        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="s2">"tb3_live_plot"</span><span class="p">)</span>
+<a id="L-39" name="L-39"></a>        <span class="n">p</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">declare_parameter</span>
+<a id="L-40" name="L-40"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">out</span> <span class="o">=</span> <span class="n">p</span><span class="p">(</span><span class="s2">"out"</span><span class="p">,</span> <span class="s2">""</span><span class="p">)</span><span class="o">.</span><span class="n">value</span>
+<a id="L-41" name="L-41"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">out_dir</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">p</span><span class="p">(</span><span class="s2">"out_dir"</span><span class="p">,</span> <span class="s2">"~/tb3_project/runs/live"</span><span class="p">)</span><span class="o">.</span><span class="n">value</span><span class="p">)</span><span class="o">.</span><span class="n">expanduser</span><span class="p">()</span>
+<a id="L-42" name="L-42"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">speed</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">p</span><span class="p">(</span><span class="s2">"speed"</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">)</span><span class="o">.</span><span class="n">value</span><span class="p">)</span>
+<a id="L-43" name="L-43"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">fps</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">p</span><span class="p">(</span><span class="s2">"fps"</span><span class="p">,</span> <span class="mf">10.0</span><span class="p">)</span><span class="o">.</span><span class="n">value</span><span class="p">)</span>
+<a id="L-44" name="L-44"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">idle_timeout</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">p</span><span class="p">(</span><span class="s2">"idle_timeout"</span><span class="p">,</span> <span class="mf">3.0</span><span class="p">)</span><span class="o">.</span><span class="n">value</span><span class="p">)</span>
+<a id="L-45" name="L-45"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">refresh</span> <span class="o">=</span> <span class="mf">1.0</span> <span class="o">/</span> <span class="nb">float</span><span class="p">(</span><span class="n">p</span><span class="p">(</span><span class="s2">"refresh_hz"</span><span class="p">,</span> <span class="mf">10.0</span><span class="p">)</span><span class="o">.</span><span class="n">value</span><span class="p">)</span>
+<a id="L-46" name="L-46"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">show</span> <span class="o">=</span> <span class="n">plot_run</span><span class="o">.</span><span class="n">setup_backend</span><span class="p">(</span><span class="nb">bool</span><span class="p">(</span><span class="n">p</span><span class="p">(</span><span class="s2">"show"</span><span class="p">,</span> <span class="kc">True</span><span class="p">)</span><span class="o">.</span><span class="n">value</span><span class="p">))</span>
+<a id="L-47" name="L-47"></a>
+<a id="L-48" name="L-48"></a>        <span class="n">latched</span> <span class="o">=</span> <span class="n">QoSProfile</span><span class="p">(</span><span class="n">depth</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">durability</span><span class="o">=</span><span class="n">DurabilityPolicy</span><span class="o">.</span><span class="n">TRANSIENT_LOCAL</span><span class="p">)</span>
+<a id="L-49" name="L-49"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">create_subscription</span><span class="p">(</span><span class="n">PathMsg</span><span class="p">,</span> <span class="s2">"/tracking/reference_path"</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">on_path</span><span class="p">,</span> <span class="n">latched</span><span class="p">)</span>
+<a id="L-50" name="L-50"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">create_subscription</span><span class="p">(</span><span class="n">Float64MultiArray</span><span class="p">,</span> <span class="s2">"/tracking/state"</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">on_state</span><span class="p">,</span> <span class="mi">100</span><span class="p">)</span>
+<a id="L-51" name="L-51"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">path</span> <span class="o">=</span> <span class="kc">None</span>
+<a id="L-52" name="L-52"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">run</span> <span class="o">=</span> <span class="n">plot_run</span><span class="o">.</span><span class="n">empty_run</span><span class="p">()</span>
+<a id="L-53" name="L-53"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">last_state</span> <span class="o">=</span> <span class="kc">None</span>            <span class="c1"># wall time of the last state message</span>
+<a id="L-54" name="L-54"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">fig</span> <span class="o">=</span> <span class="kc">None</span>
+<a id="L-55" name="L-55"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">done</span> <span class="o">=</span> <span class="kc">False</span>
+<a id="L-56" name="L-56"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">get_logger</span><span class="p">()</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"Waiting for the track node (/tracking/reference_path)..."</span>
+<a id="L-57" name="L-57"></a>                               <span class="o">+</span> <span class="p">(</span><span class="s2">""</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">show</span> <span class="k">else</span> <span class="s2">" No display: recording only, GIF at the end."</span><span class="p">))</span>
+<a id="L-58" name="L-58"></a>
+<a id="L-59" name="L-59"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">on_path</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">msg</span><span class="p">):</span>
+<a id="L-60" name="L-60"></a>        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">path</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+<a id="L-61" name="L-61"></a>            <span class="k">return</span>
+<a id="L-62" name="L-62"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">path</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([(</span><span class="n">ps</span><span class="o">.</span><span class="n">pose</span><span class="o">.</span><span class="n">position</span><span class="o">.</span><span class="n">x</span><span class="p">,</span> <span class="n">ps</span><span class="o">.</span><span class="n">pose</span><span class="o">.</span><span class="n">position</span><span class="o">.</span><span class="n">y</span><span class="p">)</span> <span class="k">for</span> <span class="n">ps</span> <span class="ow">in</span> <span class="n">msg</span><span class="o">.</span><span class="n">poses</span><span class="p">])</span>
+<a id="L-63" name="L-63"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">get_logger</span><span class="p">()</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Got the ideal trajectory (</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">path</span><span class="p">)</span><span class="si">}</span><span class="s2"> points). Recording."</span><span class="p">)</span>
+<a id="L-64" name="L-64"></a>        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">show</span><span class="p">:</span>
+<a id="L-65" name="L-65"></a>            <span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+<a id="L-66" name="L-66"></a>            <span class="n">plt</span><span class="o">.</span><span class="n">ion</span><span class="p">()</span>
+<a id="L-67" name="L-67"></a>            <span class="bp">self</span><span class="o">.</span><span class="n">fig</span> <span class="o">=</span> <span class="n">plot_run</span><span class="o">.</span><span class="n">RunFigure</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">path</span><span class="p">,</span> <span class="s2">"live: robot vs ideal trajectory"</span><span class="p">)</span>
+<a id="L-68" name="L-68"></a>            <span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="n">block</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<a id="L-69" name="L-69"></a>
+<a id="L-70" name="L-70"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">on_state</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">msg</span><span class="p">):</span>
+<a id="L-71" name="L-71"></a>        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">path</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="nb">len</span><span class="p">(</span><span class="n">msg</span><span class="o">.</span><span class="n">data</span><span class="p">)</span> <span class="o">!=</span> <span class="nb">len</span><span class="p">(</span><span class="n">plot_run</span><span class="o">.</span><span class="n">FIELDS</span><span class="p">):</span>
+<a id="L-72" name="L-72"></a>            <span class="k">return</span>
+<a id="L-73" name="L-73"></a>        <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">plot_run</span><span class="o">.</span><span class="n">FIELDS</span><span class="p">,</span> <span class="n">msg</span><span class="o">.</span><span class="n">data</span><span class="p">):</span>
+<a id="L-74" name="L-74"></a>            <span class="bp">self</span><span class="o">.</span><span class="n">run</span><span class="p">[</span><span class="n">k</span><span class="p">]</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">v</span><span class="p">)</span>
+<a id="L-75" name="L-75"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">last_state</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">monotonic</span><span class="p">()</span>
+<a id="L-76" name="L-76"></a>
+<a id="L-77" name="L-77"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">redraw</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<a id="L-78" name="L-78"></a>        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">fig</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">run</span><span class="p">[</span><span class="s2">"t"</span><span class="p">]:</span>
+<a id="L-79" name="L-79"></a>            <span class="k">return</span>
+<a id="L-80" name="L-80"></a>        <span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+<a id="L-81" name="L-81"></a>        <span class="n">run</span> <span class="o">=</span> <span class="n">plot_run</span><span class="o">.</span><span class="n">as_arrays</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">run</span><span class="p">)</span>
+<a id="L-82" name="L-82"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">fig</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">run</span><span class="p">)</span>
+<a id="L-83" name="L-83"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">fig</span><span class="o">.</span><span class="n">draw</span><span class="p">(</span><span class="n">run</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">run</span><span class="p">[</span><span class="s2">"t"</span><span class="p">])</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span>
+<a id="L-84" name="L-84"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">fig</span><span class="o">.</span><span class="n">fig</span><span class="o">.</span><span class="n">canvas</span><span class="o">.</span><span class="n">draw_idle</span><span class="p">()</span>
+<a id="L-85" name="L-85"></a>        <span class="n">plt</span><span class="o">.</span><span class="n">pause</span><span class="p">(</span><span class="mf">0.001</span><span class="p">)</span>
+<a id="L-86" name="L-86"></a>
+<a id="L-87" name="L-87"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">run_over</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<a id="L-88" name="L-88"></a>        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">last_state</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">time</span><span class="o">.</span><span class="n">monotonic</span><span class="p">()</span> <span class="o">-</span> <span class="bp">self</span><span class="o">.</span><span class="n">last_state</span> <span class="o">&gt;</span> <span class="bp">self</span><span class="o">.</span><span class="n">idle_timeout</span>
+<a id="L-89" name="L-89"></a>
+<a id="L-90" name="L-90"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">save</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<a id="L-91" name="L-91"></a>        <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">run</span><span class="p">[</span><span class="s2">"t"</span><span class="p">]</span> <span class="ow">or</span> <span class="bp">self</span><span class="o">.</span><span class="n">path</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+<a id="L-92" name="L-92"></a>            <span class="bp">self</span><span class="o">.</span><span class="n">get_logger</span><span class="p">()</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"Nothing recorded: no GIF written."</span><span class="p">)</span>
+<a id="L-93" name="L-93"></a>            <span class="k">return</span>
+<a id="L-94" name="L-94"></a>        <span class="n">out</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">out</span><span class="p">)</span><span class="o">.</span><span class="n">expanduser</span><span class="p">()</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">out</span> <span class="k">else</span> \
+<a id="L-95" name="L-95"></a>            <span class="bp">self</span><span class="o">.</span><span class="n">out_dir</span> <span class="o">/</span> <span class="sa">f</span><span class="s2">"live_</span><span class="si">{</span><span class="n">time</span><span class="o">.</span><span class="n">strftime</span><span class="p">(</span><span class="s1">'%Y%m</span><span class="si">%d</span><span class="s1">-%H%M%S'</span><span class="p">)</span><span class="si">}</span><span class="s2">.gif"</span>
+<a id="L-96" name="L-96"></a>        <span class="n">plot_run</span><span class="o">.</span><span class="n">save_gif</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">path</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">run</span><span class="p">,</span> <span class="n">out</span><span class="p">,</span> <span class="s2">"robot vs ideal trajectory"</span><span class="p">,</span> <span class="n">fps</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">fps</span><span class="p">,</span> <span class="n">speed</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">speed</span><span class="p">,</span>
+<a id="L-97" name="L-97"></a>                          <span class="n">log</span><span class="o">=</span><span class="nb">print</span><span class="p">)</span>
+<a id="L-98" name="L-98"></a>
+<a id="L-99" name="L-99"></a>
+<a id="L-100" name="L-100"></a><span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">args</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<a id="L-101" name="L-101"></a>    <span class="n">rclpy</span><span class="o">.</span><span class="n">init</span><span class="p">(</span><span class="n">args</span><span class="o">=</span><span class="n">args</span><span class="p">)</span>
+<a id="L-102" name="L-102"></a>    <span class="n">node</span> <span class="o">=</span> <span class="n">LivePlot</span><span class="p">()</span>
+<a id="L-103" name="L-103"></a>    <span class="n">last_draw</span> <span class="o">=</span> <span class="mf">0.0</span>
+<a id="L-104" name="L-104"></a>    <span class="k">try</span><span class="p">:</span>
+<a id="L-105" name="L-105"></a>        <span class="k">while</span> <span class="n">rclpy</span><span class="o">.</span><span class="n">ok</span><span class="p">()</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">node</span><span class="o">.</span><span class="n">run_over</span><span class="p">():</span>
+<a id="L-106" name="L-106"></a>            <span class="n">rclpy</span><span class="o">.</span><span class="n">spin_once</span><span class="p">(</span><span class="n">node</span><span class="p">,</span> <span class="n">timeout_sec</span><span class="o">=</span><span class="mf">0.02</span><span class="p">)</span>
+<a id="L-107" name="L-107"></a>            <span class="k">if</span> <span class="n">node</span><span class="o">.</span><span class="n">show</span> <span class="ow">and</span> <span class="n">time</span><span class="o">.</span><span class="n">monotonic</span><span class="p">()</span> <span class="o">-</span> <span class="n">last_draw</span> <span class="o">&gt;</span> <span class="n">node</span><span class="o">.</span><span class="n">refresh</span><span class="p">:</span>
+<a id="L-108" name="L-108"></a>                <span class="n">node</span><span class="o">.</span><span class="n">redraw</span><span class="p">()</span>
+<a id="L-109" name="L-109"></a>                <span class="n">last_draw</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">monotonic</span><span class="p">()</span>
+<a id="L-110" name="L-110"></a>    <span class="k">except</span> <span class="p">(</span><span class="ne">KeyboardInterrupt</span><span class="p">,</span> <span class="n">ExternalShutdownException</span><span class="p">):</span>
+<a id="L-111" name="L-111"></a>        <span class="k">pass</span>
+<a id="L-112" name="L-112"></a>    <span class="k">finally</span><span class="p">:</span>
+<a id="L-113" name="L-113"></a>        <span class="n">node</span><span class="o">.</span><span class="n">save</span><span class="p">()</span>                       <span class="c1"># plain print inside: the ROS context may be gone after Ctrl+C</span>
+<a id="L-114" name="L-114"></a>        <span class="n">node</span><span class="o">.</span><span class="n">destroy_node</span><span class="p">()</span>
+<a id="L-115" name="L-115"></a>        <span class="k">if</span> <span class="n">rclpy</span><span class="o">.</span><span class="n">ok</span><span class="p">():</span>
+<a id="L-116" name="L-116"></a>            <span class="n">rclpy</span><span class="o">.</span><span class="n">shutdown</span><span class="p">()</span>
+<a id="L-117" name="L-117"></a>
+<a id="L-118" name="L-118"></a>
+<a id="L-119" name="L-119"></a><span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
+<a id="L-120" name="L-120"></a>    <span class="n">main</span><span class="p">()</span>
+</pre></div></td></tr></table></div>
+</div></section>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <p>EECS C106A final project, UC Berkeley, Fall 2026.<br>
+      <span class="foot-small">Site assembled with Claude Code from the project's repository, run logs and the analysis scripts in <a href="../code/index.html#analysis">website/analysis</a>.</span></p>
+    <p><a href="../index.html#team">Team</a> · <a href="../code/index.html">Source code</a> · <a href="../data/index.html">Data</a> · <a href="../runs/index.html">Every run</a> · <a href="../index.html#materials">Materials</a> · <a href="#top">Back to top</a></p>
+  </div>
+</footer>
+<dialog class="zoom" id="zoom" aria-label="Enlarged figure">
+  <button type="button" data-close>Close</button>
+  <img alt="">
+</dialog>
+<script src="../assets/js/site.js?v=c3b0d30a" defer></script>
+
+</body>
+</html>

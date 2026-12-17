@@ -1,0 +1,456 @@
+team_file,table_row,table_column,unit,team_value,rerun_value,rerun_rounded,matches,abs_diff
+results/classical_vs_rl.md:11,lab8,MuJoCo RMS (50 held-out),cm,0.26,0.259608,0.26,True,0.00039246
+results/classical_vs_rl.md:11,lab8,delay 50 ms RMS (50 held-out),cm,0.491,0.49124,0.491,True,0.000240284
+results/classical_vs_rl.md:11,lab8,real-like RMS (50 held-out),cm,1.868,1.86776,1.868,True,0.000236496
+results/classical_vs_rl.md:11,lab8,delay 50 ms jitter,rad/s per step,0.017,0.0167844,0.017,True,0.000215641
+results/classical_vs_rl.md:11,lab8,real-like saturated %,%,5,4.60177,5,True,0.398233
+results/classical_vs_rl.md:12,lab8_tuned,MuJoCo RMS (50 held-out),cm,0.061,0.0614872,0.061,True,0.000487166
+results/classical_vs_rl.md:12,lab8_tuned,delay 50 ms RMS (50 held-out),cm,0.134,0.133911,0.134,True,8.909e-05
+results/classical_vs_rl.md:12,lab8_tuned,real-like RMS (50 held-out),cm,1.235,1.23466,1.235,True,0.000339794
+results/classical_vs_rl.md:12,lab8_tuned,delay 50 ms jitter,rad/s per step,0.019,0.0187563,0.019,True,0.000243719
+results/classical_vs_rl.md:12,lab8_tuned,real-like saturated %,%,25,24.7288,25,True,0.271246
+results/classical_vs_rl.md:13,rl_lab8,MuJoCo RMS (50 held-out),cm,0.015,0.0151453,0.015,True,0.00014532
+results/classical_vs_rl.md:13,rl_lab8,delay 50 ms RMS (50 held-out),cm,0.05,0.0497653,0.05,True,0.000234742
+results/classical_vs_rl.md:13,rl_lab8,real-like RMS (50 held-out),cm,1.204,1.20571,1.206,False,0.00171134
+results/classical_vs_rl.md:13,rl_lab8,delay 50 ms jitter,rad/s per step,0.024,0.0243918,0.024,True,0.000391828
+results/classical_vs_rl.md:13,rl_lab8,real-like saturated %,%,18,18.3952,18,True,0.395247
+results/classical_vs_rl.md:14,rl_lab8_op,MuJoCo RMS (50 held-out),cm,0.02,0.0203566,0.02,True,0.000356613
+results/classical_vs_rl.md:14,rl_lab8_op,delay 50 ms RMS (50 held-out),cm,0.061,0.0614937,0.061,True,0.000493716
+results/classical_vs_rl.md:14,rl_lab8_op,real-like RMS (50 held-out),cm,1.171,1.17052,1.171,True,0.000477549
+results/classical_vs_rl.md:14,rl_lab8_op,delay 50 ms jitter,rad/s per step,0.021,0.0209743,0.021,True,2.57127e-05
+results/classical_vs_rl.md:14,rl_lab8_op,real-like saturated %,%,14,13.8162,14,True,0.183836
+results/classical_vs_rl.md:15,rl_lab8_smo,MuJoCo RMS (50 held-out),cm,0.223,0.223325,0.223,True,0.000325096
+results/classical_vs_rl.md:15,rl_lab8_smo,delay 50 ms RMS (50 held-out),cm,0.291,0.290746,0.291,True,0.000253903
+results/classical_vs_rl.md:15,rl_lab8_smo,real-like RMS (50 held-out),cm,1.657,1.65713,1.657,True,0.000126844
+results/classical_vs_rl.md:15,rl_lab8_smo,delay 50 ms jitter,rad/s per step,0.016,0.0161011,0.016,True,0.000101094
+results/classical_vs_rl.md:15,rl_lab8_smo,real-like saturated %,%,1,1.28458,1,True,0.284578
+results/classical_vs_rl.md:16,pp,MuJoCo RMS (50 held-out),cm,1.48,1.48041,1.48,True,0.000413163
+results/classical_vs_rl.md:16,pp,delay 50 ms RMS (50 held-out),cm,1.528,1.52798,1.528,True,2.49261e-05
+results/classical_vs_rl.md:16,pp,real-like RMS (50 held-out),cm,4.515,4.51539,4.515,True,0.000387219
+results/classical_vs_rl.md:16,pp,delay 50 ms jitter,rad/s per step,0.023,0.0230046,0.023,True,4.64924e-06
+results/classical_vs_rl.md:16,pp,real-like saturated %,%,29,28.6178,29,True,0.382198
+results/classical_vs_rl.md:17,pp_tuned,MuJoCo RMS (50 held-out),cm,0.606,0.606019,0.606,True,1.94021e-05
+results/classical_vs_rl.md:17,pp_tuned,delay 50 ms RMS (50 held-out),cm,0.627,0.626901,0.627,True,9.91109e-05
+results/classical_vs_rl.md:17,pp_tuned,real-like RMS (50 held-out),cm,3.69,3.68982,3.69,True,0.00017801
+results/classical_vs_rl.md:17,pp_tuned,delay 50 ms jitter,rad/s per step,0.026,0.0260038,0.026,True,3.81351e-06
+results/classical_vs_rl.md:17,pp_tuned,real-like saturated %,%,41,40.8289,41,True,0.171052
+results/classical_vs_rl.md:18,rl_pp,MuJoCo RMS (50 held-out),cm,0.409,0.408905,0.409,True,9.55e-05
+results/classical_vs_rl.md:18,rl_pp,delay 50 ms RMS (50 held-out),cm,0.46,0.459803,0.46,True,0.000197098
+results/classical_vs_rl.md:18,rl_pp,real-like RMS (50 held-out),cm,1.694,1.69403,1.694,True,2.89864e-05
+results/classical_vs_rl.md:18,rl_pp,delay 50 ms jitter,rad/s per step,0.036,0.0355882,0.036,True,0.000411776
+results/classical_vs_rl.md:18,rl_pp,real-like saturated %,%,24,24.45,24,True,0.449984
+results/classical_vs_rl.md:19,rl_pp_op,MuJoCo RMS (50 held-out),cm,0.37,0.370265,0.37,True,0.000265405
+results/classical_vs_rl.md:19,rl_pp_op,delay 50 ms RMS (50 held-out),cm,0.494,0.493877,0.494,True,0.000122697
+results/classical_vs_rl.md:19,rl_pp_op,real-like RMS (50 held-out),cm,1.683,1.68301,1.683,True,5.3306e-06
+results/classical_vs_rl.md:19,rl_pp_op,delay 50 ms jitter,rad/s per step,0.223,0.223354,0.223,True,0.000354407
+results/classical_vs_rl.md:19,rl_pp_op,real-like saturated %,%,26,25.6032,26,True,0.396789
+results/classical_vs_rl.md:20,rl_pp_smo,MuJoCo RMS (50 held-out),cm,0.569,0.569372,0.569,True,0.000371941
+results/classical_vs_rl.md:20,rl_pp_smo,delay 50 ms RMS (50 held-out),cm,0.594,0.593592,0.594,True,0.000408439
+results/classical_vs_rl.md:20,rl_pp_smo,real-like RMS (50 held-out),cm,1.787,1.78726,1.787,True,0.000261934
+results/classical_vs_rl.md:20,rl_pp_smo,delay 50 ms jitter,rad/s per step,0.018,0.0178753,0.018,True,0.000124743
+results/classical_vs_rl.md:20,rl_pp_smo,real-like saturated %,%,12,12.0496,12,True,0.0496373
+results/classical_vs_rl.md:26,lab8,MuJoCo eight,cm,0.22,0.223063,0.22,True,0.00306331
+results/classical_vs_rl.md:26,lab8,MuJoCo sine,cm,0.32,0.318255,0.32,True,0.00174479
+results/classical_vs_rl.md:26,lab8,MuJoCo spiral,cm,0.12,0.12437,0.12,True,0.00437043
+results/classical_vs_rl.md:26,lab8,MuJoCo star,cm,0.73,0.72726,0.73,True,0.00274021
+results/classical_vs_rl.md:26,lab8,MuJoCo star_round,cm,0.51,0.510704,0.51,True,0.00070373
+results/classical_vs_rl.md:26,lab8,MuJoCo mean,cm,0.38,0.38073,0.38,True,0.000730494
+results/classical_vs_rl.md:27,lab8_tuned,MuJoCo eight,cm,0.05,0.047215,0.05,True,0.002785
+results/classical_vs_rl.md:27,lab8_tuned,MuJoCo sine,cm,0.06,0.061062,0.06,True,0.00106196
+results/classical_vs_rl.md:27,lab8_tuned,MuJoCo spiral,cm,0.03,0.0273937,0.03,True,0.00260625
+results/classical_vs_rl.md:27,lab8_tuned,MuJoCo star,cm,0.36,0.356628,0.36,True,0.00337184
+results/classical_vs_rl.md:27,lab8_tuned,MuJoCo star_round,cm,0.35,0.35222,0.35,True,0.00221989
+results/classical_vs_rl.md:27,lab8_tuned,MuJoCo mean,cm,0.17,0.168904,0.17,True,0.00109625
+results/classical_vs_rl.md:28,rl_lab8,MuJoCo eight,cm,0.01,0.00831524,0.01,True,0.00168476
+results/classical_vs_rl.md:28,rl_lab8,MuJoCo sine,cm,0.01,0.00981359,0.01,True,0.000186405
+results/classical_vs_rl.md:28,rl_lab8,MuJoCo spiral,cm,0.01,0.00832548,0.01,True,0.00167452
+results/classical_vs_rl.md:28,rl_lab8,MuJoCo star,cm,0.29,0.289513,0.29,True,0.00048655
+results/classical_vs_rl.md:28,rl_lab8,MuJoCo star_round,cm,0.27,0.273163,0.27,True,0.00316301
+results/classical_vs_rl.md:28,rl_lab8,MuJoCo mean,cm,0.12,0.117826,0.12,True,0.00217384
+results/classical_vs_rl.md:29,rl_lab8_op,MuJoCo eight,cm,0.01,0.0112813,0.01,True,0.0012813
+results/classical_vs_rl.md:29,rl_lab8_op,MuJoCo sine,cm,0.01,0.0140496,0.01,True,0.00404964
+results/classical_vs_rl.md:29,rl_lab8_op,MuJoCo spiral,cm,0.01,0.00994789,0.01,True,5.21085e-05
+results/classical_vs_rl.md:29,rl_lab8_op,MuJoCo star,cm,0.26,0.257236,0.26,True,0.00276354
+results/classical_vs_rl.md:29,rl_lab8_op,MuJoCo star_round,cm,0.26,0.255204,0.26,True,0.00479573
+results/classical_vs_rl.md:29,rl_lab8_op,MuJoCo mean,cm,0.11,0.109544,0.11,True,0.000456087
+results/classical_vs_rl.md:30,rl_lab8_smo,MuJoCo eight,cm,0.24,0.24271,0.24,True,0.00271046
+results/classical_vs_rl.md:30,rl_lab8_smo,MuJoCo sine,cm,0.24,0.241582,0.24,True,0.00158184
+results/classical_vs_rl.md:30,rl_lab8_smo,MuJoCo spiral,cm,0.2,0.195621,0.2,True,0.00437928
+results/classical_vs_rl.md:30,rl_lab8_smo,MuJoCo star,cm,0.68,0.68243,0.68,True,0.00243048
+results/classical_vs_rl.md:30,rl_lab8_smo,MuJoCo star_round,cm,0.54,0.539064,0.54,True,0.00093648
+results/classical_vs_rl.md:30,rl_lab8_smo,MuJoCo mean,cm,0.38,0.380281,0.38,True,0.000281404
+results/classical_vs_rl.md:31,pp,MuJoCo eight,cm,0.15,0.150305,0.15,True,0.00030471
+results/classical_vs_rl.md:31,pp,MuJoCo sine,cm,0.61,0.611754,0.61,True,0.00175395
+results/classical_vs_rl.md:31,pp,MuJoCo spiral,cm,0.19,0.191144,0.19,True,0.00114434
+results/classical_vs_rl.md:31,pp,MuJoCo star,cm,5.33,5.33184,5.33,True,0.0018422
+results/classical_vs_rl.md:31,pp,MuJoCo star_round,cm,1.18,1.17647,1.18,True,0.0035329
+results/classical_vs_rl.md:31,pp,MuJoCo mean,cm,1.49,1.4923,1.49,True,0.00230246
+results/classical_vs_rl.md:32,pp_tuned,MuJoCo eight,cm,0.04,0.0431709,0.04,True,0.00317091
+results/classical_vs_rl.md:32,pp_tuned,MuJoCo sine,cm,0.06,0.0627207,0.06,True,0.00272074
+results/classical_vs_rl.md:32,pp_tuned,MuJoCo spiral,cm,0.06,0.0554581,0.06,True,0.00454191
+results/classical_vs_rl.md:32,pp_tuned,MuJoCo star,cm,2.56,2.56057,2.56,True,0.0005725
+results/classical_vs_rl.md:32,pp_tuned,MuJoCo star_round,cm,0.55,0.552852,0.55,True,0.00285185
+results/classical_vs_rl.md:32,pp_tuned,MuJoCo mean,cm,0.65,0.654955,0.65,True,0.00495482
+results/classical_vs_rl.md:33,rl_pp,MuJoCo eight,cm,0.01,0.013879,0.01,True,0.00387899
+results/classical_vs_rl.md:33,rl_pp,MuJoCo sine,cm,0.03,0.0338785,0.03,True,0.00387847
+results/classical_vs_rl.md:33,rl_pp,MuJoCo spiral,cm,0.02,0.0151328,0.02,True,0.00486722
+results/classical_vs_rl.md:33,rl_pp,MuJoCo star,cm,2.45,2.4547,2.45,True,0.004702
+results/classical_vs_rl.md:33,rl_pp,MuJoCo star_round,cm,0.36,0.362877,0.36,True,0.00287666
+results/classical_vs_rl.md:33,rl_pp,MuJoCo mean,cm,0.58,0.576094,0.58,True,0.00390622
+results/classical_vs_rl.md:34,rl_pp_op,MuJoCo eight,cm,0.03,0.0256817,0.03,True,0.00431835
+results/classical_vs_rl.md:34,rl_pp_op,MuJoCo sine,cm,0.04,0.0355675,0.04,True,0.00443253
+results/classical_vs_rl.md:34,rl_pp_op,MuJoCo spiral,cm,0.02,0.0240031,0.02,True,0.0040031
+results/classical_vs_rl.md:34,rl_pp_op,MuJoCo star,cm,2.74,2.73931,2.74,True,0.0006879
+results/classical_vs_rl.md:34,rl_pp_op,MuJoCo star_round,cm,0.29,0.290366,0.29,True,0.00036566
+results/classical_vs_rl.md:34,rl_pp_op,MuJoCo mean,cm,0.62,0.622986,0.62,True,0.002986
+results/classical_vs_rl.md:35,rl_pp_smo,MuJoCo eight,cm,0.28,0.280511,0.28,True,0.00051063
+results/classical_vs_rl.md:35,rl_pp_smo,MuJoCo sine,cm,0.31,0.311946,0.31,True,0.0019458
+results/classical_vs_rl.md:35,rl_pp_smo,MuJoCo spiral,cm,0.33,0.332553,0.33,True,0.00255299
+results/classical_vs_rl.md:35,rl_pp_smo,MuJoCo star,cm,3.24,3.23816,3.24,True,0.0018354
+results/classical_vs_rl.md:35,rl_pp_smo,MuJoCo star_round,cm,0.58,0.578305,0.58,True,0.00169525
+results/classical_vs_rl.md:35,rl_pp_smo,MuJoCo mean,cm,0.95,0.948296,0.95,True,0.00170425
+results/classical_vs_rl.md:41,lab8,real-like eight,cm,2.69,2.69202,2.69,True,0.0020214
+results/classical_vs_rl.md:41,lab8,real-like sine,cm,2.62,2.61618,2.62,True,0.0038152
+results/classical_vs_rl.md:41,lab8,real-like spiral,cm,3.91,3.91012,3.91,True,0.0001161
+results/classical_vs_rl.md:41,lab8,real-like star,cm,8.47,8.46763,8.47,True,0.002369
+results/classical_vs_rl.md:41,lab8,real-like star_round,cm,6.01,6.01115,6.01,True,0.0011467
+results/classical_vs_rl.md:41,lab8,real-like mean,cm,4.74,4.73942,4.74,True,0.00058
+results/classical_vs_rl.md:42,lab8_tuned,real-like eight,cm,2.47,2.47315,2.47,True,0.0031528
+results/classical_vs_rl.md:42,lab8_tuned,real-like sine,cm,2.31,2.31379,2.31,True,0.0037938
+results/classical_vs_rl.md:42,lab8_tuned,real-like spiral,cm,2.13,2.12763,2.13,True,0.0023658
+results/classical_vs_rl.md:42,lab8_tuned,real-like star,cm,15.76,15.7568,15.76,True,0.003226
+results/classical_vs_rl.md:42,lab8_tuned,real-like star_round,cm,5.31,5.31319,5.31,True,0.0031856
+results/classical_vs_rl.md:42,lab8_tuned,real-like mean,cm,5.6,5.59691,5.6,True,0.00309192
+results/classical_vs_rl.md:43,rl_lab8,real-like eight,cm,2.42,2.42186,2.42,True,0.0018637
+results/classical_vs_rl.md:43,rl_lab8,real-like sine,cm,2.18,2.18147,2.18,True,0.0014689
+results/classical_vs_rl.md:43,rl_lab8,real-like spiral,cm,2.68,2.64643,2.65,False,0.0335744
+results/classical_vs_rl.md:43,rl_lab8,real-like star,cm,8.37,8.36703,8.37,True,0.0029652
+results/classical_vs_rl.md:43,rl_lab8,real-like star_round,cm,4.98,4.98443,4.98,True,0.0044332
+results/classical_vs_rl.md:43,rl_lab8,real-like mean,cm,4.13,4.12025,4.12,False,0.00975476
+results/classical_vs_rl.md:44,rl_lab8_op,real-like eight,cm,2.28,2.27883,2.28,True,0.0011699
+results/classical_vs_rl.md:44,rl_lab8_op,real-like sine,cm,2.21,2.20551,2.21,True,0.0044892
+results/classical_vs_rl.md:44,rl_lab8_op,real-like spiral,cm,2.41,2.41449,2.41,True,0.0044897
+results/classical_vs_rl.md:44,rl_lab8_op,real-like star,cm,8,7.99951,8,True,0.0004882
+results/classical_vs_rl.md:44,rl_lab8_op,real-like star_round,cm,5.03,5.02894,5.03,True,0.001063
+results/classical_vs_rl.md:44,rl_lab8_op,real-like mean,cm,3.99,3.98546,3.99,True,0.00454412
+results/classical_vs_rl.md:45,rl_lab8_smo,real-like eight,cm,2.72,2.71668,2.72,True,0.0033235
+results/classical_vs_rl.md:45,rl_lab8_smo,real-like sine,cm,2.74,2.73803,2.74,True,0.0019731
+results/classical_vs_rl.md:45,rl_lab8_smo,real-like spiral,cm,4.07,4.06777,4.07,True,0.0022333
+results/classical_vs_rl.md:45,rl_lab8_smo,real-like star,cm,8.56,8.56358,8.56,True,0.0035826
+results/classical_vs_rl.md:45,rl_lab8_smo,real-like star_round,cm,5.93,5.92867,5.93,True,0.0013271
+results/classical_vs_rl.md:45,rl_lab8_smo,real-like mean,cm,4.8,4.80295,4.8,True,0.00294512
+results/classical_vs_rl.md:46,pp,real-like eight,cm,2.96,2.95874,2.96,True,0.0012605
+results/classical_vs_rl.md:46,pp,real-like sine,cm,6.47,6.47018,6.47,True,0.0001766
+results/classical_vs_rl.md:46,pp,real-like spiral,cm,3.39,3.38579,3.39,True,0.0042103
+results/classical_vs_rl.md:46,pp,real-like star,cm,17.76,17.7561,17.76,True,0.003909
+results/classical_vs_rl.md:46,pp,real-like star_round,cm,8.21,8.21247,8.21,True,0.0024747
+results/classical_vs_rl.md:46,pp,real-like mean,cm,7.76,7.75665,7.76,True,0.0033457
+results/classical_vs_rl.md:47,pp_tuned,real-like eight,cm,2.74,2.73669,2.74,True,0.0033149
+results/classical_vs_rl.md:47,pp_tuned,real-like sine,cm,6.15,6.14782,6.15,True,0.0021829
+results/classical_vs_rl.md:47,pp_tuned,real-like spiral,cm,3.41,3.41464,3.41,True,0.0046395
+results/classical_vs_rl.md:47,pp_tuned,real-like star,cm,15.38,15.3752,15.38,True,0.00476
+results/classical_vs_rl.md:47,pp_tuned,real-like star_round,cm,7.91,7.90978,7.91,True,0.0002163
+results/classical_vs_rl.md:47,pp_tuned,real-like mean,cm,7.12,7.11683,7.12,True,0.00316692
+results/classical_vs_rl.md:48,rl_pp,real-like eight,cm,2.13,2.13164,2.13,True,0.0016398
+results/classical_vs_rl.md:48,rl_pp,real-like sine,cm,2.19,2.19126,2.19,True,0.0012636
+results/classical_vs_rl.md:48,rl_pp,real-like spiral,cm,2.36,2.35736,2.36,True,0.0026432
+results/classical_vs_rl.md:48,rl_pp,real-like star,cm,10.42,10.4172,10.42,True,0.002821
+results/classical_vs_rl.md:48,rl_pp,real-like star_round,cm,5.32,5.31928,5.32,True,0.0007239
+results/classical_vs_rl.md:48,rl_pp,real-like mean,cm,4.48,4.48334,4.48,True,0.00334306
+results/classical_vs_rl.md:49,rl_pp_op,real-like eight,cm,2.18,2.18171,2.18,True,0.0017051
+results/classical_vs_rl.md:49,rl_pp_op,real-like sine,cm,2.32,2.31719,2.32,True,0.002813
+results/classical_vs_rl.md:49,rl_pp_op,real-like spiral,cm,2.35,2.35318,2.35,True,0.0031772
+results/classical_vs_rl.md:49,rl_pp_op,real-like star,cm,12.15,12.1468,12.15,True,0.003153
+results/classical_vs_rl.md:49,rl_pp_op,real-like star_round,cm,5.22,5.22491,5.22,True,0.0049096
+results/classical_vs_rl.md:49,rl_pp_op,real-like mean,cm,4.85,4.84477,4.84,False,0.00523482
+results/classical_vs_rl.md:50,rl_pp_smo,real-like eight,cm,2.64,2.63664,2.64,True,0.0033556
+results/classical_vs_rl.md:50,rl_pp_smo,real-like sine,cm,2.28,2.28394,2.28,True,0.0039392
+results/classical_vs_rl.md:50,rl_pp_smo,real-like spiral,cm,2.45,2.45199,2.45,True,0.0019926
+results/classical_vs_rl.md:50,rl_pp_smo,real-like star,cm,16.06,16.0493,16.05,False,0.010652
+results/classical_vs_rl.md:50,rl_pp_smo,real-like star_round,cm,6.1,6.09683,6.1,True,0.0031702
+results/classical_vs_rl.md:50,rl_pp_smo,real-like mean,cm,5.91,5.90375,5.9,False,0.0062492
+results/classical_vs_rl.md:56,lab8,MuJoCo sine_slow,cm,0.21,0.205352,0.21,True,0.00464808
+results/classical_vs_rl.md:56,lab8,MuJoCo spiral_slow,cm,0.11,0.106965,0.11,True,0.00303546
+results/classical_vs_rl.md:56,lab8,MuJoCo star_slow,cm,0.27,0.267477,0.27,True,0.00252346
+results/classical_vs_rl.md:56,lab8,MuJoCo star_round_slow,cm,0.17,0.169597,0.17,True,0.00040253
+results/classical_vs_rl.md:56,lab8,MuJoCo mean,cm,0.19,0.187348,0.19,True,0.00265238
+results/classical_vs_rl.md:57,lab8_tuned,MuJoCo sine_slow,cm,0.04,0.0362794,0.04,True,0.00372055
+results/classical_vs_rl.md:57,lab8_tuned,MuJoCo spiral_slow,cm,0.02,0.022088,0.02,True,0.00208797
+results/classical_vs_rl.md:57,lab8_tuned,MuJoCo star_slow,cm,0.05,0.0471664,0.05,True,0.00283361
+results/classical_vs_rl.md:57,lab8_tuned,MuJoCo star_round_slow,cm,0.03,0.0341194,0.03,True,0.00411944
+results/classical_vs_rl.md:57,lab8_tuned,MuJoCo mean,cm,0.03,0.0349133,0.03,True,0.00491331
+results/classical_vs_rl.md:58,rl_lab8,MuJoCo sine_slow,cm,0,0.00500017,0.01,False,0.00500017
+results/classical_vs_rl.md:58,rl_lab8,MuJoCo spiral_slow,cm,0.01,0.00576565,0.01,True,0.00423435
+results/classical_vs_rl.md:58,rl_lab8,MuJoCo star_slow,cm,0.01,0.0096564,0.01,True,0.000343602
+results/classical_vs_rl.md:58,rl_lab8,MuJoCo star_round_slow,cm,0,0.00495015,0,True,0.00495015
+results/classical_vs_rl.md:58,rl_lab8,MuJoCo mean,cm,0.01,0.00634309,0.01,True,0.00365691
+results/classical_vs_rl.md:59,rl_lab8_op,MuJoCo sine_slow,cm,0.01,0.00711477,0.01,True,0.00288523
+results/classical_vs_rl.md:59,rl_lab8_op,MuJoCo spiral_slow,cm,0.01,0.00790186,0.01,True,0.00209814
+results/classical_vs_rl.md:59,rl_lab8_op,MuJoCo star_slow,cm,0.01,0.0122628,0.01,True,0.00226276
+results/classical_vs_rl.md:59,rl_lab8_op,MuJoCo star_round_slow,cm,0.01,0.00820043,0.01,True,0.00179957
+results/classical_vs_rl.md:59,rl_lab8_op,MuJoCo mean,cm,0.01,0.00886996,0.01,True,0.00113004
+results/classical_vs_rl.md:60,rl_lab8_smo,MuJoCo sine_slow,cm,0.21,0.213911,0.21,True,0.00391094
+results/classical_vs_rl.md:60,rl_lab8_smo,MuJoCo spiral_slow,cm,0.19,0.187766,0.19,True,0.00223388
+results/classical_vs_rl.md:60,rl_lab8_smo,MuJoCo star_slow,cm,0.23,0.226377,0.23,True,0.003623
+results/classical_vs_rl.md:60,rl_lab8_smo,MuJoCo star_round_slow,cm,0.19,0.194738,0.19,True,0.0047375
+results/classical_vs_rl.md:60,rl_lab8_smo,MuJoCo mean,cm,0.21,0.205698,0.21,True,0.00430211
+results/classical_vs_rl.md:61,pp,MuJoCo sine_slow,cm,0.77,0.770545,0.77,True,0.00054542
+results/classical_vs_rl.md:61,pp,MuJoCo spiral_slow,cm,0.24,0.239904,0.24,True,9.608e-05
+results/classical_vs_rl.md:61,pp,MuJoCo star_slow,cm,2.21,2.20735,2.21,True,0.0026532
+results/classical_vs_rl.md:61,pp,MuJoCo star_round_slow,cm,0.9,0.898941,0.9,True,0.00105914
+results/classical_vs_rl.md:61,pp,MuJoCo mean,cm,1.03,1.02918,1.03,True,0.00081575
+results/classical_vs_rl.md:62,pp_tuned,MuJoCo sine_slow,cm,0.09,0.0880709,0.09,True,0.0019291
+results/classical_vs_rl.md:62,pp_tuned,MuJoCo spiral_slow,cm,0.06,0.0558804,0.06,True,0.00411965
+results/classical_vs_rl.md:62,pp_tuned,MuJoCo star_slow,cm,0.92,0.917923,0.92,True,0.00207683
+results/classical_vs_rl.md:62,pp_tuned,MuJoCo star_round_slow,cm,0.1,0.102686,0.1,True,0.00268601
+results/classical_vs_rl.md:62,pp_tuned,MuJoCo mean,cm,0.29,0.29114,0.29,True,0.00114011
+results/classical_vs_rl.md:63,rl_pp,MuJoCo sine_slow,cm,0.04,0.0404122,0.04,True,0.000412159
+results/classical_vs_rl.md:63,rl_pp,MuJoCo spiral_slow,cm,0.01,0.012457,0.01,True,0.00245698
+results/classical_vs_rl.md:63,rl_pp,MuJoCo star_slow,cm,0.74,0.735598,0.74,True,0.00440199
+results/classical_vs_rl.md:63,rl_pp,MuJoCo star_round_slow,cm,0.07,0.0666726,0.07,True,0.00332743
+results/classical_vs_rl.md:63,rl_pp,MuJoCo mean,cm,0.21,0.213785,0.21,True,0.00378493
+results/classical_vs_rl.md:64,rl_pp_op,MuJoCo sine_slow,cm,0.02,0.0239092,0.02,True,0.00390918
+results/classical_vs_rl.md:64,rl_pp_op,MuJoCo spiral_slow,cm,0.02,0.019252,0.02,True,0.000748029
+results/classical_vs_rl.md:64,rl_pp_op,MuJoCo star_slow,cm,0.72,0.721076,0.72,True,0.00107646
+results/classical_vs_rl.md:64,rl_pp_op,MuJoCo star_round_slow,cm,0.03,0.0276988,0.03,True,0.00230122
+results/classical_vs_rl.md:64,rl_pp_op,MuJoCo mean,cm,0.2,0.197984,0.2,True,0.0020159
+results/classical_vs_rl.md:65,rl_pp_smo,MuJoCo sine_slow,cm,0.31,0.310831,0.31,True,0.00083082
+results/classical_vs_rl.md:65,rl_pp_smo,MuJoCo spiral_slow,cm,0.33,0.327991,0.33,True,0.0020094
+results/classical_vs_rl.md:65,rl_pp_smo,MuJoCo star_slow,cm,0.88,0.876738,0.88,True,0.00326178
+results/classical_vs_rl.md:65,rl_pp_smo,MuJoCo star_round_slow,cm,0.31,0.307456,0.31,True,0.00254369
+results/classical_vs_rl.md:65,rl_pp_smo,MuJoCo mean,cm,0.46,0.455754,0.46,True,0.00424601
+results/classical_vs_rl.md:71,lab8,real-like sine_slow,cm,1.07,1.06939,1.07,True,0.0006143
+results/classical_vs_rl.md:71,lab8,real-like spiral_slow,cm,0.3,0.296756,0.3,True,0.0032441
+results/classical_vs_rl.md:71,lab8,real-like star_slow,cm,1.58,1.57911,1.58,True,0.0008856
+results/classical_vs_rl.md:71,lab8,real-like star_round_slow,cm,0.85,0.84925,0.85,True,0.00074976
+results/classical_vs_rl.md:71,lab8,real-like mean,cm,0.95,0.948627,0.95,True,0.00137344
+results/classical_vs_rl.md:72,lab8_tuned,real-like sine_slow,cm,0.25,0.249686,0.25,True,0.00031386
+results/classical_vs_rl.md:72,lab8_tuned,real-like spiral_slow,cm,0.15,0.15113,0.15,True,0.00112996
+results/classical_vs_rl.md:72,lab8_tuned,real-like star_slow,cm,0.39,0.394246,0.39,True,0.0042458
+results/classical_vs_rl.md:72,lab8_tuned,real-like star_round_slow,cm,0.29,0.28755,0.29,True,0.00245027
+results/classical_vs_rl.md:72,lab8_tuned,real-like mean,cm,0.27,0.270653,0.27,True,0.000652907
+results/classical_vs_rl.md:73,rl_lab8,real-like sine_slow,cm,0.36,0.359334,0.36,True,0.00066551
+results/classical_vs_rl.md:73,rl_lab8,real-like spiral_slow,cm,0.3,0.300928,0.3,True,0.00092797
+results/classical_vs_rl.md:73,rl_lab8,real-like star_slow,cm,0.36,0.358152,0.36,True,0.00184822
+results/classical_vs_rl.md:73,rl_lab8,real-like star_round_slow,cm,0.42,0.418981,0.42,True,0.00101925
+results/classical_vs_rl.md:73,rl_lab8,real-like mean,cm,0.36,0.359349,0.36,True,0.000651252
+results/classical_vs_rl.md:74,rl_lab8_op,real-like sine_slow,cm,0.34,0.335974,0.34,True,0.00402557
+results/classical_vs_rl.md:74,rl_lab8_op,real-like spiral_slow,cm,0.35,0.349215,0.35,True,0.00078514
+results/classical_vs_rl.md:74,rl_lab8_op,real-like star_slow,cm,0.41,0.413755,0.41,True,0.00375547
+results/classical_vs_rl.md:74,rl_lab8_op,real-like star_round_slow,cm,0.38,0.383719,0.38,True,0.00371924
+results/classical_vs_rl.md:74,rl_lab8_op,real-like mean,cm,0.37,0.370666,0.37,True,0.000666
+results/classical_vs_rl.md:75,rl_lab8_smo,real-like sine_slow,cm,0.69,0.686402,0.69,True,0.00359822
+results/classical_vs_rl.md:75,rl_lab8_smo,real-like spiral_slow,cm,0.28,0.283076,0.28,True,0.00307564
+results/classical_vs_rl.md:75,rl_lab8_smo,real-like star_slow,cm,1.01,1.01437,1.01,True,0.0043739
+results/classical_vs_rl.md:75,rl_lab8_smo,real-like star_round_slow,cm,0.59,0.587891,0.59,True,0.00210891
+results/classical_vs_rl.md:75,rl_lab8_smo,real-like mean,cm,0.64,0.642936,0.64,True,0.0029356
+results/classical_vs_rl.md:76,pp,real-like sine_slow,cm,1.27,1.26896,1.27,True,0.0010374
+results/classical_vs_rl.md:76,pp,real-like spiral_slow,cm,0.43,0.428896,0.43,True,0.00110449
+results/classical_vs_rl.md:76,pp,real-like star_slow,cm,2.73,2.73097,2.73,True,0.0009692
+results/classical_vs_rl.md:76,pp,real-like star_round_slow,cm,1.14,1.13553,1.14,True,0.0044675
+results/classical_vs_rl.md:76,pp,real-like mean,cm,1.39,1.39109,1.39,True,0.00108995
+results/classical_vs_rl.md:77,pp_tuned,real-like sine_slow,cm,0.86,0.859422,0.86,True,0.00057776
+results/classical_vs_rl.md:77,pp_tuned,real-like spiral_slow,cm,0.65,0.651029,0.65,True,0.00102917
+results/classical_vs_rl.md:77,pp_tuned,real-like star_slow,cm,2.81,2.81171,2.81,True,0.0017118
+results/classical_vs_rl.md:77,pp_tuned,real-like star_round_slow,cm,1.43,1.43546,1.44,False,0.0054605
+results/classical_vs_rl.md:77,pp_tuned,real-like mean,cm,1.44,1.43941,1.44,True,0.000594073
+results/classical_vs_rl.md:78,rl_pp,real-like sine_slow,cm,0.42,0.418077,0.42,True,0.00192338
+results/classical_vs_rl.md:78,rl_pp,real-like spiral_slow,cm,0.37,0.369358,0.37,True,0.0006417
+results/classical_vs_rl.md:78,rl_pp,real-like star_slow,cm,1.23,1.23222,1.23,True,0.0022204
+results/classical_vs_rl.md:78,rl_pp,real-like star_round_slow,cm,0.45,0.451592,0.45,True,0.00159217
+results/classical_vs_rl.md:78,rl_pp,real-like mean,cm,0.62,0.617812,0.62,True,0.00218813
+results/classical_vs_rl.md:79,rl_pp_op,real-like sine_slow,cm,0.5,0.498275,0.5,True,0.00172543
+results/classical_vs_rl.md:79,rl_pp_op,real-like spiral_slow,cm,0.48,0.477527,0.48,True,0.0024732
+results/classical_vs_rl.md:79,rl_pp_op,real-like star_slow,cm,1.16,1.16416,1.16,True,0.0041593
+results/classical_vs_rl.md:79,rl_pp_op,real-like star_round_slow,cm,0.47,0.466636,0.47,True,0.0033639
+results/classical_vs_rl.md:79,rl_pp_op,real-like mean,cm,0.65,0.651649,0.65,True,0.00164919
+results/classical_vs_rl.md:80,rl_pp_smo,real-like sine_slow,cm,0.43,0.425531,0.43,True,0.00446908
+results/classical_vs_rl.md:80,rl_pp_smo,real-like spiral_slow,cm,0.35,0.345836,0.35,True,0.00416437
+results/classical_vs_rl.md:80,rl_pp_smo,real-like star_slow,cm,1.23,1.22644,1.23,True,0.0035569
+results/classical_vs_rl.md:80,rl_pp_smo,real-like star_round_slow,cm,0.44,0.441974,0.44,True,0.00197417
+results/classical_vs_rl.md:80,rl_pp_smo,real-like mean,cm,0.61,0.609946,0.61,True,5.4045e-05
+results/controllers_compare.md:9,Lab 8 (k=1),MuJoCo eight,cm,0.22,0.223064,0.22,True,0.00306358
+results/controllers_compare.md:9,Lab 8 (k=1),MuJoCo star,cm,0.53,0.531367,0.53,True,0.00136721
+results/controllers_compare.md:9,Lab 8 (k=1),MuJoCo sine,cm,0.32,0.318255,0.32,True,0.00174507
+results/controllers_compare.md:9,Lab 8 (k=1),MuJoCo spiral,cm,0.12,0.124371,0.12,True,0.00437124
+results/controllers_compare.md:9,Lab 8 (k=1),MuJoCo average,cm,0.3,0.299264,0.3,True,0.00073576
+results/controllers_compare.md:9,Lab 8 (k=1),MuJoCo worst max error,cm,1.79,1.78686,1.79,True,0.0031422
+results/controllers_compare.md:9,Lab 8 (k=1),MuJoCo at v/w limit %,%,0.1,0.0668896,0.1,True,0.0331104
+results/controllers_compare.md:10,"Lab 8 (k=8, tuned)",MuJoCo eight,cm,0.05,0.052142,0.05,True,0.00214196
+results/controllers_compare.md:10,"Lab 8 (k=8, tuned)",MuJoCo star,cm,0.29,0.285675,0.29,True,0.00432458
+results/controllers_compare.md:10,"Lab 8 (k=8, tuned)",MuJoCo sine,cm,0.07,0.0667998,0.07,True,0.00320023
+results/controllers_compare.md:10,"Lab 8 (k=8, tuned)",MuJoCo spiral,cm,0.03,0.0313733,0.03,True,0.00137334
+results/controllers_compare.md:10,"Lab 8 (k=8, tuned)",MuJoCo average,cm,0.11,0.108998,0.11,True,0.00100238
+results/controllers_compare.md:10,"Lab 8 (k=8, tuned)",MuJoCo worst max error,cm,1.52,1.5195,1.52,True,0.0004966
+results/controllers_compare.md:10,"Lab 8 (k=8, tuned)",MuJoCo at v/w limit %,%,1.7,1.68896,1.7,True,0.0110368
+results/controllers_compare.md:11,"pure pursuit (tau=0.4, kv=4)",MuJoCo eight,cm,0.15,0.150305,0.15,True,0.0003045
+results/controllers_compare.md:11,"pure pursuit (tau=0.4, kv=4)",MuJoCo star,cm,4.76,4.76019,4.76,True,0.0001871
+results/controllers_compare.md:11,"pure pursuit (tau=0.4, kv=4)",MuJoCo sine,cm,0.61,0.611764,0.61,True,0.00176368
+results/controllers_compare.md:11,"pure pursuit (tau=0.4, kv=4)",MuJoCo spiral,cm,0.19,0.191145,0.19,True,0.00114458
+results/controllers_compare.md:11,"pure pursuit (tau=0.4, kv=4)",MuJoCo average,cm,1.43,1.42835,1.43,True,0.00165004
+results/controllers_compare.md:11,"pure pursuit (tau=0.4, kv=4)",MuJoCo worst max error,cm,13.32,13.3237,13.32,True,0.00366
+results/controllers_compare.md:11,"pure pursuit (tau=0.4, kv=4)",MuJoCo at v/w limit %,%,7.9,7.94314,7.9,True,0.0431437
+results/controllers_compare.md:12,"pure pursuit (tau=0.4, kv=8, tuned)",MuJoCo eight,cm,0.13,0.131922,0.13,True,0.00192227
+results/controllers_compare.md:12,"pure pursuit (tau=0.4, kv=8, tuned)",MuJoCo star,cm,4.67,4.67364,4.67,True,0.0036434
+results/controllers_compare.md:12,"pure pursuit (tau=0.4, kv=8, tuned)",MuJoCo sine,cm,0.58,0.584347,0.58,True,0.00434675
+results/controllers_compare.md:12,"pure pursuit (tau=0.4, kv=8, tuned)",MuJoCo spiral,cm,0.18,0.178196,0.18,True,0.00180354
+results/controllers_compare.md:12,"pure pursuit (tau=0.4, kv=8, tuned)",MuJoCo average,cm,1.39,1.39203,1.39,True,0.00202722
+results/controllers_compare.md:12,"pure pursuit (tau=0.4, kv=8, tuned)",MuJoCo worst max error,cm,13.23,13.2286,13.23,True,0.001379
+results/controllers_compare.md:12,"pure pursuit (tau=0.4, kv=8, tuned)",MuJoCo at v/w limit %,%,8.3,8.29886,8.3,True,0.00113601
+results/controllers_compare.md:13,pure RL,MuJoCo eight,cm,0.04,0.0447395,0.04,True,0.00473945
+results/controllers_compare.md:13,pure RL,MuJoCo star,cm,0.18,0.180139,0.18,True,0.00013897
+results/controllers_compare.md:13,pure RL,MuJoCo sine,cm,0.05,0.0534709,0.05,True,0.00347085
+results/controllers_compare.md:13,pure RL,MuJoCo spiral,cm,0.04,0.0414241,0.04,True,0.00142408
+results/controllers_compare.md:13,pure RL,MuJoCo average,cm,0.08,0.0799433,0.08,True,5.66615e-05
+results/controllers_compare.md:13,pure RL,MuJoCo worst max error,cm,1.05,1.04528,1.05,True,0.0047207
+results/controllers_compare.md:13,pure RL,MuJoCo at v/w limit %,%,2,1.97324,2,True,0.0267558
+results/controllers_compare.md:14,RL residual on Lab 8,MuJoCo eight,cm,0.02,0.0156367,0.02,True,0.00436329
+results/controllers_compare.md:14,RL residual on Lab 8,MuJoCo star,cm,0.24,0.2368,0.24,True,0.00319957
+results/controllers_compare.md:14,RL residual on Lab 8,MuJoCo sine,cm,0.02,0.0207654,0.02,True,0.000765381
+results/controllers_compare.md:14,RL residual on Lab 8,MuJoCo spiral,cm,0.01,0.0135424,0.01,True,0.00354235
+results/controllers_compare.md:14,RL residual on Lab 8,MuJoCo average,cm,0.07,0.0716862,0.07,True,0.00168622
+results/controllers_compare.md:14,RL residual on Lab 8,MuJoCo worst max error,cm,1.44,1.44425,1.44,True,0.0042458
+results/controllers_compare.md:14,RL residual on Lab 8,MuJoCo at v/w limit %,%,1.9,1.85619,1.9,True,0.0438127
+results/controllers_compare.md:15,RL residual on pure pursuit,MuJoCo eight,cm,0.02,0.021352,0.02,True,0.001352
+results/controllers_compare.md:15,RL residual on pure pursuit,MuJoCo star,cm,2.1,2.1007,2.1,True,0.0007039
+results/controllers_compare.md:15,RL residual on pure pursuit,MuJoCo sine,cm,0.04,0.0378188,0.04,True,0.00218124
+results/controllers_compare.md:15,RL residual on pure pursuit,MuJoCo spiral,cm,0.02,0.0232052,0.02,True,0.00320517
+results/controllers_compare.md:15,RL residual on pure pursuit,MuJoCo average,cm,0.55,0.54577,0.55,True,0.00423004
+results/controllers_compare.md:15,RL residual on pure pursuit,MuJoCo worst max error,cm,6.28,6.27848,6.28,True,0.0015231
+results/controllers_compare.md:15,RL residual on pure pursuit,MuJoCo at v/w limit %,%,4.6,4.63211,4.6,True,0.0321073
+results/controllers_compare.md:23,Lab 8 (k=1),MuJoCo average,cm,0.3,0.299264,0.3,True,0.00073576
+results/controllers_compare.md:23,Lab 8 (k=1),ideal average,cm,0.15,0.150137,0.15,True,0.000137241
+results/controllers_compare.md:23,Lab 8 (k=1),delay 50 ms average,cm,0.5,0.500177,0.5,True,0.000177182
+results/controllers_compare.md:23,Lab 8 (k=1),delay 100 ms average,cm,0.79,0.785689,0.79,True,0.00431085
+results/controllers_compare.md:23,Lab 8 (k=1),delay 150 ms average,cm,1.1,1.10211,1.1,True,0.00211218
+results/controllers_compare.md:24,"Lab 8 (k=8, tuned)",MuJoCo average,cm,0.11,0.108998,0.11,True,0.00100238
+results/controllers_compare.md:24,"Lab 8 (k=8, tuned)",ideal average,cm,0.07,0.0720194,0.07,True,0.00201945
+results/controllers_compare.md:24,"Lab 8 (k=8, tuned)",delay 50 ms average,cm,0.15,0.154576,0.15,True,0.00457581
+results/controllers_compare.md:24,"Lab 8 (k=8, tuned)",delay 100 ms average,cm,0.29,0.290942,0.29,True,0.000941993
+results/controllers_compare.md:24,"Lab 8 (k=8, tuned)",delay 150 ms average,cm,5.76,5.76361,5.76,True,0.0036144
+results/controllers_compare.md:25,"pure pursuit (tau=0.4, kv=4)",MuJoCo average,cm,1.43,1.42835,1.43,True,0.00165004
+results/controllers_compare.md:25,"pure pursuit (tau=0.4, kv=4)",ideal average,cm,1.42,1.42198,1.42,True,0.00198496
+results/controllers_compare.md:25,"pure pursuit (tau=0.4, kv=4)",delay 50 ms average,cm,1.38,1.37572,1.38,True,0.00427777
+results/controllers_compare.md:25,"pure pursuit (tau=0.4, kv=4)",delay 100 ms average,cm,1.41,1.40744,1.41,True,0.00255772
+results/controllers_compare.md:25,"pure pursuit (tau=0.4, kv=4)",delay 150 ms average,cm,1.57,1.5748,1.57,True,0.00480308
+results/controllers_compare.md:26,"pure pursuit (tau=0.4, kv=8, tuned)",MuJoCo average,cm,1.39,1.39203,1.39,True,0.00202722
+results/controllers_compare.md:26,"pure pursuit (tau=0.4, kv=8, tuned)",ideal average,cm,1.42,1.42057,1.42,True,0.00057284
+results/controllers_compare.md:26,"pure pursuit (tau=0.4, kv=8, tuned)",delay 50 ms average,cm,1.28,1.2787,1.28,True,0.00129779
+results/controllers_compare.md:26,"pure pursuit (tau=0.4, kv=8, tuned)",delay 100 ms average,cm,1.2,1.1965,1.2,True,0.00349854
+results/controllers_compare.md:26,"pure pursuit (tau=0.4, kv=8, tuned)",delay 150 ms average,cm,1.66,1.66068,1.66,True,0.000684263
+results/controllers_compare.md:27,pure RL,MuJoCo average,cm,0.08,0.0799433,0.08,True,5.66615e-05
+results/controllers_compare.md:27,pure RL,ideal average,cm,0.25,0.246421,0.25,True,0.00357946
+results/controllers_compare.md:27,pure RL,delay 50 ms average,cm,0.32,0.316969,0.32,True,0.00303127
+results/controllers_compare.md:27,pure RL,delay 100 ms average,cm,0.96,0.961175,0.96,True,0.00117516
+results/controllers_compare.md:27,pure RL,delay 150 ms average,cm,1.67,1.66898,1.67,True,0.0010241
+results/controllers_compare.md:28,RL residual on Lab 8,MuJoCo average,cm,0.07,0.0716862,0.07,True,0.00168622
+results/controllers_compare.md:28,RL residual on Lab 8,ideal average,cm,0.18,0.177547,0.18,True,0.00245275
+results/controllers_compare.md:28,RL residual on Lab 8,delay 50 ms average,cm,0.18,0.178854,0.18,True,0.00114579
+results/controllers_compare.md:28,RL residual on Lab 8,delay 100 ms average,cm,0.59,0.593042,0.59,True,0.00304234
+results/controllers_compare.md:28,RL residual on Lab 8,delay 150 ms average,cm,1.11,1.1109,1.11,True,0.000896205
+results/controllers_compare.md:29,RL residual on pure pursuit,MuJoCo average,cm,0.55,0.54577,0.55,True,0.00423004
+results/controllers_compare.md:29,RL residual on pure pursuit,ideal average,cm,0.66,0.660641,0.66,True,0.000641047
+results/controllers_compare.md:29,RL residual on pure pursuit,delay 50 ms average,cm,0.55,0.5544,0.55,True,0.00440025
+results/controllers_compare.md:29,RL residual on pure pursuit,delay 100 ms average,cm,0.98,0.979765,0.98,True,0.000234655
+results/controllers_compare.md:29,RL residual on pure pursuit,delay 150 ms average,cm,1.58,1.5804,1.58,True,0.000402575
+results/controllers_compare.md:35,Lab 8 (k=1),MuJoCo star,cm,0.53,0.531367,0.53,True,0.00136721
+results/controllers_compare.md:35,Lab 8 (k=1),ideal star,cm,0.33,0.326431,0.33,True,0.00356918
+results/controllers_compare.md:35,Lab 8 (k=1),delay 50 ms star,cm,0.87,0.873115,0.87,True,0.00311519
+results/controllers_compare.md:35,Lab 8 (k=1),delay 100 ms star,cm,1.37,1.36884,1.37,True,0.0011557
+results/controllers_compare.md:35,Lab 8 (k=1),delay 150 ms star,cm,1.95,1.94614,1.95,True,0.003859
+results/controllers_compare.md:36,"Lab 8 (k=8, tuned)",MuJoCo star,cm,0.29,0.285675,0.29,True,0.00432458
+results/controllers_compare.md:36,"Lab 8 (k=8, tuned)",ideal star,cm,0.22,0.217719,0.22,True,0.00228072
+results/controllers_compare.md:36,"Lab 8 (k=8, tuned)",delay 50 ms star,cm,0.3,0.2994,0.3,True,0.00059972
+results/controllers_compare.md:36,"Lab 8 (k=8, tuned)",delay 100 ms star,cm,0.58,0.584149,0.58,True,0.0041495
+results/controllers_compare.md:36,"Lab 8 (k=8, tuned)",delay 150 ms star,cm,18.63,18.6344,18.63,True,0.004441
+results/controllers_compare.md:37,"pure pursuit (tau=0.4, kv=4)",MuJoCo star,cm,4.76,4.76019,4.76,True,0.0001871
+results/controllers_compare.md:37,"pure pursuit (tau=0.4, kv=4)",ideal star,cm,4.79,4.79293,4.79,True,0.0029302
+results/controllers_compare.md:37,"pure pursuit (tau=0.4, kv=4)",delay 50 ms star,cm,4.33,4.32772,4.33,True,0.0022811
+results/controllers_compare.md:37,"pure pursuit (tau=0.4, kv=4)",delay 100 ms star,cm,4.12,4.12372,4.12,True,0.0037213
+results/controllers_compare.md:37,"pure pursuit (tau=0.4, kv=4)",delay 150 ms star,cm,4.27,4.26855,4.27,True,0.0014469
+results/controllers_compare.md:38,"pure pursuit (tau=0.4, kv=8, tuned)",MuJoCo star,cm,4.67,4.67364,4.67,True,0.0036434
+results/controllers_compare.md:38,"pure pursuit (tau=0.4, kv=8, tuned)",ideal star,cm,4.82,4.81712,4.82,True,0.0028752
+results/controllers_compare.md:38,"pure pursuit (tau=0.4, kv=8, tuned)",delay 50 ms star,cm,4.04,4.04,4.04,True,4.7e-06
+results/controllers_compare.md:38,"pure pursuit (tau=0.4, kv=8, tuned)",delay 100 ms star,cm,3.45,3.44533,3.45,True,0.0046697
+results/controllers_compare.md:38,"pure pursuit (tau=0.4, kv=8, tuned)",delay 150 ms star,cm,4.74,4.7409,4.74,True,0.0009017
+results/controllers_compare.md:39,pure RL,MuJoCo star,cm,0.18,0.180139,0.18,True,0.00013897
+results/controllers_compare.md:39,pure RL,ideal star,cm,0.22,0.216364,0.22,True,0.00363602
+results/controllers_compare.md:39,pure RL,delay 50 ms star,cm,0.25,0.25433,0.25,True,0.00433023
+results/controllers_compare.md:39,pure RL,delay 100 ms star,cm,0.98,0.98343,0.98,True,0.00342951
+results/controllers_compare.md:39,pure RL,delay 150 ms star,cm,1.94,1.94265,1.94,True,0.0026532
+results/controllers_compare.md:40,RL residual on Lab 8,MuJoCo star,cm,0.24,0.2368,0.24,True,0.00319957
+results/controllers_compare.md:40,RL residual on Lab 8,ideal star,cm,0.22,0.216661,0.22,True,0.00333896
+results/controllers_compare.md:40,RL residual on Lab 8,delay 50 ms star,cm,0.25,0.245349,0.25,True,0.00465077
+results/controllers_compare.md:40,RL residual on Lab 8,delay 100 ms star,cm,0.65,0.653163,0.65,True,0.00316278
+results/controllers_compare.md:40,RL residual on Lab 8,delay 150 ms star,cm,1.51,1.50493,1.5,False,0.0050661
+results/controllers_compare.md:41,RL residual on pure pursuit,MuJoCo star,cm,2.1,2.1007,2.1,True,0.0007039
+results/controllers_compare.md:41,RL residual on pure pursuit,ideal star,cm,2.23,2.22659,2.23,True,0.0034104
+results/controllers_compare.md:41,RL residual on pure pursuit,delay 50 ms star,cm,2.04,2.04395,2.04,True,0.0039455
+results/controllers_compare.md:41,RL residual on pure pursuit,delay 100 ms star,cm,2.18,2.17679,2.18,True,0.0032106
+results/controllers_compare.md:41,RL residual on pure pursuit,delay 150 ms star,cm,2.34,2.33929,2.34,True,0.000709
+results/residual_check.md:21,figure8,Lab 8,cm,0.19,0.187116,0.19,True,0.00288435
+results/residual_check.md:21,figure8,RL + Lab 8,cm,0.01,0.0135819,0.01,True,0.00358188
+results/residual_check.md:21,figure8,wins %,%,100,100,100,True,0
+results/residual_check.md:22,random,Lab 8,cm,0.51,0.511502,0.51,True,0.0015023
+results/residual_check.md:22,random,RL + Lab 8,cm,0.19,0.187323,0.19,True,0.00267699
+results/residual_check.md:22,random,wins %,%,100,100,100,True,0
+results/residual_check.md:23,tight,Lab 8,cm,0.67,0.667437,0.67,True,0.00256305
+results/residual_check.md:23,tight,RL + Lab 8,cm,0.28,0.280835,0.28,True,0.000834863
+results/residual_check.md:23,tight,wins %,%,100,100,100,True,0
+results/residual_check.md:24,sine,Lab 8,cm,0.34,0.335862,0.34,True,0.00413761
+results/residual_check.md:24,sine,RL + Lab 8,cm,0.03,0.0259391,0.03,True,0.00406089
+results/residual_check.md:24,sine,wins %,%,100,100,100,True,0
+results/residual_check.md:25,spiral,Lab 8,cm,0.14,0.144387,0.14,True,0.00438679
+results/residual_check.md:25,spiral,RL + Lab 8,cm,0.01,0.0132303,0.01,True,0.00323032
+results/residual_check.md:25,spiral,wins %,%,100,100,100,True,0
+results/residual_check.md:26,all 100,Lab 8,cm,0.37,0.369261,0.37,True,0.000739186
+results/residual_check.md:26,all 100,RL + Lab 8,cm,0.1,0.104182,0.1,True,0.00418184
+results/residual_check.md:26,all 100,wins %,%,100,100,100,True,0
+results/residual_check.md:53,figure8,pure pursuit,cm,0.09,0.0883267,0.09,True,0.00167335
+results/residual_check.md:53,figure8,RLPP,cm,0.02,0.0206948,0.02,True,0.000694842
+results/residual_check.md:53,figure8,wins %,%,100,100,100,True,0
+results/residual_check.md:54,random,pure pursuit,cm,4.58,4.57975,4.58,True,0.00024907
+results/residual_check.md:54,random,RLPP,cm,1.71,1.70736,1.71,True,0.00264364
+results/residual_check.md:54,random,wins %,%,100,100,100,True,0
+results/residual_check.md:55,tight,pure pursuit,cm,5.55,5.54467,5.54,False,0.00532639
+results/residual_check.md:55,tight,RLPP,cm,2.15,2.15481,2.15,True,0.00481488
+results/residual_check.md:55,tight,wins %,%,100,100,100,True,0
+results/residual_check.md:56,sine,pure pursuit,cm,1.39,1.38502,1.39,True,0.00498358
+results/residual_check.md:56,sine,RLPP,cm,0.21,0.206969,0.21,True,0.003031
+results/residual_check.md:56,sine,wins %,%,100,100,100,True,0
+results/residual_check.md:57,spiral,pure pursuit,cm,0.15,0.154654,0.15,True,0.00465437
+results/residual_check.md:57,spiral,RLPP,cm,0.03,0.0323326,0.03,True,0.00233256
+results/residual_check.md:57,spiral,wins %,%,100,100,100,True,0
+results/residual_check.md:58,all 100,pure pursuit,cm,2.35,2.35048,2.35,True,0.000484395
+results/residual_check.md:58,all 100,RLPP,cm,0.82,0.824434,0.82,True,0.00443353
+results/residual_check.md:58,all 100,wins %,%,100,100,100,True,0
+results/controllers_gazebo.md:11,Lab 8 (k=1),Gazebo eight,cm,0.49,0.491788,0.49,True,0.00178805
+results/controllers_gazebo.md:11,Lab 8 (k=1),Gazebo star,cm,0.79,0.790695,0.79,True,0.00069485
+results/controllers_gazebo.md:11,Lab 8 (k=1),Gazebo sine,cm,0.62,0.624484,0.62,True,0.00448352
+results/controllers_gazebo.md:11,Lab 8 (k=1),Gazebo spiral,cm,0.23,0.234536,0.23,True,0.00453581
+results/controllers_gazebo.md:11,Lab 8 (k=1),Gazebo average,cm,0.54,0.535376,0.54,True,0.00462444
+results/controllers_gazebo.md:11,Lab 8 (k=1),Gazebo at v/w limit % (worst run),%,1,1.07095,1,True,0.0709505
+results/controllers_gazebo.md:12,"pure pursuit (tau=0.4, kv=4)",Gazebo eight,cm,0.35,0.354864,0.35,True,0.00486436
+results/controllers_gazebo.md:12,"pure pursuit (tau=0.4, kv=4)",Gazebo star,cm,2.38,2.38327,2.38,True,0.0032702
+results/controllers_gazebo.md:12,"pure pursuit (tau=0.4, kv=4)",Gazebo sine,cm,0.69,0.687507,0.69,True,0.00249322
+results/controllers_gazebo.md:12,"pure pursuit (tau=0.4, kv=4)",Gazebo spiral,cm,0.27,0.269763,0.27,True,0.00023715
+results/controllers_gazebo.md:12,"pure pursuit (tau=0.4, kv=4)",Gazebo average,cm,0.92,0.923851,0.92,True,0.00385105
+results/controllers_gazebo.md:12,"pure pursuit (tau=0.4, kv=4)",Gazebo at v/w limit % (worst run),%,14,13.9224,14,True,0.077644
+results/controllers_gazebo.md:13,RL + Lab 8,Gazebo eight,cm,0.56,0.558011,0.56,True,0.00198946
+results/controllers_gazebo.md:13,RL + Lab 8,Gazebo star,cm,0.48,0.480901,0.48,True,0.00090101
+results/controllers_gazebo.md:13,RL + Lab 8,Gazebo sine,cm,0.59,0.589879,0.59,True,0.00012075
+results/controllers_gazebo.md:13,RL + Lab 8,Gazebo spiral,cm,0.6,0.596978,0.6,True,0.00302156
+results/controllers_gazebo.md:13,RL + Lab 8,Gazebo average,cm,0.56,0.556442,0.56,True,0.00355769
+results/controllers_gazebo.md:13,RL + Lab 8,Gazebo at v/w limit % (worst run),%,22,22.1553,22,True,0.155288
+results/controllers_gazebo.md:14,RL + pure pursuit,Gazebo eight,cm,0.22,0.221193,0.22,True,0.00119269
+results/controllers_gazebo.md:14,RL + pure pursuit,Gazebo star,cm,1.4,1.39592,1.4,True,0.0040775
+results/controllers_gazebo.md:14,RL + pure pursuit,Gazebo sine,cm,0.22,0.219416,0.22,True,0.000584
+results/controllers_gazebo.md:14,RL + pure pursuit,Gazebo spiral,cm,0.23,0.232328,0.23,True,0.00232848
+results/controllers_gazebo.md:14,RL + pure pursuit,Gazebo average,cm,0.52,0.517215,0.52,True,0.00278508
+results/controllers_gazebo.md:14,RL + pure pursuit,Gazebo at v/w limit % (worst run),%,19,18.9424,19,True,0.057564
+results/controllers_gazebo.md:15,pure RL,Gazebo eight,cm,1.81,1.80515,1.81,True,0.0048457
+results/controllers_gazebo.md:15,pure RL,Gazebo star,cm,1.88,1.8756,1.88,True,0.004397
+results/controllers_gazebo.md:15,pure RL,Gazebo sine,cm,1.75,1.75304,1.75,True,0.0030393
+results/controllers_gazebo.md:15,pure RL,Gazebo spiral,cm,1.86,1.8573,1.86,True,0.002698
+results/controllers_gazebo.md:15,pure RL,Gazebo average,cm,1.82,1.82277,1.82,True,0.00277465
+results/controllers_gazebo.md:15,pure RL,Gazebo at v/w limit % (worst run),%,74,74.3421,74,True,0.342105

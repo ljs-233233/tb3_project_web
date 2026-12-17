@@ -1,0 +1,2290 @@
+{
+ "about": "Media manifest of the site (made by website/media/make_media_json.py). Sizes are measured from the files in docs/. Real-robot videos are the team's live_plot animations of logged wheel odometry (not camera video): label them 'Real robot · odometry animation'. MuJoCo videos are simulations: label them 'MuJoCo simulation'. Run numbers come from the run logs (RMS = offset_point_rms_err_cm, the tracked point 0.10 m ahead of the axle, t <= path duration; jitter = mean |change of the turn command| per 50 ms step over the path, from the run's CSV) or from the renders. caption_draft is a starting point for writers; numbers there are read from those sources at build time.",
+ "embed": "<figure class=\"fig\"><span class=\"media-label\">LABEL</span><video controls muted playsinline preload=\"none\" poster=\"POSTER\" width=\"W\" height=\"H\" aria-label=\"ARIA\"><source src=\"FILE\" type=\"video/mp4\"></video><figcaption>…</figcaption></figure>",
+ "videos": [
+  {
+   "name": "hero_eight_lab8",
+   "file": "assets/video/hero_eight_lab8.mp4",
+   "poster": "assets/video/hero_eight_lab8.jpg",
+   "width": 1280,
+   "height": 720,
+   "duration_s": 13.15,
+   "size_kb": 380.7,
+   "fps": 40.0,
+   "codec": "h264 yuv420p",
+   "poster_kb": 52.3,
+   "label": "MuJoCo simulation",
+   "title": "Lab 8 on the figure-eight (MuJoCo, 2× speed)",
+   "aria_label": "MuJoCo simulation: the TurtleBot3 Burger driving the figure-eight under Lab 8",
+   "kind": "sim",
+   "speed": 2,
+   "runs": [
+    {
+     "controller": "lab8",
+     "policy": null,
+     "label": "Lab 8 (point-offset controller, gains k = 1)",
+     "short": "Lab 8",
+     "family": "lab8",
+     "rms_cm": 0.2231,
+     "max_cm": 0.745
+    }
+   ],
+   "use": [
+    "hero (autoplay muted loop)"
+   ],
+   "check": {
+    "source": "results/classical_vs_rl.md, shared test paths, MuJoCo, eight",
+    "rows": [
+     {
+      "controller": "lab8",
+      "rendered_cm": 0.223,
+      "repo_cm": 0.22,
+      "agrees": true
+     }
+    ],
+    "all_agree": true,
+    "note": "Renders use CPU MuJoCo (mujoco.mj_step) with the ROS node's NumPy controllers and the benchmark error convention; the repo's tables come from MJX (GPU MuJoCo). Differences beyond the tables' 2 decimals would show here."
+   },
+   "caption_draft": "MuJoCo simulation, 2× speed: the Lab 8 controller (gain k = 1) drives the simulated Burger around the figure-eight. The blue line is the tracked point 10 cm ahead of the axle on the grey reference (0.22 cm RMS in this simulation). The controller is the same NumPy code that ran on the real robot."
+  },
+  {
+   "name": "real_star_slow_4up",
+   "file": "assets/video/real_star_slow_4up.mp4",
+   "poster": "assets/video/real_star_slow_4up.jpg",
+   "width": 1152,
+   "height": 1320,
+   "duration_s": 63.9,
+   "size_kb": 927.6,
+   "fps": 10.0,
+   "codec": "h264 yuv420p",
+   "poster_kb": 152.4,
+   "label": "Real robot · odometry animation",
+   "title": "Same slow star, four controllers (real robot)",
+   "aria_label": "Real-robot odometry animation: Lab 8, pure pursuit, RL + Lab 8 v3 and RL + pure pursuit v4 on the slow star, one panel each",
+   "kind": "real",
+   "speed": 1,
+   "v_id": "V1",
+   "runs": [
+    {
+     "gif": "runs/slower_real/star_lab8.gif",
+     "run_id": "star_slow_lab8_20261208-150720",
+     "run_log": "runs/slower_real/star_slow_lab8_20261208-150720.json",
+     "controller": "lab8",
+     "label": "Lab 8 (point-offset controller, gains k = 1)",
+     "short": "Lab 8",
+     "family": "lab8",
+     "path": "star_slow",
+     "floor": "flat",
+     "date": "2026-12-08 15:07",
+     "rms_cm": 1.6654,
+     "goal": true,
+     "end_reason": "goal reached",
+     "jitter": 0.0154,
+     "other_runs_same_config": [
+      {
+       "run_id": "star_slow_lab8_20261208-150510",
+       "rms_cm": 1.9166,
+       "goal": true
+      }
+     ]
+    },
+    {
+     "gif": "runs/slower_real/star_pp.gif",
+     "run_id": "star_slow_pp_20261208-150911",
+     "run_log": "runs/slower_real/star_slow_pp_20261208-150911.json",
+     "controller": "pp",
+     "label": "Pure pursuit",
+     "short": "PP",
+     "family": "pp",
+     "path": "star_slow",
+     "floor": "flat",
+     "date": "2026-12-08 15:09",
+     "rms_cm": 2.7807,
+     "goal": true,
+     "end_reason": "goal reached",
+     "jitter": 0.047,
+     "other_runs_same_config": []
+    },
+    {
+     "gif": "runs/slower_real/star_rl_lab8_v3.gif",
+     "run_id": "star_slow_rl_lab8_v3_20261208-141649",
+     "run_log": "runs/slower_real/star_slow_rl_lab8_v3_20261208-141649.json",
+     "controller": "rl_lab8_v3",
+     "label": "RL + Lab 8 v3 · Optuna settings",
+     "short": "RL+Lab 8 v3",
+     "family": "rl_lab8",
+     "path": "star_slow",
+     "floor": "flat",
+     "date": "2026-12-08 14:16",
+     "rms_cm": 0.6122,
+     "goal": true,
+     "end_reason": "goal reached",
+     "jitter": 0.153,
+     "other_runs_same_config": []
+    },
+    {
+     "gif": "runs/slower_real/star_rl_pp_v4.gif",
+     "run_id": "star_slow_rl_pp_v4_20261208-142721",
+     "run_log": "runs/slower_real/star_slow_rl_pp_v4_20261208-142721.json",
+     "controller": "rl_pp_v4",
+     "label": "RL + pure pursuit v4 · late-pose data",
+     "short": "RL+PP v4",
+     "family": "rl_pp",
+     "path": "star_slow",
+     "floor": "flat",
+     "date": "2026-12-08 14:27",
+     "rms_cm": 1.3609,
+     "goal": true,
+     "end_reason": "goal reached",
+     "jitter": 0.0359,
+     "other_runs_same_config": []
+    }
+   ],
+   "caption_draft": "Real robot, slow star, flat floor, Dec 8, one run per controller (2×2: Lab 8, pure pursuit / RL + Lab 8 v3, RL + pure pursuit v4). Lab 8 1.67 cm and pure pursuit 2.78 cm; each residual policy cut its base controller's error by half or more here: RL + Lab 8 v3 0.61 cm, RL + pure pursuit v4 1.36 cm. Watch RL + Lab 8 v3's small, steady zigzag on every leg: the most accurate run here is also a chattering one (turn-command jitter 0.153 vs 0.015 rad/s per step for Lab 8). Single runs (Lab 8's other run on this path: 1.92 cm); repeats of one configuration differ by a median 2.6×, so this is not a ranking. Plot of the robot's logged wheel odometry drawn live during the run (the team's live_plot node), not camera video; errors are odometry errors, so wheel slip and drift do not show.",
+   "pairs_with": [
+    "sim_star_slow_4up",
+    "real_star_slow_4up_3x"
+   ],
+   "same_runs_as_deck": [
+    "real_overlay_star",
+    "real_err_time_star"
+   ],
+   "use": [
+    "results-tasks (V1, the main results video)",
+    "sim-to-real (pair with sim_star_slow_4up)"
+   ]
+  },
+  {
+   "name": "real_star_slow_4up_3x",
+   "file": "assets/video/real_star_slow_4up_3x.mp4",
+   "poster": "assets/video/real_star_slow_4up_3x.jpg",
+   "width": 1152,
+   "height": 1320,
+   "duration_s": 21.2,
+   "size_kb": 493.0,
+   "fps": 20.0,
+   "codec": "h264 yuv420p",
+   "poster_kb": 152.2,
+   "label": "Real robot · odometry animation",
+   "title": "Same slow star, four controllers (real robot, 3× speed)",
+   "aria_label": "Real-robot odometry animation: Lab 8, pure pursuit, RL + Lab 8 v3 and RL + pure pursuit v4 on the slow star, one panel each, 3 times speed",
+   "kind": "real",
+   "speed": 3,
+   "v_id": "V1",
+   "runs": [
+    {
+     "gif": "runs/slower_real/star_lab8.gif",
+     "run_id": "star_slow_lab8_20261208-150720",
+     "run_log": "runs/slower_real/star_slow_lab8_20261208-150720.json",
+     "controller": "lab8",
+     "label": "Lab 8 (point-offset controller, gains k = 1)",
+     "short": "Lab 8",
+     "family": "lab8",
+     "path": "star_slow",
+     "floor": "flat",
+     "date": "2026-12-08 15:07",
+     "rms_cm": 1.6654,
+     "goal": true,
+     "end_reason": "goal reached",
+     "jitter": 0.0154,
+     "other_runs_same_config": [
+      {
+       "run_id": "star_slow_lab8_20261208-150510",
+       "rms_cm": 1.9166,
+       "goal": true
+      }
+     ]
+    },
+    {
+     "gif": "runs/slower_real/star_pp.gif",
+     "run_id": "star_slow_pp_20261208-150911",
+     "run_log": "runs/slower_real/star_slow_pp_20261208-150911.json",
+     "controller": "pp",
+     "label": "Pure pursuit",
+     "short": "PP",
+     "family": "pp",
+     "path": "star_slow",
+     "floor": "flat",
+     "date": "2026-12-08 15:09",
+     "rms_cm": 2.7807,
+     "goal": true,
+     "end_reason": "goal reached",
+     "jitter": 0.047,
+     "other_runs_same_config": []
+    },
+    {
+     "gif": "runs/slower_real/star_rl_lab8_v3.gif",
+     "run_id": "star_slow_rl_lab8_v3_20261208-141649",
+     "run_log": "runs/slower_real/star_slow_rl_lab8_v3_20261208-141649.json",
+     "controller": "rl_lab8_v3",
+     "label": "RL + Lab 8 v3 · Optuna settings",
+     "short": "RL+Lab 8 v3",
+     "family": "rl_lab8",
+     "path": "star_slow",
+     "floor": "flat",
+     "date": "2026-12-08 14:16",
+     "rms_cm": 0.6122,
+     "goal": true,
+     "end_reason": "goal reached",
+     "jitter": 0.153,
+     "other_runs_same_config": []
+    },
+    {
+     "gif": "runs/slower_real/star_rl_pp_v4.gif",
+     "run_id": "star_slow_rl_pp_v4_20261208-142721",
+     "run_log": "runs/slower_real/star_slow_rl_pp_v4_20261208-142721.json",
+     "controller": "rl_pp_v4",
+     "label": "RL + pure pursuit v4 · late-pose data",
+     "short": "RL+PP v4",
+     "family": "rl_pp",
+     "path": "star_slow",
+     "floor": "flat",
+     "date": "2026-12-08 14:27",
+     "rms_cm": 1.3609,
+     "goal": true,
+     "end_reason": "goal reached",
+     "jitter": 0.0359,
+     "other_runs_same_config": []
+    }
+   ],
+   "caption_draft": "Teaser, 3× speed. Real robot, slow star, flat floor, Dec 8, one run per controller (2×2: Lab 8, pure pursuit / RL + Lab 8 v3, RL + pure pursuit v4). Lab 8 1.67 cm and pure pursuit 2.78 cm; each residual policy cut its base controller's error by half or more here: RL + Lab 8 v3 0.61 cm, RL + pure pursuit v4 1.36 cm. Watch RL + Lab 8 v3's small, steady zigzag on every leg: the most accurate run here is also a chattering one (turn-command jitter 0.153 vs 0.015 rad/s per step for Lab 8). Single runs (Lab 8's other run on this path: 1.92 cm); repeats of one configuration differ by a median 2.6×, so this is not a ranking. Plot of the robot's logged wheel odometry drawn live during the run (the team's live_plot node), not camera video; errors are odometry errors, so wheel slip and drift do not show.",
+   "pairs_with": [
+    "sim_star_slow_4up"
+   ],
+   "same_runs_as_deck": [
+    "real_overlay_star",
+    "real_err_time_star"
+   ],
+   "use": [
+    "results-tasks (V1, the main results video)",
+    "sim-to-real (pair with sim_star_slow_4up)",
+    "hero teaser candidate"
+   ]
+  },
+  {
+   "name": "sim_star_slow_4up",
+   "file": "assets/video/sim_star_slow_4up.mp4",
+   "poster": "assets/video/sim_star_slow_4up.jpg",
+   "width": 1284,
+   "height": 892,
+   "duration_s": 22.3,
+   "size_kb": 736.9,
+   "fps": 20.0,
+   "codec": "h264 yuv420p",
+   "poster_kb": 97.8,
+   "label": "MuJoCo simulation",
+   "title": "The same four controllers on the slow star in MuJoCo (3× speed)",
+   "aria_label": "MuJoCo simulation: Lab 8, pure pursuit, RL + Lab 8 v3 and RL + pure pursuit v4 on the slow star, one panel each, 3 times speed",
+   "kind": "sim",
+   "speed": 3.0,
+   "v_id": "V7",
+   "runs": [
+    {
+     "controller": "lab8",
+     "policy": null,
+     "label": "Lab 8 (point-offset controller, gains k = 1)",
+     "short": "Lab 8",
+     "family": "lab8",
+     "rms_cm": 0.2674,
+     "max_cm": 0.647
+    },
+    {
+     "controller": "pp",
+     "policy": null,
+     "label": "Pure pursuit",
+     "short": "PP",
+     "family": "pp",
+     "rms_cm": 2.2072,
+     "max_cm": 9.797
+    },
+    {
+     "controller": "rl_lab8_op",
+     "policy": "rl_lab8_op.npz",
+     "label": "RL + Lab 8 v3 · Optuna settings",
+     "short": "RL+Lab 8 v3",
+     "family": "rl_lab8",
+     "rms_cm": 0.0122,
+     "max_cm": 0.059
+    },
+    {
+     "controller": "rl_pp_smo",
+     "policy": "rl_pp_smo.npz",
+     "label": "RL + pure pursuit v4 · late-pose data",
+     "short": "RL+PP v4",
+     "family": "rl_pp",
+     "rms_cm": 0.8765,
+     "max_cm": 4.708
+    }
+   ],
+   "pairs_with": [
+    "real_star_slow_4up_3x",
+    "real_star_slow_4up"
+   ],
+   "use": [
+    "results-tasks (next to V1)",
+    "sim-to-real"
+   ],
+   "check": {
+    "source": "results/classical_vs_rl.md, slow paths, MuJoCo, star_slow",
+    "rows": [
+     {
+      "controller": "lab8",
+      "rendered_cm": 0.267,
+      "repo_cm": 0.27,
+      "agrees": true
+     },
+     {
+      "controller": "pp",
+      "rendered_cm": 2.207,
+      "repo_cm": 2.21,
+      "agrees": true
+     },
+     {
+      "controller": "rl_lab8_op",
+      "rendered_cm": 0.012,
+      "repo_cm": 0.01,
+      "agrees": true
+     },
+     {
+      "controller": "rl_pp_smo",
+      "rendered_cm": 0.876,
+      "repo_cm": 0.88,
+      "agrees": true
+     }
+    ],
+    "all_agree": true,
+    "note": "Renders use CPU MuJoCo (mujoco.mj_step) with the ROS node's NumPy controllers and the benchmark error convention; the repo's tables come from MJX (GPU MuJoCo). Differences beyond the tables' 2 decimals would show here."
+   },
+   "real_like_cm": {
+    "lab8": 1.58,
+    "pp": 2.73,
+    "rl_lab8_op": 0.41,
+    "rl_pp_smo": 1.23
+   },
+   "real_robot_cm": {
+    "lab8": 1.6654,
+    "pp": 2.7807,
+    "rl_lab8_op": 0.6122,
+    "rl_pp_smo": 1.3609
+   },
+   "caption_draft": "MuJoCo simulation of the four controllers in the real-robot video, same slow star, same panel layout, 3× speed. In the training simulator RL + Lab 8 v3 is almost perfect (0.01 cm) and pure pursuit is the worst (2.21 cm, max 9.80 cm); Lab 8 0.27 cm, RL + pure pursuit v4 0.88 cm. On the robot the same four logged 1.67 cm, 2.78 cm, 0.61 cm and 1.36 cm: 1.3× (pure pursuit) to 50× (RL + Lab 8 v3) worse. The team's real-like model (one step of delay, 0.18 s wheel lag, 0.19 m/s wheel cap) predicts 1.58 cm, 2.73 cm, 0.41 cm, 1.23 cm (results/classical_vs_rl.md), much closer. One path and one real run each: see the results tables for the full picture."
+  },
+  {
+   "name": "real_star_lab8_vs_pp",
+   "file": "assets/video/real_star_lab8_vs_pp.mp4",
+   "poster": "assets/video/real_star_lab8_vs_pp.jpg",
+   "width": 1152,
+   "height": 680,
+   "duration_s": 47.4,
+   "size_kb": 475.8,
+   "fps": 10.0,
+   "codec": "h264 yuv420p",
+   "poster_kb": 84.7,
+   "label": "Real robot · odometry animation",
+   "title": "Lab 8 vs pure pursuit on the half-size star at full speed (real robot)",
+   "aria_label": "Real-robot odometry animation: Lab 8 and pure pursuit side by side on the half-size star at full speed",
+   "kind": "real",
+   "speed": 1,
+   "v_id": "V2",
+   "runs": [
+    {
+     "gif": "runs/real/star_lab8.gif",
+     "run_id": "star_lab8_20261207-125647",
+     "run_log": "runs/real/star_lab8_20261207-125647.json",
+     "controller": "lab8",
+     "label": "Lab 8 (point-offset controller, gains k = 1)",
+     "short": "Lab 8",
+     "family": "lab8",
+     "path": "star",
+     "floor": "flat",
+     "date": "2026-12-07 12:56",
+     "rms_cm": 9.2752,
+     "goal": true,
+     "end_reason": "goal reached",
+     "jitter": 0.0232,
+     "other_runs_same_config": [
+      {
+       "run_id": "star_lab8_20261206-150517",
+       "rms_cm": 66.5779,
+       "goal": false
+      },
+      {
+       "run_id": "star_lab8_20261206-150751",
+       "rms_cm": 66.0248,
+       "goal": false
+      }
+     ]
+    },
+    {
+     "gif": "runs/real/star_pp.gif",
+     "run_id": "star_pp_20261207-140017",
+     "run_log": "runs/real/star_pp_20261207-140017.json",
+     "controller": "pp",
+     "label": "Pure pursuit",
+     "short": "PP",
+     "family": "pp",
+     "path": "star",
+     "floor": "flat",
+     "date": "2026-12-07 14:00",
+     "rms_cm": 29.6607,
+     "goal": false,
+     "end_reason": "settle time over",
+     "jitter": 0.0443,
+     "other_runs_same_config": [],
+     "rms_all_samples_cm": 31.01
+    }
+   ],
+   "use": [
+    "lab8-vs-pp"
+   ],
+   "pairs_with": [
+    "sim_star_corner_lab8_vs_pp"
+   ],
+   "caption_draft": "Real robot, half-size star at full speed, flat floor, Dec 7, one run each. Lab 8 lags at the sharp tips but recovers and reaches the goal (9.28 cm). Our adapted pure pursuit (carrot 0.4 s ahead on a precomputed centre path, speed loop k_v = 4/s) falls behind at each tip, where the robot's centre has to reverse, swings wide on the next leg and never catches up: it did not reach the goal (29.7 cm over the path; the box inside the plot reads about 31 cm because it also counts the 3 s of settle time after the path ends). Plot of the robot's logged wheel odometry drawn live during the run (the team's live_plot node), not camera video; errors are odometry errors, so wheel slip and drift do not show."
+  },
+  {
+   "name": "sim_star_corner_lab8_vs_pp",
+   "file": "assets/video/sim_star_corner_lab8_vs_pp.mp4",
+   "poster": "assets/video/sim_star_corner_lab8_vs_pp.jpg",
+   "width": 1284,
+   "height": 606,
+   "duration_s": 15.56,
+   "size_kb": 464.9,
+   "fps": 25.0,
+   "codec": "h264 yuv420p",
+   "poster_kb": 57.7,
+   "label": "MuJoCo simulation",
+   "title": "One star tip, close up: why pure pursuit falls behind (MuJoCo, slowed to 0.5×)",
+   "aria_label": "MuJoCo simulation, close-up of one tip of the half-size star: Lab 8 on the left stays on the reference, pure pursuit on the right falls behind and swings wide",
+   "kind": "sim",
+   "speed": 0.5,
+   "window_s": [
+    23.0,
+    30.0
+   ],
+   "runs": [
+    {
+     "controller": "lab8",
+     "policy": null,
+     "label": "Lab 8 (point-offset controller, gains k = 1)",
+     "short": "Lab 8",
+     "family": "lab8",
+     "rms_cm": 0.7273,
+     "max_cm": 1.895,
+     "max_in_window_cm": 1.895,
+     "t_max_in_window_s": 27.95
+    },
+    {
+     "controller": "pp",
+     "policy": null,
+     "label": "Pure pursuit",
+     "short": "PP",
+     "family": "pp",
+     "rms_cm": 5.3318,
+     "max_cm": 11.216,
+     "max_in_window_cm": 11.216,
+     "t_max_in_window_s": 28.55
+    }
+   ],
+   "use": [
+    "lab8-vs-pp"
+   ],
+   "pairs_with": [
+    "real_star_lab8_vs_pp"
+   ],
+   "check": {
+    "source": "results/classical_vs_rl.md, shared test paths, MuJoCo, star",
+    "rows": [
+     {
+      "controller": "lab8",
+      "rendered_cm": 0.727,
+      "repo_cm": 0.73,
+      "agrees": true
+     },
+     {
+      "controller": "pp",
+      "rendered_cm": 5.332,
+      "repo_cm": 5.33,
+      "agrees": true
+     }
+    ],
+    "all_agree": true,
+    "note": "Renders use CPU MuJoCo (mujoco.mj_step) with the ROS node's NumPy controllers and the benchmark error convention; the repo's tables come from MJX (GPU MuJoCo). Differences beyond the tables' 2 decimals would show here."
+   },
+   "caption_draft": "MuJoCo simulation, half-size star at full speed, close-up of one tip (23–30 s of the run), slowed to 0.5×. At the tip the reference point stops and turns back, so the robot's centre has to reverse. Lab 8 feeds the reference velocity forward and steers the tracked point directly: its error peaks at 1.90 cm. Our pure pursuit steers the centre toward a carrot on the centre path with ω = vκ, so it cannot turn while v passes through zero; it falls behind schedule and then swings wide on the next leg: 11.2 cm at 28.55 s, the largest error of its whole run (whole-path RMS 5.33 cm vs 0.73 cm for Lab 8). The black line joins the tracked point to where it should be now."
+  },
+  {
+   "name": "real_spiral_slow_tuned_vs_default",
+   "file": "assets/video/real_spiral_slow_tuned_vs_default.mp4",
+   "poster": "assets/video/real_spiral_slow_tuned_vs_default.jpg",
+   "width": 1152,
+   "height": 680,
+   "duration_s": 45.2,
+   "size_kb": 347.5,
+   "fps": 10.0,
+   "codec": "h264 yuv420p",
+   "poster_kb": 86.3,
+   "label": "Real robot · odometry animation",
+   "title": "Default vs Optuna-tuned Lab 8 gains on the slow spiral (real robot)",
+   "aria_label": "Real-robot odometry animation: Lab 8 with default gains tracks the slow spiral smoothly; with tuned gains it wobbles side to side",
+   "kind": "real",
+   "speed": 1,
+   "v_id": "V3",
+   "runs": [
+    {
+     "gif": "runs/slower_real/spiral_lab8.gif",
+     "run_id": "spiral_slow_lab8_20261208-151329",
+     "run_log": "runs/slower_real/spiral_slow_lab8_20261208-151329.json",
+     "controller": "lab8",
+     "label": "Lab 8 (point-offset controller, gains k = 1)",
+     "short": "Lab 8",
+     "family": "lab8",
+     "path": "spiral_slow",
+     "floor": "flat",
+     "date": "2026-12-08 15:13",
+     "rms_cm": 0.8068,
+     "goal": true,
+     "end_reason": "goal reached",
+     "jitter": 0.0099,
+     "other_runs_same_config": []
+    },
+    {
+     "gif": "runs/slower_real/spiral_lab8_tuned.gif",
+     "run_id": "spiral_slow_lab8_tuned_20261208-135315",
+     "run_log": "runs/slower_real/spiral_slow_lab8_tuned_20261208-135315.json",
+     "controller": "lab8_tuned",
+     "label": "Lab 8 · Optuna-tuned gains",
+     "short": "Lab 8 tuned",
+     "family": "lab8",
+     "path": "spiral_slow",
+     "floor": "flat",
+     "date": "2026-12-08 13:53",
+     "rms_cm": 1.2626,
+     "goal": true,
+     "end_reason": "goal reached",
+     "jitter": 0.209,
+     "other_runs_same_config": []
+    }
+   ],
+   "use": [
+    "jitter"
+   ],
+   "same_runs_as_deck": [
+    "real_tuned_trace"
+   ],
+   "caption_draft": "Real robot, slow spiral, flat floor, Dec 8: the same Lab 8 controller with two gain settings, one run each. Default gain k = 1: smooth, 0.81 cm, turn-command jitter 0.010 rad/s per step. Gains tuned by Optuna in simulation (MuJoCo and a 50 ms delay model; k ≈ 8.5): the robot oscillates side to side around the whole spiral, 1.26 cm, jitter 0.209. With the robot's ≈150 ms loop delay the high gain turns into a limit cycle; every tuned run chattered more than every default run (deck figure real_tuned_trace, same two runs). Plot of the robot's logged wheel odometry drawn live during the run (the team's live_plot node), not camera video; errors are odometry errors, so wheel slip and drift do not show."
+  },
+  {
+   "name": "real_star_slow_rl_v3_vs_v4",
+   "file": "assets/video/real_star_slow_rl_v3_vs_v4.mp4",
+   "poster": "assets/video/real_star_slow_rl_v3_vs_v4.jpg",
+   "width": 1152,
+   "height": 680,
+   "duration_s": 63.9,
+   "size_kb": 490.8,
+   "fps": 10.0,
+   "codec": "h264 yuv420p",
+   "poster_kb": 80.9,
+   "label": "Real robot · odometry animation",
+   "title": "RL + Lab 8 v3 (zigzag) vs v4 (smooth) on the slow star (real robot)",
+   "aria_label": "Real-robot odometry animation: residual policy v3 zigzags along every leg of the slow star, v4 drives smoothly",
+   "kind": "real",
+   "speed": 1,
+   "v_id": "V4",
+   "runs": [
+    {
+     "gif": "runs/slower_real/star_rl_lab8_v3.gif",
+     "run_id": "star_slow_rl_lab8_v3_20261208-141649",
+     "run_log": "runs/slower_real/star_slow_rl_lab8_v3_20261208-141649.json",
+     "controller": "rl_lab8_v3",
+     "label": "RL + Lab 8 v3 · Optuna settings",
+     "short": "RL+Lab 8 v3",
+     "family": "rl_lab8",
+     "path": "star_slow",
+     "floor": "flat",
+     "date": "2026-12-08 14:16",
+     "rms_cm": 0.6122,
+     "goal": true,
+     "end_reason": "goal reached",
+     "jitter": 0.153,
+     "other_runs_same_config": []
+    },
+    {
+     "gif": "runs/slower_real/star_rl_lab8_v4.gif",
+     "run_id": "star_slow_rl_lab8_v4_20261208-141851",
+     "run_log": "runs/slower_real/star_slow_rl_lab8_v4_20261208-141851.json",
+     "controller": "rl_lab8_v4",
+     "label": "RL + Lab 8 v4 · late-pose data",
+     "short": "RL+Lab 8 v4",
+     "family": "rl_lab8",
+     "path": "star_slow",
+     "floor": "flat",
+     "date": "2026-12-08 14:18",
+     "rms_cm": 1.3341,
+     "goal": true,
+     "end_reason": "goal reached",
+     "jitter": 0.0142,
+     "other_runs_same_config": []
+    }
+   ],
+   "use": [
+    "jitter"
+   ],
+   "caption_draft": "Real robot, slow star, flat floor, Dec 8: two residual RL policies on Lab 8, one run each. v3 (Optuna settings, trained on fresh poses) gave the most accurate run logged (0.61 cm) but zigzags along every leg (jitter 0.153 rad/s per step). v4, trained on late poses like the robot's delayed odometry, drives as smoothly as Lab 8 (jitter 0.014) at 1.33 cm on this run. Plot of the robot's logged wheel odometry drawn live during the run (the team's live_plot node), not camera video; errors are odometry errors, so wheel slip and drift do not show."
+  },
+  {
+   "name": "real_spiral_lab8_vs_pure_rl",
+   "file": "assets/video/real_spiral_lab8_vs_pure_rl.mp4",
+   "poster": "assets/video/real_spiral_lab8_vs_pure_rl.jpg",
+   "width": 1152,
+   "height": 680,
+   "duration_s": 40.2,
+   "size_kb": 347.5,
+   "fps": 10.0,
+   "codec": "h264 yuv420p",
+   "poster_kb": 83.9,
+   "label": "Real robot · odometry animation",
+   "title": "Lab 8 vs pure RL on the spiral at full speed (real robot)",
+   "aria_label": "Real-robot odometry animation: Lab 8 follows the spiral closely, pure RL wobbles on the inner loops and cuts the outer loop",
+   "kind": "real",
+   "speed": 1,
+   "v_id": "V5",
+   "runs": [
+    {
+     "gif": "runs/real/spiral_lab8.gif",
+     "run_id": "spiral_lab8_20261206-142459",
+     "run_log": "runs/real/spiral_lab8_20261206-142459.json",
+     "controller": "lab8",
+     "label": "Lab 8 (point-offset controller, gains k = 1)",
+     "short": "Lab 8",
+     "family": "lab8",
+     "path": "spiral",
+     "floor": "flat",
+     "date": "2026-12-06 14:24",
+     "rms_cm": 0.8038,
+     "goal": true,
+     "end_reason": "goal reached",
+     "jitter": 0.0115,
+     "other_runs_same_config": [
+      {
+       "run_id": "spiral_lab8_20261206-142258",
+       "rms_cm": 1.2391,
+       "goal": true
+      }
+     ]
+    },
+    {
+     "gif": "runs/real/spiral_rl.gif",
+     "run_id": "spiral_rl_20261206-143009",
+     "run_log": "runs/real/spiral_rl_20261206-143009.json",
+     "controller": "rl",
+     "label": "Pure RL",
+     "short": "Pure RL",
+     "family": "rl",
+     "path": "spiral",
+     "floor": "flat",
+     "date": "2026-12-06 14:30",
+     "rms_cm": 15.489,
+     "goal": true,
+     "end_reason": "goal reached",
+     "jitter": 0.1112,
+     "other_runs_same_config": []
+    }
+   ],
+   "use": [
+    "sim-to-real"
+   ],
+   "pairs_with": [
+    "sim_spiral_lab8_vs_pure_rl"
+   ],
+   "caption_draft": "Real robot, spiral at full speed, flat floor, Dec 6, runs about 5 minutes apart. Lab 8 0.80 cm; pure RL, whose network outputs v and ω directly and which beat Lab 8 on this path in MuJoCo (0.04 vs 0.12 cm, results/controllers_compare.md), wobbles on the inner loops and cuts the outer loop: 15.5 cm. One run each (Lab 8's other run on this path: 1.24 cm). Plot of the robot's logged wheel odometry drawn live during the run (the team's live_plot node), not camera video; errors are odometry errors, so wheel slip and drift do not show."
+  },
+  {
+   "name": "sim_spiral_lab8_vs_pure_rl",
+   "file": "assets/video/sim_spiral_lab8_vs_pure_rl.mp4",
+   "poster": "assets/video/sim_spiral_lab8_vs_pure_rl.jpg",
+   "width": 1156,
+   "height": 702,
+   "duration_s": 41.05,
+   "size_kb": 629.2,
+   "fps": 20.0,
+   "codec": "h264 yuv420p",
+   "poster_kb": 58.5,
+   "label": "MuJoCo simulation",
+   "title": "Lab 8 vs pure RL on the spiral in MuJoCo",
+   "aria_label": "MuJoCo simulation: Lab 8 and pure RL both follow the spiral almost perfectly",
+   "kind": "sim",
+   "speed": 1.0,
+   "runs": [
+    {
+     "controller": "lab8",
+     "policy": null,
+     "label": "Lab 8 (point-offset controller, gains k = 1)",
+     "short": "Lab 8",
+     "family": "lab8",
+     "rms_cm": 0.1235,
+     "max_cm": 0.554
+    },
+    {
+     "controller": "rl",
+     "policy": "rl_pure.npz",
+     "label": "Pure RL",
+     "short": "Pure RL",
+     "family": "rl",
+     "rms_cm": 0.0415,
+     "max_cm": 0.063
+    }
+   ],
+   "pairs_with": [
+    "real_spiral_lab8_vs_pure_rl"
+   ],
+   "use": [
+    "sim-to-real"
+   ],
+   "check": {
+    "source": "results/controllers_compare.md, MuJoCo (MJX), spiral",
+    "rows": [
+     {
+      "controller": "lab8",
+      "rendered_cm": 0.123,
+      "repo_cm": 0.12,
+      "agrees": true
+     },
+     {
+      "controller": "rl",
+      "rendered_cm": 0.042,
+      "repo_cm": 0.04,
+      "agrees": true
+     }
+    ],
+    "all_agree": true,
+    "note": "Renders use CPU MuJoCo (mujoco.mj_step) with the ROS node's NumPy controllers and the benchmark error convention; the repo's tables come from MJX (GPU MuJoCo). Differences beyond the tables' 2 decimals would show here."
+   },
+   "caption_draft": "MuJoCo simulation of the same pair on the same spiral, real time. Both follow the path almost perfectly and pure RL is the better one (0.04 cm vs 0.12 cm). On the robot the order reversed (15.5 cm vs 0.80 cm, the real-robot video). In the team's words, pure RL \"overfits MuJoCo's motor response and has almost no tolerance for delay\" (README.md, Gazebo test)."
+  },
+  {
+   "name": "real_spiral_slow_flat_vs_uneven",
+   "file": "assets/video/real_spiral_slow_flat_vs_uneven.mp4",
+   "poster": "assets/video/real_spiral_slow_flat_vs_uneven.jpg",
+   "width": 1152,
+   "height": 1320,
+   "duration_s": 45.2,
+   "size_kb": 620.1,
+   "fps": 10.0,
+   "codec": "h264 yuv420p",
+   "poster_kb": 156.4,
+   "label": "Real robot · odometry animation",
+   "title": "Flat vs uneven floor on the slow spiral (real robot)",
+   "aria_label": "Real-robot odometry animation: Lab 8 and RL + Lab 8 v4 on the slow spiral, flat floor on the left, uneven floor on the right",
+   "kind": "real",
+   "speed": 1,
+   "v_id": "V6",
+   "runs": [
+    {
+     "gif": "runs/slower_real/spiral_lab8.gif",
+     "run_id": "spiral_slow_lab8_20261208-151329",
+     "run_log": "runs/slower_real/spiral_slow_lab8_20261208-151329.json",
+     "controller": "lab8",
+     "label": "Lab 8 (point-offset controller, gains k = 1)",
+     "short": "Lab 8",
+     "family": "lab8",
+     "path": "spiral_slow",
+     "floor": "flat",
+     "date": "2026-12-08 15:13",
+     "rms_cm": 0.8068,
+     "goal": true,
+     "end_reason": "goal reached",
+     "jitter": 0.0099,
+     "other_runs_same_config": []
+    },
+    {
+     "gif": "runs/slow_uneven/spiral_lab8.gif",
+     "run_id": "spiral_slow_lab8_20261209-173923",
+     "run_log": "runs/slow_uneven/spiral_slow_lab8_20261209-173923.json",
+     "controller": "lab8",
+     "label": "Lab 8 (point-offset controller, gains k = 1)",
+     "short": "Lab 8",
+     "family": "lab8",
+     "path": "spiral_slow",
+     "floor": "uneven",
+     "date": "2026-12-09 17:39",
+     "rms_cm": 1.6846,
+     "goal": true,
+     "end_reason": "goal reached",
+     "jitter": 0.0171,
+     "other_runs_same_config": [
+      {
+       "run_id": "spiral_slow_lab8_20261209-173754",
+       "rms_cm": 2.2222,
+       "goal": true
+      }
+     ]
+    },
+    {
+     "gif": "runs/slower_real/spiral_rl_lab8_v4.gif",
+     "run_id": "spiral_slow_rl_lab8_v4_20261208-135843",
+     "run_log": "runs/slower_real/spiral_slow_rl_lab8_v4_20261208-135843.json",
+     "controller": "rl_lab8_v4",
+     "label": "RL + Lab 8 v4 · late-pose data",
+     "short": "RL+Lab 8 v4",
+     "family": "rl_lab8",
+     "path": "spiral_slow",
+     "floor": "flat",
+     "date": "2026-12-08 13:58",
+     "rms_cm": 0.6963,
+     "goal": true,
+     "end_reason": "goal reached",
+     "jitter": 0.016,
+     "other_runs_same_config": [
+      {
+       "run_id": "spiral_slow_rl_lab8_v4_20261208-140144",
+       "rms_cm": 0.7649,
+       "goal": true
+      }
+     ]
+    },
+    {
+     "gif": "runs/slow_uneven/spiral_lab8_rl_smo.gif",
+     "run_id": "spiral_slow_rl_lab8_smo_20261209-175514",
+     "run_log": "runs/slow_uneven/spiral_slow_rl_lab8_smo_20261209-175514.json",
+     "controller": "rl_lab8_smo",
+     "label": "RL + Lab 8 v4 · late-pose data",
+     "short": "RL+Lab 8 v4",
+     "family": "rl_lab8",
+     "path": "spiral_slow",
+     "floor": "uneven",
+     "date": "2026-12-09 17:55",
+     "rms_cm": 1.2423,
+     "goal": true,
+     "end_reason": "goal reached",
+     "jitter": 0.0178,
+     "other_runs_same_config": []
+    }
+   ],
+   "use": [
+    "results-terrain"
+   ],
+   "caption_draft": "Real robot, slow spiral: Lab 8 (top) and RL + Lab 8 v4 (bottom) on the flat floor (Dec 8, left) and on the uneven floor (Dec 9, right). On this path the error rose 2.1× and 1.8× (0.81 cm → 1.68 cm, 0.70 cm → 1.24 cm), yet the plot cannot show the bumps: wheel odometry knows nothing about tilt. Single runs on different days; over all 30 controller-path cells the uneven floor was worse in 20 (weak evidence), and the uneven floor was probably not the designed terrain course. Plot of the robot's logged wheel odometry drawn live during the run (the team's live_plot node), not camera video; errors are odometry errors, so wheel slip and drift do not show."
+  },
+  {
+   "name": "real_one_run",
+   "file": "assets/video/real_one_run.mp4",
+   "poster": "assets/video/real_one_run.jpg",
+   "width": 576,
+   "height": 696,
+   "duration_s": 45.2,
+   "size_kb": 178.0,
+   "fps": 10.0,
+   "codec": "h264 yuv420p",
+   "poster_kb": 43.5,
+   "label": "Real robot · odometry animation",
+   "title": "One real run: RL + Lab 8 v4 on the slow spiral",
+   "aria_label": "Real-robot odometry animation of one run: residual RL on Lab 8 (v4) following the slow spiral",
+   "kind": "real",
+   "speed": 1,
+   "v_id": "one run",
+   "runs": [
+    {
+     "gif": "runs/slower_real/spiral_rl_lab8_v4.gif",
+     "run_id": "spiral_slow_rl_lab8_v4_20261208-135843",
+     "run_log": "runs/slower_real/spiral_slow_rl_lab8_v4_20261208-135843.json",
+     "controller": "rl_lab8_v4",
+     "label": "RL + Lab 8 v4 · late-pose data",
+     "short": "RL+Lab 8 v4",
+     "family": "rl_lab8",
+     "path": "spiral_slow",
+     "floor": "flat",
+     "date": "2026-12-08 13:58",
+     "rms_cm": 0.6963,
+     "goal": true,
+     "end_reason": "goal reached",
+     "jitter": 0.016,
+     "other_runs_same_config": [
+      {
+       "run_id": "spiral_slow_rl_lab8_v4_20261208-140144",
+       "rms_cm": 0.7649,
+       "goal": true
+      }
+     ]
+    }
+   ],
+   "use": [
+    "impl-system (what one run looks like)"
+   ],
+   "caption_draft": "What one run looks like: the real robot on the slow spiral (flat floor, Dec 8) under residual RL on Lab 8, v4; 0.70 cm RMS, reached the goal. Dashed grey: reference; red: the tracked point 10 cm ahead of the axle; faint blue: robot centre; blue disc: the robot; black ring: where the point should be now. The live_plot node drew this while the robot drove; the reference is anchored where the tracked point starts. Plot of the robot's logged wheel odometry drawn live during the run (the team's live_plot node), not camera video; errors are odometry errors, so wheel slip and drift do not show. (This GIF shows the first of two runs of this configuration; the second logged 0.76 cm.)"
+  }
+ ],
+ "run_replays": {
+  "file": "website/data/run_videos.json",
+  "count": 110,
+  "folder": "assets/runs/<folder>/<gif stem>.mp4|.jpg",
+  "total_kb": 22596.1
+ },
+ "deck": [
+  {
+   "name": "deck_cover_eight_on_dark",
+   "file": "assets/deck/deck_cover_eight_on_dark.webp",
+   "width": 2000,
+   "height": 2000,
+   "size_kb": 141.6,
+   "css_width": 1000,
+   "css_height": 1000,
+   "transparent": true,
+   "encoding": "lossy q92",
+   "source": "presentation/out/deck_cover_eight_on_dark.png",
+   "source_px": [
+    2240,
+    2240
+   ],
+   "slot_slide_px": "560x560",
+   "shows": "Figure-eight reference (wide translucent white band) and the path the real robot's centre drove under Lab 8 (violet), with the robot ring and the tracked point 0.10 m ahead (white dot, at t = 7.5 s). Transparent background; the cover slide's own colours.",
+   "takeaway": "Cover art. The violet line is the robot's centre, which runs inside the reference on curves by design (Lab 8 steers a point 0.10 m ahead); that tracked point's error on this run was 1.55 cm RMS (logged 1.5549 cm, odometry). The centre itself is 11.2 cm RMS from the reference.",
+   "key_numbers": "Run eight_lab8_20261208-131147 (runs/slower_real), t <= 24.25 s; geometry identical to the cover's inline SVG (checked to 0.1 px).",
+   "caveats": "For dark backgrounds only: the white band and dot vanish on light ones (use the on_light version). Wheel odometry, no ground truth.",
+   "slide_use": "Same drawing as the deck cover (which uses an inline SVG); sent to the team for other layouts.",
+   "manifest": "presentation/out/deck_manifest.json",
+   "note": "Transparent; made for dark backgrounds only (white band and dot)."
+  },
+  {
+   "name": "deck_cover_eight_on_light",
+   "file": "assets/deck/deck_cover_eight_on_light.webp",
+   "width": 2000,
+   "height": 2000,
+   "size_kb": 135.8,
+   "css_width": 1000,
+   "css_height": 1000,
+   "transparent": true,
+   "encoding": "lossy q92",
+   "source": "presentation/out/deck_cover_eight_on_light.png",
+   "source_px": [
+    2240,
+    2240
+   ],
+   "slot_slide_px": "560x560",
+   "shows": "The same drawing for light backgrounds: grey band (ink at 22%), robot path and ring in the deck accent #5B47E0, dark tracked point. Transparent background.",
+   "takeaway": "As on_dark.",
+   "key_numbers": "As on_dark.",
+   "caveats": "For light backgrounds only.",
+   "slide_use": "Not used in the deck; for light slides or posters.",
+   "manifest": "presentation/out/deck_manifest.json",
+   "note": "Transparent; for light backgrounds only."
+  },
+  {
+   "name": "explain_demands",
+   "file": "assets/deck/explain_demands.webp",
+   "width": 2000,
+   "height": 865,
+   "size_kb": 168.2,
+   "css_width": 1000,
+   "css_height": 432,
+   "transparent": false,
+   "encoding": "lossy q92",
+   "source": "presentation/out/explain_demands.png",
+   "source_px": [
+    3328,
+    1440
+   ],
+   "slot_slide_px": "1664x720",
+   "shows": "For each path, the faster wheel's speed needed to keep the tracked point exactly on the reference, over time (normal and slow copy), against the 0.22 m/s spec/clip, the ~0.19 m/s measured real top speed and the 0.17 m/s slow-copy cap; right: peak per path.",
+   "takeaway": "Every normal-speed path asks a wheel for more than the real robot's ~0.19 m/s for 40-68% of the run, peaking at 0.193-0.248 m/s; the slow copies cap the need at 0.17 m/s.",
+   "key_numbers": "Peak wheel speed needed (m/s): eight 0.209, sine 0.224, spiral 0.193, star 0.248, star round 0.248; time above 0.19 m/s: eight 46%, sine 40%, spiral 57%, star 68%, star round 68%; time above 0.20 m/s: eight 23%, sine 30%, spiral 0%, star 26%, star round 21%; slow copies peak 0.170 m/s.",
+   "caveats": "Zero-error demand (point exactly on the reference), not what a controller commands. Part of the time above 0.19 m/s is only just above it (0.19-0.20 m/s: eight 23%, sine 9%, spiral 57%, star 42%, star round 47% of the run; straights cruise at 0.193-0.194 m/s); but while the reference is faster than the wheels the robot cannot catch up, so the lag grows until the path slows down. The 0.19 m/s line is the measured plateau of explain_wheel_limit, not a spec.",
+   "slide_use": "Difficulties slide (why the real robot falls behind) / motivation for the slow copies.",
+   "manifest": "presentation/out/explain_manifest.json"
+  },
+  {
+   "name": "explain_offset_geometry",
+   "file": "assets/deck/explain_offset_geometry.webp",
+   "width": 1600,
+   "height": 1440,
+   "size_kb": 96.7,
+   "css_width": 800,
+   "css_height": 720,
+   "transparent": false,
+   "encoding": "lossy q92",
+   "source": "presentation/out/explain_offset_geometry.png",
+   "source_px": [
+    1600,
+    1440
+   ],
+   "slot_slide_px": "800x720",
+   "shows": "Sketch of the Lab 8 point-offset law at one instant: robot outline (to scale), tracked point p, reference point p_d and its velocity, error e, command u = p_d' + k e and its split into forward speed v and sideways l*omega; equations underneath.",
+   "takeaway": "Because the point is ahead of the axle it can be pushed in any direction: forward with v, sideways by turning (l*omega), so a simple linear law tracks it.",
+   "key_numbers": "l = 0.10 m, k = 1 1/s (k1 = k2), v clipped to +-0.22 m/s, omega to +-2.0 rad/s.",
+   "caveats": "Pose, error and arrow lengths chosen for legibility (error exaggerated; arrows = 1 s of motion); the arrows are computed with controllers.lab8_point_offset.",
+   "slide_use": "Controller explainer (Lab 8 baseline).",
+   "manifest": "presentation/out/explain_manifest.json"
+  },
+  {
+   "name": "explain_pure_pursuit",
+   "file": "assets/deck/explain_pure_pursuit.webp",
+   "width": 2000,
+   "height": 865,
+   "size_kb": 140.5,
+   "css_width": 1000,
+   "css_height": 432,
+   "transparent": false,
+   "encoding": "lossy q92",
+   "source": "presentation/out/explain_pure_pursuit.png",
+   "source_px": [
+    3328,
+    1440
+   ],
+   "slot_slide_px": "1664x720",
+   "shows": "Left: pure-pursuit geometry on the centre path (carrot 0.4 s ahead, L_d, y_b, steering arc) with the control law. Right: half star, tracked-point paths of Lab 8 and pure pursuit in an ideal-unicycle simulation, with the centre reference and where it backs up.",
+   "takeaway": "In an ideal-unicycle simulation of the half star, pure pursuit (which steers the robot centre, and must back the centre up at the sharp corners) lets the tracked point swing up to 11 cm off the path after corners, while Lab 8 stays within 1.3 cm. The repo's MuJoCo model gives the same picture (RMS 5.33 vs 0.73 cm).",
+   "key_numbers": "Simulated RMS: Lab 8 0.43 cm (max 1.27), pure pursuit 5.35 cm (max 11.45 at t = 28.55 s); centre reference backs up 16.9% of the time; tau 0.4 s, k_v 4 1/s, L_d >= 0.05 m. MuJoCo (on the figure as a note): Lab 8 0.73 cm (max 1.90), pure pursuit 5.33 cm (max 11.21); star_round 0.51 / 1.18 cm.",
+   "caveats": "Simulation (ideal unicycle: no delay, wheels capped at 6.9 rad/s = 0.228 m/s), not a robot run; it reproduces the 'ideal' row of results/difficulty.md to 0.01 cm (data/explain_facts.csv). The left panel is a sketch with an exaggerated lookahead (simulated median 6-8 cm). The MuJoCo note is the repo's own model (tb3sim MjxBurger, run here, one env on CPU): Lab 8's error grows there, pure pursuit's hardly changes. LAB_GUIDE.md:266-267 lists the half star as 'MuJoCo 0.43 / 5.35', which are the ideal-unicycle values; do not quote those as MuJoCo.",
+   "slide_use": "Controller explainer (pure pursuit) / difficulties (corners).",
+   "manifest": "presentation/out/explain_manifest.json",
+   "note": "Its 0.43 / 5.35 cm are ideal-unicycle numbers (LAB_GUIDE.md:266-267 calls them MuJoCo); MuJoCo gives 0.73 / 5.33 cm, as the note on the figure says."
+  },
+  {
+   "name": "explain_residual_idea",
+   "file": "assets/deck/explain_residual_idea.webp",
+   "width": 2000,
+   "height": 721,
+   "size_kb": 121.4,
+   "css_width": 1000,
+   "css_height": 360,
+   "transparent": false,
+   "encoding": "lossy q92",
+   "source": "presentation/out/explain_residual_idea.png",
+   "source_px": [
+    3328,
+    1200
+   ],
+   "slot_slide_px": "1664x600",
+   "shows": "Real robot, sine path, Nov 24, first residual policy: Lab 8 base command recomputed from the log, the allowed band (base +- 0.05 m/s, +- 0.5 rad/s) and the final command that was sent.",
+   "takeaway": "The residual policy can only nudge Lab 8 within a small band; this first policy pinned its output to the band edges most of the time and tracked worse than Lab 8 alone on that day.",
+   "key_numbers": "At a band edge: v 92%, omega 58% of steps; the network's own output is beyond +-1 on the same share (92% / 58%, median |a_v| 4.8; it asks for more speed on 86% of steps); RMS 5.08 cm (other run that day 8.56 cm) vs Lab 8 alone 2.25 cm; policy re-run reproduces the log to 1.7e-04 m/s, 2.6e-03 rad/s.",
+   "caveats": "First (Nov 24) policy only; later policies (Dec 6 Optuna/late-data, Dec 9 retrain) are not shown. Single runs (2 RL, 1 Lab 8 on this path that day). The Lab 8 line is recomputed on the poses the robot actually had, not a Lab 8-only run. v at the 0.22 m/s cap on 56% of steps (Lab 8's own command on 22%).",
+   "slide_use": "Controller explainer (residual RL) / difficulties (sim-to-real).",
+   "manifest": "presentation/out/explain_manifest.json"
+  },
+  {
+   "name": "explain_robot",
+   "file": "assets/deck/explain_robot.webp",
+   "width": 2000,
+   "height": 865,
+   "size_kb": 74.2,
+   "css_width": 1000,
+   "css_height": 432,
+   "transparent": false,
+   "encoding": "lossy q92",
+   "source": "presentation/out/explain_robot.png",
+   "source_px": [
+    3328,
+    1440
+   ],
+   "slot_slide_px": "1664x720",
+   "shows": "TurtleBot3 Burger from the MuJoCo model's meshes: shaded 3D render, dimensioned top view (tracked point, axle, caster, centre of mass, support triangle) and side view (CoM height, forward tip angle).",
+   "takeaway": "The controlled point sits 10 cm ahead of the axle, beyond the robot's nose; the CoM is behind the axle with no front support, so the robot can pitch onto its nose.",
+   "key_numbers": "Model 0.97 kg; 138 x 178 x 191 mm; track 160 mm; wheel radius 33 mm; tracked point 100 mm ahead of the axle (63 mm past the front edge); caster 81 mm behind; CoM 30.5 mm behind the axle, 92.8 mm high -> 18.2 deg static forward tip angle.",
+   "caveats": "Simulation model (sim/tb3sim/burger.xml + assets/*.stl), not measured on the real robot. README: MuJoCo tips at 17.5 deg standing still (18.2 deg from the CoM geometry).",
+   "slide_use": "System design slide (the robot and the tracked point).",
+   "manifest": "presentation/out/explain_manifest.json"
+  },
+  {
+   "name": "explain_robot_bare",
+   "file": "assets/deck/explain_robot_bare.webp",
+   "width": 2000,
+   "height": 1152,
+   "size_kb": 88.3,
+   "css_width": 1000,
+   "css_height": 576,
+   "transparent": true,
+   "encoding": "lossy q92",
+   "source": "presentation/out/explain_robot_bare.png",
+   "source_px": [
+    3758,
+    2164
+   ],
+   "slot_slide_px": "cropped to the drawing, 4x",
+   "shows": "The 3D render and the top view of explain_robot.png (no side view) in the same places at the same scale, with no words: the one label is '10 cm', the distance from the axle to the tracked point. Every line stays, so the track and caster dimension lines have no numbers. Transparent; the paper ring around the tracked point is an empty gap (in the render the line to it stops there).",
+   "takeaway": "For the team's own layouts; what each mark means is in explain_robot.png.",
+   "key_numbers": "Tracked point 10 cm ahead of the axle (the only number shown).",
+   "caveats": "Unlabelled: the violet dot (tracked point), the plus (centre of mass), the dot at the axle centre, the white disc (caster), the dashed support triangle, and the track (160 mm between the wheels) and caster (81 mm behind the axle) dimension lines.",
+   "slide_use": "Sent to the team; the deck's robot slide keeps the labelled figure.",
+   "manifest": "presentation/out/explain_manifest.json"
+  },
+  {
+   "name": "explain_robot_bare_10cm_only",
+   "file": "assets/deck/explain_robot_bare_10cm_only.webp",
+   "width": 2000,
+   "height": 1025,
+   "size_kb": 83.9,
+   "css_width": 1000,
+   "css_height": 512,
+   "transparent": true,
+   "encoding": "lossy q92",
+   "source": "presentation/out/explain_robot_bare_10cm_only.png",
+   "source_px": [
+    3758,
+    1926
+   ],
+   "slot_slide_px": "cropped to the drawing, 4x",
+   "shows": "explain_robot_bare.png without the track (160 mm between the wheels) and caster (81 mm behind the axle) dimension lines: the 10 cm dimension is the only one left.",
+   "takeaway": "For the team's own layouts, when only the distance to the tracked point should be marked.",
+   "key_numbers": "Tracked point 10 cm ahead of the axle (the only number shown).",
+   "caveats": "As explain_robot_bare.png, less the two dimension lines.",
+   "slide_use": "Sent to the team; not used in the deck.",
+   "manifest": "presentation/out/explain_manifest.json"
+  },
+  {
+   "name": "explain_trajectories",
+   "file": "assets/deck/explain_trajectories.webp",
+   "width": 2000,
+   "height": 865,
+   "size_kb": 113.9,
+   "css_width": 1000,
+   "css_height": 432,
+   "transparent": false,
+   "encoding": "lossy q92",
+   "source": "presentation/out/explain_trajectories.png",
+   "source_px": [
+    3328,
+    1440
+   ],
+   "slot_slide_px": "1664x720",
+   "shows": "The five shared test paths at one common scale (0.5 m grid), coloured by the speed of the tracked point along the reference; start ring + direction arrow, end square (the eight is a loop: its small end square sits inside the start ring); slow-copy durations in the subtitles.",
+   "takeaway": "One set of paths is shared by every controller; the half star's corners are by far the tightest turns: the tracked point almost stops and pivots there (radius under 1.4 cm while it still moves faster than 2 cm/s, against 5.9-13.2 cm on the other paths).",
+   "key_numbers": "eight 24.25 s / 3.87 m, sine 20.90 s / 3.20 m, spiral 37.95 s / 6.07 m, star 42.35 s / 6.36 m, star round 38.25 s / 6.39 m; reference speed up to 0.194 m/s; full star 74.70 s / 12.73 m.",
+   "caveats": "'star' is the half-size star used from Dec 7 (the full star, 74.7 s, was used on Dec 6 and in results/difficulty.md). Durations = (rows - 1) x 0.05 s. Radius = speed / turn rate where the point moves faster than 0.02 m/s (sim/analyze_difficulty.py's definition); at the sharp star's corners it slows to < 1 mm/s while turning at 1.5 rad/s, so the true radius there is ~0.",
+   "slide_use": "Project overview / 'what the robot must do' slide.",
+   "manifest": "presentation/out/explain_manifest.json"
+  },
+  {
+   "name": "explain_trajectories_bare",
+   "file": "assets/deck/explain_trajectories_bare.webp",
+   "width": 2000,
+   "height": 865,
+   "size_kb": 118.3,
+   "css_width": 1000,
+   "css_height": 432,
+   "transparent": true,
+   "encoding": "lossy q92",
+   "source": "presentation/out/explain_trajectories_bare.png",
+   "source_px": [
+    3328,
+    1440
+   ],
+   "slot_slide_px": "1664x720",
+   "shows": "The same five paths in the same places as explain_trajectories.png, with no words: no names, durations, colour bar, key, scale bar or note. Kept: the 0.5 m grid, the speed colours, the start ring + arrow and the end square. Transparent background; nothing is drawn inside the start rings.",
+   "takeaway": "For the team's own layouts; the meaning of the colours and grid is in explain_trajectories.png.",
+   "key_numbers": "Same paths and scale as explain_trajectories.png (220 px per metre, 0.5 m grid).",
+   "caveats": "Without its key the colour (speed of the tracked point, 0 to 0.20 m/s) and the grid (0.5 m) are unexplained.",
+   "slide_use": "Sent to the team; the deck's task slide keeps the labelled figure.",
+   "manifest": "presentation/out/explain_manifest.json"
+  },
+  {
+   "name": "explain_wheel_limit",
+   "file": "assets/deck/explain_wheel_limit.webp",
+   "width": 1600,
+   "height": 1440,
+   "size_kb": 124.0,
+   "css_width": 800,
+   "css_height": 720,
+   "transparent": false,
+   "encoding": "lossy q92",
+   "source": "presentation/out/explain_wheel_limit.png",
+   "source_px": [
+    1600,
+    1440
+   ],
+   "slot_slide_px": "800x720",
+   "shows": "Measured vs commanded wheel speed (0.01 m/s bins of the command; median line, 25-75% band) from the odometry of the 58 real-robot runs in runs/real (Nov 23 - Dec 9) and the 20 Gazebo runs; y = x reference.",
+   "takeaway": "The real wheels track the command (about 5% under it) up to ~0.19 m/s and then level off; Gazebo's keep rising, so Gazebo never shows this limit.",
+   "key_numbers": "Real median 0.181-0.192 m/s for commands 0.20-0.30 m/s (below 0.18 m/s it is ~5% under the command); Gazebo median 0.265 m/s at 0.295 m/s commanded.",
+   "caveats": "Odometry-measured (encoders), not ground truth: wheel speeds from logged poses over 0.5 s windows vs v_cmd -+ 0.08 w_cmd, shifted by the lag with the smallest median error (real 0.20 s, Gazebo 0.10 s). Only runs/real is plotted; the Dec 8-9 slow-path runs (runs/slower_real, runs/slow_uneven) binned the same way level off lower (0.157-0.177 / 0.168-0.174 m/s), but their high commands come mostly from catching up, so they are no clean top-speed test. The early rosbags (runs/real_*) have /odom twist up to 0.26-0.29 m/s, but their odometry pose over 0.5 s tops out at 0.197-0.210 m/s (p99 0.18-0.20): the twist field is noisier than the pose this figure uses.",
+   "slide_use": "Difficulties slide (sim-to-real gap: real top speed).",
+   "manifest": "presentation/out/explain_manifest.json"
+  },
+  {
+   "name": "history_data_scope",
+   "file": "assets/deck/history_data_scope.webp",
+   "width": 1600,
+   "height": 1440,
+   "size_kb": 113.9,
+   "css_width": 800,
+   "css_height": 720,
+   "transparent": false,
+   "encoding": "lossy q92",
+   "source": "presentation/out/history_data_scope.png",
+   "source_px": [
+    1600,
+    1440
+   ],
+   "slot_slide_px": "800x720",
+   "shows": "Eight stat tiles: real-robot runs and days, minutes of real driving, uneven-course runs, Gazebo runs, RL policies committed, Optuna trials, training/reference paths, commits.",
+   "takeaway": "Size of the experimental effort in numbers taken from the repo.",
+   "key_numbers": "161 real runs on 7 days (+20 deleted); 110 min of driving; 40 uneven runs; 20 Gazebo runs; 12 policies (9 still in policies/); 184 Optuna trials (64 RL x 8 M steps, 120 classical); 2,000 training paths + 10 reference trajectories (5 shapes: eight, sine, spiral, star, round star; star also full size; 4 slow versions); 31 commits from 3 git identities (likely 2 people).",
+   "caveats": "Driving time = sum of logged run durations (setup time not included). '2 people' assumes dz3849 = Dylan Zu (inferred, not verified).",
+   "slide_use": "Scope slide (numbers), or the closing 'by the numbers' slide.",
+   "manifest": "presentation/out/history_manifest.json"
+  },
+  {
+   "name": "history_growth",
+   "file": "assets/deck/history_growth.webp",
+   "width": 1600,
+   "height": 1440,
+   "size_kb": 59.7,
+   "css_width": 800,
+   "css_height": 720,
+   "transparent": false,
+   "encoding": "lossy q92",
+   "source": "presentation/out/history_growth.png",
+   "source_px": [
+    1600,
+    1440
+   ],
+   "slot_slide_px": "800x720",
+   "shows": "Non-blank lines of code and of Markdown docs at every commit on the main line (step lines), with the terrain branch's Dec 5 commit (hollow dot) joined to the Dec 9 merge; grey band = no commits on the main line.",
+   "takeaway": "Code grew from 565 lines (first commit) to 2,576 by Nov 24 and 6,381 by Dec 9; merging the terrain branch, written in parallel, added 2,237 lines (net) on Dec 9.",
+   "key_numbers": "565 (Nov 19 14:59) -> 2,576 (Nov 24) -> 4,124 (Dec 8) -> 6,361 at the merge -> 6,381; terrain branch 4,759 lines on Dec 5; docs 22 -> 783.",
+   "caveats": "Counted with the same file list as history_scope plus two scripts removed before the head. The +2,237 is the merge commit's net change: mostly the branch's new terrain/IMU/AR-tag files plus integration edits made in the merge. The branch point shows that branch's own total, which shares the Nov 19-24 code with the main line. Overlapping dots = commits minutes apart.",
+   "slide_use": "Scope-growth slide, next to history_scope.",
+   "manifest": "presentation/out/history_manifest.json"
+  },
+  {
+   "name": "history_runs_by_session",
+   "file": "assets/deck/history_runs_by_session.webp",
+   "width": 2000,
+   "height": 865,
+   "size_kb": 61.9,
+   "css_width": 1000,
+   "css_height": 432,
+   "transparent": false,
+   "encoding": "lossy q92",
+   "source": "presentation/out/history_runs_by_session.png",
+   "source_px": [
+    3328,
+    1440
+   ],
+   "slot_slide_px": "1664x720",
+   "shows": "Top: real-robot runs per session, stacked by controller family, grouped into full-speed paths on the flat floor, slow paths on the flat floor and slow paths on the uneven floor (dashed hollow bar = 20 Lab 8 runs logged on Dec 8, later deleted). Bottom: runs per path shape (eight, full- and half-size star, round star, sine, spiral) in each session.",
+   "takeaway": "Testing grew from one controller per session (Nov 19, Nov 23) to all four remaining controller families on the four slow paths on the flat floor (Dec 8), then on three slow paths on the uneven course (Dec 9).",
+   "key_numbers": "161 runs + 20 deleted; sessions 4, 10, 5, 17, 25, 4 (full speed), 45, 11 (slow flat), 20 deleted + 40 (slow uneven); distinct controllers per session 1, 1, 4, 10, 8, 4, 10, 3, 1, 10.",
+   "caveats": "Counts only, not quality (errors are in real_iterations). Nov 19 paths were named figure8_004 / random_004, renamed eight / star on Nov 22 (same paths); 'star' before Dec 6 17:31 is the full-size star (74.7 s). One run in runs/real (star_slow_lab8_20261209-202305, max pitch 7.9 deg, committed with the uneven GIF) is counted as uneven. The Dec 8 slow flat bar (45) includes 3 Lab 8 sine_slow runs (15:35-15:37) committed with the deleted uneven batch, so their floor is uncertain.",
+   "slide_use": "Scope slide 'what we drove, when', or backup next to real_iterations.",
+   "manifest": "presentation/out/history_manifest.json"
+  },
+  {
+   "name": "history_scope",
+   "file": "assets/deck/history_scope.webp",
+   "width": 1600,
+   "height": 1440,
+   "size_kb": 97.4,
+   "css_width": 800,
+   "css_height": 720,
+   "transparent": false,
+   "encoding": "lossy q92",
+   "source": "presentation/out/history_scope.png",
+   "source_px": [
+    1600,
+    1440
+   ],
+   "slot_slide_px": "800x720",
+   "shows": "Non-blank lines of code per subsystem at the showcase head (346746b), ranked, with file counts; Markdown docs as a separate hollow bar.",
+   "takeaway": "The code is spread evenly over the simulator, RL training, the ROS 2 node, benchmarks and the terrain/IMU/AR-tag work (about 950-1,160 lines each), with 551 lines of tests.",
+   "key_numbers": "Code 6,381 non-blank lines in 43 files: simulator & paths 1,161; RL & training 1,012; ROS 2 node & tools 964; benchmarks & analysis 963; terrain, IMU & AR tags 952; tuning 778; tests 551; docs 783 lines in 3 files.",
+   "caveats": "Line counts include comments and docstrings; the subsystem of each file is assigned by hand in the script (the copied class Lab 8 planner, 380 lines, is excluded). Lines say nothing about effort or quality.",
+   "slide_use": "Implementation-scope slide, paired with history_growth or history_data_scope.",
+   "manifest": "presentation/out/history_manifest.json"
+  },
+  {
+   "name": "history_tests",
+   "file": "assets/deck/history_tests.webp",
+   "width": 2000,
+   "height": 865,
+   "size_kb": 152.8,
+   "css_width": 1000,
+   "css_height": 432,
+   "transparent": false,
+   "encoding": "lossy q92",
+   "source": "presentation/out/history_tests.png",
+   "source_px": [
+    3328,
+    1440
+   ],
+   "slot_slide_px": "1664x720",
+   "shows": "Results of the repo's 4 test scripts, re-run here on CPU. Left: largest difference between the ROS-node code (NumPy) and the simulator code (JAX) per check, log axis with exact zeros in a '0' column, against each test's pass limit. Right: AR-tag localisation errors on synthetic images and pose-fusion errors with simulated odometry and simulated tag fixes, against their pass limits.",
+   "takeaway": "All four scripts pass: the node and the simulator compute the same commands to floating-point round-off (<= 3e-14), the whole node reproduces the simulator's RMS to 6e-5 cm on flat controllers (5e-3 cm on terrain ones, limit 0.01 cm), and the AR-tag code meets its accuracy limits in synthetic tests.",
+   "key_numbers": "Commands: 0 to 2.65e-14 (limit 1e-9); tables 7.8e-14 and 4.8e-7 (limit 1e-4); whole node 6.4e-5 / 4.9e-3 cm (limit 0.01); AR tags median 2.31 / 1.19 cm (limits 3 / 1.5), 95th pct 6.88 / 8.77 cm (limit 10), tags seen in 55 / 54 of 60 poses; fusion RMS 1.58 cm (limit 2), max 3.73 (limit 5); 27 fixes rejected, 27 outliers injected.",
+   "caveats": "Implementation-consistency checks, not measurements on the robot. Localiser images are synthetic (rendered tags + pixel noise); the fusion test uses no images at all: simulated odometry with an injected 3 % scale error and 0.3 deg/s yaw drift (hence 'odometry alone ends 117.6 cm off', not the real robot's drift) and simulated tag fixes. The test only requires rejected >= injected outliers. Table differences mix m, m/s and rad. test_node_offline.py was run with its print format widened (6.3f -> .7f) to read the differences; OpenCV for test_artag.py was installed in a scratch folder. Re-run independently by the reviewer: identical output.",
+   "slide_use": "Rigor slide ('how we know the robot runs the same code as the simulator').",
+   "manifest": "presentation/out/history_manifest.json"
+  },
+  {
+   "name": "history_timeline",
+   "file": "assets/deck/history_timeline.webp",
+   "width": 2000,
+   "height": 865,
+   "size_kb": 105.0,
+   "css_width": 1000,
+   "css_height": 432,
+   "transparent": false,
+   "encoding": "lossy q92",
+   "source": "presentation/out/history_timeline.png",
+   "source_px": [
+    3328,
+    1440
+   ],
+   "slot_slide_px": "1664x720",
+   "shows": "Swim-lane timeline Nov 19 - Dec 9 (days without commits compressed; Nov 25 - Dec 4 folded into one 'no commits' column): milestones in simulation & RL, ROS 2 & Gazebo, terrain & safety, tuning & analysis (each a commit), and real-robot runs logged per day as bars (Dec 8: 49 kept + 20 logged, later deleted, hollow).",
+   "takeaway": "The project ran in two bursts: Nov 19-24 (simulator, ROS node, pure RL, residual RL, Gazebo) and Dec 5-9 (terrain branch, late-pose RL, dataset, Optuna, slow paths, merge, terrain runs); most real-robot runs (125 of 161) came in the last three days.",
+   "key_numbers": "Real runs per day: Nov 19 4, Nov 23 10, Nov 24 5, Dec 6 17, Dec 7 25, Dec 8 49 (+20 deleted), Dec 9 51; no commits Nov 25 - Dec 4; terrain branch Dec 5 03:16, merged Dec 9 12:34.",
+   "caveats": "x axis is not linear in time (active days widened, idle days narrowed, 10-day gap folded); the figure says so bottom-left. Milestones sit at commit time, except the two uneven-run batches, placed at their first run (they were committed later). 'IMU QoS fix' (3b2fd8e) made the node receive the IMU whether it is published reliable or best effort (the node had subscribed since the terrain branch); 'Classical vs RL rebuilt' (47dc762) re-ran a table first written on Dec 8 (1511975). The 20 deleted Dec 8 runs were in runs/slower_real_uneven; why they were deleted is not recorded.",
+   "slide_use": "Project history / scope-growth slide (opening of the 'how it went' section).",
+   "manifest": "presentation/out/history_manifest.json"
+  },
+  {
+   "name": "history_validation",
+   "file": "assets/deck/history_validation.webp",
+   "width": 2000,
+   "height": 865,
+   "size_kb": 130.3,
+   "css_width": 1000,
+   "css_height": 432,
+   "transparent": false,
+   "encoding": "lossy q92",
+   "source": "presentation/out/history_validation.png",
+   "source_px": [
+    3328,
+    1440
+   ],
+   "slot_slide_px": "1664x720",
+   "shows": "For 20 controllers / policy versions and the AR-tag fusion: where a result exists in the repo or its git history - MuJoCo, real-like simulator, node-vs-simulator tests, Gazebo (logged runs or results tables) - and how many runs were logged on the real robot on the flat and the uneven floor.",
+   "takeaway": "Every controller has simulation results, and the classical controllers and all flat-trained RL policies ran on the robot; the terrain-trained v5 policies, the four terrain controllers (two with IMU feed-forward) and the AR-tag pose never ran on the robot.",
+   "key_numbers": "Real runs per row sum to 161 (121 flat, 40 uneven) + 20 deleted Lab 8 uneven runs; 17 controllers in the node-vs-sim test; Gazebo logs for 5 controllers (4 runs each); real-like simulator results for 14 of the 16 Lab 8 / pure pursuit / RL rows, all but the two v5 policies; 4 of them (pure RL, v1 RL + Lab 8, v2, v1 RL + PP) only in the Dec 8 version of results/classical_vs_rl.md.",
+   "caveats": "A check mark means a result exists, not that it is good. MuJoCo check for policies = the validation RMS stored in each policy file; terrain rows were only run as short MuJoCo smoke tests. Gazebo checks for v3/v4 come from results tables without logs. Node = sim was re-run at the head, so the deleted v1/v2 files have none. The AR-tag row's check is test_artag.py (synthetic data), not a node-vs-sim comparison.",
+   "slide_use": "Improvements / next-steps slide (what still needs the robot), or a rigor backup slide.",
+   "manifest": "presentation/out/history_manifest.json"
+  },
+  {
+   "name": "real_bag_speed",
+   "file": "assets/deck/real_bag_speed.webp",
+   "width": 1600,
+   "height": 1440,
+   "size_kb": 129.4,
+   "css_width": 800,
+   "css_height": 720,
+   "transparent": false,
+   "encoding": "lossy q92",
+   "source": "presentation/out/real_bag_speed.png",
+   "source_px": [
+    1600,
+    1440
+   ],
+   "slot_slide_px": "800x720",
+   "shows": "Raw rosbag data from the real-robot runs: commanded speed (/cmd_vel) vs odometry speed (0.5 s average) on the eight for Lab 8 (Nov 19) and pure RL (Nov 23).",
+   "takeaway": "Commanding the 0.22 m/s limit, the robot does about 0.19 m/s under Lab 8 and only about 0.16 m/s under pure RL, which at that limit also commands about 1 rad/s of turn (median |w_cmd| per run: pure RL 0.93-1.06, Lab 8 0.19-0.29 rad/s); the speed response lags the command by about 0.16-0.29 s under Lab 8 (pure RL's speed fit is weak, r 0.35-0.69) and the turn rate by at most 0.16 s.",
+   "key_numbers": "7 command bursts in 4 bags match the run logs to log rounding (max |command difference| 5e-06); speed at the limit: Lab 8 0.185-0.196 m/s, pure RL 0.154-0.158 m/s; best-fit lag speed 0.10-0.29 s, turn rate 0.01-0.16 s; median |w_cmd| while v_cmd is at the limit: Lab 8 0.19-0.29, pure RL 0.93-1.06 rad/s",
+   "caveats": "Odometry, not ground truth; the raw /odom twist jumps between a low and a high value (mostly two low messages, then one high), so plotted speeds are computed from the pose over 0.5 s; lags are the best correlation of the command with that twist (0-0.6 s, 0.01 s steps), so they are rough. Lab 8 bag ranges include its 4 Nov 19 bursts (3 eights + 1 full star); a 5th bag (real_rl_figure8) has /odom only.",
+   "slide_use": "Difficulties: actuator limits / why the slow paths.",
+   "manifest": "presentation/out/real_manifest.json"
+  },
+  {
+   "name": "real_err_time_star",
+   "file": "assets/deck/real_err_time_star.webp",
+   "width": 2000,
+   "height": 721,
+   "size_kb": 111.0,
+   "css_width": 1000,
+   "css_height": 360,
+   "transparent": false,
+   "encoding": "lossy q92",
+   "source": "presentation/out/real_err_time_star.png",
+   "source_px": [
+    3328,
+    1200
+   ],
+   "slot_slide_px": "1664x600",
+   "shows": "Tracking error vs time for the same four star runs; grey bands = the reference pivots at a corner.",
+   "takeaway": "The classical controllers' errors peak within about 2 s after each corner pivot (Lab 8 0.8-2.05 s, pure pursuit 0.1-1.8 s), when the reference sets off along the next edge; the two residual runs have lower peaks (maximum error: pure pursuit 8.7 vs RL+PP v4 5.3 cm; Lab 8 5.6 vs RL+Lab 8 v3 1.7 cm).",
+   "key_numbers": "Lab 8 max 5.63 cm at t=40.0 s; RL + Lab 8 v3 (op) max 1.72 cm at t=26.0 s; Pure pursuit max 8.70 cm at t=50.3 s; RL + PP v4 (smo) max 5.30 cm at t=25.6 s",
+   "caveats": "Narrow spikes are 0.15-0.4 s stretches where the logged odometry pose did not update while the reference moved; Lab 8's 5.63 cm maximum ends one of them (0.2 s, 3.8 -> 5.6 cm). One run per controller (Lab 8: best of 2).",
+   "slide_use": "Results / where errors come from.",
+   "manifest": "presentation/out/real_manifest.json"
+  },
+  {
+   "name": "real_gap_ladder",
+   "file": "assets/deck/real_gap_ladder.webp",
+   "width": 2000,
+   "height": 865,
+   "size_kb": 80.1,
+   "css_width": 1000,
+   "css_height": 432,
+   "transparent": false,
+   "encoding": "lossy q92",
+   "source": "presentation/out/real_gap_ladder.png",
+   "source_px": [
+    3328,
+    1440
+   ],
+   "slot_slide_px": "1664x720",
+   "shows": "Sim-to-real gap per controller on the nominal-speed eight, sine and spiral: MuJoCo (open circle), Gazebo (open square) and real-robot runs (dots), log x.",
+   "takeaway": "Relative to their simulation numbers, the learned controllers lose the most on the way to reality: residual RL v1 is 0.01-0.04 cm in MuJoCo, 0.2-0.6 cm in Gazebo and 2-27 cm on the real robot, pure RL 0.04 -> 1.8 -> 5-18 cm, while the classical controllers degrade least (Lab 8 eight 0.22 -> 0.49 -> 1.6-2.9 cm). In absolute real error the picture is mixed: on the sine RL+PP v1 (2.1 cm) beat pure pursuit (5.8 cm), on the spiral it did not (27.4 vs 0.9 cm); single runs.",
+   "key_numbers": "eight: Lab 8 0.22 / 0.49 / 1.55-2.90 cm (n=4); pure RL 0.04 / 1.81 / 5.45-17.58 cm (n=9); spiral: RL+PP v1 0.02 / 0.23 / 27.36 cm; real median / MuJoCo: classical 5-9x, learned 54x or more",
+   "caveats": "Nominal paths ask up to 0.25 m/s of a wheel; the real wheels top out near 0.19 m/s. Real runs are 1-9 per cell, MuJoCo/Gazebo are single deterministic numbers from results/*.md (rounded to 0.01 cm, so the learned ratios are rough).",
+   "slide_use": "Sim-to-real gap slide (difficulties).",
+   "manifest": "presentation/out/real_manifest.json"
+  },
+  {
+   "name": "real_iterations",
+   "file": "assets/deck/real_iterations.webp",
+   "width": 2000,
+   "height": 865,
+   "size_kb": 91.4,
+   "css_width": 1000,
+   "css_height": 432,
+   "transparent": false,
+   "encoding": "lossy q92",
+   "source": "presentation/out/real_iterations.png",
+   "source_px": [
+    3328,
+    1440
+   ],
+   "slot_slide_px": "1664x720",
+   "shows": "All 161 real-robot runs in time order by session (Nov 19 to Dec 9), coloured by controller family, with the session median and goal counts.",
+   "takeaway": "Session medians dropped from 15.5 and 9.8 cm (Dec 6-7, nominal paths) to 1.8 cm on the Dec 8 slow paths, which never ask a wheel for more than 0.17 m/s (the real wheels top out near 0.19 m/s); the sessions also differ in paths and controllers, so this is a trend, not a controlled comparison.",
+   "key_numbers": "Nov 19 nominal: n=4, median 2.59 cm, goal 4/4; Nov 23 nominal: n=10, median 8.60 cm, goal 10/10; Nov 24 nominal: n=5, median 5.08 cm, goal 5/5; Dec 6 nominal: n=17, median 15.49 cm, goal 11/17; Dec 7 nominal: n=25, median 9.84 cm, goal 18/25; Dec 8 nominal: n=4, median 3.86 cm, goal 4/4; Dec 8 slow: n=45, median 1.84 cm, goal 36/45; Dec 9 flat slow: n=11, median 2.61 cm, goal 9/11; Dec 9 uneven slow: n=40, median 2.59 cm, goal 36/40",
+   "caveats": "Sessions test different controller mixes and paths, so session medians are not a controlled comparison.",
+   "slide_use": "Project timeline / iteration slide.",
+   "manifest": "presentation/out/real_manifest.json"
+  },
+  {
+   "name": "real_jitter",
+   "file": "assets/deck/real_jitter.webp",
+   "width": 2000,
+   "height": 865,
+   "size_kb": 112.5,
+   "css_width": 1000,
+   "css_height": 432,
+   "transparent": false,
+   "encoding": "lossy q92",
+   "source": "presentation/out/real_jitter.png",
+   "source_px": [
+    3328,
+    1440
+   ],
+   "slot_slide_px": "1664x720",
+   "shows": "Turn-command jitter (mean |change of w| per step) vs RMS error: Gazebo means from results/gazebo_v4.md and every real slow-path run, Lab 8 family and pure pursuit family.",
+   "takeaway": "The late-data residual on Lab 8 (v4) is as smooth as Lab 8 itself (Gazebo jitter 0.014 vs 0.014, v1 0.284; real median 0.016 vs 0.018 rad/s per step) and among the most accurate on the real robot (median 1.12 cm); on the robot, tuned Lab 8 and the other RL+Lab 8 versions chatter 6.1-7.8x more than Lab 8, and tuned pure pursuit and RL+PP v1, v3 and Dec 9 2.2-3.1x more than pure pursuit.",
+   "key_numbers": "Gazebo jitter Lab 8 0.014, RL+Lab 8 v1 0.284, v3 0.072, v4 0.014; real median jitter: lab8 0.018, lab8_tuned 0.138, rl_lab8_v1 0.114, rl_lab8_dec9 0.111, rl_lab8_op 0.141, rl_lab8_smo 0.016, pp 0.050, pp_tuned 0.112, rl_pp_v1 0.121, rl_pp_dec9 0.155, rl_pp_op 0.113, rl_pp_smo 0.050",
+   "caveats": "Gazebo jitter as published in results/gazebo_v4.md (per 50 ms step); the Dec 6 Gazebo logs behind it are not in the repo, and in the Nov 24 Gazebo logs that are, each command repeats for 2 rows (the simulated state updates every 0.1 s), which would halve per-step jitter, so compare Gazebo values with each other, not with the real ones. Real = per 50 ms control step from the run logs. Jitter alone does not predict error on the real robot (log-log r = 0.22, -0.00).",
+   "slide_use": "Design / RL smoothing slide.",
+   "manifest": "presentation/out/real_manifest.json"
+  },
+  {
+   "name": "real_overlay_star",
+   "file": "assets/deck/real_overlay_star.webp",
+   "width": 2000,
+   "height": 1324,
+   "size_kb": 144.4,
+   "css_width": 1000,
+   "css_height": 662,
+   "transparent": false,
+   "encoding": "lossy q92",
+   "source": "presentation/out/real_overlay_star.png",
+   "source_px": [
+    2176,
+    1440
+   ],
+   "slot_slide_px": "1088x720",
+   "shows": "x-y paths of the best real run of Lab 8 vs RL+Lab 8 v3 (op) and pure pursuit vs RL+PP v4 (smo) on the slow star, flat floor, with a 5 cm-scale zoom on one tip.",
+   "takeaway": "On the slow star these two residual runs had about half the error of their base controller: Lab 8 1.67 -> RL+Lab 8 v3 0.61 cm, pure pursuit 2.78 -> RL+PP v4 1.36 cm (single runs; the Lab 8 run is the better of 2).",
+   "key_numbers": "Lab 8 1.67 cm (star_slow_lab8_20261208-150720); RL + Lab 8 v3 (op) 0.61 cm (star_slow_rl_lab8_v3_20261208-141649); Pure pursuit 2.78 cm (star_slow_pp_20261208-150911); RL + PP v4 (smo) 1.36 cm (star_slow_rl_pp_v4_20261208-142721); other residuals on the same path and floor: RL+Lab 8 v4 1.33, RL+Lab 8 Dec 9 2.61, RL+PP v3 1.84, RL+PP Dec 9 1.32 cm",
+   "caveats": "One run per controller (Lab 8: best of 2); not every residual beat its base on this path (RL+Lab 8 Dec 9 was worse than Lab 8); run-to-run spread is a median 2.6x (real_repeatability); odometry frame (drift not visible).",
+   "slide_use": "Results slide next to real_err_time_star.",
+   "manifest": "presentation/out/real_manifest.json"
+  },
+  {
+   "name": "real_pure_rl",
+   "file": "assets/deck/real_pure_rl.webp",
+   "width": 2000,
+   "height": 865,
+   "size_kb": 155.8,
+   "css_width": 1000,
+   "css_height": 432,
+   "transparent": false,
+   "encoding": "lossy q92",
+   "source": "presentation/out/real_pure_rl.png",
+   "source_px": [
+    3328,
+    1440
+   ],
+   "slot_slide_px": "1664x720",
+   "shows": "Why pure RL failed on the real eight: x-y paths (Lab 8 vs pure RL best/worst of 9 runs), commanded speed at the 0.22 m/s limit, commanded vs measured turn rate (real, worst pure-RL run), and the bang-bang turn command in Gazebo.",
+   "takeaway": "Pure RL commanded the 0.22 m/s speed limit on 42-86% of steps (Lab 8 7-15%) and the robot achieved only 0.33-0.42 of its commanded turn rate (Lab 8 0.77-0.86); its error on the eight was 5.45-17.58 cm over 9 runs vs Lab 8 1.88-2.90 cm (3 runs, Nov 19).",
+   "key_numbers": "pure RL real eight n=9, 5.45-17.58 cm, median 8.56; shown worst run: speed limit 49% vs Lab 8 7% of steps, turn ratio 0.33 vs 0.86; Gazebo eight at +-2 rad/s: pure RL 39%, Lab 8 0% of steps",
+   "caveats": "Measured turn rate from odometry (5-step smoothing). Lab 8 run is from Nov 19 (runs/ros), pure RL from Nov 23. The traces show one run each (the worst pure-RL run, 17.58 cm).",
+   "slide_use": "Pure-RL difficulties slide.",
+   "manifest": "presentation/out/real_manifest.json"
+  },
+  {
+   "name": "real_repeatability",
+   "file": "assets/deck/real_repeatability.webp",
+   "width": 2000,
+   "height": 865,
+   "size_kb": 143.7,
+   "css_width": 1000,
+   "css_height": 432,
+   "transparent": false,
+   "encoding": "lossy q92",
+   "source": "presentation/out/real_repeatability.png",
+   "source_px": [
+    3328,
+    1440
+   ],
+   "slot_slide_px": "1664x720",
+   "shows": "All 29 real-robot configurations (controller x path x floor) that were run 2+ times: every run as a dot, worst/best ratio as a label, sorted by that ratio.",
+   "takeaway": "Repeat runs of the same controller on the same path differ by a median factor 2.6; 17 of 29 configurations differ by 2x or more, so single runs cannot rank controllers that are within 2x.",
+   "key_numbers": "median worst/best 2.59; 17/29 >= 2x; most repeatable: RL+Lab 8 v4 spiral slow 1.10x; least: RL+PP v4 spiral 36.7x; within one day only (26 configurations): median 2.46, 15 >= 2x",
+   "caveats": "n = 2-9 per configuration; grouped by physical path (the logged name 'star' was the full-size star on Dec 6 and the half-size one later); 3 configurations (†) pool runs from 2 days; 3 Lab 8 sine runs have an uncertain floor; error from wheel odometry.",
+   "slide_use": "Rigor slide: run-to-run variability.",
+   "manifest": "presentation/out/real_manifest.json"
+  },
+  {
+   "name": "real_scorecard",
+   "file": "assets/deck/real_scorecard.webp",
+   "width": 2000,
+   "height": 865,
+   "size_kb": 94.2,
+   "css_width": 1000,
+   "css_height": 432,
+   "transparent": false,
+   "encoding": "lossy q92",
+   "source": "presentation/out/real_scorecard.png",
+   "source_px": [
+    3328,
+    1440
+   ],
+   "slot_slide_px": "1664x720",
+   "shows": "Scorecard of the 10 controllers run 7+ times on the slow paths (Dec 8-9, flat + uneven pooled; RL v1, 1 run each, left out): every run's RMS error with the median, the share that reached the goal, and the median share of saturated steps.",
+   "takeaway": "RL+PP · v4 (smo), RL+Lab 8 · v3 (op) and RL+Lab 8 · v4 (smo) have the lowest median errors (0.99-1.12 cm, too close to rank among themselves) and rarely saturate (median 0-1% of steps); RL+PP v3 does not share this (median 4.52 cm, 32% saturated); tuned pure pursuit is worst (median 22 cm, 3/10 reached the goal, 75% of steps saturated).",
+   "key_numbers": "RL+PP · v4 (smo) median 0.99 cm, goal 7/7, sat 1%; RL+Lab 8 · v3 (op) median 1.00 cm, goal 9/10, sat 1%; RL+Lab 8 · v4 (smo) median 1.12 cm, goal 8/8, sat 0%; Lab 8 median 1.68 cm, goal 13/13, sat 0%; Pure pursuit median 1.98 cm, goal 7/8, sat 11%; RL+PP · Dec 9 median 2.36 cm, goal 7/9, sat 22%; Lab 8 · tuned gains median 3.03 cm, goal 11/12, sat 36%; RL+PP · v3 (op) median 4.52 cm, goal 6/9, sat 32%; RL+Lab 8 · Dec 9 median 4.73 cm, goal 8/8, sat 11%; PP · tuned gains median 22.04 cm, goal 3/10, sat 75%",
+   "caveats": "Pooled over paths and floors; each controller ran a different mix (n_flat/n_uneven in real_scorecard.csv); n = 7-13 runs per controller; error from wheel odometry.",
+   "slide_use": "Summary results slide.",
+   "manifest": "presentation/out/real_manifest.json",
+   "stale_note": "Pools flat and uneven runs and keeps the three uncertain-floor Lab 8 sine runs; the site's results tables split by floor, so medians differ (e.g. Lab 8 flat without those runs: 1.36 cm, docs/data/real_slow_flat.csv). Quote the site's canonical values from website/data/numbers.md."
+  },
+  {
+   "name": "real_slow_flat",
+   "file": "assets/deck/real_slow_flat.webp",
+   "width": 2000,
+   "height": 865,
+   "size_kb": 95.8,
+   "css_width": 1000,
+   "css_height": 432,
+   "transparent": false,
+   "encoding": "lossy q92",
+   "source": "presentation/out/real_slow_flat.png",
+   "source_px": [
+    3328,
+    1440
+   ],
+   "slot_slide_px": "1664x720",
+   "shows": "Every real-robot run on the four slow paths (sine, spiral, round star, star) on the flat floor, Dec 8-9: one dot per run (colour = controller family, marker = policy version or tuned gains), x = RMS error of the tracked point (log), with the real-like simulator's prediction as a grey tick; x = run did not reach the goal.",
+   "takeaway": "On the slow flat paths three residual RL policies have the lowest real medians (RL+Lab 8 v3 0.86, RL+PP v4 0.97, RL+Lab 8 v4 1.01 cm vs Lab 8 1.67 cm); RL+Lab 8 v4 stayed within 0.70-1.33 cm on all 4 paths, while tuned pure pursuit did not reach the goal in 6 of 7 runs.",
+   "key_numbers": "RL+Lab 8 v4 0.70-1.33 cm (n=5); RL+Lab 8 v3 0.61-2.73 cm (n=5); Lab 8 0.81-12.02 cm (n=9); PP tuned 1/7 reached the goal; real-like sim mean: Lab 8 0.95, RL+Lab 8 v4 0.64, PP 1.39 cm",
+   "caveats": "Error from wheel odometry (what the controller saw), not ground truth. 1-2 runs per cell (Lab 8 sine: 5); the 3 bracketed Lab 8 sine runs (Dec 8 15:35-15:37) may have been on uneven terrain (logged minutes before an uneven session); Lab 8 flat median without them 1.36 cm.",
+   "slide_use": "Headline results slide: 'what works on the real robot'.",
+   "manifest": "presentation/out/real_manifest.json",
+   "stale_note": "The Lab 8 median in the takeaway (1.67 cm) includes three sine_slow runs of uncertain floor (fig_real.py:42-47); without them it is 1.36 cm (docs/data/real_slow_flat.csv). The figure marks those runs. Quote the site's canonical value from website/data/numbers.md."
+  },
+  {
+   "name": "real_slow_uneven",
+   "file": "assets/deck/real_slow_uneven.webp",
+   "width": 2000,
+   "height": 865,
+   "size_kb": 83.3,
+   "css_width": 1000,
+   "css_height": 432,
+   "transparent": false,
+   "encoding": "lossy q92",
+   "source": "presentation/out/real_slow_uneven.png",
+   "source_px": [
+    3328,
+    1440
+   ],
+   "slot_slide_px": "1664x720",
+   "shows": "Same layout as real_slow_flat for the 40 real runs on the uneven terrain (Dec 9; sine, spiral, star slow).",
+   "takeaway": "On uneven terrain 36 of 40 runs reached the goal; RL+Lab 8 v4, pure pursuit and Lab 8 stay at 1.2-4.3 cm, tuned gains have the worst medians, and the two largest errors are RL v3 runs (74.7 and 40.4 cm).",
+   "key_numbers": "40 runs, 36 reached goal, median 2.59 cm, range 0.93-74.67 cm",
+   "caveats": "One Lab 8 star run (*) was logged in runs/real; its floor is inferred from IMU pitch. Sim ticks are flat-floor predictions.",
+   "slide_use": "Uneven-terrain / robustness slide.",
+   "manifest": "presentation/out/real_manifest.json"
+  },
+  {
+   "name": "real_transfer",
+   "file": "assets/deck/real_transfer.webp",
+   "width": 1600,
+   "height": 1440,
+   "size_kb": 103.1,
+   "css_width": 800,
+   "css_height": 720,
+   "transparent": false,
+   "encoding": "lossy q92",
+   "source": "presentation/out/real_transfer.png",
+   "source_px": [
+    1600,
+    1440
+   ],
+   "slot_slide_px": "800x720",
+   "shows": "For every flat-floor slow-path run of the 10 controllers that have a real-like simulation number (54 runs): real RMS error divided by the real-like simulator's RMS for the same controller and path; rows sorted by the median ratio (in the row label) and split by the controllers' median turn-command jitter on the robot.",
+   "takeaway": "Every controller's median run was worse on the robot than in the real-like simulator: by 1.2-1.9x for the 4 whose turn command stayed smooth (jitter <= 0.045 rad/s per step: PP, Lab 8, RL+Lab 8 v4, RL+PP v4) and 2.4-18.8x for the 6 that chattered (>= 0.098); the simulator's ranking of controllers only partly holds (Spearman 0.55; MuJoCo 0.15).",
+   "key_numbers": "PP 1.2x (n=5, jitter 0.042); Lab 8 1.7x (n=9, jitter 0.018); RL+Lab 8 v4 1.7x (n=5, jitter 0.014); RL+PP v4 1.9x (n=4, jitter 0.045); RL+Lab 8 v3 2.4x (n=5, jitter 0.153); RL+PP Dec 9 3.2x (n=5, jitter 0.164); Lab 8 tuned 5.6x (n=5, jitter 0.162); RL+Lab 8 Dec 9 18.5x (n=5, jitter 0.098); RL+PP v3 18.6x (n=4, jitter 0.139); PP tuned 18.8x (n=7, jitter 0.111); Spearman real median vs real-like mean 0.55, vs MuJoCo mean 0.15 (n=10 controllers)",
+   "caveats": "Real error from odometry; the real-like simulator is flat-floor only (1 step delay, 0.18 s wheel lag, wheels capped at 0.19 m/s). RL v1 is not shown: the current results/classical_vs_rl.md has no v1 row (its Dec 8 version, commit 1511975, gave real-like slow-path means of 0.40 cm for RL+Lab 8 v1 and 0.53 cm for RL+PP v1). Lowest single-run ratio 0.98. A ratio also depends on the denominator: RL+Lab 8 v3 has the lowest real median here (0.86 cm) but a 2.4x ratio because it was also very good in simulation. Jitter is measured on the robot (median per controller, flat-floor runs only; real_jitter pools flat + uneven), so chatter may be a symptom of the mismatch as much as a cause; 4-9 runs per row. Lab 8's 3 bracketed runs are the floor-uncertain sine runs; without them its median ratio is 1.2x.",
+   "slide_use": "Rigor / sim-to-real slide (pairs with real_gap_ladder).",
+   "manifest": "presentation/out/real_manifest.json",
+   "stale_note": "The Spearman values on the figure (0.55 real-like, 0.15 MuJoCo) use the rounded results/classical_vs_rl.md values and a slightly different run set; the site's analysis gives 0.55 and 0.12 (docs/data/sim_rank.csv; canonical: website/data/numbers.md)."
+  },
+  {
+   "name": "real_tuned",
+   "file": "assets/deck/real_tuned.webp",
+   "width": 2000,
+   "height": 1324,
+   "size_kb": 135.8,
+   "css_width": 1000,
+   "css_height": 662,
+   "transparent": false,
+   "encoding": "lossy q92",
+   "source": "presentation/out/real_tuned.png",
+   "source_px": [
+    2176,
+    1440
+   ],
+   "slot_slide_px": "1088x720",
+   "shows": "Default vs Optuna-tuned gains for Lab 8 and pure pursuit on the 4 slow paths: MuJoCo and real-like simulation means vs every real run (flat and uneven), with goal counts.",
+   "takeaway": "Gains tuned in MuJoCo looked 3.6-6.3x better there (slow-path means), the real-like simulator already showed less (Lab 8 3.5x better, pure pursuit no better: 1.39 vs 1.44 cm), and on the robot they transferred poorly: tuned pure pursuit reached the goal in 1 of 7 flat runs (median 26.84 vs 2.49 cm); tuned Lab 8 had a somewhat better flat median (1.26 vs 1.67 cm, n = 5 vs 9) but a worse uneven one (4.74 vs 1.95 cm) and its turn command chatters (real_tuned_trace).",
+   "key_numbers": "MuJoCo mean Lab 8 0.19 -> 0.03 cm, PP 1.03 -> 0.29 cm; real-like Lab 8 0.95 -> 0.27, PP 1.39 -> 1.44; real median flat Lab 8 1.67 vs tuned 1.26 cm; uneven 1.95 vs 4.74 cm; PP flat 2.49 vs tuned 26.84 cm",
+   "caveats": "Pooled over 4 paths (vertical position within a row = path). Tuning used MuJoCo + a 50 ms delay model, not the real-like simulator. Lab 8 flat includes 3 floor-uncertain sine runs (median without them 1.36 cm).",
+   "slide_use": "Difficulties: tuning in simulation.",
+   "manifest": "presentation/out/real_manifest.json"
+  },
+  {
+   "name": "real_tuned_trace",
+   "file": "assets/deck/real_tuned_trace.webp",
+   "width": 1600,
+   "height": 1440,
+   "size_kb": 164.5,
+   "css_width": 800,
+   "css_height": 720,
+   "transparent": false,
+   "encoding": "lossy q92",
+   "source": "presentation/out/real_tuned_trace.png",
+   "source_px": [
+    1600,
+    1440
+   ],
+   "slot_slide_px": "800x720",
+   "shows": "Turn-rate command and measured (odometry) turn rate for default vs tuned Lab 8 on the slow spiral, flat floor.",
+   "takeaway": "With the tuned gains (k about 8.5 vs 1) the real robot's turn command oscillates with a sustained 1.0 s period: turn-command jitter 0.209 vs 0.010 rad/s per step.",
+   "key_numbers": "default 0.81 cm, tuned 1.26 cm; w_cmd std 0.19 vs 0.85 rad/s; dominant period 1.03 vs 4.57 s; jitter on every slow-path run: tuned 0.077-0.213 (n=12), default 0.010-0.037 (n=13)",
+   "caveats": "One run each in the traces (representative: every tuned run chatters more than every default run); 15 s window of a 43 s run; measured turn rate from odometry.",
+   "slide_use": "Difficulties: tuning in simulation (pairs with real_tuned).",
+   "manifest": "presentation/out/real_manifest.json"
+  },
+  {
+   "name": "real_turn_follow",
+   "file": "assets/deck/real_turn_follow.webp",
+   "width": 2000,
+   "height": 1324,
+   "size_kb": 143.7,
+   "css_width": 1000,
+   "css_height": 662,
+   "transparent": false,
+   "encoding": "lossy q92",
+   "source": "presentation/out/real_turn_follow.png",
+   "source_px": [
+    2176,
+    1440
+   ],
+   "slot_slide_px": "1088x720",
+   "shows": "For all 161 real runs: how much of the commanded turn rate the robot achieved (odometry slope) vs the share of steps commanding the 0.22 m/s speed limit, and vs the RMS error.",
+   "takeaway": "Runs in which the robot turned as commanded were accurate (turn ratio >= 0.6: median 1.25 cm, 56 of 56 reached the goal; below 0.6: median 9.08 cm, 77 of 105), and runs that commanded the 0.22 m/s limit more often turned less than commanded (r = -0.64).",
+   "key_numbers": "r(speed-limit share, turn ratio) = -0.64; r(turn ratio, log RMS) = -0.83; n = 161",
+   "caveats": "Correlation, not proof of cause: a controller that falls behind also asks for top speed. Turn ratio = least-squares slope of the odometry turn rate on the commanded one (best lag 0-0.5 s).",
+   "slide_use": "Difficulties: actuator limits (pairs with real_bag_speed).",
+   "manifest": "presentation/out/real_manifest.json"
+  },
+  {
+   "name": "sim_classical_vs_rl",
+   "file": "assets/deck/sim_classical_vs_rl.webp",
+   "width": 2000,
+   "height": 865,
+   "size_kb": 180.3,
+   "css_width": 1000,
+   "css_height": 432,
+   "transparent": false,
+   "encoding": "lossy q92",
+   "source": "presentation/out/sim_classical_vs_rl.png",
+   "source_px": [
+    3328,
+    1440
+   ],
+   "slot_slide_px": "1664x720",
+   "shows": "Heat map of mean RMS error for 10 controllers (Lab 8 and pure pursuit: untuned, Optuna-tuned, and with the RL residual: Dec 9 retrain, v3, v4) on 50 held-out paths (MuJoCo, 50 ms delay, real-like), 5 shared test paths and 4 slow paths (MuJoCo, real-like). Colour = error / best in its column (log); outlined = best in column.",
+   "takeaway": "Against tuned classical gains, RL + Lab 8 still has the lowest error in MuJoCo and with 50 ms delay, but in the real-like model the margin shrinks to a few percent (held-out: 1.171 vs 1.235 cm) and the tuned Lab 8 is best on the slow paths (0.27 cm).",
+   "key_numbers": "held-out MuJoCo: RL + Lab 8 (Dec 9) 0.015, v3 0.020, tuned Lab 8 0.061, Lab 8 0.260, pure pursuit 1.480 cm; held-out real-like: v3 1.171, Dec 9 1.204, tuned Lab 8 1.235, Lab 8 1.868 cm; shared real-like: v3 3.99, Lab 8 4.74, tuned Lab 8 5.60 cm; slow real-like: tuned Lab 8 0.27, RL + Lab 8 0.36 cm",
+   "caveats": "Simulation only; real-like = delayed unicycle with the lag and wheel cap said to be measured on the robot, nothing trained or tuned on it; the held-out paths were used to pick the v3/v4 RL settings (stated on the figure); shared = eight, sine, spiral, half-size star, star_round; slow = 4 of those shapes driven so no wheel needs more than 0.17 m/s; shared/slow columns are rounded to 0.01 cm (slow MuJoCo best is a 0.01 tie).",
+   "slide_use": "Results slide: fair comparison (tuned classical vs RL); good closing evidence for 'rigor'.",
+   "manifest": "presentation/out/sim_manifest.json"
+  },
+  {
+   "name": "sim_dataset",
+   "file": "assets/deck/sim_dataset.webp",
+   "width": 2000,
+   "height": 865,
+   "size_kb": 147.3,
+   "css_width": 1000,
+   "css_height": 432,
+   "transparent": false,
+   "encoding": "lossy q92",
+   "source": "presentation/out/sim_dataset.png",
+   "source_px": [
+    3328,
+    1440
+   ],
+   "slot_slide_px": "1664x720",
+   "shows": "First 3 of the 200 training paths of each of the 10 path families (5 smooth, 5 corner), regenerated exactly as train_rl.py draws them, with each family's mean duration and length over all 200 and a scale bar.",
+   "takeaway": "The Dec 9 / v3 / v4 / v5 policies were trained on 2000 varied x(t), y(t) paths with random speed limits, including corner paths where the reference stops.",
+   "key_numbers": "10 families x 200 = 2000 paths; mean duration 17.5 s (arc) to 53.0 s (curl), mean length 2.4 m (arc) to 7.4 m (lanechange); corner families stopped 12-32% of the time; top speed 0.10-0.20 m/s, turn rate 0.8-1.5 rad/s",
+   "caveats": "Pure RL and v1 used an older 5-family bank (figure-8s, waypoint routes with wide or tight rounded corners, sines, spirals; 200 each = 1000 paths; not shown); 3 of 200 paths per family are examples, not the distribution.",
+   "slide_use": "RL training slide (training data); also supports 'scope'.",
+   "manifest": "presentation/out/sim_manifest.json"
+  },
+  {
+   "name": "sim_dataset_bare",
+   "file": "assets/deck/sim_dataset_bare.webp",
+   "width": 2000,
+   "height": 865,
+   "size_kb": 135.2,
+   "css_width": 1000,
+   "css_height": 432,
+   "transparent": true,
+   "encoding": "lossless",
+   "source": "presentation/out/sim_dataset_bare.png",
+   "source_px": [
+    3328,
+    1440
+   ],
+   "slot_slide_px": "1664x720",
+   "shows": "The same paths as sim_dataset.png (first 3 of the 200 training paths of each of the 10 families, regenerated exactly as train_rl.py draws them) with no text at all and a transparent background: no group headers, family names, stats, scale bars or note. Top row = the 5 smooth families (arc, clothoid, straightarc, curl, lanechange), bottom row = the 5 corner families (jagged, polygon, zigzag, manhattan, arcline); dot = start, heading right; darkest = first path.",
+   "takeaway": "Same as sim_dataset.png: the Dec 9 / v3 / v4 / v5 policies trained on 2000 varied paths, including corner paths where the reference stops.",
+   "key_numbers": "10 families x 200 = 2000 paths; for per-family numbers use sim_dataset.png or data/sim_dataset_stats.csv.",
+   "caveats": "Each panel has its own scale and there are no scale bars; the families are not labelled, so the speaker names them (they are in the slide's speaker notes).",
+   "slide_use": "Training-data slide (dataset) in the showcase deck, which uses this caption-free version.",
+   "manifest": "presentation/out/sim_manifest.json"
+  },
+  {
+   "name": "sim_delay",
+   "file": "assets/deck/sim_delay.webp",
+   "width": 2000,
+   "height": 1324,
+   "size_kb": 119.0,
+   "css_width": 1000,
+   "css_height": 662,
+   "transparent": false,
+   "encoding": "lossy q92",
+   "source": "presentation/out/sim_delay.png",
+   "source_px": [
+    2176,
+    1440
+   ],
+   "slot_slide_px": "1088x720",
+   "shows": "Mean RMS error over the 4 test paths vs command delay (0, 50, 100, 150 ms) on an ideal unicycle with delayed commands and a 25 ms wheel lag, for the 5 controllers plus Lab 8 with k = 8 (the best gain tried in MuJoCo, grid k = 0.25-8).",
+   "takeaway": "By 150 ms every controller is worse than with no delay; pure pursuit changes least (1.38-1.57 cm). Lab 8 with k = 8 is the best up to 100 ms but jumps to 5.76 cm at 150 ms. RL + Lab 8 beats Lab 8 at 50 and 100 ms, ties at 150 ms (1.11 vs 1.10 cm) and is slightly worse with no delay (0.18 vs 0.15 cm).",
+   "key_numbers": "Lab 8 0.15/0.50/0.79/1.10; Lab 8 k=8 0.07/0.15/0.29/5.76; RL + Lab 8 0.18/0.18/0.59/1.11; pure RL 0.25/0.32/0.96/1.67; pure pursuit 1.42/1.38/1.41/1.57; RL + PP 0.66/0.55/0.98/1.58 cm (0/50/100/150 ms)",
+   "caveats": "Unicycle model with artificial delay, not MuJoCo, Gazebo or the robot; 0 ms = ideal unicycle without lag; v1 policies; source results/controllers_compare.md. The MuJoCo gain grid stopped at k = 8 with the error still falling, so k = 8 is the best gain tried, not an optimum.",
+   "slide_use": "Difficulties slide (latency): pair with sim_to_gazebo or sim_gain_sweep.",
+   "manifest": "presentation/out/sim_manifest.json"
+  },
+  {
+   "name": "sim_gain_sweep",
+   "file": "assets/deck/sim_gain_sweep.webp",
+   "width": 2000,
+   "height": 1324,
+   "size_kb": 139.2,
+   "css_width": 1000,
+   "css_height": 662,
+   "transparent": false,
+   "encoding": "lossy q92",
+   "source": "presentation/out/sim_gain_sweep.png",
+   "source_px": [
+    2176,
+    1440
+   ],
+   "slot_slide_px": "1088x720",
+   "shows": "Lab 8 mean RMS over the 4 test paths vs feedback gain k (k1 = k2, 0.25 to 16, log-log) on the ideal unicycle and with 50/100/150 ms command delay (computed here with the repo's simulator), plus the MuJoCo gain grid (dots); hollow circles = best gain for each delay.",
+   "takeaway": "Without delay a higher gain always helps (up to k = 16), but the best gain falls as delay grows (about 13.5 at 50 ms, 8 at 100 ms, 5 at 150 ms) and a high gain becomes unstable (12.4 cm at k = 16 with 150 ms delay).",
+   "key_numbers": "ideal: 0.15 cm (k = 1) -> 0.064 cm (k = 16); best: 0.119 cm at k = 13.5 (50 ms), 0.291 at k = 8 (100 ms), 0.575 at k = 5 (150 ms); at 150 ms: 5.76 cm (k = 8), 12.4 cm (k = 16); MuJoCo 0.30 (k = 1) -> 0.11 cm (k = 8)",
+   "caveats": "Unicycle curves computed here (they reproduce results/controllers_compare.md at k = 1 and k = 8 within 0.006 cm); the MuJoCo grid stops at k = 8; full-size star.",
+   "slide_use": "Difficulties or classical-baseline slide: why we could not just turn the gain up.",
+   "manifest": "presentation/out/sim_manifest.json"
+  },
+  {
+   "name": "sim_mujoco_bench",
+   "file": "assets/deck/sim_mujoco_bench.webp",
+   "width": 2000,
+   "height": 865,
+   "size_kb": 84.2,
+   "css_width": 1000,
+   "css_height": 432,
+   "transparent": false,
+   "encoding": "lossy q92",
+   "source": "presentation/out/sim_mujoco_bench.png",
+   "source_px": [
+    3328,
+    1440
+   ],
+   "slot_slide_px": "1664x720",
+   "shows": "RMS tracking error (log scale) of Lab 8, RL + Lab 8 (v1), pure pursuit, RL + pure pursuit (v1) and pure RL on each of the 4 shared test paths (eight, full-size star, sine, spiral) and their mean, in MuJoCo.",
+   "takeaway": "In the training simulator each residual policy beats its own base controller on every path, and pure RL beats both classical controllers on every path; the star (sharp corners) is the hardest path for all five.",
+   "key_numbers": "means: Lab 8 0.30, RL + Lab 8 0.07, pure pursuit 1.43, RL + PP 0.55, pure RL 0.08 cm; star: 0.53 / 0.24 / 4.76 / 2.10 / 0.18 cm",
+   "caveats": "MuJoCo is the model the policies were trained in (test paths were never trained on); v1 policies (Nov 24), not the Dec 9 retrain; full-size star 2.7 x 1.8 m; values as rounded in results/controllers_compare.md (0.01 cm), so the 0.01-0.02 cm dots are approximate (stated on the figure).",
+   "slide_use": "Results: first benchmark (simulation) slide.",
+   "manifest": "presentation/out/sim_manifest.json",
+   "note": "v1 policies and the full-size star (2.7 × 1.8 m), not the half star driven on the robot."
+  },
+  {
+   "name": "sim_obs_vector",
+   "file": "assets/deck/sim_obs_vector.webp",
+   "width": 2000,
+   "height": 721,
+   "size_kb": 119.1,
+   "css_width": 1000,
+   "css_height": 360,
+   "transparent": false,
+   "encoding": "lossy q92",
+   "source": "presentation/out/sim_obs_vector.png",
+   "source_px": [
+    3328,
+    1200
+   ],
+   "slot_slide_px": "1664x600",
+   "shows": "Diagram of the RL observation, one cell per number (error now 2, reference ahead 16, reference velocity 3, last command 2, base command 2, IMU 2, odometry 2), brackets for which policies use 23 / 25 / 29 numbers, and the actor path to the wheel command (256-256 tanh MLP, clip to [-1, 1], residual sum, clip to the limits).",
+   "takeaway": "The policy sees the current error and a robot-frame preview of the next second of the reference; a residual policy can only nudge its base controller's command by at most dv and dw.",
+   "key_numbers": "23 / 25 / 29 inputs; 72,962 weights (25 inputs), 73,986 (v5, 29), 72,450 (pure RL, 23); 8 look-ahead points 0 to 1 s; error x20 clipped to +-5 (saturates at 25 cm); limits 0.22 m/s and 2.0 rad/s; v1 bounds 0.05 m/s and 0.5 rad/s",
+   "caveats": "Schematic; sizes, scalings and look-ahead times parsed from rl_policy.py and the policy files (asserted).",
+   "slide_use": "System design slide: what the RL controller sees and outputs.",
+   "manifest": "presentation/out/sim_manifest.json"
+  },
+  {
+   "name": "sim_optuna",
+   "file": "assets/deck/sim_optuna.webp",
+   "width": 2000,
+   "height": 865,
+   "size_kb": 134.6,
+   "css_width": 1000,
+   "css_height": 432,
+   "transparent": false,
+   "encoding": "lossy q92",
+   "source": "presentation/out/sim_optuna.png",
+   "source_px": [
+    3328,
+    1440
+   ],
+   "slot_slide_px": "1664x720",
+   "shows": "Optuna search histories: score per trial (dots), starting settings (trial 0, hollow), best so far (step line) for the RL settings with fresh pose (16 trials x 8M steps), with late pose, and for the classical gains (60 trials); dashed lines = base controller alone.",
+   "takeaway": "Search helped both sides: the RL + Lab 8 score fell from 0.099 (hand-set v2) to 0.044 and the classical Lab 8 score from 0.367 to 0.105. With late poses, the best RL + Lab 8 scores about 25% below Lab 8 alone (0.383 vs 0.513).",
+   "key_numbers": "RL + Lab 8 0.099 -> 0.044 (Lab 8 alone 0.375); RL + PP 0.983 -> 0.431 (PP alone 1.504); late RL + Lab 8 0.433 -> 0.383 (alone 0.513); late RL + PP 1.075 -> 0.649 (alone 1.606); classical Lab 8 0.367 -> 0.105, pure pursuit 1.616 -> 0.720",
+   "caveats": "Score is in cm but adds a turn-jitter penalty (RL: above 1.3x the base controller's jitter; classical: above 1.3x the untuned controller's); RL trials are short 8M-step trainings scored on 50 tuning paths (the same 50 'held-out' paths as sim_classical_vs_rl); classical trials are scored on 500 of the training paths, so the panels are not on the same paths. Worst RL trials: fresh RL + Lab 8 trial 2 scored 2.52 mostly from jitter (0.119 rad/s per step; RMS 0.39 / 0.76 cm, not a divergence); late RL + Lab 8 trial 3 2.94 and trial 8 1.46, late RL + PP trial 6 1.97 (the largest smoothness weights). The fresh RL + Lab 8 table has no trial 12.",
+   "slide_use": "Rigor slide: how the RL settings and the classical gains were tuned on the same score.",
+   "manifest": "presentation/out/sim_manifest.json"
+  },
+  {
+   "name": "sim_residual_check",
+   "file": "assets/deck/sim_residual_check.webp",
+   "width": 2000,
+   "height": 865,
+   "size_kb": 125.3,
+   "css_width": 1000,
+   "css_height": 432,
+   "transparent": false,
+   "encoding": "lossy q92",
+   "source": "presentation/out/sim_residual_check.png",
+   "source_px": [
+    3328,
+    1440
+   ],
+   "slot_slide_px": "1664x720",
+   "shows": "Left and middle: mean RMS of the base controller vs the v1 residual RL on 100 held-out paths (5 kinds x 20) in MuJoCo, with the % change per kind. Right: mean size of the RL correction as a fraction of its bound on the 4 test paths, and % of steps at >= 90% of the bound.",
+   "takeaway": "In MuJoCo the v1 residual lowers the error on every one of the 100 held-out paths for both bases (mean -72% on Lab 8, -65% on pure pursuit). On the 4 shared test paths its mean correction is at most 20% of its bound.",
+   "key_numbers": "all 100: Lab 8 0.37 -> 0.10 cm (-72%), pure pursuit 2.35 -> 0.82 cm (-65%); wins 100% for every kind; per kind -58% to -93%; on the 4 test paths mean correction <= 0.11 of the dv bound and <= 0.20 of the dw bound; at most 7% of steps at >= 90% of the bound (RL + PP, star)",
+   "caveats": "MuJoCo only (the training simulator); the held-out paths come from the same old 5-family generator as v1's training data (seed 7000; training 1000, validation 5000); v1 policies with bounds 0.05 m/s and 0.5 rad/s; full-size star; values rounded to 0.01 cm in results/residual_check.md.",
+   "slide_use": "What the project does / residual RL design slide: evidence that the residual is a small, safe correction.",
+   "manifest": "presentation/out/sim_manifest.json"
+  },
+  {
+   "name": "sim_to_gazebo",
+   "file": "assets/deck/sim_to_gazebo.webp",
+   "width": 2000,
+   "height": 1324,
+   "size_kb": 235.1,
+   "css_width": 1000,
+   "css_height": 662,
+   "transparent": true,
+   "encoding": "lossless",
+   "source": "presentation/out/sim_to_gazebo.png",
+   "source_px": [
+    2176,
+    1440
+   ],
+   "slot_slide_px": "1088x720",
+   "shows": "Per controller, mean RMS over the 4 test paths in MuJoCo (hollow) and in Gazebo with the real ROS 2 node (filled), with the Gazebo / MuJoCo ratio and the highest % of control steps at the v/w limit in any of its 4 Gazebo runs.",
+   "takeaway": "The MuJoCo ranking does not carry over to Gazebo: RL + Lab 8 goes from about 4x better than Lab 8 to about equal (0.56 vs 0.54 cm), and pure RL becomes the worst controller (1.82 cm; at a v or w limit on up to 74% of the steps in a run). The two pure-pursuit controllers do not get worse.",
+   "key_numbers": "MuJoCo -> Gazebo: Lab 8 0.30 -> 0.54 (x1.8), RL + Lab 8 0.07 -> 0.56 (x8.0), pure pursuit 1.43 -> 0.92 (x0.6), RL + PP 0.55 -> 0.52 (x0.9), pure RL 0.08 -> 1.82 cm (x23); at a limit 1 / 22 / 14 / 19 / 74 % of steps",
+   "caveats": "v1 policies, 20 Gazebo runs (5 controllers x 4 paths), all reached the goal; Gazebo error from the /odom pose the controller used, recomputed from runs/gazebo logs with S.load_run (RMS over t <= reference duration; matches results/controllers_gazebo.md); ratios use its 2-decimal means (stated on the figure).",
+   "slide_use": "Difficulties slide: the sim-to-sim gap (main finding of the RL work).",
+   "manifest": "presentation/out/sim_manifest.json"
+  },
+  {
+   "name": "sim_training",
+   "file": "assets/deck/sim_training.webp",
+   "width": 2000,
+   "height": 865,
+   "size_kb": 161.9,
+   "css_width": 1000,
+   "css_height": 432,
+   "transparent": false,
+   "encoding": "lossy q92",
+   "source": "presentation/out/sim_training.png",
+   "source_px": [
+    3328,
+    1440
+   ],
+   "slot_slide_px": "1664x720",
+   "shows": "PPO learning curves in MuJoCo MJX for 7 training runs: pure RL (Nov 23, 50M steps, 4096 robots in parallel) and, for RL + Lab 8 and RL + pure pursuit, v1 (Nov 24, 20M steps), the Dec 9 retrain (50M) and v5 trained on terrain (50M). Light line = training-batch error (centred 25-iteration moving average, full windows only), markers = validation RMS every 25 iterations, ring = checkpoint kept.",
+   "takeaway": "Each run's validation error falls fastest early and then improves slowly (about half or more of the gain after the first check comes in the first quarter of the run); pure RL needs about 30M steps to get within 15% of its best (0.10 cm). The Dec 9 retrain of RL + Lab 8 reaches 0.010 cm on its validation paths (v1: 0.11 cm on different validation paths).",
+   "key_numbers": "best validation: pure RL 0.10 cm (at 42.6M steps; 0.117 at 29.5M); RL + Lab 8 v1 0.11, Dec 9 0.010, v5 0.031 cm; RL + PP v1 0.95, Dec 9 0.34, v5 0.35 cm (Dec 9 and v5 RL + PP validation within 7% at every check); logged wall-clock 744 s (pure RL) to 2,397 s (v5) per run; 22,095 failure endings for pure RL, 22,061 of them in the first 10% of iterations",
+   "caveats": "Validation sets differ between generations (pure RL and v1: 20 paths of the old 5-family generator; Dec 9 and v5: 20 paths of the 10-family set, v5 placed on terrain), so compare curve shapes, not levels across versions. Training error is the batch mean distance with random mid-path starts, not the test metric. v3/v4 training logs are not in the repo, so they are not shown.",
+   "slide_use": "RL training slide (how the policies were trained): show next to the reward / PPO settings.",
+   "manifest": "presentation/out/sim_manifest.json"
+  },
+  {
+   "name": "terrain_3d",
+   "file": "assets/deck/terrain_3d.webp",
+   "width": 1600,
+   "height": 1440,
+   "size_kb": 124.5,
+   "css_width": 800,
+   "css_height": 720,
+   "transparent": false,
+   "encoding": "lossy q92",
+   "source": "presentation/out/terrain_3d.png",
+   "source_px": [
+    1600,
+    1440
+   ],
+   "slot_slide_px": "800x720 (half; PNG 1600x1440)",
+   "shows": "3D surface of course2 with tile seams, vertical exaggeration x5 stated on the figure.",
+   "takeaway": "A visual of the printed course; heights are exaggerated five times.",
+   "key_numbers": "2.5 m x 2.5 m; peak 97 mm; max slope 15.0 deg (true scale)",
+   "caveats": "Vertical exaggeration x5; surface drawn on the 2 cm simulation grid, tile seams at the exact 250 mm positions from the 5 mm design grid.",
+   "slide_use": "Title or section-divider visual for the terrain part.",
+   "manifest": "presentation/out/terrain_manifest.json"
+  },
+  {
+   "name": "terrain_course",
+   "file": "assets/deck/terrain_course.webp",
+   "width": 1600,
+   "height": 1440,
+   "size_kb": 126.7,
+   "css_width": 800,
+   "css_height": 720,
+   "transparent": false,
+   "encoding": "lossy q92",
+   "source": "presentation/out/terrain_course.png",
+   "source_px": [
+    1600,
+    1440
+   ],
+   "slot_slide_px": "800x720 (half; PNG 1600x1440)",
+   "shows": "Top view of the printable course2 height map (2.5 x 2.5 m, 10 x 10 tiles of 250 mm, 10 mm contours, mm colour bar) with the recorded robot start pose of each trajectory.",
+   "takeaway": "The printed course is a 2.5 m square of smooth bumps up to 97 mm high, with each path started from a fixed pose on flat floor beside it.",
+   "key_numbers": "peak 97 mm (95 mm + 2 mm base); 10 x 10 tiles of 250 mm; 5 mm design grid",
+   "caveats": "Design file (courses/course2.npz); no evidence in the repo that it was printed or driven on (the Dec 5 design commit lists printing as an open item; no logs, photos or STL exports committed).",
+   "slide_use": "Terrain design slide: what the robot was meant to drive over.",
+   "manifest": "presentation/out/terrain_manifest.json"
+  },
+  {
+   "name": "terrain_course_paths",
+   "file": "assets/deck/terrain_course_paths.webp",
+   "width": 2000,
+   "height": 721,
+   "size_kb": 151.2,
+   "css_width": 1000,
+   "css_height": 360,
+   "transparent": false,
+   "encoding": "lossy q92",
+   "source": "presentation/out/terrain_course_paths.png",
+   "source_px": [
+    3328,
+    1200
+   ],
+   "slot_slide_px": "1664x600 (wide; PNG 3328x1200)",
+   "shows": "Four small multiples: sine, eight, spiral and star placed on course2 from their recorded start poses, with the share of each path over terrain.",
+   "takeaway": "From the recorded starts, sine and star run almost entirely over bumps (97 %, 99 %) while eight and spiral are about half on flat floor (43 %, 54 %).",
+   "key_numbers": "over terrain: sine 96.9 %, eight 42.6 %, spiral 53.7 %, star 99.0 % (original 2.7 m star; half-size star 98.2 %)",
+   "caveats": "The stored star fraction matches the original 2.7 m star; the star was halved a day after the course was made.",
+   "slide_use": "Course slide, second half, or backup.",
+   "manifest": "presentation/out/terrain_manifest.json"
+  },
+  {
+   "name": "terrain_imu_stats",
+   "file": "assets/deck/terrain_imu_stats.webp",
+   "width": 2000,
+   "height": 721,
+   "size_kb": 105.2,
+   "css_width": 1000,
+   "css_height": 360,
+   "transparent": false,
+   "encoding": "lossy q92",
+   "source": "presentation/out/terrain_imu_stats.png",
+   "source_px": [
+    3328,
+    1200
+   ],
+   "slot_slide_px": "1664x600 (wide; PNG 3328x1200)",
+   "shows": "All slow real runs with IMU logs: largest pitch change, largest roll change and smallest tip margin, flat (9 runs: 1 Lab 8 + 8 RL, Dec 9 afternoon) vs uneven (40 runs, all 10 controllers) vs course2 prediction for the same 40 paths.",
+   "takeaway": "The IMU confirms the uneven floor tilted the robot more than the flat floor (median pitch change 6.2 vs 2.2 deg, roll 3.2 vs 1.5 deg), but roll stayed far below what course2 predicts for the same paths (median 3.2 vs 10.1 deg), as did pitch on sine (4.0-5.7 vs 14.3-14.4 deg).",
+   "key_numbers": "pitch change median 2.2 / 6.2 / 8.1 deg (flat / uneven / course2); roll change 1.5 / 3.2 / 10.1 deg; min tip margin 29.3 vs 25.1 mm (lowest 19.4 mm, pp_tuned star)",
+   "caveats": "Course2 values are a rigid 3-point-contact prediction from the height map along odometry; IMU tilt includes acceleration effects and is relative to each run's first second; on star the measured pitch change (6.0-9.9 deg) is not below the prediction (6.6-7.0 deg); flat set is small and mostly RL; time correlation predicted vs measured is near zero (-0.44 to 0.26).",
+   "slide_use": "Rigor slide: what the real uneven runs were, honestly.",
+   "manifest": "presentation/out/terrain_manifest.json"
+  },
+  {
+   "name": "terrain_imu_trace",
+   "file": "assets/deck/terrain_imu_trace.webp",
+   "width": 2000,
+   "height": 865,
+   "size_kb": 164.1,
+   "css_width": 1000,
+   "css_height": 432,
+   "transparent": false,
+   "encoding": "lossy q92",
+   "source": "presentation/out/terrain_imu_trace.png",
+   "source_px": [
+    3328,
+    1440
+   ],
+   "slot_slide_px": "1664x720 (full; PNG 3328x1440)",
+   "shows": "One Lab 8 sine (slow) run on the uneven floor vs its flat-floor twin: pitch and roll change from the run's first second, IMU tip margin (level 30.5 mm, 5 mm warning), tracking error; plus the pitch/roll predicted if the same path had been driven on course2.",
+   "takeaway": "The uneven floor tilted the robot a few degrees and cut the tip margin to about 27 mm, far less tilt than course2 would have produced on this path.",
+   "key_numbers": "RMS 1.21 cm flat vs 1.37 cm uneven; pitch change 2.1 vs 4.0 deg, roll change 0.9 vs 1.9 deg; min tip margin 30.9 vs 27.4 mm; course2 prediction up to 14.4 deg pitch, 12.6 deg roll",
+   "caveats": "IMU orientation estimate also moves with robot acceleration; tilt is relative to the median of the first second, which includes the start-up acceleration (standing pitch about -2 deg, first-second median about -3 deg); rows logged before the first IMU message are dropped; odometry error.",
+   "slide_use": "IMU / tip-margin illustration; supports the 'which floor?' point.",
+   "manifest": "presentation/out/terrain_manifest.json"
+  },
+  {
+   "name": "terrain_real_uneven",
+   "file": "assets/deck/terrain_real_uneven.webp",
+   "width": 2000,
+   "height": 865,
+   "size_kb": 124.5,
+   "css_width": 1000,
+   "css_height": 432,
+   "transparent": false,
+   "encoding": "lossy q92",
+   "source": "presentation/out/terrain_real_uneven.png",
+   "source_px": [
+    3328,
+    1440
+   ],
+   "slot_slide_px": "1664x720 (full; PNG 3328x1440)",
+   "shows": "Real robot, slow sine / spiral / star: RMS error (log) per controller, flat-floor runs (grey) vs uneven-floor runs (controller colour), medians connected.",
+   "takeaway": "On the uneven floor the median error was higher than on the flat floor in 20 of 30 controller-path cells (median ratio 1.28), but with 1-3 runs per cell this is weak evidence (sign test p = 0.10).",
+   "key_numbers": "20 of 30 cells worse on uneven (sign test p = 0.10 two-sided, 0.049 one-sided); median ratio 1.28 (0.06-7.6), geometric mean 1.13; best uneven: sine rl_pp_smo 0.93 cm, star rl_lab8_op 0.99 cm, spiral rl_lab8_smo 1.24 cm; worst spiral rl_pp_op 74.7 cm",
+   "caveats": "Odometry error, not ground truth; 1-3 runs per cell; flat and uneven runs in different sessions (flat Dec 8 and Dec 9 afternoon, uneven Dec 9 evening); one uneven run filed in runs/real; 3 flat Lab 8 sine runs of unclear floor shown as hollow grey circles and excluded; RL rows use the same policy files on both floors (op / smo = byte-identical renames of v3 / v4); the uneven floor was probably not the printed course2 (see imu_stats).",
+   "slide_use": "Real-robot uneven-floor results slide.",
+   "manifest": "presentation/out/terrain_manifest.json"
+  },
+  {
+   "name": "terrain_slope",
+   "file": "assets/deck/terrain_slope.webp",
+   "width": 2000,
+   "height": 865,
+   "size_kb": 126.6,
+   "css_width": 1000,
+   "css_height": 432,
+   "transparent": false,
+   "encoding": "lossy q92",
+   "source": "presentation/out/terrain_slope.png",
+   "source_px": [
+    3328,
+    1440
+   ],
+   "slot_slide_px": "1664x720 (full; PNG 3328x1440)",
+   "shows": "course2 slope map (deg, 15 deg design limit marked), convex curvature map (/m) and the histogram of slope over the course area.",
+   "takeaway": "The generator holds every bump to the 15 deg slope and 2 /m curvature limits, and steep ground is rare: 8.3 % of the area is at 10 deg or more.",
+   "key_numbers": "max slope 15.0 deg; max curvature 1.94 /m; area >= 10 deg 8.3 %, >= 12 deg 3.3 %, >= 14 deg 0.35 %; mean 4.46 deg",
+   "caveats": "Computed on the 5 mm design grid (2 cm sim grid: 14.93 deg, 1.90 /m).",
+   "slide_use": "Design-constraints slide (why 15 deg: tip angle).",
+   "manifest": "presentation/out/terrain_manifest.json"
+  },
+  {
+   "name": "terrain_smoke_table",
+   "file": "assets/deck/terrain_smoke_table.webp",
+   "width": 2000,
+   "height": 865,
+   "size_kb": 134.9,
+   "css_width": 1000,
+   "css_height": 432,
+   "transparent": false,
+   "encoding": "lossy q92",
+   "source": "presentation/out/terrain_smoke_table.png",
+   "source_px": [
+    3328,
+    1440
+   ],
+   "slot_slide_px": "1664x720 (full; PNG 3328x1440)",
+   "shows": "Annotated heat map (log colour) of the SYSTEM_SUMMARY shortened-run MuJoCo terrain benchmark: 11 rows (12 controllers; lab8_int_terrain and lab8_imu_terrain share a row) x 30 mm, 60 mm, 15 deg patches, printed course, flat; titled as shortened runs, not conclusions.",
+   "takeaway": "In the shortened runs every controller tracked the patches within about 2 cm, and the printed course was hardest, mainly because of the star path.",
+   "key_numbers": "course column 2.39 (pp) to 62.2 cm (pure RL terrain); rl_lab8 terrain+IMU 0.10-0.39 cm on patches; no tips, scrapes or caster lifts",
+   "caveats": "Smoke runs: 32 tuning trials, 15M RL steps, 2 placements; written Dec 5; values copied from SYSTEM_SUMMARY.md, not re-run. Names were renamed on Dec 9 (lab8_tuned -> lab8_int_terrain, pp_tuned -> pp_terrain, ...): terrain-tuned gains, not the flat Optuna lab8_tuned / pp_tuned of the real-robot runs. Flat-trained rl = Nov 23 pure RL, rl_lab8 / rl_pp = Nov 24 policies; not the v5 policies. The summary's claim that rl_pp has the best course score (2.77) holds only among RL rows (pp 2.39 in the same table).",
+   "slide_use": "Simulation terrain benchmark slide (clearly marked preliminary).",
+   "manifest": "presentation/out/terrain_manifest.json"
+  },
+  {
+   "name": "terrain_tip",
+   "file": "assets/deck/terrain_tip.webp",
+   "width": 2000,
+   "height": 865,
+   "size_kb": 146.2,
+   "css_width": 1000,
+   "css_height": 432,
+   "transparent": false,
+   "encoding": "lossy q92",
+   "source": "presentation/out/terrain_tip.png",
+   "source_px": [
+    3328,
+    1440
+   ],
+   "slot_slide_px": "1664x720 (full; PNG 3328x1440)",
+   "shows": "Left: to-scale side view of the Burger on a 12 deg downhill with the CoM, support base and the lines of action for standing vs braking. Right: largest braking deceleration before tipping vs downhill slope (CoM model, CoM +-5 mm band, tip-guard limit with 3 mm margin, abrupt-stop command level).",
+   "takeaway": "Going downhill the braking the Burger can take falls from 3.2 m/s^2 on flat to 0.58 m/s^2 at 15 deg, and the tip guard allows 0.27 m/s^2 there, far below the 4 m/s^2 an abrupt stop asks for.",
+   "key_numbers": "static tip 18.2 deg (model), 18.0 deg (MuJoCo slow tilt re-run); limit 3.22 m/s^2 flat, 0.58 at 15 deg; guard 2.91 flat, 0.27 at 15 deg, 0 past 16.5 deg; abrupt stop 4 m/s^2; CoM +-5 mm -> tip 15.4-20.9 deg",
+   "caveats": "Quasi-static model; CoM from the MuJoCo model, not measured on the robot; docs say MuJoCo tips at 17.5 deg, my slow-tilt re-run gives 18.0 deg.",
+   "slide_use": "Tip-over safety slide: the physics behind the guard.",
+   "manifest": "presentation/out/terrain_manifest.json"
+  },
+  {
+   "name": "terrain_tip_sim",
+   "file": "assets/deck/terrain_tip_sim.webp",
+   "width": 2000,
+   "height": 865,
+   "size_kb": 141.6,
+   "css_width": 1000,
+   "css_height": 432,
+   "transparent": false,
+   "encoding": "lossy q92",
+   "source": "presentation/out/terrain_tip_sim.png",
+   "source_px": [
+    3328,
+    1440
+   ],
+   "slot_slide_px": "1664x720 (full; PNG 3328x1440)",
+   "shows": "MuJoCo re-run (labelled simulated): max forward pitch after a stop command vs downhill slope for abrupt stops from 0.10/0.15/0.20 m/s and stops through the tip guard; flips marked. Right: speed and pitch traces at 15 deg from 0.20 m/s.",
+   "takeaway": "In MuJoCo an abrupt stop from 0.2 m/s flips the robot from 11 deg downhill, while the same stop through the tip guard never flipped up to 17 deg and kept pitch under 0.7 deg.",
+   "key_numbers": "abrupt flips from 11 / 12.5 / 14.5 deg at 0.20 / 0.15 / 0.10 m/s; abrupt flip 0.35 s after the command at 15 deg; guard: max pitch 0.67 deg (below 0.3 deg at 15 deg), caster lift <= 0.47 mm, speed ~0 (< 5 mm/s) 0.95 s after the command at 15 deg from 0.2 m/s",
+   "caveats": "Simulated: nominal motor parameters, no latency or randomisation, uniform slope via tilted gravity. After the stop the chassis slides ~6 mm/s with the wheels still (MuJoCo soft-contact creep), so say 'speed ~0', not 'stopped'. Docs state >= 12 deg for 0.2 m/s; this re-run gives 11 deg. The guard assumes the real motors follow the commanded ramp like the sim's PI model (unchecked) and never ran on the real robot.",
+   "slide_use": "Tip-guard validation slide (simulation evidence).",
+   "manifest": "presentation/out/terrain_manifest.json"
+  },
+  {
+   "name": "terrain_worlds",
+   "file": "assets/deck/terrain_worlds.webp",
+   "width": 2000,
+   "height": 865,
+   "size_kb": 100.4,
+   "css_width": 1000,
+   "css_height": 432,
+   "transparent": false,
+   "encoding": "lossy q92",
+   "source": "presentation/out/terrain_worlds.png",
+   "source_px": [
+    3328,
+    1440
+   ],
+   "slot_slide_px": "1664x720 (full; PNG 3328x1440)",
+   "shows": "MuJoCo training world (seed 0, 19 x 19 m, 16 patches in columns of 30/50/70 mm and 15 deg steep) next to the held-out benchmark world (27 x 13.5 m: new 30/60 mm and steep patches, course2, flat zone), same scale and colours.",
+   "takeaway": "RL and gain tuning train on one set of bump patches and are benchmarked on different, held-out patches plus the printed course.",
+   "key_numbers": "training slopes 7.2-8.5 / 9.7-10.4 / 11.4-14.1 / 15.0 deg; test 7.0-7.8 / 11.4-12.6 / 15.0 deg; steep peaks 90-95 mm",
+   "caveats": "Generated here with terrain.py; maps lightly hill-shaded. Only the benchmark world is held out: train_rl.py's own validation paths are placed on the training world (train_rl.py:323).",
+   "slide_use": "Simulation-environment slide (system design).",
+   "manifest": "presentation/out/terrain_manifest.json"
+  }
+ ],
+ "models": [
+  {
+   "name": "burger",
+   "file": "assets/model/burger.glb",
+   "size_kb": 1055.7,
+   "triangles": 59994,
+   "what": "TurtleBot3 Burger, visual meshes of the simulator model sim/tb3sim/burger.xml (ROBOTIS turtlebot3_description meshes, Apache-2.0), placed as in the MJCF, simplified from 154,434 triangles",
+   "made_by": "website/media/export_burger_glb.py",
+   "viewer": "<div class=\"viewer\" data-model=\"assets/model/burger.glb\" data-label=\"3D model of the TurtleBot3 Burger (ROBOTIS meshes, as placed in the team's MuJoCo model)\"><p class=\"viewer-status\">Loading 3D model…</p></div>",
+   "notes": "Stock robot: no part was designed or built by the team. Colours from the MJCF materials (black plates and tyres, grey lidar), converted to linear for glTF; the physics model itself uses simple shapes (box chassis, sphere wheels and caster)."
+  },
+  {
+   "name": "course2",
+   "file": "assets/model/course2.glb",
+   "size_kb": 1399.6,
+   "triangles": 60015,
+   "extent_m": [
+    2.5,
+    2.5,
+    0.097
+   ],
+   "max_vertical_error_mm": 0.735,
+   "what": "Terrain course2 at real scale: 2.5 × 2.5 m, 10 × 10 tiles of 250 mm, smooth bumps up to 95 mm on a 2 mm base plate (97 mm above the floor), from courses/course2.npz. Texture: height (light to mid blue), 10 mm contours, the tile grid",
+   "made_by": "website/media/course_assets.py",
+   "viewer": "<div class=\"viewer\" data-model=\"assets/model/course2.glb\" data-floor=\"none\" data-view=\"top\" data-label=\"3D model of the terrain course2 design at real scale, 2.5 by 2.5 m, bumps up to 97 mm\"><p class=\"viewer-status\">Loading 3D model…</p></div>",
+   "notes": "A design: nothing in the repo shows it was printed or driven on. At real scale the bumps are low (97 mm over 2.5 m), so use data-view=\"top\" and say so in the caption; the colours carry the height. Decimated from 500,000 to about 60,000 triangles (max vertical deviation from the design 0.73 mm)."
+  }
+ ],
+ "cad": [
+  {
+   "name": "tile_r7_c5",
+   "file": "assets/cad/tile_r7_c5.stl",
+   "size_kb": 507.9,
+   "triangles": 10400,
+   "what": "STL of tile r7c5 of course2, the tile holding the 97 mm peak (x 1.25–1.5 m, y 1.75–2.0 m), watertight, millimetres",
+   "made_by": "the team's sim/tb3sim/terrain.py (tile_mesh + _write_stl, exactly what export-tiles writes), called from website/media/course_assets.py",
+   "regenerate_all": "cd sim && python -m tb3sim.terrain export-tiles course2 --out <folder>  (100 STL tiles of about 508 KB each, ~50 MB, plus layout.png and README.txt)"
+  },
+  {
+   "name": "course2_npz",
+   "file": "assets/cad/course2.npz",
+   "size_kb": 882.6,
+   "what": "the design file itself (byte copy of courses/course2.npz): height map h (501 × 501, 5 mm grid, m, without the 2 mm base), tile size, base, start pose of each path, generator settings",
+   "made_by": "sim/tb3sim/terrain.py make_course (Dec 5)"
+  },
+  {
+   "name": "course2_layout",
+   "file": "assets/cad/course2_layout.png",
+   "size_kb": 476.0,
+   "width": 1600,
+   "height": 1380,
+   "css_width": 800,
+   "css_height": 690,
+   "what": "tile map r<row>c<col> (row 0 = lowest y, as the STL names), height colours with 10 mm contours, the peak, and the robot start pose of each shared path, redrawn in the deck style from the same data as the team's export-tiles layout.png",
+   "made_by": "website/media/course_assets.py",
+   "alt": "Top view of the 2.5 by 2.5 metre terrain course design split into 10 by 10 numbered tiles, with height colours, contour lines, the 97 mm peak in tile r7c5 and arrows for the robot start poses",
+   "note": "The star start was placed for the full-size star; the star path was halved on Dec 6, after the course was designed."
+  }
+ ],
+ "images": [
+  {
+   "name": "social",
+   "file": "assets/img/social.png",
+   "width": 1200,
+   "height": 630,
+   "size_kb": 121.8,
+   "what": "og:image (website/templates/page.html): a frame of hero_eight_lab8 labelled 'MuJoCo simulation' next to the site title, on the deck ink colour",
+   "made_by": "website/media/social_image.py"
+  }
+ ]
+}

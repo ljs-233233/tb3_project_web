@@ -1,0 +1,25 @@
+# AR-tag map for pose_source:=artag (EXAMPLE: replace with the measured positions).
+# Course frame: printed patch lower-left corner = (0, 0), x along the tile columns,
+# meters / degrees. Vertical boards: xy, z = height of the tag center above the
+# floor, facing = direction the printed side looks (0 = +x, 90 = +y).
+# Example: a 1.5 m x 1.5 m area (the older 6 x 6-tile course1) with three tags on each side;
+# for course2 (2.5 m x 2.5 m) move the boards out and add tags so 2+ are always in view,
+# boards 0.8 m outside the patch, tags at 0.15 m (camera on top of the robot).
+# Tag size: the black square should be >= ~40 px wide in the image at the farthest
+# distance; 15 cm tags with a 1280x720 camera work up to ~3 m, the lab robots' 640x480
+# camera needs 20 cm tags (sim/test_artag.py: ~2.3 cm median per image, ~1.5 cm fused).
+tag_size: 0.15
+dictionary: DICT_4X4_50
+tags:
+  0:  {xy: [0.25, -0.8], z: 0.15, facing: 90}
+  1:  {xy: [0.75, -0.8], z: 0.15, facing: 90}
+  2:  {xy: [1.25, -0.8], z: 0.15, facing: 90}
+  3:  {xy: [2.3, 0.25], z: 0.15, facing: 180}
+  4:  {xy: [2.3, 0.75], z: 0.15, facing: 180}
+  5:  {xy: [2.3, 1.25], z: 0.15, facing: 180}
+  6:  {xy: [1.25, 2.3], z: 0.15, facing: -90}
+  7:  {xy: [0.75, 2.3], z: 0.15, facing: -90}
+  8:  {xy: [0.25, 2.3], z: 0.15, facing: -90}
+  9:  {xy: [-0.8, 1.25], z: 0.15, facing: 0}
+  10: {xy: [-0.8, 0.75], z: 0.15, facing: 0}
+  11: {xy: [-0.8, 0.25], z: 0.15, facing: 0}

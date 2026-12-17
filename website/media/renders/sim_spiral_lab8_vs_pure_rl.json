@@ -1,0 +1,29 @@
+{
+ "kind": "mujoco_compare",
+ "path": "spiral",
+ "speed": 1.0,
+ "fps": 20,
+ "frames": 821,
+ "window_s": [
+  0.0,
+  40.0
+ ],
+ "cols": 2,
+ "elevation": -62.0,
+ "azimuth": 90,
+ "rms_convention": "tb3sim.sim.metrics: tracked point at the start of control tick i vs reference row i, i < path length (same as results/classical_vs_rl.md)",
+ "runs": [
+  {
+   "controller": "lab8",
+   "policy": null,
+   "rms_cm": 0.1235,
+   "max_cm": 0.554
+  },
+  {
+   "controller": "rl",
+   "policy": "rl_pure.npz",
+   "rms_cm": 0.0415,
+   "max_cm": 0.063
+  }
+ ]
+}

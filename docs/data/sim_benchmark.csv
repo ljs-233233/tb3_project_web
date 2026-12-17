@@ -1,0 +1,189 @@
+generation,path_set,sim,controller_key,label,paths,mean_rms_cm,worst_max_cm,mean_contour_cm,mean_at_limit_pct,mean_jitter_rad_s_per_step,lower_than_base_paths,team_file
+A,4 shared paths (full star),MuJoCo,lab8,Lab 8,4,0.299264,1.78686,0.229829,0.0668896,,,results/controllers_compare.md:9-29
+A,4 shared paths (full star),ideal,lab8,Lab 8,4,0.150137,1.3401,0.113188,0.0334448,,,results/controllers_compare.md:9-29
+A,4 shared paths (full star),"ideal, no wheel cap",lab8,Lab 8,4,0.118139,0.606498,0.112061,0,,,results/controllers_compare.md:9-29
+A,4 shared paths (full star),delay 50 ms,lab8,Lab 8,4,0.500177,2.79131,0.369126,0.301003,,,results/controllers_compare.md:9-29
+A,4 shared paths (full star),delay 100 ms,lab8,Lab 8,4,0.785689,4.60214,0.555818,0.451505,,,results/controllers_compare.md:9-29
+A,4 shared paths (full star),delay 150 ms,lab8,Lab 8,4,1.10211,6.60581,0.7554,2.44784,,,results/controllers_compare.md:9-29
+A,4 shared paths (full star),MuJoCo,lab8_k8,"Lab 8, k = 8",4,0.108998,1.5195,0.0639423,1.68896,,,results/controllers_compare.md:9-29
+A,4 shared paths (full star),ideal,lab8_k8,"Lab 8, k = 8",4,0.0720194,1.21312,0.0435322,1.30435,,,results/controllers_compare.md:9-29
+A,4 shared paths (full star),"ideal, no wheel cap",lab8_k8,"Lab 8, k = 8",4,0.0272381,0.194184,0.025364,0,,,results/controllers_compare.md:9-29
+A,4 shared paths (full star),delay 50 ms,lab8_k8,"Lab 8, k = 8",4,0.154576,1.34275,0.0908914,2.17178,,,results/controllers_compare.md:9-29
+A,4 shared paths (full star),delay 100 ms,lab8_k8,"Lab 8, k = 8",4,0.290942,2.76919,0.156038,4.09032,,,results/controllers_compare.md:9-29
+A,4 shared paths (full star),delay 150 ms,lab8_k8,"Lab 8, k = 8",4,5.76361,53.464,1.16471,48.967,,,results/controllers_compare.md:9-29
+A,4 shared paths (full star),MuJoCo,pp,PP,4,1.42835,13.3237,0.537298,7.94314,,,results/controllers_compare.md:9-29
+A,4 shared paths (full star),ideal,pp,PP,4,1.42198,13.3744,0.559449,7.59197,,,results/controllers_compare.md:9-29
+A,4 shared paths (full star),"ideal, no wheel cap",pp,PP,4,0.836987,10.7534,0.377104,3.24415,,,results/controllers_compare.md:9-29
+A,4 shared paths (full star),delay 50 ms,pp,PP,4,1.37572,12.3345,0.506142,8.10101,,,results/controllers_compare.md:9-29
+A,4 shared paths (full star),delay 100 ms,pp,PP,4,1.40744,11.652,0.500038,9.47909,,,results/controllers_compare.md:9-29
+A,4 shared paths (full star),delay 150 ms,pp,PP,4,1.5748,11.3821,0.564687,11.8814,,,results/controllers_compare.md:9-29
+A,4 shared paths (full star),MuJoCo,pp_best,"PP (0.4 s, 8 /s)",4,1.39203,13.2286,0.525262,8.29886,,,results/controllers_compare.md:9-29
+A,4 shared paths (full star),ideal,pp_best,"PP (0.4 s, 8 /s)",4,1.42057,13.5554,0.559052,7.87625,,,results/controllers_compare.md:9-29
+A,4 shared paths (full star),"ideal, no wheel cap",pp_best,"PP (0.4 s, 8 /s)",4,0.835458,10.8822,0.375437,3.42809,,,results/controllers_compare.md:9-29
+A,4 shared paths (full star),delay 50 ms,pp_best,"PP (0.4 s, 8 /s)",4,1.2787,11.7921,0.478049,8.70944,,,results/controllers_compare.md:9-29
+A,4 shared paths (full star),delay 100 ms,pp_best,"PP (0.4 s, 8 /s)",4,1.1965,10.2056,0.440297,10.1875,,,results/controllers_compare.md:9-29
+A,4 shared paths (full star),delay 150 ms,pp_best,"PP (0.4 s, 8 /s)",4,1.66068,12.7934,0.563278,15.1904,,,results/controllers_compare.md:9-29
+A,4 shared paths (full star),MuJoCo,rl_pure,Pure RL,4,0.0799433,1.04528,0.0630094,1.97324,,,results/controllers_compare.md:9-29
+A,4 shared paths (full star),ideal,rl_pure,Pure RL,4,0.246421,0.790667,0.239939,27.6689,,,results/controllers_compare.md:9-29
+A,4 shared paths (full star),"ideal, no wheel cap",rl_pure,Pure RL,4,0.432069,0.659619,0.424218,62.6261,,,results/controllers_compare.md:9-29
+A,4 shared paths (full star),delay 50 ms,rl_pure,Pure RL,4,0.316969,0.841227,0.305612,16.3003,,,results/controllers_compare.md:9-29
+A,4 shared paths (full star),delay 100 ms,rl_pure,Pure RL,4,0.961175,2.7417,0.791529,75.4936,,,results/controllers_compare.md:9-29
+A,4 shared paths (full star),delay 150 ms,rl_pure,Pure RL,4,1.66898,4.56047,1.16451,82.3614,,,results/controllers_compare.md:9-29
+A,4 shared paths (full star),MuJoCo,rl_lab8_v1,RL+Lab 8 v1,4,0.0716862,1.44425,0.0360029,1.85619,,,results/controllers_compare.md:9-29
+A,4 shared paths (full star),ideal,rl_lab8_v1,RL+Lab 8 v1,4,0.177547,1.17248,0.159695,11.6412,,,results/controllers_compare.md:9-29
+A,4 shared paths (full star),"ideal, no wheel cap",rl_lab8_v1,RL+Lab 8 v1,4,0.167866,0.247075,0.16674,21.8166,,,results/controllers_compare.md:9-29
+A,4 shared paths (full star),delay 50 ms,rl_lab8_v1,RL+Lab 8 v1,4,0.178854,1.2164,0.15847,1.89218,,,results/controllers_compare.md:9-29
+A,4 shared paths (full star),delay 100 ms,rl_lab8_v1,RL+Lab 8 v1,4,0.593042,2.03065,0.514936,13.1417,,,results/controllers_compare.md:9-29
+A,4 shared paths (full star),delay 150 ms,rl_lab8_v1,RL+Lab 8 v1,4,1.1109,4.22882,0.832315,28.9574,,,results/controllers_compare.md:9-29
+A,4 shared paths (full star),MuJoCo,rl_pp_v1,RL+PP v1,4,0.54577,6.27848,0.119805,4.63211,,,results/controllers_compare.md:9-29
+A,4 shared paths (full star),ideal,rl_pp_v1,RL+PP v1,4,0.660641,7.76101,0.223295,4.52087,,,results/controllers_compare.md:9-29
+A,4 shared paths (full star),"ideal, no wheel cap",rl_pp_v1,RL+PP v1,4,0.387352,5.42113,0.197288,2.96397,,,results/controllers_compare.md:9-29
+A,4 shared paths (full star),delay 50 ms,rl_pp_v1,RL+PP v1,4,0.5544,6.15554,0.120867,4.71699,,,results/controllers_compare.md:9-29
+A,4 shared paths (full star),delay 100 ms,rl_pp_v1,RL+PP v1,4,0.979765,6.64924,0.544415,7.40966,,,results/controllers_compare.md:9-29
+A,4 shared paths (full star),delay 150 ms,rl_pp_v1,RL+PP v1,4,1.5804,7.11585,1.01852,35.6314,,,results/controllers_compare.md:9-29
+A,4 shared paths (full star),Gazebo (logged runs),lab8,Lab 8,4,0.535376,2.26853,,0.267738,,,results/controllers_gazebo.md:9-15
+A,4 shared paths (full star),Gazebo (logged runs),pp,PP,4,0.923851,11.0819,,3.96178,,,results/controllers_gazebo.md:9-15
+A,4 shared paths (full star),Gazebo (logged runs),rl_pure,Pure RL,4,1.82277,4.83012,,68.7591,,,results/controllers_gazebo.md:9-15
+A,4 shared paths (full star),Gazebo (logged runs),rl_lab8_v1,RL+Lab 8 v1,4,0.556442,1.76602,,14.6947,,,results/controllers_gazebo.md:9-15
+A,4 shared paths (full star),Gazebo (logged runs),rl_pp_v1,RL+PP v1,4,0.517215,7.05371,,8.10776,,,results/controllers_gazebo.md:9-15
+A,100 held-out paths,MuJoCo,lab8,Lab 8,100,0.369261,,,,,,results/residual_check.md:12-58
+A,100 held-out paths,MuJoCo,rl_lab8_v1,RL+Lab 8 v1,100,0.104182,,,,,100,results/residual_check.md:12-58
+A,100 held-out paths,MuJoCo,pp,PP,100,2.35048,,,,,,results/residual_check.md:12-58
+A,100 held-out paths,MuJoCo,rl_pp_v1,RL+PP v1,100,0.824434,,,,,100,results/residual_check.md:12-58
+A,100 held-out paths: figure8 (20),MuJoCo,lab8,Lab 8,20,0.187116,,,,,,results/residual_check.md:12-58
+A,100 held-out paths: figure8 (20),MuJoCo,rl_lab8_v1,RL+Lab 8 v1,20,0.0135819,,,,,20,results/residual_check.md:12-58
+A,100 held-out paths: figure8 (20),MuJoCo,pp,PP,20,0.0883267,,,,,,results/residual_check.md:12-58
+A,100 held-out paths: figure8 (20),MuJoCo,rl_pp_v1,RL+PP v1,20,0.0206948,,,,,20,results/residual_check.md:12-58
+A,100 held-out paths: random (20),MuJoCo,lab8,Lab 8,20,0.511502,,,,,,results/residual_check.md:12-58
+A,100 held-out paths: random (20),MuJoCo,rl_lab8_v1,RL+Lab 8 v1,20,0.187323,,,,,20,results/residual_check.md:12-58
+A,100 held-out paths: random (20),MuJoCo,pp,PP,20,4.57975,,,,,,results/residual_check.md:12-58
+A,100 held-out paths: random (20),MuJoCo,rl_pp_v1,RL+PP v1,20,1.70736,,,,,20,results/residual_check.md:12-58
+A,100 held-out paths: tight (20),MuJoCo,lab8,Lab 8,20,0.667437,,,,,,results/residual_check.md:12-58
+A,100 held-out paths: tight (20),MuJoCo,rl_lab8_v1,RL+Lab 8 v1,20,0.280835,,,,,20,results/residual_check.md:12-58
+A,100 held-out paths: tight (20),MuJoCo,pp,PP,20,5.54467,,,,,,results/residual_check.md:12-58
+A,100 held-out paths: tight (20),MuJoCo,rl_pp_v1,RL+PP v1,20,2.15481,,,,,20,results/residual_check.md:12-58
+A,100 held-out paths: sine (20),MuJoCo,lab8,Lab 8,20,0.335862,,,,,,results/residual_check.md:12-58
+A,100 held-out paths: sine (20),MuJoCo,rl_lab8_v1,RL+Lab 8 v1,20,0.0259391,,,,,20,results/residual_check.md:12-58
+A,100 held-out paths: sine (20),MuJoCo,pp,PP,20,1.38502,,,,,,results/residual_check.md:12-58
+A,100 held-out paths: sine (20),MuJoCo,rl_pp_v1,RL+PP v1,20,0.206969,,,,,20,results/residual_check.md:12-58
+A,100 held-out paths: spiral (20),MuJoCo,lab8,Lab 8,20,0.144387,,,,,,results/residual_check.md:12-58
+A,100 held-out paths: spiral (20),MuJoCo,rl_lab8_v1,RL+Lab 8 v1,20,0.0132303,,,,,20,results/residual_check.md:12-58
+A,100 held-out paths: spiral (20),MuJoCo,pp,PP,20,0.154654,,,,,,results/residual_check.md:12-58
+A,100 held-out paths: spiral (20),MuJoCo,rl_pp_v1,RL+PP v1,20,0.0323326,,,,,20,results/residual_check.md:12-58
+B,5 shared paths (half star),MuJoCo,lab8,Lab 8,5,0.38073,1.89545,0.247863,0.235849,0.0156866,,results/classical_vs_rl.md:9-80
+B,5 shared paths (half star),MuJoCo,lab8_tuned,Lab 8 tuned,5,0.168904,1.32611,0.0857837,5.51696,0.0157414,,results/classical_vs_rl.md:9-80
+B,5 shared paths (half star),MuJoCo,rl_lab8_dec9,RL+Lab 8 Dec 9,5,0.117826,1.08786,0.0532021,5.12445,0.0162594,,results/classical_vs_rl.md:9-80
+B,5 shared paths (half star),MuJoCo,rl_lab8_op,RL+Lab 8 v3,5,0.109544,0.995296,0.0559073,4.27712,0.0156686,,results/classical_vs_rl.md:9-80
+B,5 shared paths (half star),MuJoCo,rl_lab8_smo,RL+Lab 8 v4,5,0.380281,1.90684,0.249739,0,0.0157194,,results/classical_vs_rl.md:9-80
+B,5 shared paths (half star),MuJoCo,pp,PP,5,1.4923,11.2148,0.578109,12.8029,0.0211348,,results/classical_vs_rl.md:9-80
+B,5 shared paths (half star),MuJoCo,pp_tuned,PP tuned,5,0.654955,6.22681,0.205181,11.1132,0.02049,,results/classical_vs_rl.md:9-80
+B,5 shared paths (half star),MuJoCo,rl_pp_dec9,RL+PP Dec 9,5,0.576094,6.08457,0.122266,8.40023,0.017588,,results/classical_vs_rl.md:9-80
+B,5 shared paths (half star),MuJoCo,rl_pp_op,RL+PP v3,5,0.622986,6.81406,0.177259,8.93763,0.0175131,,results/classical_vs_rl.md:9-80
+B,5 shared paths (half star),MuJoCo,rl_pp_smo,RL+PP v4,5,0.948296,7.72691,0.403694,6.33079,0.0163784,,results/classical_vs_rl.md:9-80
+B,5 shared paths (half star),MuJoCo,rl_lab8_v5,RL+Lab 8 v5,5,0.127848,1.12699,0.0673408,4.753,0.0159507,,computed for this site
+B,5 shared paths (half star),MuJoCo,rl_pp_v5,RL+PP v5,5,0.630977,6.63502,0.171529,8.11807,0.0209963,,computed for this site
+B,5 shared paths (half star),MuJoCo,rl_pure,Pure RL,5,0.104997,0.748974,0.0805678,5.42262,0.0174902,,computed for this site
+B,4 slow paths,MuJoCo,lab8,Lab 8,4,0.187348,0.646616,0.173218,0,0.00865704,,results/classical_vs_rl.md:9-80
+B,4 slow paths,MuJoCo,lab8_tuned,Lab 8 tuned,4,0.0349133,0.242538,0.0317381,0,0.00868915,,results/classical_vs_rl.md:9-80
+B,4 slow paths,MuJoCo,rl_lab8_dec9,RL+Lab 8 Dec 9,4,0.00634309,0.0599731,0.00629682,0,0.00913895,,results/classical_vs_rl.md:9-80
+B,4 slow paths,MuJoCo,rl_lab8_op,RL+Lab 8 v3,4,0.00886996,0.0693385,0.00882872,0,0.00885206,,results/classical_vs_rl.md:9-80
+B,4 slow paths,MuJoCo,rl_lab8_smo,RL+Lab 8 v4,4,0.205698,0.562556,0.181052,0,0.00866532,,results/classical_vs_rl.md:9-80
+B,4 slow paths,MuJoCo,pp,PP,4,1.02918,9.79837,0.480398,1.83913,0.0145389,,results/classical_vs_rl.md:9-80
+B,4 slow paths,MuJoCo,pp_tuned,PP tuned,4,0.29114,5.43592,0.10884,1.07114,0.011743,,results/classical_vs_rl.md:9-80
+B,4 slow paths,MuJoCo,rl_pp_dec9,RL+PP Dec 9,4,0.213785,4.30956,0.0661694,0.383994,0.0107793,,results/classical_vs_rl.md:9-80
+B,4 slow paths,MuJoCo,rl_pp_op,RL+PP v3,4,0.197984,4.15534,0.0704513,0.505255,0.010251,,results/classical_vs_rl.md:9-80
+B,4 slow paths,MuJoCo,rl_pp_smo,RL+PP v4,4,0.455754,4.70757,0.258166,0.444624,0.0098769,,results/classical_vs_rl.md:9-80
+B,4 slow paths,MuJoCo,rl_lab8_v5,RL+Lab 8 v5,4,0.00901195,0.0740554,0.00896549,0,0.0090983,,computed for this site
+B,4 slow paths,MuJoCo,rl_pp_v5,RL+PP v5,4,0.232416,4.52122,0.0780882,0.505255,0.0141091,,computed for this site
+B,4 slow paths,MuJoCo,rl_pure,Pure RL,4,0.0450025,0.204609,0.0449782,0,0.00957227,,computed for this site
+B,50 held-out paths,MuJoCo,lab8,Lab 8,50,0.259608,1.38748,0.210186,0,0.0157795,,results/classical_vs_rl.md:9-80
+B,50 held-out paths,MuJoCo,lab8_tuned,Lab 8 tuned,50,0.0614872,0.946295,0.0500193,0.232323,0.0163635,,results/classical_vs_rl.md:9-80
+B,50 held-out paths,MuJoCo,rl_lab8_dec9,RL+Lab 8 Dec 9,50,0.0151453,0.817036,0.0127726,0.257576,0.0169575,,results/classical_vs_rl.md:9-80
+B,50 held-out paths,MuJoCo,rl_lab8_op,RL+Lab 8 v3,50,0.0203566,0.721616,0.0186757,0.171717,0.01611,,results/classical_vs_rl.md:9-80
+B,50 held-out paths,MuJoCo,rl_lab8_smo,RL+Lab 8 v4,50,0.223325,1.6027,0.1978,0,0.0151857,,results/classical_vs_rl.md:9-80
+B,50 held-out paths,MuJoCo,pp,PP,50,1.48041,18.8414,0.562496,7.00513,0.021852,,results/classical_vs_rl.md:9-80
+B,50 held-out paths,MuJoCo,pp_tuned,PP tuned,50,0.606019,7.09513,0.1947,5.27675,0.0228921,,results/classical_vs_rl.md:9-80
+B,50 held-out paths,MuJoCo,rl_pp_dec9,RL+PP Dec 9,50,0.408905,7.44824,0.108447,2.39604,0.0187106,,results/classical_vs_rl.md:9-80
+B,50 held-out paths,MuJoCo,rl_pp_op,RL+PP v3,50,0.370265,7.33575,0.111406,2.3524,0.0182522,,results/classical_vs_rl.md:9-80
+B,50 held-out paths,MuJoCo,rl_pp_smo,RL+PP v4,50,0.569372,7.61385,0.277125,1.33179,0.0168892,,results/classical_vs_rl.md:9-80
+B,50 held-out paths,MuJoCo,rl_lab8_v5,RL+Lab 8 v5,50,0.0201089,0.888511,0.0177189,0.234848,0.0165629,,computed for this site
+B,50 held-out paths,MuJoCo,rl_pp_v5,RL+PP v5,50,0.416335,7.59712,0.112468,2.29767,0.0247349,,computed for this site
+B,50 held-out paths,MuJoCo,rl_pure,Pure RL,50,0.0575394,0.501667,0.0566803,0.252525,0.0185866,,computed for this site
+B,5 shared paths (half star),delay 50 ms,lab8,Lab 8,5,0.619933,3.18421,0.405169,0.471698,0.0166157,,results/classical_vs_rl.md:9-80
+B,5 shared paths (half star),delay 50 ms,lab8_tuned,Lab 8 tuned,5,0.251494,1.72557,0.115033,7.34397,0.0166186,,results/classical_vs_rl.md:9-80
+B,5 shared paths (half star),delay 50 ms,rl_lab8_dec9,RL+Lab 8 Dec 9,5,0.140686,1.10512,0.0749217,5.60936,0.0197836,,results/classical_vs_rl.md:9-80
+B,5 shared paths (half star),delay 50 ms,rl_lab8_op,RL+Lab 8 v3,5,0.151442,1.15176,0.0855976,4.99788,0.0179628,,results/classical_vs_rl.md:9-80
+B,5 shared paths (half star),delay 50 ms,rl_lab8_smo,RL+Lab 8 v4,5,0.470051,2.23544,0.2528,0.0235849,0.0156506,,results/classical_vs_rl.md:9-80
+B,5 shared paths (half star),delay 50 ms,pp,PP,5,1.48196,10.4487,0.550045,13.4917,0.0224604,,results/classical_vs_rl.md:9-80
+B,5 shared paths (half star),delay 50 ms,pp_tuned,PP tuned,5,0.591704,5.11061,0.182734,11.7072,0.0224332,,results/classical_vs_rl.md:9-80
+B,5 shared paths (half star),delay 50 ms,rl_pp_dec9,RL+PP Dec 9,5,0.601676,5.94204,0.132723,8.95095,0.0213856,,results/classical_vs_rl.md:9-80
+B,5 shared paths (half star),delay 50 ms,rl_pp_op,RL+PP v3,5,0.694765,6.51505,0.24678,9.46982,0.167561,,results/classical_vs_rl.md:9-80
+B,5 shared paths (half star),delay 50 ms,rl_pp_smo,RL+PP v4,5,0.912477,7.33507,0.361397,6.4066,0.0170287,,results/classical_vs_rl.md:9-80
+B,5 shared paths (half star),delay 50 ms,rl_lab8_v5,RL+Lab 8 v5,5,0.155492,1.14022,0.0883282,5.37797,0.016166,,computed for this site
+B,5 shared paths (half star),delay 50 ms,rl_pp_v5,RL+PP v5,5,0.641121,6.33064,0.171951,8.64773,0.0186095,,computed for this site
+B,5 shared paths (half star),delay 50 ms,rl_pure,Pure RL,5,0.336584,1.27847,0.293982,21.3962,0.408168,,computed for this site
+B,4 slow paths,delay 50 ms,lab8,Lab 8,4,0.335901,1.29253,0.272833,0,0.00907326,,results/classical_vs_rl.md:9-80
+B,4 slow paths,delay 50 ms,lab8_tuned,Lab 8 tuned,4,0.0774872,0.573568,0.0579859,0,0.00906708,,results/classical_vs_rl.md:9-80
+B,4 slow paths,delay 50 ms,rl_lab8_dec9,RL+Lab 8 Dec 9,4,0.0275196,0.208921,0.0256033,0,0.0112425,,results/classical_vs_rl.md:9-80
+B,4 slow paths,delay 50 ms,rl_lab8_op,RL+Lab 8 v3,4,0.0323393,0.233832,0.0298437,0,0.00987665,,results/classical_vs_rl.md:9-80
+B,4 slow paths,delay 50 ms,rl_lab8_smo,RL+Lab 8 v4,4,0.217819,0.852656,0.157071,0,0.00878316,,results/classical_vs_rl.md:9-80
+B,4 slow paths,delay 50 ms,pp,PP,4,1.06653,9.85027,0.499193,1.81892,0.0161175,,results/classical_vs_rl.md:9-80
+B,4 slow paths,delay 50 ms,pp_tuned,PP tuned,4,0.323786,5.60551,0.120597,1.23282,0.0130776,,results/classical_vs_rl.md:9-80
+B,4 slow paths,delay 50 ms,rl_pp_dec9,RL+PP Dec 9,4,0.240326,4.50853,0.0781798,0.444624,0.0207025,,results/classical_vs_rl.md:9-80
+B,4 slow paths,delay 50 ms,rl_pp_op,RL+PP v3,4,0.30565,4.26704,0.180709,0.525465,0.211401,,results/classical_vs_rl.md:9-80
+B,4 slow paths,delay 50 ms,rl_pp_smo,RL+PP v4,4,0.456123,4.82237,0.249584,0.464834,0.0101303,,results/classical_vs_rl.md:9-80
+B,4 slow paths,delay 50 ms,rl_lab8_v5,RL+Lab 8 v5,4,0.0345502,0.211979,0.0320691,0,0.00891452,,computed for this site
+B,4 slow paths,delay 50 ms,rl_pp_v5,RL+PP v5,4,0.25481,4.6611,0.086044,0.505255,0.0111775,,computed for this site
+B,4 slow paths,delay 50 ms,rl_pure,Pure RL,4,0.459465,0.935079,0.434811,9.90584,0.763144,,computed for this site
+B,50 held-out paths,delay 50 ms,lab8,Lab 8,50,0.49124,2.37283,0.358876,0.030303,0.0167844,,results/classical_vs_rl.md:9-80
+B,50 held-out paths,delay 50 ms,lab8_tuned,Lab 8 tuned,50,0.133911,0.908379,0.0830849,0.336154,0.0187563,,results/classical_vs_rl.md:9-80
+B,50 held-out paths,delay 50 ms,rl_lab8_dec9,RL+Lab 8 Dec 9,50,0.0497653,0.728297,0.0422189,0.248717,0.0243918,,results/classical_vs_rl.md:9-80
+B,50 held-out paths,delay 50 ms,rl_lab8_op,RL+Lab 8 v3,50,0.0614937,0.637534,0.052602,0.13739,0.0209743,,results/classical_vs_rl.md:9-80
+B,50 held-out paths,delay 50 ms,rl_lab8_smo,RL+Lab 8 v4,50,0.290746,1.88944,0.182597,0,0.0161011,,results/classical_vs_rl.md:9-80
+B,50 held-out paths,delay 50 ms,pp,PP,50,1.52798,16.8799,0.540276,7.67566,0.0230046,,results/classical_vs_rl.md:9-80
+B,50 held-out paths,delay 50 ms,pp_tuned,PP tuned,50,0.626901,6.88756,0.190699,5.89947,0.0260038,,results/classical_vs_rl.md:9-80
+B,50 held-out paths,delay 50 ms,rl_pp_dec9,RL+PP Dec 9,50,0.459803,6.92139,0.120969,2.95262,0.0355882,,results/classical_vs_rl.md:9-80
+B,50 held-out paths,delay 50 ms,rl_pp_op,RL+PP v3,50,0.493877,6.79033,0.214849,2.75997,0.223354,,results/classical_vs_rl.md:9-80
+B,50 held-out paths,delay 50 ms,rl_pp_smo,RL+PP v4,50,0.593592,6.7045,0.26337,1.55148,0.0178753,,results/classical_vs_rl.md:9-80
+B,50 held-out paths,delay 50 ms,rl_lab8_v5,RL+Lab 8 v5,50,0.0608403,0.821637,0.0523442,0.202509,0.0170991,,computed for this site
+B,50 held-out paths,delay 50 ms,rl_pp_v5,RL+PP v5,50,0.465743,7.0714,0.121561,2.7308,0.0201934,,computed for this site
+B,50 held-out paths,delay 50 ms,rl_pure,Pure RL,50,0.383471,0.947016,0.366726,6.76754,0.617532,,computed for this site
+B,5 shared paths (half star),real-like,lab8,Lab 8,5,4.73942,14.7406,1.55969,33.4496,0.0165874,,results/classical_vs_rl.md:9-80
+B,5 shared paths (half star),real-like,lab8_tuned,Lab 8 tuned,5,5.59691,33.3378,0.559635,67.3866,0.0687561,,results/classical_vs_rl.md:9-80
+B,5 shared paths (half star),real-like,rl_lab8_dec9,RL+Lab 8 Dec 9,5,4.12025,15.1785,0.679779,57.7297,0.0550586,,results/classical_vs_rl.md:9-80
+B,5 shared paths (half star),real-like,rl_lab8_op,RL+Lab 8 v3,5,3.98546,14.7812,0.624339,50.0619,0.0477023,,results/classical_vs_rl.md:9-80
+B,5 shared paths (half star),real-like,rl_lab8_smo,RL+Lab 8 v4,5,4.80295,14.7184,1.2178,10.5089,0.0165615,,results/classical_vs_rl.md:9-80
+B,5 shared paths (half star),real-like,pp,PP,5,7.75665,42.0783,2.80609,63.5911,0.0406266,,results/classical_vs_rl.md:9-80
+B,5 shared paths (half star),real-like,pp_tuned,PP tuned,5,7.11683,32.6273,2.02834,80.6751,0.0695452,,results/classical_vs_rl.md:9-80
+B,5 shared paths (half star),real-like,rl_pp_dec9,RL+PP Dec 9,5,4.48334,18.8941,0.825672,63.0097,0.0660899,,results/classical_vs_rl.md:9-80
+B,5 shared paths (half star),real-like,rl_pp_op,RL+PP v3,5,4.84477,21.9333,0.892634,61.2913,0.0754092,,results/classical_vs_rl.md:9-80
+B,5 shared paths (half star),real-like,rl_pp_smo,RL+PP v4,5,5.90375,38.322,1.38315,37.4029,0.0364396,,results/classical_vs_rl.md:9-80
+B,5 shared paths (half star),real-like,rl_lab8_v5,RL+Lab 8 v5,5,4.02242,14.7676,0.691216,55.9355,0.0322526,,computed for this site
+B,5 shared paths (half star),real-like,rl_pp_v5,RL+PP v5,5,5.75663,37.2823,1.29227,58.8542,0.0407592,,computed for this site
+B,5 shared paths (half star),real-like,rl_pure,Pure RL,5,4.5304,12.3318,1.99694,74.4651,0.1138,,computed for this site
+B,4 slow paths,real-like,lab8,Lab 8,4,0.948627,4.05623,0.721978,0,0.0101971,,results/classical_vs_rl.md:9-80
+B,4 slow paths,real-like,lab8_tuned,Lab 8 tuned,4,0.270653,1.58164,0.18089,0.445756,0.0224279,,results/classical_vs_rl.md:9-80
+B,4 slow paths,real-like,rl_lab8_dec9,RL+Lab 8 Dec 9,4,0.359349,1.288,0.321217,0,0.141576,,results/classical_vs_rl.md:9-80
+B,4 slow paths,real-like,rl_lab8_op,RL+Lab 8 v3,4,0.370666,1.53738,0.318039,0,0.121848,,results/classical_vs_rl.md:9-80
+B,4 slow paths,real-like,rl_lab8_smo,RL+Lab 8 v4,4,0.642936,2.5927,0.391972,0,0.00949339,,results/classical_vs_rl.md:9-80
+B,4 slow paths,real-like,pp,PP,4,1.39109,9.40057,0.661219,4.22976,0.0332909,,results/classical_vs_rl.md:9-80
+B,4 slow paths,real-like,pp_tuned,PP tuned,4,1.43941,8.84978,0.941925,13.7954,0.120104,,results/classical_vs_rl.md:9-80
+B,4 slow paths,real-like,rl_pp_dec9,RL+PP Dec 9,4,0.617812,5.00601,0.393665,1.96039,0.148785,,results/classical_vs_rl.md:9-80
+B,4 slow paths,real-like,rl_pp_op,RL+PP v3,4,0.651649,4.66588,0.45747,1.94018,0.173581,,results/classical_vs_rl.md:9-80
+B,4 slow paths,real-like,rl_pp_smo,RL+PP v4,4,0.609946,4.83654,0.290028,1.25303,0.0157208,,results/classical_vs_rl.md:9-80
+B,4 slow paths,real-like,rl_lab8_v5,RL+Lab 8 v5,4,0.191254,1.24954,0.125377,0,0.0124104,,computed for this site
+B,4 slow paths,real-like,rl_pp_v5,RL+PP v5,4,0.441887,4.73218,0.165595,1.9806,0.0201945,,computed for this site
+B,4 slow paths,real-like,rl_pure,Pure RL,4,0.617425,1.67195,0.540887,22.0364,0.342365,,computed for this site
+B,50 held-out paths,real-like,lab8,Lab 8,50,1.86776,11.5755,0.957568,4.60177,0.0190633,,results/classical_vs_rl.md:9-80
+B,50 held-out paths,real-like,lab8_tuned,Lab 8 tuned,50,1.23466,13.2034,0.40237,24.7288,0.0453033,,results/classical_vs_rl.md:9-80
+B,50 held-out paths,real-like,rl_lab8_dec9,RL+Lab 8 Dec 9,50,1.20571,8.51678,0.507392,18.3952,0.106383,,results/classical_vs_rl.md:9-80
+B,50 held-out paths,real-like,rl_lab8_op,RL+Lab 8 v3,50,1.17052,8.69188,0.501285,13.8162,0.0926931,,results/classical_vs_rl.md:9-80
+B,50 held-out paths,real-like,rl_lab8_smo,RL+Lab 8 v4,50,1.65713,11.1562,0.619234,1.28458,0.0188202,,results/classical_vs_rl.md:9-80
+B,50 held-out paths,real-like,pp,PP,50,4.51539,85.6665,1.55417,28.6178,0.0379026,,results/classical_vs_rl.md:9-80
+B,50 held-out paths,real-like,pp_tuned,PP tuned,50,3.68982,49.3156,1.40878,40.8289,0.10437,,results/classical_vs_rl.md:9-80
+B,50 held-out paths,real-like,rl_pp_dec9,RL+PP Dec 9,50,1.69403,13.9627,0.46584,24.45,0.11331,,results/classical_vs_rl.md:9-80
+B,50 held-out paths,real-like,rl_pp_op,RL+PP v3,50,1.68301,14.665,0.472313,25.6032,0.127539,,results/classical_vs_rl.md:9-80
+B,50 held-out paths,real-like,rl_pp_smo,RL+PP v4,50,1.78726,14.6239,0.538632,12.0496,0.0321609,,results/classical_vs_rl.md:9-80
+B,50 held-out paths,real-like,rl_lab8_v5,RL+Lab 8 v5,50,1.06367,8.46589,0.394623,16.5222,0.0339117,,computed for this site
+B,50 held-out paths,real-like,rl_pp_v5,RL+PP v5,50,1.5764,13.2869,0.355072,22.0918,0.0376469,,computed for this site
+B,50 held-out paths,real-like,rl_pure,Pure RL,50,1.20464,10.8441,0.702634,40.4325,0.245058,,computed for this site

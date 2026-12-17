@@ -1,0 +1,9 @@
+# Simulation + benchmarks (laptop and lab PC). Install JAX separately:
+#   laptop (GPU): uv pip install "jax[cuda12]" -r requirements-sim.txt
+#   lab PC (CPU): uv pip install --no-cache jax -r requirements-sim.txt   (~0.6 GB)
+mujoco
+mujoco-mjx
+matplotlib
+scipy                    # terrain height maps (tb3sim/terrain.py)
+optuna                   # automatic gain tuning (tune_gains.py)
+opencv-python-headless   # AR-tag pose tests (test_artag.py); the robot side uses ROS's python3-opencv

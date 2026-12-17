@@ -1,0 +1,10 @@
+session,date,first_run,last_run,floor,runs,goals,median_rms_cm,best_rms_cm,worst_rms_cm,paths,controllers
+Nov 19,2026-11-19,18:18,18:54,flat,4,4,2.59079,1.87825,8.85108,"eight, star_full",Lab 8
+Nov 23,2026-11-23,16:13,17:29,flat,10,10,8.59774,5.45037,17.5783,"eight, sine",Pure RL
+Nov 24,2026-11-24,14:10,14:25,flat,5,5,5.07955,2.14296,8.56109,sine,"Lab 8, PP, RL+Lab 8 v1, RL+PP v1"
+Dec 6,2026-12-06,14:22,15:07,flat,17,11,15.489,0.665148,111.636,"spiral, star_full","Lab 8, PP, RL+Lab 8 v1, RL+Lab 8 v2, RL+Lab 8 v3, RL+Lab 8 v4, RL+PP v1, RL+PP v3, RL+PP v4, Pure RL"
+Dec 7,2026-12-07,12:56,14:31,flat,25,18,9.83968,2.88224,94.1632,"sine, star, star_round","Lab 8, PP, RL+Lab 8 v2, RL+Lab 8 v3, RL+Lab 8 v4, RL+PP v1, RL+PP v3, RL+PP v4"
+Dec 8 nominal,2026-12-08,13:11,13:23,flat,4,4,3.86401,1.55485,5.79243,eight,"Lab 8, Lab 8 tuned, RL+Lab 8 v1, RL+Lab 8 v2"
+Dec 8 slow,2026-12-08,13:25,15:37,flat,45,36,1.84273,0.612236,51.0043,"sine_slow, spiral_slow, star_round_slow, star_slow","Lab 8, Lab 8 tuned, PP, PP tuned, RL+Lab 8 v1, RL+Lab 8 v3, RL+Lab 8 v4, RL+PP v1, RL+PP v3, RL+PP v4"
+Dec 9 flat,2026-12-09,13:50,14:17,flat,11,9,2.61439,0.935213,27.4479,"sine_slow, spiral_slow, star_round_slow, star_slow","Lab 8, RL+Lab 8 Dec 9, RL+PP Dec 9"
+Dec 9 uneven,2026-12-09,17:23,20:23,uneven,40,36,2.58785,0.926785,74.6693,"sine_slow, spiral_slow, star_slow","Lab 8, Lab 8 tuned, PP, PP tuned, RL+Lab 8 Dec 9, RL+Lab 8 v3, RL+Lab 8 v4, RL+PP Dec 9, RL+PP v3, RL+PP v4"

@@ -1,0 +1,11 @@
+source,source_label,turn_fits,turn_delay_plus_lag_ms,turn_delay_plus_lag_q1_ms,turn_delay_plus_lag_q3_ms,turn_delay_ms,turn_lag_ms,turn_phase_at_1hz_deg,turn_gain,turn_r2,speed_fits,speed_delay_plus_lag_ms,speed_delay_ms,speed_lag_ms,speed_gain,speed_r2
+sim_mujoco,"MuJoCo (simulated runs; built in: ~25 ms servo, no delay)",60,25,0,25,0,25,8.92705,0.997454,0.999993,60,30,20,10,0.993845,0.99995
+sim_gzlate,Gazebo-like stand-in (simulated runs),60,25,10,25,0,25,8.92705,0.989646,0.999544,60,30,20,10,0.992043,0.999312
+sim_delay50,delay 50 ms model (simulated runs; built in: 50 ms delay + 25 ms lag),60,70,40,75,50,10,25.2,0.99987,0.999997,60,75,50,25,0.999857,0.999999
+sim_reallike,real-like model (simulated runs; built in: 50 ms delay + 180 ms lag),40,230,173.75,240,40,200,62.2881,0.8516,0.971755,57,250,40,200,0.964999,0.968902
+sim_reallike_d3,real-like model with 150 ms delay (simulated runs; built in: 150 + 180 ms),45,330,310,350,140,200,98.2881,0.627191,0.917842,47,350,150,200,0.889992,0.920143
+gazebo,"Gazebo (logged runs, 10 Hz commands)",20,80,57.5,88.75,60,10,28.7953,0.983377,0.986416,16,60,45,10,1.00184,0.941652
+real_flat,"real robot, flat floor (all fitted runs)",53,150,130,175,140,0,54,0.739491,0.885061,40,215,160,50,0.905439,0.858698
+real_uneven,"real robot, uneven floor",9,175,160,190,150,10,62.9271,0.759615,0.863083,15,210,170,50,0.89863,0.883742
+real_all,"real robot, both floors (all fitted runs)",62,155,140,178.75,150,0,55.5203,0.749553,0.882695,55,215,160,50,0.905017,0.863519
+real_unsaturated,"real robot, unsaturated runs (a wheel asked for >= 0.19 m/s on < 10% of ticks)",13,150,150,160,150,0,54,0.934491,0.949001,4,210,150,62.5,0.946063,0.889771

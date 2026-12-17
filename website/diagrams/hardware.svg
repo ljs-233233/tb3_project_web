@@ -1,0 +1,135 @@
+<svg class="diagram" viewBox="0 0 1200 650" role="img" aria-labelledby="hw-t hw-d" xmlns="http://www.w3.org/2000/svg">
+  <title id="hw-t">Hardware and network: what runs where</title>
+  <desc id="hw-d">Three machines. Left, the TurtleBot3 Burger, the lab's robot, unmodified: an onboard computer (its model is not recorded in the repository; the ROBOTIS kit uses a Raspberry Pi) runs the stock ROBOTIS bringup, turtlebot3_bringup robot.launch.py; the bringup publishes the wheel odometry and the IMU and executes the velocity commands; an OpenCR 1.0 board drives the wheel servos and carries the IMU; two DYNAMIXEL XL430 wheel servos run in velocity mode (wheel radius 33 mm, 160 mm between the wheels); a rear ball caster with no front support; a Li-Po battery (11.1 V, 1800 mAh per the ROBOTIS spec). The LDS lidar and the 640 by 480 camera are on the robot but were not used. Middle, the lab PC (Distrobox, ROS 2 Humble) runs the tb3_tracker node (ros2 run tb3_tracking track), which runs every controller in plain NumPy every 50 ms (no learning library needed), and the tb3_live_plot node, which draws each run and saves a GIF; it writes the run logs (CSV, JSON, GIF) into its checkout of the repository. Robot and lab PC talk over WiFi with ROS 2 (the same ROS_DOMAIN_ID): the robot sends /odom and /imu at about 20 Hz, the lab PC sends /cmd_vel at 20 Hz, and the bringup is started over ssh. Right, a laptop with a GPU (WSL2 Ubuntu 22.04, JAX on CUDA 12) runs the MuJoCo/MJX simulator with 2,048 robots in parallel, PPO training and Optuna tuning, Gazebo Classic 11 with the same tracking node on simulated time, the parity tests and the analysis. Paths and policies go from the laptop to the lab PC through git; run logs come back the same way.</desc>
+  <defs>
+    <marker id="hw-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#5b47e0"/></marker>
+    <marker id="hw-arrow-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#5b6170"/></marker>
+  </defs>
+
+  <!-- lanes -->
+  <rect class="d-lane" x="0" y="0" width="420" height="590" rx="16"/>
+  <rect class="d-lane" x="530" y="0" width="310" height="590" rx="16"/>
+  <rect class="d-lane" x="900" y="0" width="300" height="590" rx="16"/>
+  <text class="d-lt" x="22" y="34">TurtleBot3 Burger</text>
+  <text class="d-ls" x="22" y="54">the lab's robot, unmodified</text>
+  <text class="d-lt" x="552" y="34">Lab PC</text>
+  <text class="d-ls" x="552" y="54">Distrobox · ROS 2 Humble</text>
+  <text class="d-lt" x="922" y="34">Laptop with a GPU</text>
+  <text class="d-ls" x="922" y="54">WSL2 Ubuntu 22.04 · JAX on CUDA 12</text>
+
+  <!-- robot -->
+  <rect class="d-box" x="22" y="74" width="376" height="100" rx="12"/>
+  <text class="d-bt" x="40" y="101">Onboard computer</text>
+  <text class="d-bs" x="40" y="122">runs the stock ROBOTIS bringup, started over ssh:</text>
+  <text class="d-mono" x="40" y="142">turtlebot3_bringup robot.launch.py</text>
+  <text class="d-small" x="40" y="161">model not in the repo · ROBOTIS kit: Raspberry Pi (spec)</text>
+
+  <rect class="d-box" x="22" y="194" width="376" height="82" rx="12"/>
+  <text class="d-bt" x="40" y="221">OpenCR 1.0 board</text>
+  <text class="d-bs" x="40" y="242">drives the two wheel servos;</text>
+  <text class="d-bs" x="40" y="261">the IMU sits on this board</text>
+
+  <rect class="d-box" x="22" y="296" width="376" height="82" rx="12"/>
+  <text class="d-bt" x="40" y="323">2 × DYNAMIXEL XL430 wheel servos</text>
+  <text class="d-bs" x="40" y="344">velocity mode · wheel radius 33 mm</text>
+  <text class="d-bs" x="40" y="363">160 mm between the wheels</text>
+
+  <rect class="d-box" x="22" y="398" width="180" height="62" rx="12"/>
+  <text class="d-bt" x="38" y="424">Rear ball caster</text>
+  <text class="d-bs" x="38" y="444">no front support</text>
+  <rect class="d-box" x="218" y="398" width="180" height="62" rx="12"/>
+  <text class="d-bt" x="234" y="424">Li-Po battery</text>
+  <text class="d-bs" x="234" y="444">11.1 V, 1800 mAh (spec)</text>
+
+  <rect class="d-box" x="22" y="476" width="180" height="62" rx="12" stroke-dasharray="6 5"/>
+  <text class="d-bt" x="38" y="502">LDS lidar</text>
+  <text class="d-bs" x="38" y="522">on the robot, not used</text>
+  <rect class="d-box" x="218" y="476" width="180" height="62" rx="12" stroke-dasharray="6 5"/>
+  <text class="d-bt" x="234" y="502">Camera 640 × 480</text>
+  <text class="d-bs" x="234" y="522">AR tags only, not used</text>
+  <text class="d-small" x="22" y="566">dashed: present on the robot but not used in any logged run</text>
+
+  <path d="M210 174 V194" stroke="#c4c1b9" stroke-width="2.5" fill="none"/>
+  <path d="M210 276 V296" stroke="#c4c1b9" stroke-width="2.5" fill="none"/>
+
+  <!-- WiFi link -->
+  <path class="d-flow d-dim" d="M552 100 H398" marker-end="url(#hw-arrow-g)"/>
+  <text class="d-fl d-dim" x="475" y="92" text-anchor="middle">ssh</text>
+  <path class="d-flow" d="M420 206 H552" marker-end="url(#hw-arrow)"/>
+  <text class="d-fl" x="475" y="198" text-anchor="middle">/odom, /imu</text>
+  <text class="d-small" x="475" y="222" text-anchor="middle">20 Hz</text>
+  <path class="d-flow" d="M552 254 H420" marker-end="url(#hw-arrow)"/>
+  <text class="d-fl" x="475" y="246" text-anchor="middle">/cmd_vel</text>
+  <text class="d-small" x="475" y="270" text-anchor="middle">20 Hz</text>
+  <text class="d-lt" x="475" y="410" text-anchor="middle">WiFi</text>
+  <text class="d-small" x="475" y="430" text-anchor="middle">ROS 2 (DDS),</text>
+  <text class="d-small" x="475" y="446" text-anchor="middle">same</text>
+  <text class="d-small" x="475" y="462" text-anchor="middle">ROS_DOMAIN_ID</text>
+
+  <!-- lab PC -->
+  <rect class="d-box d-hot" x="552" y="74" width="266" height="190" rx="12"/>
+  <text class="d-bt" x="570" y="101">tb3_tracker node</text>
+  <text class="d-mono" x="570" y="122">ros2 run tb3_tracking track</text>
+  <text class="d-bs" x="570" y="148">one controller per run, every</text>
+  <text class="d-bs" x="570" y="167">50 ms: Lab 8, pure pursuit,</text>
+  <text class="d-bs" x="570" y="186">tuned gains or an RL policy</text>
+  <text class="d-bs" x="570" y="212">plain NumPy: running a policy</text>
+  <text class="d-bs" x="570" y="231">needs no learning library</text>
+  <text class="d-small" x="570" y="252">stops itself at the end of the path</text>
+
+  <rect class="d-box" x="552" y="284" width="266" height="82" rx="12"/>
+  <text class="d-bt" x="570" y="311">tb3_live_plot node</text>
+  <text class="d-mono" x="570" y="332">ros2 run tb3_tracking live_plot</text>
+  <text class="d-bs" x="570" y="354">draws the run, saves a GIF</text>
+
+  <rect class="d-box" x="552" y="386" width="266" height="82" rx="12"/>
+  <text class="d-bt" x="570" y="413">Run logs</text>
+  <text class="d-mono" x="570" y="434">runs/&lt;folder&gt;/&lt;run&gt;.csv</text>
+  <text class="d-bs" x="570" y="455">+ .json (tracker), .gif (live plot)</text>
+
+  <rect class="d-box" x="552" y="488" width="266" height="82" rx="12"/>
+  <text class="d-bt" x="570" y="515">Repository checkout</text>
+  <text class="d-bs" x="570" y="536">paths and policies (.npz files),</text>
+  <text class="d-bs" x="570" y="555">node built with colcon</text>
+
+  <path class="d-flow" d="M685 264 V284" marker-end="url(#hw-arrow)"/>
+  <text class="d-small" x="694" y="279">state</text>
+  <path class="d-flow" d="M685 366 V386" marker-end="url(#hw-arrow)"/>
+  <text class="d-small" x="694" y="381">GIF</text>
+
+  <!-- git link -->
+  <path class="d-flow" d="M922 512 H818" marker-end="url(#hw-arrow)"/>
+  <text class="d-fl" x="870" y="504" text-anchor="middle">git</text>
+  <path class="d-flow d-dim" d="M818 427 H922" marker-end="url(#hw-arrow-g)"/>
+  <text class="d-fl d-dim" x="870" y="419" text-anchor="middle">git</text>
+
+  <!-- laptop -->
+  <rect class="d-box" x="922" y="74" width="256" height="82" rx="12"/>
+  <text class="d-bt" x="940" y="101">MuJoCo / MJX simulator</text>
+  <text class="d-bs" x="940" y="122">2,048 robots stepped in</text>
+  <text class="d-bs" x="940" y="141">parallel on the GPU</text>
+
+  <rect class="d-box" x="922" y="172" width="256" height="82" rx="12"/>
+  <text class="d-bt" x="940" y="199">PPO training, Optuna</text>
+  <text class="d-bs" x="940" y="220">trains the RL policies and</text>
+  <text class="d-bs" x="940" y="239">tunes the classical gains</text>
+
+  <rect class="d-box" x="922" y="270" width="256" height="82" rx="12"/>
+  <text class="d-bt" x="940" y="297">Gazebo Classic 11</text>
+  <text class="d-bs" x="940" y="318">the same tracking node, on</text>
+  <text class="d-bs" x="940" y="337">simulated time</text>
+
+  <rect class="d-box" x="922" y="368" width="256" height="100" rx="12"/>
+  <text class="d-bt" x="940" y="395">Tests and analysis</text>
+  <text class="d-bs" x="940" y="416">parity tests (node = simulator);</text>
+  <text class="d-bs" x="940" y="435">logged runs replayed in MuJoCo</text>
+  <text class="d-bs" x="940" y="454">and on the unicycle models</text>
+
+  <rect class="d-box" x="922" y="488" width="256" height="82" rx="12"/>
+  <text class="d-bt" x="940" y="515">Paths and policies</text>
+  <text class="d-mono" x="940" y="536">trajectories/*.npz</text>
+  <text class="d-mono" x="940" y="555">policies/*.npz</text>
+
+  <text class="d-bs" x="22" y="614">"spec": from the ROBOTIS TurtleBot3 specification, not recorded in the project's files. Dashed arrows: ssh to start the robot; run logs back by git.</text>
+  <text class="d-bs" x="22" y="636">The team built no hardware and changed nothing on the robot; the terrain course exists only as a design, and the AR tags were never used.</text>
+</svg>

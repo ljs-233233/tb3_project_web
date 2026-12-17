@@ -1,0 +1,7 @@
+/* Front-section QA fixes (key check-front). Scoped to the design section's equation grid. */
+
+/* On phones the pure-pursuit speed equation was 14 px wider than the column; shrink only the
+   equation grid's maths slightly below 440 px so every equation fits without scrolling. */
+@media (max-width: 440px) {
+  #design .design-eqs .eq .katex { font-size: 1.0em; }
+}

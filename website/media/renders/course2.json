@@ -1,0 +1,54 @@
+{
+ "source": "courses/course2.npz",
+ "peak_mm": 97.0,
+ "tiles": [
+  10,
+  10
+ ],
+ "tile_mm": 250.0,
+ "base_mm": 2.0,
+ "tile": {
+  "file": "assets/cad/tile_r7_c5.stl",
+  "triangles": 10400,
+  "size_kb": 507.9,
+  "tile": "r7c5",
+  "x_m": [
+   1.25,
+   1.5
+  ],
+  "y_m": [
+   1.75,
+   2.0
+  ],
+  "max_height_mm": 97.0,
+  "units": "mm (binary STL, as slicers expect)"
+ },
+ "design_file": {
+  "file": "assets/cad/course2.npz",
+  "size_kb": 882.6
+ },
+ "layout": {
+  "file": "assets/cad/course2_layout.png",
+  "width": 1600,
+  "height": 1380,
+  "size_kb": 476.0
+ },
+ "glb": {
+  "file": "assets/model/course2.glb",
+  "size_kb": 1399.6,
+  "triangles": 60015,
+  "top_vertices": 30543,
+  "texture_px": 1024,
+  "texture_kb": 90.8,
+  "source_triangles": 500000,
+  "extent_m": [
+   2.5,
+   2.5,
+   0.097
+  ],
+  "max_vertical_error_mm": 0.735,
+  "rms_vertical_error_mm": 0.0259,
+  "uncovered_grid_points": 0,
+  "frame": "glTF Y-up, metres; course centred on the origin (course x -> x, course y -> -z, height -> y)"
+ }
+}

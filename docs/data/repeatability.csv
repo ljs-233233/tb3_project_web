@@ -1,0 +1,115 @@
+controller_key,label,path,floor,runs,min_rms_cm,median_rms_cm,max_rms_cm,worst_over_best,goals,sessions,run_ids
+lab8,Lab 8,eight,flat,4,1.55485,2.08161,2.89661,1.86295,4,2,eight_lab8_20261208-131147;figure8_004_lab8_20261119-181835;figure8_004_lab8_20261119-181937;figure8_004_lab8_20261119-185422
+lab8,Lab 8,sine,flat,1,2.25286,2.25286,2.25286,1,1,1,sine_lab8_20261124-141426
+lab8,Lab 8,sine_slow,flat,2,1.20943,1.24514,1.28085,1.05906,2,2,sine_slow_lab8_20261208-132546;sine_slow_lab8_20261209-135311
+lab8,Lab 8,sine_slow,uneven,1,1.36972,1.36972,1.36972,1,1,1,sine_slow_lab8_20261209-172318
+lab8,Lab 8,spiral,flat,2,0.80379,1.02147,1.23915,1.54163,2,1,spiral_lab8_20261206-142258;spiral_lab8_20261206-142459
+lab8,Lab 8,spiral_slow,flat,1,0.806813,0.806813,0.806813,1,1,1,spiral_slow_lab8_20261208-151329
+lab8,Lab 8,spiral_slow,uneven,2,1.68467,1.95345,2.22223,1.31909,2,1,spiral_slow_lab8_20261209-173754;spiral_slow_lab8_20261209-173923
+lab8,Lab 8,star,flat,1,9.27519,9.27519,9.27519,1,1,1,star_lab8_20261207-125647
+lab8,Lab 8,star_full,flat,3,8.85108,66.0248,66.5779,7.522,1,2,star_lab8_20261206-150517;star_lab8_20261206-150751;random_004_lab8_20261119-182331
+lab8,Lab 8,star_round,flat,1,7.17712,7.17712,7.17712,1,1,1,star_round_lab8_20261207-140337
+lab8,Lab 8,star_round_slow,flat,1,1.44429,1.44429,1.44429,1,1,1,star_round_slow_lab8_20261208-150028
+lab8,Lab 8,star_slow,flat,2,1.66542,1.79102,1.91662,1.15083,2,1,star_slow_lab8_20261208-150510;star_slow_lab8_20261208-150720
+lab8,Lab 8,star_slow,uneven,1,2.45636,2.45636,2.45636,1,1,1,star_slow_lab8_20261209-202305
+lab8_tuned,Lab 8 tuned,eight,flat,1,2.84889,2.84889,2.84889,1,1,1,eight_lab8_tuned_20261208-131306
+lab8_tuned,Lab 8 tuned,sine_slow,flat,1,0.938472,0.938472,0.938472,1,1,1,sine_slow_lab8_tuned_20261208-132709
+lab8_tuned,Lab 8 tuned,sine_slow,uneven,3,1.43939,3.7846,9.67424,6.72106,3,1,sine_slow_lab8_tuned_20261209-172537;sine_slow_lab8_tuned_20261209-172651;sine_slow_lab8_tuned_20261209-172746
+lab8_tuned,Lab 8 tuned,spiral_slow,flat,1,1.26263,1.26263,1.26263,1,1,1,spiral_slow_lab8_tuned_20261208-135315
+lab8_tuned,Lab 8 tuned,spiral_slow,uneven,2,4.73601,7.88312,11.0302,2.32901,2,1,spiral_slow_lab8_tuned_20261209-174042;spiral_slow_lab8_tuned_20261209-174153
+lab8_tuned,Lab 8 tuned,star_round_slow,flat,1,1.22599,1.22599,1.22599,1,1,1,star_round_slow_lab8_tuned_20261208-143552
+lab8_tuned,Lab 8 tuned,star_slow,flat,2,2.1978,12.7894,23.3811,10.6384,1,1,star_slow_lab8_tuned_20261208-141253;star_slow_lab8_tuned_20261208-141448
+lab8_tuned,Lab 8 tuned,star_slow,uneven,2,2.28135,7.49912,12.7169,5.57428,2,1,star_slow_lab8_tuned_20261209-181739;star_slow_lab8_tuned_20261209-182031
+pp,PP,sine,flat,1,5.78117,5.78117,5.78117,1,1,1,sine_pp_20261124-142556
+pp,PP,sine_slow,flat,1,1.24313,1.24313,1.24313,1,1,1,sine_slow_pp_20261208-133441
+pp,PP,sine_slow,uneven,1,1.47575,1.47575,1.47575,1,1,1,sine_slow_pp_20261209-173149
+pp,PP,spiral,flat,1,0.923689,0.923689,0.923689,1,1,1,spiral_pp_20261206-142817
+pp,PP,spiral_slow,flat,2,2.49326,20.3993,38.3054,15.3635,1,1,spiral_slow_pp_20261208-140017;spiral_slow_pp_20261208-151132
+pp,PP,spiral_slow,uneven,1,1.26007,1.26007,1.26007,1,1,1,spiral_slow_pp_20261209-175654
+pp,PP,star,flat,1,29.6607,29.6607,29.6607,1,0,1,star_pp_20261207-140017
+pp,PP,star_round,flat,1,64.3856,64.3856,64.3856,1,0,1,star_round_pp_20261207-141001
+pp,PP,star_round_slow,flat,1,1.3308,1.3308,1.3308,1,1,1,star_round_slow_pp_20261208-145225
+pp,PP,star_slow,flat,1,2.78067,2.78067,2.78067,1,1,1,star_slow_pp_20261208-150911
+pp,PP,star_slow,uneven,1,4.34334,4.34334,4.34334,1,1,1,star_slow_pp_20261209-182242
+pp_tuned,PP tuned,sine_slow,flat,2,13.709,17.4431,21.1771,1.54475,0,1,sine_slow_pp_tuned_20261208-133633;sine_slow_pp_tuned_20261208-133735
+pp_tuned,PP tuned,sine_slow,uneven,1,6.89009,6.89009,6.89009,1,1,1,sine_slow_pp_tuned_20261209-173259
+pp_tuned,PP tuned,spiral_slow,flat,2,35.7185,43.3614,51.0043,1.42795,1,1,spiral_slow_pp_tuned_20261208-140420;spiral_slow_pp_tuned_20261208-140537
+pp_tuned,PP tuned,spiral_slow,uneven,1,16.6607,16.6607,16.6607,1,0,1,spiral_slow_pp_tuned_20261209-175919
+pp_tuned,PP tuned,star_round_slow,flat,1,26.8413,26.8413,26.8413,1,0,1,star_round_slow_pp_tuned_20261208-143347
+pp_tuned,PP tuned,star_slow,flat,2,22.8939,31.3956,39.8973,1.7427,0,1,star_slow_pp_tuned_20261208-142126;star_slow_pp_tuned_20261208-142950
+pp_tuned,PP tuned,star_slow,uneven,1,15.2512,15.2512,15.2512,1,1,1,star_slow_pp_tuned_20261209-182921
+rl_lab8_dec9,RL+Lab 8 Dec 9,sine_slow,flat,1,6.66704,6.66704,6.66704,1,1,1,sine_slow_rl_lab8_20261209-135035
+rl_lab8_dec9,RL+Lab 8 Dec 9,sine_slow,uneven,1,1.03431,1.03431,1.03431,1,1,1,sine_slow_rl_lab8_20261209-172431
+rl_lab8_dec9,RL+Lab 8 Dec 9,spiral_slow,flat,2,6.30639,10.1602,14.014,2.22219,2,1,spiral_slow_rl_lab8_20261209-140041;spiral_slow_rl_lab8_20261209-140219
+rl_lab8_dec9,RL+Lab 8 Dec 9,spiral_slow,uneven,1,13.3718,13.3718,13.3718,1,1,1,spiral_slow_rl_lab8_20261209-174312
+rl_lab8_dec9,RL+Lab 8 Dec 9,star_round_slow,flat,1,2.25017,2.25017,2.25017,1,1,1,star_round_slow_rl_lab8_20261209-141724
+rl_lab8_dec9,RL+Lab 8 Dec 9,star_slow,flat,1,2.61439,2.61439,2.61439,1,1,1,star_slow_rl_lab8_20261209-140800
+rl_lab8_dec9,RL+Lab 8 Dec 9,star_slow,uneven,1,3.1485,3.1485,3.1485,1,1,1,star_slow_rl_lab8_20261209-181509
+rl_lab8_op,RL+Lab 8 v3,sine,flat,1,4.21865,4.21865,4.21865,1,1,1,sine_rl_lab8_v3_20261207-142830
+rl_lab8_op,RL+Lab 8 v3,sine_slow,flat,1,0.815798,0.815798,0.815798,1,1,1,sine_slow_rl_lab8_v3_20261208-133152
+rl_lab8_op,RL+Lab 8 v3,sine_slow,uneven,1,1.01165,1.01165,1.01165,1,1,1,sine_slow_rl_lab8_op_20261209-172854
+rl_lab8_op,RL+Lab 8 v3,spiral,flat,1,7.7262,7.7262,7.7262,1,1,1,spiral_rl_lab8_v3_20261206-145005
+rl_lab8_op,RL+Lab 8 v3,spiral_slow,flat,2,0.860772,1.79661,2.73245,3.17442,2,1,spiral_slow_rl_lab8_v3_20261208-135458;spiral_slow_rl_lab8_v3_20261208-135633
+rl_lab8_op,RL+Lab 8 v3,spiral_slow,uneven,3,2.00891,5.1328,40.4336,20.1272,2,1,spiral_slow_rl_lab8_op_20261209-174439;spiral_slow_rl_lab8_op_20261209-175025;spiral_slow_rl_lab8_op_20261209-175245
+rl_lab8_op,RL+Lab 8 v3,star,flat,2,9.42891,11.1076,12.7863,1.35607,2,1,star_rl_lab8_v3_20261207-130530;star_rl_lab8_v3_20261207-130843
+rl_lab8_op,RL+Lab 8 v3,star_round,flat,1,5.67765,5.67765,5.67765,1,1,1,star_round_rl_lab8_v3_20261207-140631
+rl_lab8_op,RL+Lab 8 v3,star_round_slow,flat,1,0.88448,0.88448,0.88448,1,1,1,star_round_slow_rl_lab8_v3_20261208-143820
+rl_lab8_op,RL+Lab 8 v3,star_slow,flat,1,0.612236,0.612236,0.612236,1,1,1,star_slow_rl_lab8_v3_20261208-141649
+rl_lab8_op,RL+Lab 8 v3,star_slow,uneven,1,0.993571,0.993571,0.993571,1,1,1,star_slow_rl_lab8_op_20261209-181243
+rl_lab8_smo,RL+Lab 8 v4,sine,flat,1,3.81096,3.81096,3.81096,1,1,1,sine_rl_lab8_v4_20261207-142925
+rl_lab8_smo,RL+Lab 8 v4,sine_slow,flat,1,1.06124,1.06124,1.06124,1,1,1,sine_slow_rl_lab8_v4_20261208-133320
+rl_lab8_smo,RL+Lab 8 v4,sine_slow,uneven,1,1.16877,1.16877,1.16877,1,1,1,sine_slow_rl_lab8_smo_20261209-172958
+rl_lab8_smo,RL+Lab 8 v4,spiral,flat,1,0.665148,0.665148,0.665148,1,1,1,spiral_rl_lab8_v4_20261206-145140
+rl_lab8_smo,RL+Lab 8 v4,spiral_slow,flat,2,0.696271,0.730566,0.764862,1.09851,2,1,spiral_slow_rl_lab8_v4_20261208-135843;spiral_slow_rl_lab8_v4_20261208-140144
+rl_lab8_smo,RL+Lab 8 v4,spiral_slow,uneven,1,1.24231,1.24231,1.24231,1,1,1,spiral_slow_rl_lab8_smo_20261209-175514
+rl_lab8_smo,RL+Lab 8 v4,star,flat,1,8.94545,8.94545,8.94545,1,1,1,star_rl_lab8_v4_20261207-131019
+rl_lab8_smo,RL+Lab 8 v4,star_round,flat,1,9.0812,9.0812,9.0812,1,1,1,star_round_rl_lab8_v4_20261207-140831
+rl_lab8_smo,RL+Lab 8 v4,star_round_slow,flat,1,1.0112,1.0112,1.0112,1,1,1,star_round_slow_rl_lab8_v4_20261208-144124
+rl_lab8_smo,RL+Lab 8 v4,star_slow,flat,1,1.33409,1.33409,1.33409,1,1,1,star_slow_rl_lab8_v4_20261208-141851
+rl_lab8_smo,RL+Lab 8 v4,star_slow,uneven,1,1.8438,1.8438,1.8438,1,1,1,star_slow_rl_lab8_smo_20261209-180945
+rl_lab8_v1,RL+Lab 8 v1,eight,flat,1,4.87914,4.87914,4.87914,1,1,1,eight_rl_lab8_20261208-131744
+rl_lab8_v1,RL+Lab 8 v1,sine,flat,2,5.07955,6.82032,8.56109,1.6854,2,1,sine_rl_lab8_20261124-142319;sine_rl_lab8_20261124-142446
+rl_lab8_v1,RL+Lab 8 v1,sine_slow,flat,1,7.54071,7.54071,7.54071,1,1,1,sine_slow_rl_lab8_20261208-132950
+rl_lab8_v1,RL+Lab 8 v1,spiral,flat,1,10.7473,10.7473,10.7473,1,1,1,spiral_rl_lab8_20261206-143149
+rl_lab8_v2,RL+Lab 8 v2,eight,flat,1,5.79243,5.79243,5.79243,1,1,1,eight_rl_lab8_v2_20261208-132330
+rl_lab8_v2,RL+Lab 8 v2,sine,flat,1,2.88224,2.88224,2.88224,1,1,1,sine_rl_lab8_v2_20261207-142736
+rl_lab8_v2,RL+Lab 8 v2,spiral,flat,1,0.833946,0.833946,0.833946,1,1,1,spiral_rl_lab8_v2_20261206-144820
+rl_lab8_v2,RL+Lab 8 v2,star,flat,1,9.83968,9.83968,9.83968,1,1,1,star_rl_lab8_v2_20261207-125946
+rl_lab8_v2,RL+Lab 8 v2,star_round,flat,1,8.22795,8.22795,8.22795,1,1,1,star_round_rl_lab8_v2_20261207-140517
+rl_pp_dec9,RL+PP Dec 9,sine_slow,flat,2,1.34126,4.74677,8.15227,6.07807,1,1,sine_slow_rl_pp_20261209-135502;sine_slow_rl_pp_20261209-135628
+rl_pp_dec9,RL+PP Dec 9,sine_slow,uneven,1,2.0613,2.0613,2.0613,1,1,1,sine_slow_rl_pp_20261209-173416
+rl_pp_dec9,RL+PP Dec 9,spiral_slow,flat,1,27.4479,27.4479,27.4479,1,0,1,spiral_slow_rl_pp_20261209-135849
+rl_pp_dec9,RL+PP Dec 9,spiral_slow,uneven,1,19.5359,19.5359,19.5359,1,1,1,spiral_slow_rl_pp_20261209-180058
+rl_pp_dec9,RL+PP Dec 9,star_round_slow,flat,1,0.935213,0.935213,0.935213,1,1,1,star_round_slow_rl_pp_20261209-141502
+rl_pp_dec9,RL+PP Dec 9,star_slow,flat,1,1.32155,1.32155,1.32155,1,1,1,star_slow_rl_pp_20261209-141025
+rl_pp_dec9,RL+PP Dec 9,star_slow,uneven,2,2.36023,2.53979,2.71934,1.15215,2,1,star_slow_rl_pp_20261209-183112;star_slow_rl_pp_20261209-183246
+rl_pp_op,RL+PP v3,sine,flat,1,5.64421,5.64421,5.64421,1,1,1,sine_rl_pp_v3_20261207-143023
+rl_pp_op,RL+PP v3,sine_slow,flat,1,2.1353,2.1353,2.1353,1,1,1,sine_slow_rl_pp_v3_20261208-134001
+rl_pp_op,RL+PP v3,sine_slow,uneven,1,0.974035,0.974035,0.974035,1,1,1,sine_slow_rl_pp_op_20261209-173515
+rl_pp_op,RL+PP v3,spiral,flat,3,25.5514,29.5046,111.636,4.36905,1,1,spiral_rl_pp_v3_20261206-145556;spiral_rl_pp_v3_20261206-145709;spiral_rl_pp_v3_20261206-150254
+rl_pp_op,RL+PP v3,spiral_slow,flat,1,15.7819,15.7819,15.7819,1,1,1,spiral_slow_rl_pp_v3_20261208-140827
+rl_pp_op,RL+PP v3,spiral_slow,uneven,2,10.9562,42.8127,74.6693,6.81527,1,1,spiral_slow_rl_pp_op_20261209-180406;spiral_slow_rl_pp_op_20261209-180520
+rl_pp_op,RL+PP v3,star,flat,3,20.3986,45.881,65.4498,3.20854,1,1,star_rl_pp_v3_20261207-135332;star_rl_pp_v3_20261207-135456;star_rl_pp_v3_20261207-135617
+rl_pp_op,RL+PP v3,star_round,flat,1,25.1414,25.1414,25.1414,1,0,1,star_round_rl_pp_v3_20261207-142122
+rl_pp_op,RL+PP v3,star_round_slow,flat,1,38.0625,38.0625,38.0625,1,0,1,star_round_slow_rl_pp_v3_20261208-144820
+rl_pp_op,RL+PP v3,star_slow,flat,1,1.84273,1.84273,1.84273,1,1,1,star_slow_rl_pp_v3_20261208-142505
+rl_pp_op,RL+PP v3,star_slow,uneven,2,2.31419,3.41603,4.51787,1.95225,1,1,star_slow_rl_pp_op_20261209-183621;star_slow_rl_pp_op_20261209-184438
+rl_pp_smo,RL+PP v4,sine,flat,1,2.90542,2.90542,2.90542,1,1,1,sine_rl_pp_v4_20261207-143139
+rl_pp_smo,RL+PP v4,sine_slow,flat,1,0.954619,0.954619,0.954619,1,1,1,sine_slow_rl_pp_v4_20261208-134101
+rl_pp_smo,RL+PP v4,sine_slow,uneven,1,0.926785,0.926785,0.926785,1,1,1,sine_slow_rl_pp_smo_20261209-173616
+rl_pp_smo,RL+PP v4,spiral,flat,3,2.88267,16.5907,105.924,36.7452,1,1,spiral_rl_pp_v4_20261206-145830;spiral_rl_pp_v4_20261206-150000;spiral_rl_pp_v4_20261206-150128
+rl_pp_smo,RL+PP v4,spiral_slow,flat,1,0.986618,0.986618,0.986618,1,1,1,spiral_slow_rl_pp_v4_20261208-141028
+rl_pp_smo,RL+PP v4,spiral_slow,uneven,1,7.5175,7.5175,7.5175,1,1,1,spiral_slow_rl_pp_smo_20261209-180640
+rl_pp_smo,RL+PP v4,star,flat,1,16.2598,16.2598,16.2598,1,1,1,star_rl_pp_v4_20261207-135748
+rl_pp_smo,RL+PP v4,star_round,flat,2,36.3433,65.2533,94.1632,2.59094,0,1,star_round_rl_pp_v4_20261207-142242;star_round_rl_pp_v4_20261207-142516
+rl_pp_smo,RL+PP v4,star_round_slow,flat,1,0.714888,0.714888,0.714888,1,1,1,star_round_slow_rl_pp_v4_20261208-145025
+rl_pp_smo,RL+PP v4,star_slow,flat,1,1.36087,1.36087,1.36087,1,1,1,star_slow_rl_pp_v4_20261208-142721
+rl_pp_smo,RL+PP v4,star_slow,uneven,1,3.08757,3.08757,3.08757,1,1,1,star_slow_rl_pp_smo_20261209-184212
+rl_pp_v1,RL+PP v1,sine,flat,1,2.14296,2.14296,2.14296,1,1,1,sine_rl_pp_20261124-141059
+rl_pp_v1,RL+PP v1,sine_slow,flat,1,7.65398,7.65398,7.65398,1,1,1,sine_slow_rl_pp_20261208-133857
+rl_pp_v1,RL+PP v1,spiral,flat,1,27.3626,27.3626,27.3626,1,1,1,spiral_rl_pp_20261206-145406
+rl_pp_v1,RL+PP v1,star,flat,1,23.4091,23.4091,23.4091,1,1,1,star_rl_pp_20261207-134825
+rl_pp_v1,RL+PP v1,star_round,flat,1,29.9986,29.9986,29.9986,1,1,1,star_round_rl_pp_20261207-141923
+rl_pure,Pure RL,eight,flat,9,5.45037,8.55725,17.5783,3.22516,9,1,eight_rl_20261123-161333;eight_rl_20261123-161449;eight_rl_20261123-171311;eight_rl_20261123-171900;eight_rl_20261123-172530;eight_rl_20261123-172631;eight_rl_20261123-172738;eight_rl_20261123-172845;eight_rl_20261123-172949
+rl_pure,Pure RL,sine,flat,1,8.63824,8.63824,8.63824,1,1,1,sine_rl_20261123-161727
+rl_pure,Pure RL,spiral,flat,1,15.489,15.489,15.489,1,1,1,spiral_rl_20261206-143009

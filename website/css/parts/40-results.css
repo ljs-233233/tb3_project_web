@@ -1,0 +1,77 @@
+/* Section 4 (Results), section 6 (Team), the "more" part of section 7 and the every-run page
+   (website/pages/runs.html). Every rule is scoped to a .res-*, .team-*, .more-* or .runs-* class used
+   only in website/sections/40-results.html, 60-team.html, parts/materials-more.html and pages/runs.html. */
+
+/* ---------------------------------------------------------------- results section */
+.res-stats { margin: 4px 0 8px; }
+.res-takeaways { margin-top: 1em; }
+.res-takeaways li + li { margin-top: 0.45em; }
+.res-pair { margin-block: 1.2em; }
+.res-pair .fig video { max-height: 620px; object-fit: contain; background: #fefefe; }
+.res-h4 { margin-top: 1.6em; }
+.res-h4.res-h4-top { margin-top: 0; }
+.res-wall { margin-top: 1.2em; }
+.res-wall .fig video { max-height: 520px; object-fit: contain; background: #fefefe; }
+.res-wall figcaption .res-where { display: block; margin-top: 6px; font-size: 14px; }
+.res-gallery { margin-top: 1.2em; }
+.res-two { align-items: start; margin-block: 1.2em; }
+/* site.css gives every .fig after another .fig a top margin; inside a grid that pushes the later cards down */
+.res-pair > .fig + .fig, .res-wall > .fig + .fig, .res-gallery > .fig + .fig { margin-top: 0; }
+
+/* ---------------------------------------------------------------- team */
+.team-grid .member h4 { margin: 0 0 10px; font-size: 21px; }
+.team-grid .member .placeholder { font-size: 14.5px; padding: 8px 12px; }
+.team-grid .member .placeholder + .placeholder { margin-top: 8px; }
+.team-grid .member ul { color: var(--text2); }
+.team-grid .team-other { border-style: dashed; }
+.team-grid .avatar.team-avatar-unknown { background: var(--paper2); color: var(--text2); border: 2px dashed #b9b2f2; }
+.team-note { margin-top: 1.2em; font-size: 15.5px; color: var(--text2); max-width: 80ch; }
+.team-contrib { margin-top: 0.6em; }
+.team-contrib h4 { margin-top: 0; }
+.team-contrib li a { font-family: var(--mono); font-size: 13.5px; }
+
+/* ---------------------------------------------------------------- materials: more videos, images and data */
+.more-links { margin-top: 1em; }
+.more-links li a { font-family: var(--sans); font-size: 16px; }
+.more-gallery-wrap h4 { margin: 1.6em 0 0.2em; }
+.more-gallery-wrap h4:first-child { margin-top: 0.4em; }
+.more-gallery { margin-block: 0.6em 0; }
+.more-gallery > .fig + .fig { margin-top: 0; }
+.more-gallery figcaption { font-size: 14px; }
+.more-gallery .fig img { max-height: 320px; object-fit: contain; }
+.more-layout { font-size: 14.5px; color: var(--text2); margin-top: 1.2em; max-width: none; }
+
+/* ---------------------------------------------------------------- every-run page */
+.runs-page h1 { margin-bottom: 0.3em; }
+.runs-page h2.sub { font-size: clamp(22px, 2.4vw, 28px); margin-top: 1.4em; }
+.runs-stats { margin-bottom: 1.6em; }
+.runs-intro .prose ul { font-size: 16px; }
+.runs-data { font-size: 16px; color: var(--text2); }
+.runs-tools { display: flex; gap: 8px; flex-wrap: wrap; margin: 0.6em 0; }
+.runs-tools button { font: 600 14px var(--sans); color: var(--text); background: var(--card); border: 1px solid var(--grid); border-radius: 999px; padding: 7px 14px; cursor: pointer; }
+.runs-tools button:hover { background: var(--paper2); }
+details.runs-session { margin-block: 10px; }
+details.runs-session > summary { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 14px; }
+details.runs-session > summary::marker { content: ""; }
+details.runs-session > summary::before { content: "\25B8"; color: var(--text2); width: 1em; flex: none; }
+details.runs-session[open] > summary::before { content: "\25BE"; }
+.runs-s-title { font-weight: 700; }
+.runs-s-meta { font-weight: 400; font-size: 15px; color: var(--text2); }
+.runs-table caption { max-width: 100ch; }
+.runs-table th { white-space: normal; vertical-align: bottom; }
+.runs-table td.runs-note { font-size: 13.5px; color: var(--text2); min-width: 15em; max-width: 26em; }
+.runs-table tr:target td { background: #efecfd; }
+.runs-replay { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; text-decoration: none; }
+.runs-replay:hover span { text-decoration: underline; }
+.runs-replay img { width: 36px; height: 42px; border-radius: 4px; border: 1px solid var(--grid); background: #fefefe; }
+dialog.runs-player { border: 0; padding: 0; background: transparent; max-width: min(96vw, 640px); }
+dialog.runs-player::backdrop { background: rgba(12, 14, 22, 0.82); }
+.runs-player-box { background: var(--card); border-radius: var(--radius); padding: 12px 14px 14px; }
+.runs-player-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin: 0 0 8px; }
+.runs-player-head .media-label { margin: 0; }
+.runs-player-head button { font: 600 14px var(--sans); background: var(--paper2); color: var(--text); border: 0; border-radius: 999px; padding: 7px 14px; cursor: pointer; }
+.runs-player video { display: block; width: 100%; height: auto; max-height: 72vh; object-fit: contain; background: #fefefe; border-radius: 8px; }
+.runs-player-cap { font-size: 14.5px; color: var(--text2); margin: 10px 0 0; max-width: none; }
+@media (max-width: 600px) {
+  .runs-table td.runs-note { min-width: 0; max-width: none; }
+}

@@ -1,0 +1,111 @@
+gif,run_id,matched_by
+runs/real/eight_lab8.gif,eight_rl_20261123-172949,path + text box
+runs/real/sine_lab8.gif,sine_lab8_20261124-141426,path match
+runs/real/sine_pp.gif,sine_pp_20261124-142556,path match
+runs/real/sine_rl_lab8.gif,sine_rl_lab8_20261124-142446,path match
+runs/real/sine_rl_lab8_v2.gif,sine_rl_lab8_v2_20261207-142736,path match
+runs/real/sine_rl_lab8_v3.gif,sine_rl_lab8_v3_20261207-142830,path + text box
+runs/real/sine_rl_lab8_v4.gif,sine_rl_lab8_v4_20261207-142925,path match
+runs/real/sine_rl_pp.gif,sine_rl_pp_20261124-141059,path match
+runs/real/sine_rl_pp_v3.gif,sine_rl_pp_v3_20261207-143023,path match
+runs/real/sine_rl_pp_v4.gif,sine_rl_pp_v4_20261207-143139,path + text box
+runs/real/spiral_lab8.gif,spiral_lab8_20261206-142459,path + text box
+runs/real/spiral_pp.gif,spiral_pp_20261206-142817,path match
+runs/real/spiral_rl.gif,spiral_rl_20261206-143009,path match
+runs/real/spiral_rl_lab8.gif,spiral_rl_lab8_20261206-143149,path match
+runs/real/spiral_rl_lab8_v2.gif,spiral_rl_lab8_v2_20261206-144820,path match
+runs/real/spiral_rl_lab8_v3.gif,spiral_rl_lab8_v3_20261206-145005,path match
+runs/real/spiral_rl_lab8_v4.gif,spiral_rl_lab8_v4_20261206-145140,path + text box
+runs/real/spiral_rl_pp.gif,spiral_rl_pp_20261206-145406,path match
+runs/real/spiral_rl_pp_v3.gif,spiral_rl_pp_v3_20261206-150254,path match
+runs/real/spiral_rl_pp_v4.gif,spiral_rl_pp_v4_20261206-150128,path match
+runs/real/star_lab8.gif,star_lab8_20261207-125647,path match
+runs/real/star_pp.gif,star_pp_20261207-140017,path match
+runs/real/star_rl_lab8_v2.gif,star_rl_lab8_v2_20261207-125946,path match
+runs/real/star_rl_lab8_v3.gif,star_rl_lab8_v3_20261207-130843,path match
+runs/real/star_rl_lab8_v4.gif,star_rl_lab8_v4_20261207-131019,path match
+runs/real/star_rl_pp.gif,star_rl_pp_20261207-134825,path match
+runs/real/star_rl_pp_v3.gif,star_rl_pp_v3_20261207-135617,path match
+runs/real/star_rl_pp_v4.gif,star_rl_pp_v4_20261207-135748,path match
+runs/real/star_round_lab8.gif,star_round_lab8_20261207-140337,path match
+runs/real/star_round_pp.gif,star_round_pp_20261207-141001,path match
+runs/real/star_round_rl_lab8_v2.gif,star_round_rl_lab8_v2_20261207-140517,path match
+runs/real/star_round_rl_lab8_v3.gif,star_round_rl_lab8_v3_20261207-140631,path match
+runs/real/star_round_rl_lab8_v4.gif,star_round_rl_lab8_v4_20261207-140831,path match
+runs/real/star_round_rl_pp.gif,star_round_rl_pp_20261207-141923,path match
+runs/real/star_round_rl_pp_v3.gif,star_round_rl_pp_v3_20261207-142122,path match
+runs/real/star_round_rl_pp_v4.gif,star_round_rl_pp_v4_20261207-142516,path match
+runs/slow_uneven/sine_lab8.gif,sine_slow_lab8_20261209-172318,text box
+runs/slow_uneven/sine_lab8_rl.gif,sine_slow_rl_lab8_20261209-172431,path match
+runs/slow_uneven/sine_lab8_rl_op.gif,sine_slow_rl_lab8_op_20261209-172854,path match
+runs/slow_uneven/sine_lab8_rl_smo.gif,sine_slow_rl_lab8_smo_20261209-172958,path + text box
+runs/slow_uneven/sine_lab8_tuned.gif,sine_slow_lab8_tuned_20261209-172746,path + text box
+runs/slow_uneven/sine_pp.gif,sine_slow_pp_20261209-173149,path + text box
+runs/slow_uneven/sine_pp_tuned.gif,sine_slow_pp_tuned_20261209-173259,path match
+runs/slow_uneven/sine_rl_pp.gif,sine_slow_rl_pp_20261209-173416,path match
+runs/slow_uneven/sine_rl_pp_op.gif,sine_slow_rl_pp_op_20261209-173515,text box
+runs/slow_uneven/sine_rl_pp_smo.gif,sine_slow_rl_pp_smo_20261209-173616,path + text box
+runs/slow_uneven/spiral_lab8.gif,spiral_slow_lab8_20261209-173923,path match
+runs/slow_uneven/spiral_lab8_rl.gif,spiral_slow_rl_lab8_20261209-174312,path match
+runs/slow_uneven/spiral_lab8_rl_op.gif,spiral_slow_rl_lab8_op_20261209-175245,path match
+runs/slow_uneven/spiral_lab8_rl_smo.gif,spiral_slow_rl_lab8_smo_20261209-175514,path match
+runs/slow_uneven/spiral_lab8_tuned.gif,spiral_slow_lab8_tuned_20261209-174153,path match
+runs/slow_uneven/spiral_pp.gif,spiral_slow_pp_20261209-175654,path match
+runs/slow_uneven/spiral_pp_tuned.gif,spiral_slow_pp_tuned_20261209-175919,path match
+runs/slow_uneven/spiral_rl_pp.gif,spiral_slow_rl_pp_20261209-180058,path match
+runs/slow_uneven/spiral_rl_pp_op.gif,spiral_slow_rl_pp_op_20261209-180520,path match
+runs/slow_uneven/spiral_rl_pp_smo.gif,spiral_slow_rl_pp_smo_20261209-180640,path match
+runs/slow_uneven/star_lab8.gif,star_slow_lab8_20261209-202305,path match
+runs/slow_uneven/star_lab8_rl.gif,star_slow_rl_lab8_20261209-181509,path match
+runs/slow_uneven/star_lab8_rl_op.gif,star_slow_rl_lab8_op_20261209-181243,path match
+runs/slow_uneven/star_lab8_rl_smo.gif,star_slow_rl_lab8_smo_20261209-180945,path match
+runs/slow_uneven/star_lab8_tuned.gif,star_slow_lab8_tuned_20261209-182031,path + text box
+runs/slow_uneven/star_pp.gif,star_slow_pp_20261209-182242,path match
+runs/slow_uneven/star_pp_tuned.gif,star_slow_pp_tuned_20261209-182921,path match
+runs/slow_uneven/star_rl_pp.gif,star_slow_rl_pp_20261209-183246,path match
+runs/slow_uneven/star_rl_pp_op.gif,star_slow_rl_pp_op_20261209-184438,path match
+runs/slow_uneven/star_rl_pp_smo.gif,star_slow_rl_pp_smo_20261209-184212,path match
+runs/slower_real/eight_lab8.gif,eight_lab8_20261208-131147,path match
+runs/slower_real/eight_lab8_tuned.gif,eight_lab8_tuned_20261208-131306,path match
+runs/slower_real/eight_rl_lab8.gif,eight_rl_lab8_20261208-131744,path match
+runs/slower_real/eight_rl_lab8_v2.gif,eight_rl_lab8_v2_20261208-132330,path match
+runs/slower_real/sine_lab8.gif,sine_slow_lab8_20261209-135311,text box
+runs/slower_real/sine_lab8_rl.gif,sine_slow_rl_lab8_20261209-135035,path match
+runs/slower_real/sine_lab8_rl_v3.gif,sine_slow_rl_lab8_v3_20261208-133152,path + text box
+runs/slower_real/sine_lab8_rl_v4.gif,sine_slow_rl_lab8_v4_20261208-133320,path + text box
+runs/slower_real/sine_lab8_tuned.gif,sine_slow_lab8_tuned_20261208-132709,text box
+runs/slower_real/sine_pp.gif,sine_slow_pp_20261208-133441,path match
+runs/slower_real/sine_pp_tuned.gif,sine_slow_pp_tuned_20261208-133735,path match
+runs/slower_real/sine_rl_pp.gif,sine_slow_rl_pp_20261209-135628,path match
+runs/slower_real/sine_rl_pp_v3.gif,sine_slow_rl_pp_v3_20261208-134001,path match
+runs/slower_real/sine_rl_pp_v4.gif,sine_slow_rl_pp_v4_20261208-134101,text box
+runs/slower_real/spiral_lab8.gif,spiral_slow_lab8_20261208-151329,path + text box
+runs/slower_real/spiral_lab8_rl.gif,spiral_slow_rl_lab8_20261209-140219,path match
+runs/slower_real/spiral_lab8_tuned.gif,spiral_slow_lab8_tuned_20261208-135315,path match
+runs/slower_real/spiral_pp.gif,spiral_slow_pp_20261208-151132,path match
+runs/slower_real/spiral_pp_tuned.gif,spiral_slow_pp_tuned_20261208-140537,path match
+runs/slower_real/spiral_rl_lab8_v3.gif,spiral_slow_rl_lab8_v3_20261208-135633,path match
+runs/slower_real/spiral_rl_lab8_v4.gif,spiral_slow_rl_lab8_v4_20261208-135843,path + text box
+runs/slower_real/spiral_rl_pp.gif,spiral_slow_rl_pp_20261209-135849,path match
+runs/slower_real/spiral_rl_pp_v3.gif,spiral_slow_rl_pp_v3_20261208-140827,path match
+runs/slower_real/spiral_rl_pp_v4.gif,spiral_slow_rl_pp_v4_20261208-141028,path match
+runs/slower_real/star_lab8.gif,star_slow_lab8_20261208-150720,path match
+runs/slower_real/star_lab8_rl.gif,star_slow_rl_lab8_20261209-140800,path match
+runs/slower_real/star_lab8_tuned.gif,star_slow_lab8_tuned_20261208-141448,path match
+runs/slower_real/star_pp.gif,star_slow_pp_20261208-150911,path match
+runs/slower_real/star_pp_tuned.gif,star_slow_pp_tuned_20261208-142950,path match
+runs/slower_real/star_rl_lab8_v3.gif,star_slow_rl_lab8_v3_20261208-141649,path match
+runs/slower_real/star_rl_lab8_v4.gif,star_slow_rl_lab8_v4_20261208-141851,path match
+runs/slower_real/star_rl_pp.gif,star_slow_rl_pp_20261209-141025,path match
+runs/slower_real/star_rl_pp_v3.gif,star_slow_rl_pp_v3_20261208-142505,path match
+runs/slower_real/star_rl_pp_v4.gif,star_slow_rl_pp_v4_20261208-142721,path match
+runs/slower_real/star_round__lab8_tuned.gif,star_round_slow_lab8_tuned_20261208-143552,path match
+runs/slower_real/star_round__pp_tuned.gif,star_round_slow_pp_tuned_20261208-143347,path match
+runs/slower_real/star_round_lab8.gif,star_round_slow_lab8_20261208-150028,path match
+runs/slower_real/star_round_lab8_rl.gif,star_round_slow_rl_lab8_20261209-141724,path match
+runs/slower_real/star_round_pp.gif,star_round_slow_pp_20261208-145225,path match
+runs/slower_real/star_round_rl_lab8_v3.gif,star_round_slow_rl_lab8_v3_20261208-143820,path match
+runs/slower_real/star_round_rl_lab8_v4.gif,star_round_slow_rl_lab8_v4_20261208-144124,path match
+runs/slower_real/star_round_rl_pp.gif,star_round_slow_rl_pp_20261209-141502,path match
+runs/slower_real/star_round_rl_pp_v3.gif,star_round_slow_rl_pp_v3_20261208-144820,path match
+runs/slower_real/star_round_rl_pp_v4.gif,star_round_slow_rl_pp_v4_20261208-145025,path match
