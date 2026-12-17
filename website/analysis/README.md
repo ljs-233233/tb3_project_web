@@ -17,7 +17,7 @@ presentation files. They only **read** the repository. They write to:
 ## Run
 
 ```bash
-cd tb3_project_fork
+cd tb3_project_clone
 .venv-sim/bin/python -B website/analysis/run_all.py               # everything, about 28 min on 4 CPU cores
 .venv-sim/bin/python -B website/analysis/run_all.py --reuse-sim   # skip the simulator steps whose results are cached
 .venv-sim/bin/python -B website/analysis/run_all.py --from data.py   # only re-publish (seconds)

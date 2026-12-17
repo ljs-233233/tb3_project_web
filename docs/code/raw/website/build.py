@@ -43,7 +43,7 @@ ASSETS = DOCS / "assets"
 # og:url) need absolute URLs, and so does docs/404.html, which GitHub serves at any depth.
 # Change it if the site moves (another repository, a custom domain); leave "" to fall back to relative
 # paths (no canonical links then, and 404.html works only at the top level).
-SITE_URL = "https://ljs-233233.github.io/tb3_project_fork/"
+SITE_URL = "https://ljs-233233.github.io/tb3_project_clone/"
 
 TITLE = "TurtleBot3 trajectory tracking: classical control vs reinforcement learning"
 DESCRIPTION = ("EECS C106A final project: a TurtleBot3 Burger follows timed paths with the course's Lab 8 "
