@@ -6,6 +6,16 @@
       <p class="lede">The robot is a stock TurtleBot3 Burger; everything we made is software. One ROS 2 node on a lab PC drives the robot over WiFi with any of the controllers. It runs the same controller and neural-network code that a GPU simulator used for training and benchmarking, and four test scripts check that the two agree.</p>
     </header>
 
+    <div class="note tinted brief">
+      <p class="brief-k">In one minute</p>
+      <ul>
+        <li><strong>Hardware.</strong> A stock TurtleBot3 Burger, the lab PC that drives it over WiFi with our ROS 2 node, and a laptop with a GPU for training. Nothing on the robot was changed.</li>
+        <li><strong>One code base.</strong> The controllers and the policy network are the same Python functions in the training simulator (run under JAX) and on the robot (run under NumPy); four tests check that the two agree to within 10<sup>−13</sup>.</li>
+        <li><strong>One run.</strong> The node anchors the path where the robot stands, then every 50 ms reads the newest odometry, asks the chosen controller for a speed and a turn rate, clips them to the shared limits, publishes them, and logs a CSV row and a live plot.</li>
+        <li><strong>Training and tuning.</strong> Our own PPO in MuJoCo MJX; Optuna chose the classical gains and the RL settings, scored in MuJoCo plus a model with 50 ms of delay (<a href="#impl-tuning">tuning</a>).</li>
+      </ul>
+    </div>
+
     <h3 id="impl-hardware" class="sub">Hardware used: an unmodified robot, a lab PC and a laptop</h3>
     <div class="prose">
       <p><strong>We built no hardware and changed nothing on the robot.</strong> It is one of the lab's TurtleBot3 Burgers, a two-wheeled differential-drive robot of about 1 kg with a rear ball caster and no front support, running ROBOTIS's stock software. All our code ran off-board on a lab PC that talked to the robot over WiFi; a laptop with a GPU did the simulation, training, tuning and Gazebo tests. We designed a 3D-printable terrain course, but we have no record of printing it. We never used AR-tag localisation on the robot (see <a href="#mat-cad">CAD models</a>).</p>

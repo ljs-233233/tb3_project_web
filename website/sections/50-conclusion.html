@@ -6,6 +6,16 @@
       <p class="lede">We ran the controllers under the same rules in simulation, in Gazebo and on the robot using one shared, parity-tested code base. On paths slow enough for its wheels, the best controllers tracked the point to about 1 cm RMS error (by wheel odometry). Learning that wins by an order of magnitude in MuJoCo kept little of that edge on the robot, because MuJoCo leaves out the robot's ≈150 ms delay and wheel limits; the gentle, smooth controllers transferred best.</p>
     </header>
 
+    <div class="note brief">
+      <p class="brief-k">In one minute</p>
+      <ul>
+        <li><strong>The robot, not the controller, set the floor.</strong> With a ≈150 ms loop and wheels that top out near 0.19 m/s, about 1 cm on the slow paths was the best any controller reached; on the full-speed paths the wheels decided.</li>
+        <li><strong>Learning helped less than simulation promised.</strong> The best residual policies beat Lab 8 on the robot by less than the spread between repeat runs; the controllers MuJoCo liked best chattered.</li>
+        <li><strong>Smoothness predicted transfer.</strong> The smooth controllers' real errors stayed within 1.17–1.93× of our real-like prediction; the chattering ones were 2.4–19× worse.</li>
+        <li><strong>Model the plant before tuning on it.</strong> A simple model built for this site from the robot's own logs (a delay, a lag and a speed shortfall fitted to them, plus our measured wheel cap) reproduced what MuJoCo could not: the error ranking and which controllers would chatter.</li>
+      </ul>
+    </div>
+
     <h3 id="concl-criteria" class="sub">Results against the design criteria</h3>
     <div class="prose">
       <p>Each criterion from the <a href="#design-criteria">design</a>, with the measured result next to it. “Met” means the evidence supports it; “partly” that it holds only under the stated conditions; “not met” or “inconclusive” that the evidence is missing or says no.</p>
@@ -36,14 +46,6 @@
         </tbody>
       </table>
       <p class="tnote">Sources: <a href="data/real_slow_flat.csv">real_slow_flat.csv</a>, <a href="data/runs.csv">runs.csv</a>, <a href="data/jitter.csv">jitter.csv</a>, <a href="data/sim_rank.csv">sim_rank.csv</a>, <a href="data/sim_benchmark.csv">sim_benchmark.csv</a>, <a href="data/compute_cost.csv">compute_cost.csv</a>, <a href="data/facts.csv">facts.csv</a> (computed for this site from our logs and code), our test log and run logs. The design criteria themselves are in the <a href="#design-criteria">design section</a>.</p>
-    </div>
-    <div class="prose concl-takeaways">
-      <p><strong>What we take from it</strong></p>
-      <ul>
-        <li><strong>The robot, not the controller, set the floor.</strong> With a ≈150 ms loop and wheels that top out near 0.19 m/s, about 1 cm on the slow paths was the best any controller reached; on the full-speed paths the wheels decided.</li>
-        <li><strong>Smoothness predicted transfer.</strong> The smooth controllers' real errors stayed within 1.17–1.93× of our real-like prediction; the chattering ones were 2.4–19× worse.</li>
-        <li><strong>Model the plant before tuning on it.</strong> A simple model built for this site from the robot's own logs (a delay, a lag and a speed shortfall fitted to them, plus our measured wheel cap) reproduced what MuJoCo could not: the error ranking and which controllers would chatter.</li>
-      </ul>
     </div>
   </div></div>
 

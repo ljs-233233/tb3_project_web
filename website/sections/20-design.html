@@ -12,6 +12,16 @@
       <p class="lede">We gave every controller the same task, limits, paths and score. We used one code base in the simulators and on the robot. The learned controllers are bounded corrections on top of a trusted classical controller (residual RL), trained in a fast GPU simulator; that choice, and what the simulator leaves out, shaped most of what followed.</p>
     </header>
 
+    <div class="note tinted brief">
+      <p class="brief-k">In one minute</p>
+      <ul>
+        <li><strong>One task, one score.</strong> Keep a point 10 cm ahead of the axle on a reference that moves along a path on a timetable; the score is the RMS distance in cm; every controller gets the same speed and turn limits.</li>
+        <li><strong>Ten controllers.</strong> Lab 8 and our pure pursuit, each with default and Optuna-tuned settings, and six residual RL policies that may only nudge Lab 8 or pure pursuit within a band (<a href="#design-versions">the legend</a>).</li>
+        <li><strong>How the policies were made.</strong> Our own PPO in MuJoCo MJX, 2,048 simulated robots at once, 50 M steps in about 16 min; the <code>_smo</code> pair was trained on late poses so it stays smooth on the robot.</li>
+        <li><strong>The choice that cost most.</strong> Everything was tuned and selected in simulators without the robot's ≈150 ms delay; that is where most of the trouble on the robot came from (<a href="#design-tradeoffs">trade-offs</a>).</li>
+      </ul>
+    </div>
+
     <h3 id="design-criteria" class="sub">Design criteria and desired functionality</h3>
     <div class="prose">
       <p><strong>What the system must do.</strong></p>
@@ -52,8 +62,10 @@
       <p class="tnote">Sources: <code>track.py</code> (limits, goal rule, logging, stop), <code>sim/train_rl.py</code> and <code>sim/tune_*.py</code> (jitter rules, tuning scores), <code>LAB_GUIDE.md</code> and <code>README.md</code> (lab PC, repeats, terrain), the four test scripts in <code>sim/</code> (limits), <code>tip_guard.py</code> (tip margin).</p>
     </div>
     <div class="prose">
-      <p><strong>The metrics.</strong> With the pose \((x, y, \theta)\) that the controller sees (wheel odometry on the robot, the true pose in simulation), every run is scored on the tracked point \(p\), sampled every 50 ms up to the path's duration \(T\):</p>
+      <p><strong>The metrics.</strong> Every run is scored on the tracked point, 10 cm ahead of the axle, sampled every 50 ms until the path ends: the RMS error is the root-mean-square distance between that point and the reference (cm), the turn jitter is the mean change of the turn command from one step to the next (rad/s per step), and a run reaches the goal if the error drops below 5 cm at some moment after the path has ended (otherwise it stops 3 s later). On the robot the pose is wheel odometry; in simulation it is the true pose. Settling after the end does not count in the RMS.</p>
     </div>
+    <details class="more">
+      <summary>The formulas (tracked point, RMS error, turn jitter)</summary>
     <div class="design-eqs">
     \[ p = \begin{bmatrix} x + l\cos\theta \\ y + l\sin\theta \end{bmatrix},\quad l = 0.10\ \text{m} \]
     \[ e_k = \lVert p(t_k) - p_d(t_k) \rVert \]
@@ -61,8 +73,9 @@
     \[ J = \frac{1}{N-1}\sum_{k} \lvert \omega_{k+1} - \omega_k \rvert \]
     </div>
     <div class="prose">
-      <p>RMS is in cm and the jitter \(J\) in rad/s per 50 ms step, where \(\omega_k\) is the turn command at tick \(k\). A run reaches the goal if \(e_k\) drops below 5 cm at some tick after the path has ended (\(t_k \ge T\)); otherwise it stops at \(T + 3\) s. Settling after the end does not count in the RMS.</p>
+      <p>With the pose \((x, y, \theta)\) that the controller sees, \(l\) = 0.10 m, \(T\) the path's duration and \(\omega_k\) the turn command at tick \(k\); RMS in cm, \(J\) in rad/s per 50 ms step. A run reaches the goal if \(e_k\) drops below 5 cm at some tick with \(t_k \ge T\).</p>
     </div>
+    </details>
   </div></div>
 
   <div class="band"><div class="wrap">
@@ -122,11 +135,16 @@
       <figcaption><b>Residual RL, one 50 ms tick.</b> The base controller computes its command; the network sees the error, a 1 s preview of the reference and both commands, and may move the base command only within the band; the sum is clipped to the robot's limits and sent on <code>/cmd_vel</code>. Bottom: what changes during training, and the envelope the band guarantees (schematic). Diagram drawn for this site from <code>rl_policy.py</code>, <code>sim/tb3sim/rl.py</code> and <code>sim/train_rl.py</code>.</figcaption>
     </figure>
     <div class="prose">
-      <p id="design-training"><strong>Training.</strong> We implemented PPO in JAX and trained our policies in MuJoCo MJX with 2,048 simulated robots at once. Training <code>rl_lab8</code> took 15.6 min for 50 M steps. We did not log the hardware. The reward per 50 ms step is</p>
+      <p id="design-training"><strong>Training.</strong> We implemented PPO in JAX and trained our policies in MuJoCo MJX with 2,048 simulated robots at once. Training <code>rl_lab8</code> took 15.6 min for 50 M steps. We did not log the hardware. The reward per 50 ms step is high when the tracked point sits on the reference (a coarse pull from 5 cm away and a fine one within 1 cm, together at most 1 per step), minus small penalties for changing the command. Training used 2,000 random paths in ten families, never the test paths. For the <code>_smo</code> policies, the pose seen by the policy and its base controller was 0–100 ms old and sometimes not updated, like odometry over WiFi; the reward still used the true pose. Details: <a href="#impl-rl">implementation</a>.</p>
     </div>
+    <details class="more">
+      <summary>The reward formula</summary>
     \[ \begin{aligned} r_t = {} & 0.5\,e^{-\lVert e_{t+1}\rVert/0.05} + 0.5\,e^{-\lVert e_{t+1}\rVert/0.01} \\ & - 0.02\,\lVert c_t - c_{t-1}\rVert^2 \\ & - w_s\,\lVert \bar a_t - \bar a_{t-1}\rVert^2 \end{aligned} \]
     <div class="prose">
-      <p>with the error in metres. The two exponentials pull towards the reference from afar (5 cm scale) and precisely near it (1 cm), keeping each step's reward between 0 and 1; the last terms penalise changes of the command \(c\) (divided by the limits) and of the network output (\(w_s > 0\) only for the <code>_op</code> and <code>_smo</code> policies). Training used 2,000 random paths in ten families, never the test paths. For the <code>_smo</code> policies, the pose seen by the policy and its base controller was 0–100 ms old and sometimes not updated, like odometry over WiFi; the reward still used the true pose. Details: <a href="#impl-rl">implementation</a>.</p>
+      <p>with the error in metres. The two exponentials pull towards the reference from afar (5 cm scale) and precisely near it (1 cm), keeping each step's reward between 0 and 1; the last terms penalise changes of the command \(c\) (divided by the limits) and of the network output (\(w_s > 0\) only for the <code>_op</code> and <code>_smo</code> policies).</p>
+    </div>
+    </details>
+    <div class="prose">
       <p><strong>Tuned classical baselines.</strong> For a fair comparison, Optuna tuned Lab 8's gains and pure pursuit's three settings (60 trials each) on the same training paths and with the same score as the <code>_op</code> RL settings. Lab 8 ended at gains of about 8.6 along and 8.4 across the heading (instead of 1); pure pursuit at a 0.32 s lookahead, a speed gain of 12.7 /s and a 2.05 cm lookahead floor.</p>
     </div>
     <div class="table-wrap" id="design-versions">

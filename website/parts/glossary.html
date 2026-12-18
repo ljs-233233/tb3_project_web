@@ -1,0 +1,22 @@
+<!-- The words this site uses, in plain language. Included by sections/10-intro.html; linked from Results
+     and the table notes as #glossary. Keep each entry to one or two sentences. -->
+<div class="note glossary" id="glossary">
+  <h4>The words we use</h4>
+  <dl>
+    <dt>Tracked point</dt><dd>The point 10 cm ahead of the wheel axle that every controller must keep on the reference. The robot's body trails behind it.</dd>
+    <dt>Reference</dt><dd>Where the tracked point should be at each instant. It moves along the path on a timetable, so being late counts as error.</dd>
+    <dt>RMS error</dt><dd>The root-mean-square distance between the tracked point and the reference over a run, in cm. Lower is better; about 1 cm is the best any controller reached on the robot.</dd>
+    <dt>Reached the goal</dt><dd>The error fell below 5 cm after the path ended. Otherwise the run stops 3 s later as “settle time over” and counts as a miss.</dd>
+    <dt>Slow paths</dt><dd>Copies of four test paths re-timed so that no wheel needs more than 0.17 m/s; the robot's wheels top out near 0.19 m/s. The main results table uses them.</dd>
+    <dt>Wheel odometry</dt><dd>The robot's own estimate of its position, from how far each wheel turned, sent over WiFi. Every real-robot error on this site is measured with it; wheel slip is invisible to it.</dd>
+    <dt>Turn jitter</dt><dd>How much the turn command changes from one 50 ms step to the next, in rad/s per step. Smooth controllers sit at 0.01–0.05.</dd>
+    <dt>Chatter</dt><dd>A turn command that swings side to side about once a second (jitter above about 0.06). In the videos it shows as a zigzag or wobble of the robot.</dd>
+    <dt>Residual RL</dt><dd>A small neural network, trained by reinforcement learning, that adds a bounded correction to a classical controller's command instead of replacing it.</dd>
+    <dt>Band</dt><dd>The largest correction a residual policy may add, for example ±0.05 m/s and ±0.5 rad/s. The final command can never leave the band around the base controller's.</dd>
+    <dt>Late poses</dt><dd>Training with the pose the policy sees 0–100 ms old and sometimes not updated, like odometry over WiFi. The <code>_smo</code> policies were trained this way and stayed smooth on the robot.</dd>
+    <dt>Optuna</dt><dd>A library that searches settings automatically. The <code>_tuned</code> gains and the <code>_op</code> policies were chosen by it, in simulation.</dd>
+    <dt>MuJoCo, MJX, Gazebo</dt><dd>MuJoCo is the fast physics simulator the policies were trained in (MJX is its GPU version, stepping thousands of robots at once). Gazebo is the ROS simulator in which the real node was also run.</dd>
+    <dt>Delay</dt><dd>The robot acts on a command about 150 ms after it is sent (fitted from the run logs); MuJoCo's robot in about 25 ms. Most of the trouble on the robot traces back to this.</dd>
+    <dt>Sim-to-real gap</dt><dd>How much worse a controller does on the robot than in the simulator it was tuned or trained in, here given as the ratio of the two errors.</dd>
+  </dl>
+</div>

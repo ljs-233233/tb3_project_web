@@ -93,9 +93,10 @@
       </ul>
     </div>
   </div>
-  <div class="note deep-caveat">
-    <p><strong>How sure are we?</strong> Real errors are wheel-odometry measurements, so slip and drift are invisible. Each controller has 1–7 slow-path runs, and repeats of one configuration differ by a median 2.3×. The identified model's numbers come from these same logs, so its agreement with them is a consistency check, not an independent test. The cause of the odometry jumps is inferred.</p>
-  </div>
+  <details class="more deep-caveat">
+    <summary>How sure are we? What this evidence can and cannot show</summary>
+    <p>Real errors are wheel-odometry measurements, so slip and drift are invisible. Each controller has 1–7 slow-path runs, and repeats of one configuration differ by a median 2.3×. The identified model's numbers come from these same logs, so its agreement with them is a consistency check, not an independent test. The cause of the odometry jumps is inferred.</p>
+  </details>
 </div></div>
 
 <!-- ============================================================ 2. jitter -->
@@ -103,7 +104,7 @@
   <h3 id="jitter" class="sub">The jitter: what it was, why it happened and what fixed it</h3>
   <p class="deep-ask">Staff feedback: “The jittering in the demo was a bit concerning.”</p>
   <div class="note tinted deep-answer">
-    <p><strong>The short answer.</strong> The jitter is a side-to-side swing of the turn command at about 1 Hz, a limit cycle, not sensor noise. It is measured as the mean change between consecutive 50 ms turn commands (rad/s per step).</p>
+    <p><strong>The short answer.</strong> The jitter is a side-to-side swing of the turn command at about 1 Hz, a limit cycle, not sensor noise. On this site we call the behaviour <em>chatter</em> and its measurement <em>turn jitter</em>: the mean change between consecutive 50 ms turn commands (rad/s per step).</p>
     <ul>
       <li><strong>Who has it:</strong> on the slow paths, only the Optuna-tuned classical gains and the RL policies trained on fresh (exact, undelayed) poses (<code>rl_lab8</code>, <code>rl_pp</code>, <code>rl_lab8_op</code>, <code>rl_pp_op</code>): 0.098–0.164 rad/s per step, against 0.014–0.017 for <code>lab8</code> and <code>rl_lab8_smo</code> and 0.042–0.045 for <code>pp</code> and <code>rl_pp_smo</code>.</li>
       <li><strong>Why:</strong> the robot's ≈150 ms loop delay combined with a strong reaction to small errors.</li>
@@ -113,7 +114,7 @@
     </ul>
   </div>
   <div class="prose">
-    <p>Which run the staff saw is unknown: the demo videos are not in the repository. Among the real runs, the most visible wobble belongs to slow-path runs of chattering controllers, led by tuned Lab 8 on the slow spiral (heading wobble 4.7°, against 0.5° for Lab 8).</p>
+    <p>Which run the staff saw is unknown: the demo videos are not in the repository. Among the real runs, the most visible chatter belongs to slow-path runs of chattering controllers, led by tuned Lab 8 on the slow spiral (heading wobble 4.7°, against 0.5° for Lab 8).</p>
   </div>
 
   <h4>What it looks like</h4>
@@ -123,12 +124,12 @@
   </figure>
   <div class="video-grid deep-pair">
     <figure class="fig">
-      <span class="media-label">Real robot · odometry animation (not camera video)</span>
+      <span class="media-label">Real robot · odometry animation</span>
       <video controls muted playsinline preload="none" poster="assets/video/real_spiral_slow_tuned_vs_default.jpg" width="1152" height="680" aria-label="Real-robot odometry animation: Lab 8 with default gains tracks the slow spiral smoothly; with tuned gains it wobbles side to side"><source src="assets/video/real_spiral_slow_tuned_vs_default.mp4" type="video/mp4"></video>
-      <figcaption><b>Tuned gains make Lab 8 wobble on the robot.</b> Slow spiral. Left: Lab 8 with k = 1, smooth (0.81 cm, jitter 0.010). Right: the gains Optuna tuned in simulation (k ≈ 8.4–8.6): the robot wobbles around the whole spiral (1.26 cm, jitter 0.209). On the slow paths every tuned run chattered more than every default run (0.077–0.213 vs 0.010–0.025, both floors). Animated plot of logged wheel odometry, not camera video.</figcaption>
+      <figcaption><b>Tuned gains make Lab 8 chatter on the robot.</b> Slow spiral. Left: Lab 8 with k = 1, smooth (0.81 cm, jitter 0.010). Right: the gains Optuna tuned in simulation (k ≈ 8.4–8.6): the robot swings side to side around the whole spiral (1.26 cm, jitter 0.209). On the slow paths every tuned run chattered more than every default run (0.077–0.213 vs 0.010–0.025, both floors). Animated plot of logged wheel odometry, not camera video.</figcaption>
     </figure>
     <figure class="fig">
-      <span class="media-label">Real robot · odometry animation (not camera video)</span>
+      <span class="media-label">Real robot · odometry animation</span>
       <video controls muted playsinline preload="none" poster="assets/video/real_star_slow_rl_v3_vs_v4.jpg" width="1152" height="680" aria-label="Real-robot odometry animation: rl_lab8_op zigzags along every leg of the slow star, rl_lab8_smo drives smoothly"><source src="assets/video/real_star_slow_rl_v3_vs_v4.mp4" type="video/mp4"></video>
       <figcaption><b>Late-pose training removed the zigzag.</b> Slow star, residual RL on Lab 8. Left: <code>rl_lab8_op</code> zigzags along every leg (jitter 0.153), although this is the lowest-error real run in the logs (0.61 cm). Right: <code>rl_lab8_smo</code>, trained on late poses, is as smooth as Lab 8 (jitter 0.014; 1.33 cm on this run). The video's own labels use our older names (v3, v4). Animated plot of logged wheel odometry, not camera video.</figcaption>
     </figure>
@@ -200,20 +201,13 @@
       <p>Textbook pure pursuit follows a geometric path at a set speed and has no notion of time, so it could not do this task unmodified; it was never run. Our version (<a href="code/ros2_ws__src__tb3_tracking__tb3_tracking__pure_pursuit.py.html">pure_pursuit.py</a>) first computes the path the robot's centre must follow for the point to stay on the reference, then aims at a carrot 0.4 s ahead in time on it. Its speed is the reference speed plus 4 /s times how far behind it is; it slows down when the turn would exceed 2 rad/s, may drive backwards, and keeps the lookahead at least 5 cm. Its timing defaults (0.4 s, 4 /s) are, as we noted in the code, near the best average error over the four early test paths (figure-eight, sine, spiral and the full-size star), on the ideal unicycle and with 100 ms of command delay; only lowering the 5 cm lookahead floor helps much there (below). Not a straw man.</p>
     </div>
     <div class="prose">
-      <p><strong>Lab 8</strong> (feedback linearisation of the tracked point \(p\), gain \(K = k I\), \(k = 1\) /s):</p>
-      \[ u = \dot p_d + K(p_d - p) \]
-      \[ \begin{bmatrix} v\\ \omega \end{bmatrix} = \begin{bmatrix} \cos\theta & \sin\theta\\ -\sin\theta/l & \cos\theta/l \end{bmatrix} u \]
-      <p>so that, while nothing saturates, the error decays as \(\dot e = -K e\) whatever the path's shape.</p>
-      <p><strong>Pure pursuit</strong> (carrot at \((x_b, y_b)\) in the robot frame, distance \(L_d\), never below \(L_{\mathrm{min}}\) = 5 cm; \(v_c\) = the centre path's speed, \(d\) = how far the centre is behind its reference \(c(t)\), \(k_v\) = 4 /s):</p>
-      \[ \kappa = \frac{2\,y_b}{\max(L_d^2,\,L_{\mathrm{min}}^2)} \]
-      \[ v = \operatorname{clip}\!\big(v_c(t) + k_v\,d,\ \pm 0.22\big) \]
-      \[ |v| \le \frac{2.0}{|\kappa|},\qquad \omega = v\,\kappa \]
+      <p><strong>The two laws in one line each</strong> (full equations in <a href="#design-chosen">Design</a>). Lab 8 picks the velocity it wants the tracked point to have, \(u = \dot p_d + k\,(p_d - p)\), and inverts the point's kinematics to get \(v\) and \(\omega\) separately, so the error decays as \(\dot e = -k\,e\) on any path. Pure pursuit steers the robot's centre along the arc through a carrot 0.4 s ahead, \(\kappa = 2y_b / L_d^2\), sets its speed from the timetable, \(v = v_c + k_v d\), and turns at \(\omega = v\,\kappa\): no speed, no turning.</p>
     </div>
   </div>
 
   <h4>Reason 1: sharp corners, in every simulator</h4>
   <div class="prose">
-    <p>At each tip of the half-size star the reference point stops and turns back; to keep a point 10 cm ahead on it, the robot's centre must drive backwards, for 17 % of the star's duration in all. Lab 8 sets speed and turn rate independently (the matrix above is always invertible), so it turns hard while barely moving: its error peaks at a median 1.56 cm around the tips (MuJoCo). Pure pursuit's turn rate \(v\kappa\) passes through zero with its speed, so the robot does not rotate in time; then the turn saturates at 2 rad/s and the speed rule cuts \(v\). It leaves the tip about 10 cm behind its centre reference and, capped at 0.22 m/s against the reference's 0.194 m/s, gains only 0.026 m/s. Its error peaks at a median 9.85 cm, after the tip, on the outside of the turn every time. That is lateness, not shape: 90 % of its squared error on the half star is along the path, and rounding the corners cuts its MuJoCo error 4.5× (5.33 → 1.18 cm).</p>
+    <p>At each tip of the half-size star the reference point stops and turns back; to keep a point 10 cm ahead on it, the robot's centre must drive backwards, for 17 % of the star's duration in all. Lab 8 sets speed and turn rate independently (the tracked point's kinematic matrix is always invertible), so it turns hard while barely moving: its error peaks at a median 1.56 cm around the tips (MuJoCo). Pure pursuit's turn rate \(v\kappa\) passes through zero with its speed, so the robot does not rotate in time; then the turn saturates at 2 rad/s and the speed rule cuts \(v\). It leaves the tip about 10 cm behind its centre reference and, capped at 0.22 m/s against the reference's 0.194 m/s, gains only 0.026 m/s. Its error peaks at a median 9.85 cm, after the tip, on the outside of the turn every time. That is lateness, not shape: 90 % of its squared error on the half star is along the path, and rounding the corners cuts its MuJoCo error 4.5× (5.33 → 1.18 cm).</p>
   </div>
   <figure class="fig">
     <img src="assets/fig/pp-star-tip.png" width="1000" height="534" alt="Three stacked time series around one tip of the half-size star, 22 to 32.5 seconds, simulated. Speed: both controllers follow the centre reference, which goes negative for about two seconds; afterwards pure pursuit sits at its 0.22 m/s limit, only 0.026 m/s above the reference. Turn rate: Lab 8 turns at about minus 2 rad/s while the centre reverses; pure pursuit's turn rate swings back to about zero as its speed crosses zero, then saturates. Error: pure pursuit's error climbs to 11.4 cm on the next leg, almost all of it along the path; Lab 8 stays below 1.27 cm." loading="lazy" data-zoom>
@@ -226,7 +220,7 @@
       <figcaption><b>The same tip in MuJoCo, slowed to 0.5×.</b> Left Lab 8, right pure pursuit; the black line joins the tracked point to where it should be now. Lab 8's error at this tip peaks at 1.90 cm; pure pursuit falls behind at the tip and swings wide on the next leg, 11.2 cm at 28.55 s, its largest error of the run (median over all the star's tips in MuJoCo: 1.56 vs 9.85 cm).</figcaption>
     </figure>
     <figure class="fig">
-      <span class="media-label">Real robot · odometry animation (not camera video)</span>
+      <span class="media-label">Real robot · odometry animation</span>
       <video controls muted playsinline preload="none" poster="assets/video/real_star_lab8_vs_pp.jpg" width="1152" height="680" aria-label="Real-robot odometry animation: Lab 8 and pure pursuit side by side on the half-size star at full speed"><source src="assets/video/real_star_lab8_vs_pp.mp4" type="video/mp4"></video>
       <figcaption><b>On the robot too, pure pursuit falls behind at the tips (full speed).</b> One run each. Lab 8 lags at the tips but recovers (9.28 cm, reached the goal); pure pursuit falls behind at each tip and never catches up (29.7 cm, missed the goal; the box in the plot also counts the 3 s after the path ends). Animated plot of logged wheel odometry, not camera video.</figcaption>
     </figure>
@@ -261,7 +255,8 @@
       <figcaption><b>Pure pursuit barely notices delay; high gains break.</b> Mean error over the 4 early test paths (with the full-size star) on a unicycle whose commands arrive 0–150 ms late (plus a 25 ms wheel lag); the RL curves are our first residual policies. Simulation, not the robot. Figure from our presentation (data: <code>results/controllers_compare.md</code>).</figcaption>
     </figure>
   </div>
-  <div class="note deep-caveat">
-    <p><strong>How sure are we?</strong> The mechanism is solid: it appears in every simulator and follows from the two control laws. On the robot the evidence is thinner: 1–2 runs per path and controller, Lab 8 and pure pursuit not always in the same session, and odometry-measured errors. The ratio of the two medians (2.49 / 1.36 cm, slow paths, flat floor) is 1.8×, smaller than the median 2.3× by which repeats of a single configuration differ.</p>
-  </div>
+  <details class="more deep-caveat">
+    <summary>How sure are we? What this evidence can and cannot show</summary>
+    <p>The mechanism is solid: it appears in every simulator and follows from the two control laws. On the robot the evidence is thinner: 1–2 runs per path and controller, Lab 8 and pure pursuit not always in the same session, and odometry-measured errors. The ratio of the two medians (2.49 / 1.36 cm, slow paths, flat floor) is 1.8×, smaller than the median 2.3× by which repeats of a single configuration differ.</p>
+  </details>
 </div></div>

@@ -27,6 +27,8 @@
       <figcaption><b>The five test paths</b>, drawn where the tracked point must go (0.5 m grid), coloured by its reference speed, which reaches 0.19 m/s. The star's tips are the hardest part: the point almost stops and pivots there. Slow-copy durations in brackets. Figure from our presentation, made from the path files.</figcaption>
     </figure>
 
+    <!-- include: parts/glossary.html -->
+
     <h3 id="intro-why" class="sub">Why it is interesting: the problems to solve</h3>
     <div class="cols three intro-cards">
       <div class="note">
@@ -47,7 +49,7 @@
       </div>
       <div class="note">
         <h4>Accuracy against smoothness</h4>
-        <p>Optuna raised Lab&nbsp;8's gains from 1 to ≈8.4–8.6&nbsp;/s. The tuned controller was four times more accurate in MuJoCo (0.061 vs 0.26&nbsp;cm on 50 held-out paths), but on the robot its turn command swung side to side (jitter 0.162 vs 0.017&nbsp;rad/s per step). So did the RL policies trained on fresh, exact poses.</p>
+        <p>Optuna raised Lab&nbsp;8's gains from 1 to ≈8.4–8.6&nbsp;/s. The tuned controller was four times more accurate in MuJoCo (0.061 vs 0.26&nbsp;cm on 50 held-out paths), but on the robot its turn command chattered, swinging side to side about once a second (jitter 0.162 vs 0.017&nbsp;rad/s per step). So did the RL policies trained on fresh, exact poses.</p>
       </div>
       <div class="note">
         <h4>Slopes and tipping (simulation only)</h4>

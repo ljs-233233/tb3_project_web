@@ -20,7 +20,7 @@
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/inter-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/site.css?v=38679626">
+<link rel="stylesheet" href="assets/css/site.css?v=6dc263e7">
 <link rel="stylesheet" href="assets/vendor/katex/katex.min.css">
 </head>
 <body id="top">
@@ -43,6 +43,16 @@
       <p class="lede">The robot is a stock TurtleBot3 Burger; everything we made is software. One ROS 2 node on a lab PC drives the robot over WiFi with any of the controllers. It runs the same controller and neural-network code that a GPU simulator used for training and benchmarking, and four test scripts check that the two agree.</p>
     <nav class="secnav" aria-label="Implementation: in this section"><a href="#impl-hardware">Hardware</a><a href="#impl-parts">Parts</a><a href="#impl-software">Software</a><a href="#impl-system">How it works, step by step</a></nav>
     </header>
+
+    <div class="note tinted brief">
+      <p class="brief-k">In one minute</p>
+      <ul>
+        <li><strong>Hardware.</strong> A stock TurtleBot3 Burger, the lab PC that drives it over WiFi with our ROS 2 node, and a laptop with a GPU for training. Nothing on the robot was changed.</li>
+        <li><strong>One code base.</strong> The controllers and the policy network are the same Python functions in the training simulator (run under JAX) and on the robot (run under NumPy); four tests check that the two agree to within 10<sup>−13</sup>.</li>
+        <li><strong>One run.</strong> The node anchors the path where the robot stands, then every 50&nbsp;ms reads the newest odometry, asks the chosen controller for a speed and a turn rate, clips them to the shared limits, publishes them, and logs a CSV row and a live plot.</li>
+        <li><strong>Training and tuning.</strong> Our own PPO in MuJoCo MJX; Optuna chose the classical gains and the RL settings, scored in MuJoCo plus a model with 50&nbsp;ms of delay (<a href="#impl-tuning">tuning</a>).</li>
+      </ul>
+    </div>
 
     <h3 id="impl-hardware" class="sub">Hardware used: an unmodified robot, a lab PC and a laptop</h3>
     <div class="prose">
@@ -923,7 +933,7 @@ def mlp(layers, x, xp=np):
 <dialog class="zoom" id="zoom" aria-label="Enlarged figure">
   <button type="button" data-close>Close</button>
 </dialog>
-<script src="assets/js/site.js?v=38679626" defer></script>
+<script src="assets/js/site.js?v=6dc263e7" defer></script>
 <script type="module">const v=document.querySelectorAll(".viewer[data-model]");const o=new IntersectionObserver((e)=>{if(e.some((x)=>x.isIntersecting)){o.disconnect();import("./assets/js/viewer.min.js");}},{rootMargin:"1500px"});v.forEach((x)=>o.observe(x));</script>
 </body>
 </html>
