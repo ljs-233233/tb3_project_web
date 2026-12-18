@@ -489,7 +489,6 @@ dialog.runs-player::backdrop { background: rgba(12, 14, 22, 0.82); }
 .concl-score th { white-space: normal; }
 .concl-takeaways { margin-top: 1.4em; }
 .concl-takeaways > p { margin-bottom: 0.2em; }
-.concl-ph { margin-top: 1.4em; }
 .concl-cards { margin-top: 1em; gap: 14px; }
 .concl-cards .note h4 { margin: 0 0 6px; font-size: 17px; }
 .concl-cards .note p { margin: 0; font-size: 15.5px; max-width: none; }

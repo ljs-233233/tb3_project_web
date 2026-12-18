@@ -88,20 +88,12 @@ Run `website/build.py` again afterwards.
 
 ## Placeholders for the team
 
-The repository has no photos, camera footage or bios, so the site shows dashed "Team: …" boxes where
-they go. To list them all:
+The site has no placeholder boxes left. To mark a spot that still needs content (a photo, footage, a
+link), add a dashed box, `<div class="placeholder">Team: …</div>`, and list any that remain with:
 
 ```bash
 grep -rn 'class="placeholder' website/sections website/parts
 ```
-
-The boxes are:
-- a photo of the robot (Implementation)
-- demo footage and photos (Results)
-- what the demo showed (Conclusion)
-- the public repository link (Materials)
-
-Replace each box with the real content, or delete it.
 
 ## Publishing on GitHub Pages
 

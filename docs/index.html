@@ -20,7 +20,7 @@
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/inter-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/site.css?v=01fffc9f">
+<link rel="stylesheet" href="assets/css/site.css?v=e3acb29c">
 <link rel="stylesheet" href="assets/vendor/katex/katex.min.css">
 </head>
 <body id="top">
@@ -785,7 +785,6 @@ c100.7 8.3 195.3 44 280 108 55.3 42 101.7 93 139 153l9 14c2.7-4 5.7-8.7 9-14
       <img src="assets/deck/explain_robot.webp" width="1000" height="432" alt="The Burger from the team's MuJoCo model: a 3D render, a top view with the tracked point 100 mm ahead of the axle, the 160 mm track and the caster 81 mm behind, and a side view with the centre of mass 92.8 mm high and 30.5 mm behind the axle, giving an 18.2 degree forward tip angle" loading="lazy" data-zoom>
       <figcaption><b>The robot as modelled, with the numbers that matter (not a photo).</b> Left: render from the official meshes. Middle: top view; the dashed triangle is the support area (wheels and caster), the violet dot the tracked point. Right: side view with the centre of mass and the forward tip angle. All values come from the team's MuJoCo model, not from measurements of the robot. Figure from the project's presentation.</figcaption>
     </figure>
-    <div class="placeholder">Team: add a photo of the TurtleBot3 used in the lab (and, if you have one, of the uneven floor used on Dec 9) here.</div>
 
     <h3 id="impl-parts" class="sub">Parts used</h3>
     <div class="prose">
@@ -2325,7 +2324,6 @@ def mlp(layers, x, xp=np):
     <div class="prose">
       <p>Every video is labelled. <b>“Real robot · odometry animation”</b> is the team's live plot of a run: the robot's logged wheel odometry drawn over the reference while it drove, not camera video. <b>“MuJoCo simulation”</b> is a render of the simulator. No camera footage or photo of the robot is in the project's repository. All 110 run replays, one per surviving GIF, are on the <a href="runs/index.html">every-run page</a>.</p>
     </div>
-    <div class="placeholder">Team: add your camera footage of the demo here (and photos of the robot and the lab), with the date and which controller and path each clip shows.</div>
     <div class="video-grid res-wall">
       <figure class="fig">
         <span class="media-label">Real robot · odometry animation (not camera video)</span>
@@ -2462,7 +2460,6 @@ def mlp(layers, x, xp=np):
         <li><strong>Model the plant before tuning on it.</strong> A simple model built for this site from the robot's own logs (a delay, a lag and a speed shortfall fitted to them, plus the team's measured wheel cap) reproduced what MuJoCo could not: the error ranking and which controllers would chatter.</li>
       </ul>
     </div>
-    <div class="placeholder concl-ph">Team: add what you saw in the lab or at the demo that the logs do not record, for example which run the demo showed and how the jitter looked in person.</div>
   </div></div>
 
   <div class="band alt concl-band"><div class="wrap">
@@ -2725,7 +2722,6 @@ def mlp(layers, x, xp=np):
     <div class="prose">
       <p><strong>Project repository.</strong> The project's GitHub repository is private, so this site carries copies of what a reader needs: the team's source files in the <a href="code/index.html">code browser</a>, the data behind every table on the <a href="data/index.html">data page</a>, and every logged run on the <a href="runs/index.html">runs page</a>.</p>
     </div>
-    <div class="placeholder">Team: add the public repository link here (and any other public pages, such as the course project page or a video).</div>
     <div class="cols two impl-links">
       <div class="prose">
         <h4>Software used</h4>
@@ -2766,7 +2762,7 @@ def mlp(layers, x, xp=np):
 <dialog class="zoom" id="zoom" aria-label="Enlarged figure">
   <button type="button" data-close>Close</button>
 </dialog>
-<script src="assets/js/site.js?v=01fffc9f" defer></script>
+<script src="assets/js/site.js?v=e3acb29c" defer></script>
 <script type="module">const v=document.querySelectorAll(".viewer[data-model]");const o=new IntersectionObserver((e)=>{if(e.some((x)=>x.isIntersecting)){o.disconnect();import("./assets/js/viewer.min.js");}},{rootMargin:"1500px"});v.forEach((x)=>o.observe(x));</script>
 </body>
 </html>
