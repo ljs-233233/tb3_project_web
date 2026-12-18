@@ -1,4 +1,4 @@
-"""Real-robot videos for the website, built from the team's run GIFs (read-only).
+"""Real-robot videos for the website, built from our run GIFs (read-only).
 
 Every run GIF in runs/{real,slower_real,slow_uneven}/ was recorded live by the `live_plot` ROS node
 during a real run (ros2_ws/src/tb3_tracking/tb3_tracking/live_plot.py): an animated plot of the

@@ -29,37 +29,15 @@
     if (document.fonts) document.fonts.ready.then(mark);
   };
 
-  // 2. Highlight the nav link of the section in view; on phones, scroll the nav so that link shows.
-  const links = new Map();
-  for (const a of document.querySelectorAll('.nav a[href*="#"]')) {
-    const id = a.getAttribute('href').split('#')[1];
-    const sec = id && document.getElementById(id);
-    if (sec) links.set(sec, a);
-  }
+  // 2. On phones, bring the active page link into view in the scrolling nav.
   markScroll([...document.querySelectorAll('.nav')]);
-  if (links.size) {
-    const seen = new Map();
-    let current = null;
-    const io = new IntersectionObserver((entries) => {
-      for (const e of entries) seen.set(e.target, e.isIntersecting ? e.intersectionRatio : 0);
-      let best = null, bestRatio = 0;
-      for (const [sec, r] of seen) if (r > bestRatio) { best = sec; bestRatio = r; }
-      if (best === current) return;
-      current = best;
-      for (const [sec, a] of links) {
-        const on = sec === best;
-        a.classList.toggle('on', on);
-        if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
-      }
-      const a = best && links.get(best), nav = a && a.closest('.nav');
-      if (nav && nav.scrollWidth > nav.clientWidth + 1) {
-        const ar = a.getBoundingClientRect(), nr = nav.getBoundingClientRect();
-        if (ar.left < nr.left || ar.right > nr.right - 28) {   // hidden, or under the fade: centre it
-          nav.scrollBy({ left: (ar.left + ar.right - nr.left - nr.right) / 2, behavior: reduce ? 'auto' : 'smooth' });
-        }
-      }
-    }, { threshold: [0, 0.05, 0.2, 0.5], rootMargin: '-70px 0px -40% 0px' });
-    for (const sec of links.keys()) io.observe(sec);
+  const active = document.querySelector('.nav a[aria-current="page"]');
+  if (active) {
+    const nav = active.closest('.nav');
+    const ar = active.getBoundingClientRect(), nr = nav.getBoundingClientRect();
+    if (nav.scrollWidth > nav.clientWidth + 1 && (ar.left < nr.left || ar.right > nr.right - 28)) {
+      nav.scrollBy({ left: (ar.left + ar.right - nr.left - nr.right) / 2, behavior: reduce ? 'auto' : 'smooth' });
+    }
   }
 
   // 3. Click a figure image to see it larger.

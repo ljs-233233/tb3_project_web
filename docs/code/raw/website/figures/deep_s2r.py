@@ -1,7 +1,7 @@
 """Sim-to-real deep dive: two figures.
 
 s2r-predictions.png  per controller version (slow paths, flat floor): the real robot's median RMS error and
-                     turn jitter (with the range of runs) next to what MuJoCo, the team's real-like model and
+                     turn jitter (with the range of runs) next to what MuJoCo, our real-like model and
                      the model identified from the robot logs predict for the same controller.
 s2r-delay.png        how late the turn command takes effect, per environment (fitted delay + lag).
 
@@ -16,7 +16,7 @@ from deep_common import CHATTER, SHORT, SMOOTH, W, check_groups, csv, meta
 SIM_STYLE = {  # simulator markers: neutral inks, never a family colour
     "identified": dict(marker="D", face=W.TEXT, edge=W.TEXT, size=6.5,
                        label="Identified model (fitted to the robot logs for this site)"),
-    "reallike": dict(marker="^", face=W.REF, edge=W.REF, size=7.5, label="Team's real-like model"),
+    "reallike": dict(marker="^", face=W.REF, edge=W.REF, size=7.5, label="Our real-like model"),
     "mujoco": dict(marker="o", face="none", edge=W.TEXT2, size=7, label="MuJoCo (the training simulator)"),
 }
 SUB = {"real": 0.30, "identified": 0.10, "reallike": -0.10, "mujoco": -0.30}   # sub-row offsets within a row

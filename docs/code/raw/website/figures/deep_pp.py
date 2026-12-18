@@ -14,7 +14,7 @@ Run from website/figures:  ../../.venv-sim/bin/python -B deep_pp.py
 import math
 import sys
 
-sys.dont_write_bytecode = True          # importing the team's package must not write __pycache__
+sys.dont_write_bytecode = True          # importing our package must not write __pycache__
 
 import numpy as np  # noqa: E402
 from matplotlib.lines import Line2D  # noqa: E402
@@ -179,7 +179,7 @@ def divergence():
     ax.plot(df.t, ref_speed, color=W.REF, lw=W.px(5), alpha=0.6, solid_capstyle="butt", zorder=1)
     ax.plot(df.t, wheel, color=c, lw=W.px(1.6), zorder=3)
     ax.axhline(REAL_TOP, color=W.TEXT, lw=W.px(1.2), ls=(0, (4, 3)), zorder=2)
-    ax.text(17.0, REAL_TOP + 0.012, "≈0.19 m/s: the real wheels' top speed (team's measurement)", fontsize=W.px(W.FS["note"]),
+    ax.text(17.0, REAL_TOP + 0.012, "≈0.19 m/s: the real wheels' top speed (our measurement)", fontsize=W.px(W.FS["note"]),
             color=W.TEXT2)
     ax.set_ylabel("Speed (m/s)")
     ax.set_ylim(0, 0.37)

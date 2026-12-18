@@ -20,7 +20,7 @@
 <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/inter-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/css/site.css?v=e3acb29c">
+<link rel="stylesheet" href="../assets/css/site.css?v=0c2db1cd">
 
 </head>
 <body id="top">
@@ -31,15 +31,15 @@
       <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#13151f"/><path d="M6 22c4-9 8-12 11-8s6 1 9-6" fill="none" stroke="#a99cff" stroke-width="2.4" stroke-linecap="round"/><circle cx="26" cy="8" r="3" fill="#fff"/></svg>
       TurtleBot3 tracking
     </a>
-    <nav class="nav" aria-label="Sections"><a href="../index.html#intro">Introduction</a><a href="../index.html#design">Design</a><a href="../index.html#implementation">Implementation</a><a href="../index.html#results">Results</a><a href="../index.html#conclusion">Conclusion</a><a href="../index.html#team">Team</a><a href="../index.html#materials">Materials</a></nav>
+    <nav class="nav" aria-label="Sections"><a href="../intro.html">Introduction</a><a href="../design.html">Design</a><a href="../implementation.html">Implementation</a><a href="../results.html">Results</a><a href="../conclusion.html">Conclusion</a><a href="../team.html">Team</a><a href="../materials.html">Materials</a></nav>
   </div>
 </header>
 <main id="main">
 <section class="band runs-page" aria-labelledby="runs-h"><div class="wrap">
-<p class="kicker"><a href="../index.html#results">Results</a> · every run</p>
+<p class="kicker"><a href="../results.html">Results</a> · every run</p>
 <h1 id="runs-h">Every logged run</h1>
-<p class="lede">All 161 runs on the real robot and the 20 Gazebo runs, session by session, with
-the replay of each run that has one. The results tables on the main page are built from these runs.</p>
+<p class="lede">We logged 161 runs on the real robot and 20 in Gazebo. We used these runs to build our results tables.
+Here we list them by session, with replays where available.</p>
 <div class="stats runs-stats"><div class="stat"><b>161</b><span>real-robot runs on 7 days, 110&nbsp;min of driving</span></div><div class="stat"><b>133 of 161</b><span>reached the goal</span></div><div class="stat"><b>20</b><span>Gazebo runs, all reached the goal</span></div><div class="stat"><b>110</b><span>runs with a replay</span></div></div>
 
 <div class="cols two runs-intro">
@@ -54,7 +54,7 @@ wheel slip and drift do not show.</li>
 “settle time over” 3&nbsp;s later (“missed”). Reaching the goal is not the same as being accurate.</li>
 <li><b>Turn jitter</b>: the mean change of the turn-rate command between consecutive 50&nbsp;ms commands, in rad/s
 per step. On the slow paths the chattering controllers' medians are 0.098 or more, the smooth ones' 0.045 or
-less (see <a href="../index.html#jitter">why it jittered</a>).</li>
+less (see <a href="../results.html#jitter">why it jittered</a>).</li>
 <li><b>Floor</b>: flat (lab floor), uneven (Dec 9 evening), or “flat?” for 3 Lab&nbsp;8 runs whose floor is
 uncertain (121 runs are filed as flat, 40 as uneven). Times are the lab PC's local time.</li>
 <li><b>Controller names</b>: v1 = the first residual policies (Nov 24), v2 = a smaller correction band with a smoothness term,
@@ -65,7 +65,7 @@ replaced v1 under the same file names); “tuned” = gains tuned by Optuna in s
 <div class="prose">
 <h2 class="sub" id="replays">What the replays are</h2>
 <ul>
-<li>Each replay is the team's live-plot GIF of the run, converted to MP4: an <b>animated plot of the robot's
+<li>Each replay is our live-plot GIF of the run, converted to MP4: an <b>animated plot of the robot's
 logged wheel odometry</b> over the reference, drawn while the robot drove. It is not camera video. Grey
 dashed: reference; red: tracked point; faint blue: robot centre; blue disc: the robot; black ring: where the
 point should be at that moment. The strip above the plot gives the logged RMS error.</li>
@@ -317,7 +317,7 @@ allowed deleting bad runs).</p>
 </details>
 <details class="more runs-session" id="session-gazebo-nov-24">
 <summary><span class="runs-s-title">Gazebo simulation · Nov 24</span> <span class="runs-s-meta">20 runs · 20 reached the goal · median 0.59&nbsp;cm</span></summary>
-<div class="table-wrap"><table class="stack runs-table"><caption><b>Gazebo simulation · Nov 24.</b> Paths: figure-eight, full-size star, sine, spiral. Controllers: Lab&nbsp;8, PP, RL+Lab&nbsp;8 v1, RL+PP v1, Pure RL. The team&#x27;s ROS 2 node in Gazebo Classic 11: five controllers on four paths, one run each (the star is the full-size one). Gazebo logs two rows per 0.1&nbsp;s of simulated time, so the jitter column here is per 0.1&nbsp;s.</caption>
+<div class="table-wrap"><table class="stack runs-table"><caption><b>Gazebo simulation · Nov 24.</b> Paths: figure-eight, full-size star, sine, spiral. Controllers: Lab&nbsp;8, PP, RL+Lab&nbsp;8 v1, RL+PP v1, Pure RL. Our ROS 2 node in Gazebo Classic 11: five controllers on four paths, one run each (the star is the full-size one). Gazebo logs two rows per 0.1&nbsp;s of simulated time, so the jitter column here is per 0.1&nbsp;s.</caption>
 <thead><tr><th scope="col" class=l>Time</th><th scope="col" class=l>Path</th><th scope="col" class=l>Speed</th><th scope="col" class=l>Floor</th><th scope="col" class=l>Controller</th><th scope="col">RMS error (cm)</th><th scope="col" class=l>Goal</th><th scope="col">Turn jitter per 0.1&nbsp;s (rad/s)</th><th scope="col" class=l>Replay</th><th scope="col" class=l>Note</th></tr></thead>
 <tbody>
 <tr id="run-eight_lab8"><td class="l">–</td><td class="l">figure-eight</td><td class="l">full</td><td class="l">simulated</td><td class="l"><span title="Lab 8 (point-offset controller, gains k = 1)">Lab&nbsp;8</span></td><td>0.49</td><td class="l">reached</td><td>0.026</td><td class="muted">–</td><td class="l wrap-cell runs-note"></td></tr>
@@ -399,14 +399,14 @@ allowed deleting bad runs).</p>
 <footer class="foot">
   <div class="wrap">
     <p>EECS C106A final project, UC Berkeley, Fall 2026.<br>
-      <span class="foot-small">Site assembled with Claude Code from the project's repository, run logs and the analysis scripts in <a href="../code/index.html#analysis">website/analysis</a>.</span></p>
-    <p><a href="../index.html#team">Team</a> · <a href="../code/index.html">Source code</a> · <a href="../data/index.html">Data</a> · <a href="../runs/index.html">Every run</a> · <a href="../index.html#materials">Materials</a> · <a href="#top">Back to top</a></p>
+      <span class="foot-small">We assembled this site with Claude Code using our repository, run logs and the analysis scripts in <a href="../code/index.html#analysis">website/analysis</a>.</span></p>
+    <p><a href="../team.html">Team</a> · <a href="../code/index.html">Source code</a> · <a href="../data/index.html">Data</a> · <a href="../runs/index.html">Every run</a> · <a href="../materials.html">Materials</a> · <a href="#top">Back to top</a></p>
   </div>
 </footer>
 <dialog class="zoom" id="zoom" aria-label="Enlarged figure">
   <button type="button" data-close>Close</button>
 </dialog>
-<script src="../assets/js/site.js?v=e3acb29c" defer></script>
+<script src="../assets/js/site.js?v=0c2db1cd" defer></script>
 
 </body>
 </html>

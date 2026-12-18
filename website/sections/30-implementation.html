@@ -8,11 +8,11 @@
 
     <h3 id="impl-hardware" class="sub">Hardware used: an unmodified robot, a lab PC and a laptop</h3>
     <div class="prose">
-      <p><strong>We built no hardware and changed nothing on the robot.</strong> It is one of the lab's TurtleBot3 Burgers, a two-wheeled differential-drive robot of about 1 kg with a rear ball caster and no front support, running ROBOTIS's stock software. All our code ran off-board on a lab PC that talked to the robot over WiFi; a laptop with a GPU did the simulation, training, tuning and Gazebo tests. The 3D-printable terrain course was designed, with no record of it being printed, and the AR-tag localisation was never used on the robot (see <a href="#mat-cad">CAD models</a>).</p>
+      <p><strong>We built no hardware and changed nothing on the robot.</strong> It is one of the lab's TurtleBot3 Burgers, a two-wheeled differential-drive robot of about 1 kg with a rear ball caster and no front support, running ROBOTIS's stock software. All our code ran off-board on a lab PC that talked to the robot over WiFi; a laptop with a GPU did the simulation, training, tuning and Gazebo tests. We designed a 3D-printable terrain course, but we have no record of printing it. We never used AR-tag localisation on the robot (see <a href="#mat-cad">CAD models</a>).</p>
     </div>
     <figure class="fig">
       <div class="diagram-wrap"><!-- include: diagrams/hardware.svg --></div>
-      <figcaption><b>Hardware and network: what runs where.</b> The robot runs only ROBOTIS's bringup. The tracking node and the live view run on the lab PC; training, tuning, Gazebo and the analysis run on the laptop, and files move between the two through git. Facts marked "spec" come from the ROBOTIS specification, not from the project's files.</figcaption>
+      <figcaption><b>Hardware and network: what runs where.</b> The robot runs only ROBOTIS's bringup. The tracking node and the live view run on the lab PC; training, tuning, Gazebo and the analysis run on the laptop, and files move between the two through git. Facts marked "spec" come from the ROBOTIS specification, not from our files.</figcaption>
     </figure>
 
     <div class="split text-wide impl-hw">
@@ -20,46 +20,46 @@
         <h4>What matters for control</h4>
         <ul>
           <li><strong>The tracked point.</strong> Every controller steers a point 10 cm ahead of the wheel axle (63 mm past the robot's front edge) onto the timed reference.</li>
-          <li><strong>Wheels.</strong> Two DYNAMIXEL XL430 servos in velocity mode; radius 33 mm, 160 mm apart. ROBOTIS rates the Burger at 0.22 m/s and 2.84 rad/s; our controllers are clipped at 0.22 m/s and 2.0 rad/s. This robot's wheels topped out near 0.19 m/s (the team's odometry measurement), hence the slow paths.</li>
+          <li><strong>Wheels.</strong> Two DYNAMIXEL XL430 servos in velocity mode; radius 33 mm, 160 mm apart. ROBOTIS rates the Burger at 0.22 m/s and 2.84 rad/s; our controllers are clipped at 0.22 m/s and 2.0 rad/s. This robot's wheels topped out near 0.19 m/s (our odometry measurement), hence the slow paths.</li>
           <li><strong>Sensing.</strong> The pose comes from wheel odometry only, at 20 Hz. The IMU was logged on Dec 9 (tilt only); the lidar and the camera were not used. So every real-robot error on this site is measured by the robot's own odometry, with no external ground truth.</li>
           <li><strong>Tipping.</strong> In the simulation model the centre of mass is 30.5 mm behind the axle with nothing in front, so standing still on a downhill it would tip forward only past 18.2° (a model value, not measured). Braking lowers that: in MuJoCo an abrupt stop from 0.2 m/s tips it on downhills of 11° or more.</li>
         </ul>
       </div>
       <figure class="fig">
-        <div class="viewer" data-model="assets/model/burger.glb" data-label="3D model of the TurtleBot3 Burger built from ROBOTIS's meshes, as placed in the team's MuJoCo model"><p class="viewer-status">Loading 3D model…</p></div>
-        <figcaption><b>3D model of the Burger</b> (drag to turn, scroll to zoom). Built from ROBOTIS's own meshes (Apache-2.0), placed as in the team's MuJoCo model and drawn in its colours. A model, not a photo.</figcaption>
+        <div class="viewer" data-model="assets/model/burger.glb" data-label="3D model of the TurtleBot3 Burger built from ROBOTIS's meshes, as placed in our MuJoCo model"><p class="viewer-status">Loading 3D model…</p></div>
+        <figcaption><b>3D model of the Burger</b> (drag to turn, scroll to zoom). Built from ROBOTIS's own meshes (Apache-2.0), placed as in our MuJoCo model and drawn in its colours. A model, not a photo.</figcaption>
       </figure>
     </div>
 
     <figure class="fig deck">
-      <img src="assets/deck/explain_robot.webp" width="1000" height="432" alt="The Burger from the team's MuJoCo model: a 3D render, a top view with the tracked point 100 mm ahead of the axle, the 160 mm track and the caster 81 mm behind, and a side view with the centre of mass 92.8 mm high and 30.5 mm behind the axle, giving an 18.2 degree forward tip angle" loading="lazy" data-zoom>
-      <figcaption><b>The robot as modelled, with the numbers that matter (not a photo).</b> Left: render from the official meshes. Middle: top view; the dashed triangle is the support area (wheels and caster), the violet dot the tracked point. Right: side view with the centre of mass and the forward tip angle. All values come from the team's MuJoCo model, not from measurements of the robot. Figure from the project's presentation.</figcaption>
+      <img src="assets/deck/explain_robot.webp" width="1000" height="432" alt="The Burger from our MuJoCo model: a 3D render, a top view with the tracked point 100 mm ahead of the axle, the 160 mm track and the caster 81 mm behind, and a side view with the centre of mass 92.8 mm high and 30.5 mm behind the axle, giving an 18.2 degree forward tip angle" loading="lazy" data-zoom>
+      <figcaption><b>The robot as modelled, with the numbers that matter (not a photo).</b> Left: render from the official meshes. Middle: top view; the dashed triangle is the support area (wheels and caster), the violet dot the tracked point. Right: side view with the centre of mass and the forward tip angle. All values come from our MuJoCo model, not from measurements of the robot. Figure from our presentation.</figcaption>
     </figure>
 
     <h3 id="impl-parts" class="sub">Parts used</h3>
     <div class="prose">
-      <p>Everything is off the shelf: ROBOTIS's TurtleBot3 Burger, a lab PC and a laptop. The "source" column says where each fact comes from: the project's own files ("repo", with the file) or the ROBOTIS specification ("spec"), which the repo does not record.</p>
+      <p>Everything is off the shelf: ROBOTIS's TurtleBot3 Burger, a lab PC and a laptop.</p>
     </div>
     <div class="table-wrap">
       <table class="stack impl-parts">
         <caption><b>Parts used.</b> Nothing was added to or removed from the robot.</caption>
-        <thead><tr><th scope="col">Part</th><th scope="col">Qty</th><th scope="col" class="l">Role in this project</th><th scope="col" class="l">Source of the facts</th><th scope="col" class="l">Data sheet</th></tr></thead>
+        <thead><tr><th scope="col">Part</th><th scope="col">Qty</th><th scope="col" class="l">Role in this project</th><th scope="col" class="l">Data sheet</th></tr></thead>
         <tbody>
-          <tr class="group"><td colspan="5">On the robot</td></tr>
-          <tr><td class="l wrap-cell">TurtleBot3 Burger (ROBOTIS)</td><td>1</td><td class="l wrap-cell">The robot, unmodified</td><td class="l wrap-cell">repo: "the lab TurtleBots" (<code>artag.py</code>), <code>README.md</code></td><td class="l"><a href="https://emanual.robotis.com/docs/en/platform/turtlebot3/features/">TurtleBot3 specs</a></td></tr>
-          <tr><td class="l wrap-cell">Onboard computer</td><td>1</td><td class="l wrap-cell">Runs ROBOTIS's bringup; reached over ssh</td><td class="l wrap-cell">repo: ssh and bringup (<code>LAB_GUIDE.md</code>). Model not recorded; spec: the kit ships a Raspberry Pi (Pi 4 since 2021, earlier a Pi 3)</td><td class="l"><a href="https://emanual.robotis.com/docs/en/platform/turtlebot3/features/">TurtleBot3 specs</a></td></tr>
-          <tr><td class="l wrap-cell">OpenCR 1.0 control board</td><td>1</td><td class="l wrap-cell">Drives the wheel servos; carries the IMU</td><td class="l wrap-cell">repo: "IMU on the OpenCR board" (<code>burger.xml</code>); spec: board version, 32-bit Cortex-M7</td><td class="l"><a href="https://emanual.robotis.com/docs/en/parts/controller/opencr10/">OpenCR 1.0</a></td></tr>
-          <tr><td class="l wrap-cell">DYNAMIXEL XL430-W250 servo</td><td>2</td><td class="l wrap-cell">Wheel motors, velocity mode</td><td class="l wrap-cell">repo: "Dynamixel XL430 in velocity mode" (<code>burger.xml</code>); spec: the -W250 variant</td><td class="l"><a href="https://emanual.robotis.com/docs/en/dxl/x/xl430-w250/">XL430-W250</a></td></tr>
-          <tr><td class="l wrap-cell">Wheels, radius 33 mm, 160 mm apart</td><td>2</td><td class="l wrap-cell">Differential drive</td><td class="l wrap-cell">repo: <code>burger.xml</code> ("from the ROBOTIS spec")</td><td class="l">—</td></tr>
-          <tr><td class="l wrap-cell">Rear ball caster</td><td>1</td><td class="l wrap-cell">Third support point; nothing in front, so the robot can pitch forward</td><td class="l wrap-cell">repo: <code>burger.xml</code>, <code>tip_guard.py</code></td><td class="l">—</td></tr>
-          <tr><td class="l wrap-cell">IMU (on the OpenCR board)</td><td>1</td><td class="l wrap-cell">Tilt logged in the Dec 9 runs; no controller that uses it ran on the robot</td><td class="l wrap-cell">repo: <code>track.py</code>, run logs</td><td class="l"><a href="https://emanual.robotis.com/docs/en/parts/controller/opencr10/">OpenCR 1.0</a></td></tr>
-          <tr><td class="l wrap-cell">360° laser distance sensor</td><td>1</td><td class="l wrap-cell">Not used</td><td class="l wrap-cell">repo: drawn in the model only; spec: LDS-01 or LDS-02 (which one is not recorded)</td><td class="l"><a href="https://emanual.robotis.com/docs/en/platform/turtlebot3/appendix_lds_01/">LDS-01</a>, <a href="https://emanual.robotis.com/docs/en/platform/turtlebot3/appendix_lds_02/">LDS-02</a></td></tr>
-          <tr><td class="l wrap-cell">Camera, 640 × 480</td><td>1</td><td class="l wrap-cell">Only for the optional AR-tag pose; never used in a logged run</td><td class="l wrap-cell">repo: <code>artag.py</code>, <code>LAB_GUIDE.md</code>; model unknown</td><td class="l">—</td></tr>
-          <tr><td class="l wrap-cell">Li-Po battery, 11.1 V, 1800 mAh</td><td>1</td><td class="l wrap-cell">Power</td><td class="l wrap-cell">spec (the repo only mentions "battery")</td><td class="l"><a href="https://emanual.robotis.com/docs/en/platform/turtlebot3/features/">TurtleBot3 specs</a></td></tr>
-          <tr class="group"><td colspan="5">Off the robot</td></tr>
-          <tr><td class="l wrap-cell">Lab PC</td><td>1</td><td class="l wrap-cell">Runs the tracking node and the live view (Distrobox, ROS 2 Humble)</td><td class="l wrap-cell">repo: <code>LAB_GUIDE.md</code>, <code>README.md</code></td><td class="l">—</td></tr>
-          <tr><td class="l wrap-cell">Laptop with a GPU</td><td>1</td><td class="l wrap-cell">Simulation, training, tuning, Gazebo (WSL2 Ubuntu 22.04)</td><td class="l wrap-cell">repo: <code>README.md</code>; GPU model not recorded</td><td class="l">—</td></tr>
-          <tr><td class="l wrap-cell">WiFi network</td><td>—</td><td class="l wrap-cell">Robot to lab PC (ROS 2 / DDS, same <code>ROS_DOMAIN_ID</code>)</td><td class="l wrap-cell">repo: <code>LAB_GUIDE.md</code></td><td class="l">—</td></tr>
+          <tr class="group"><td colspan="4">On the robot</td></tr>
+          <tr><td class="l wrap-cell">TurtleBot3 Burger (ROBOTIS)</td><td>1</td><td class="l wrap-cell">The robot, unmodified</td><td class="l"><a href="https://emanual.robotis.com/docs/en/platform/turtlebot3/features/">TurtleBot3 specs</a></td></tr>
+          <tr><td class="l wrap-cell">Onboard computer</td><td>1</td><td class="l wrap-cell">Runs ROBOTIS's bringup; reached over ssh</td><td class="l"><a href="https://emanual.robotis.com/docs/en/platform/turtlebot3/features/">TurtleBot3 specs</a></td></tr>
+          <tr><td class="l wrap-cell">OpenCR 1.0 control board</td><td>1</td><td class="l wrap-cell">Drives the wheel servos; carries the IMU</td><td class="l"><a href="https://emanual.robotis.com/docs/en/parts/controller/opencr10/">OpenCR 1.0</a></td></tr>
+          <tr><td class="l wrap-cell">DYNAMIXEL XL430-W250 servo</td><td>2</td><td class="l wrap-cell">Wheel motors, velocity mode</td><td class="l"><a href="https://emanual.robotis.com/docs/en/dxl/x/xl430-w250/">XL430-W250</a></td></tr>
+          <tr><td class="l wrap-cell">Wheels, radius 33 mm, 160 mm apart</td><td>2</td><td class="l wrap-cell">Differential drive</td><td class="l">—</td></tr>
+          <tr><td class="l wrap-cell">Rear ball caster</td><td>1</td><td class="l wrap-cell">Third support point; nothing in front, so the robot can pitch forward</td><td class="l">—</td></tr>
+          <tr><td class="l wrap-cell">IMU (on the OpenCR board)</td><td>1</td><td class="l wrap-cell">Tilt logged in the Dec 9 runs; no controller that uses it ran on the robot</td><td class="l"><a href="https://emanual.robotis.com/docs/en/parts/controller/opencr10/">OpenCR 1.0</a></td></tr>
+          <tr><td class="l wrap-cell">360° laser distance sensor</td><td>1</td><td class="l wrap-cell">Not used</td><td class="l"><a href="https://emanual.robotis.com/docs/en/platform/turtlebot3/appendix_lds_01/">LDS-01</a>, <a href="https://emanual.robotis.com/docs/en/platform/turtlebot3/appendix_lds_02/">LDS-02</a></td></tr>
+          <tr><td class="l wrap-cell">Camera, 640 × 480</td><td>1</td><td class="l wrap-cell">Only for the optional AR-tag pose; never used in a logged run</td><td class="l">—</td></tr>
+          <tr><td class="l wrap-cell">Li-Po battery, 11.1 V, 1800 mAh</td><td>1</td><td class="l wrap-cell">Power</td><td class="l"><a href="https://emanual.robotis.com/docs/en/platform/turtlebot3/features/">TurtleBot3 specs</a></td></tr>
+          <tr class="group"><td colspan="4">Off the robot</td></tr>
+          <tr><td class="l wrap-cell">Lab PC</td><td>1</td><td class="l wrap-cell">Runs the tracking node and the live view (Distrobox, ROS 2 Humble)</td><td class="l">—</td></tr>
+          <tr><td class="l wrap-cell">Laptop with a GPU</td><td>1</td><td class="l wrap-cell">Simulation, training, tuning, Gazebo (WSL2 Ubuntu 22.04)</td><td class="l">—</td></tr>
+          <tr><td class="l wrap-cell">WiFi network</td><td>—</td><td class="l wrap-cell">Robot to lab PC (ROS 2 / DDS, same <code>ROS_DOMAIN_ID</code>)</td><td class="l">—</td></tr>
         </tbody>
       </table>
       <p class="tnote">How many lab robots were used, and whether the same one ran every session, is not recorded. Designed, with no record of being built: a 3D-printable terrain course (100 tiles of 250 mm); for the AR tags only an example tag map exists (<a href="#mat-cad">CAD models</a>). All data-sheet links are collected in <a href="#mat-datasheets">Data sheets</a>.</p>
@@ -68,15 +68,16 @@
     <h4>Software stack</h4>
     <div class="cols three impl-stack">
       <div class="note"><b>On the robot</b><p>ROBOTIS's TurtleBot3 software (<code>turtlebot3_bringup</code>), unchanged.</p></div>
-      <div class="note"><b>On the lab PC</b><p>ROS 2 Humble in Distrobox; the team's package <code>tb3_tracking</code> (ament_python, MIT licence); NumPy and matplotlib; OpenCV only for the optional AR tags. The policies run on NumPy alone; JAX (CPU) is there only for the simulation tools.</p></div>
-      <div class="note"><b>On the laptop</b><p>Python 3.12, JAX (CUDA 12), MuJoCo and MJX, Optuna, SciPy, matplotlib; ROS 2 Humble with Gazebo Classic 11. PPO is the team's own JAX code.</p></div>
+      <div class="note"><b>On the lab PC</b><p>ROS 2 Humble in Distrobox; our package <code>tb3_tracking</code> (ament_python, MIT licence); NumPy and matplotlib; OpenCV only for the optional AR tags. The policies run on NumPy alone; JAX (CPU) is there only for the simulation tools.</p></div>
+      <div class="note"><b>On the laptop</b><p>Python 3.12, JAX (CUDA 12), MuJoCo and MJX, Optuna, SciPy, matplotlib; ROS 2 Humble with Gazebo Classic 11. We implemented PPO in JAX.</p></div>
     </div>
   </div></div>
 
   <div class="band alt"><div class="wrap">
     <h3 id="impl-software" class="sub">Software written</h3>
     <div class="prose">
-      <p>The code is Python apart from the robot model (XML) and the package files: 6,381 non-blank lines in 43 files as counted for the project's presentation, which leaves out the course's Lab 8 planner (the code browser's 7,394 lines count blank lines too). One idea shapes it. Pure pursuit, the terrain controllers, the tip guard and the policy network are written once, as functions that take the array library as an argument (<code>xp</code> = NumPy or JAX). The simulator imports these functions from the ROS package and runs them batched under JAX on the GPU; the ROS node calls the same functions with NumPy. Lab 8 is the exception: it exists twice, in plain Python for the node and in JAX for the simulator. So the robot computes what was trained and benchmarked, and <a href="#impl-tests">four test scripts</a> check that it does (the node's and the simulator's Lab 8 give identical commands). Every file is in the <a href="code/index.html">code browser</a>.</p>
+      <p>We generate timed paths, tune classical controllers and train reinforcement learning policies in simulation. After we <a href="#impl-tests">check that the controllers produce the same commands</a> in MuJoCo and ROS 2, we use one ROS 2 node to drive the TurtleBot3 in Gazebo and on the lab floor. We replay the logs to compare tracking error and steering smoothness across those runs.</p>
+      <p>Explore the pipeline in our <a href="code/index.html">code browser</a>.</p>
     </div>
     <nav class="secnav impl-subnav" aria-label="Parts of Software written"><a href="#impl-pipeline">Pipeline</a><a href="#impl-node">ROS 2 node and graph</a><a href="#impl-loop">Control-loop flowchart</a><a href="#impl-launch">Launch file and commands</a><a href="#impl-model">Robot model (MJCF, no URDF)</a><a href="#impl-sim">Simulator</a><a href="#impl-rl">Reinforcement learning</a><a href="#impl-tuning">Optuna tuning</a><a href="#impl-tests">Tests</a><a href="#impl-logs">Logging</a></nav>
 
@@ -86,39 +87,13 @@
       <figcaption><b>The pipeline.</b> Paths and policies are made on the laptop and reach the lab PC through git; the node on the lab PC drives the robot and logs every run; the logs go back for analysis. Gazebo, on the laptop, can stand in for the robot with the same node.</figcaption>
     </figure>
 
-    <div class="table-wrap">
-      <table class="stack impl-repo">
-        <caption><b>Where the code lives.</b> The team's main files; line counts are total lines, as in the code browser. Each link opens the file with line numbers.</caption>
-        <thead><tr><th scope="col">File</th><th scope="col" class="l">What it does</th><th scope="col">Lines</th></tr></thead>
-        <tbody>
-          <tr class="group"><td colspan="3">ROS 2 package <code>ros2_ws/src/tb3_tracking/</code> (runs on the lab PC)</td></tr>
-          <tr><td class="l"><a href="code/ros2_ws__src__tb3_tracking__tb3_tracking__track.py.html">track.py</a></td><td class="l wrap-cell">The node <code>tb3_tracker</code>: parameters, topics, the 20 Hz loop, the stop rule, the logs</td><td>431</td></tr>
-          <tr><td class="l"><a href="code/ros2_ws__src__tb3_tracking__tb3_tracking__reference.py.html">reference.py</a></td><td class="l wrap-cell">Loads a path file, anchors it at the robot, samples it at time t</td><td>70</td></tr>
-          <tr><td class="l"><a href="code/ros2_ws__src__tb3_tracking__tb3_tracking__controllers.py.html">controllers.py</a>, <a href="code/ros2_ws__src__tb3_tracking__tb3_tracking__pure_pursuit.py.html">pure_pursuit.py</a></td><td class="l wrap-cell">Lab 8 and its tuned version; our pure pursuit and its centre path (shared with the simulator)</td><td>59 + 136</td></tr>
-          <tr><td class="l"><a href="code/ros2_ws__src__tb3_tracking__tb3_tracking__rl_policy.py.html">rl_policy.py</a></td><td class="l wrap-cell">What an RL policy sees, its network, how its output becomes a command; policy files (shared with training)</td><td>222</td></tr>
-          <tr><td class="l"><a href="code/ros2_ws__src__tb3_tracking__tb3_tracking__lab8_imu.py.html">lab8_imu.py</a>, <a href="code/ros2_ws__src__tb3_tracking__tb3_tracking__tip_guard.py.html">tip_guard.py</a></td><td class="l wrap-cell">Terrain controllers with IMU feed-forward and the tip-over guard (simulation only)</td><td>71 + 82</td></tr>
-          <tr><td class="l"><a href="code/ros2_ws__src__tb3_tracking__tb3_tracking__artag.py.html">artag.py</a>, <a href="code/ros2_ws__src__tb3_tracking__tb3_tracking__pose_fusion.py.html">pose_fusion.py</a>, <a href="code/ros2_ws__src__tb3_tracking__tb3_tracking__tag_tools.py.html">tag_tools.py</a></td><td class="l wrap-cell">AR-tag pose from the camera and its fusion with odometry (tested on synthetic images only)</td><td>247 + 92 + 115</td></tr>
-          <tr><td class="l"><a href="code/ros2_ws__src__tb3_tracking__tb3_tracking__live_plot.py.html">live_plot.py</a>, <a href="code/ros2_ws__src__tb3_tracking__tb3_tracking__plot_run.py.html">plot_run.py</a></td><td class="l wrap-cell">Live view and GIF of a run; the same picture from a saved log</td><td>120 + 181</td></tr>
-          <tr><td class="l"><a href="code/ros2_ws__src__tb3_tracking__launch__sim_world.launch.py.html">launch/sim_world.launch.py</a></td><td class="l wrap-cell">The launch file: Gazebo world with a Burger (laptop)</td><td>38</td></tr>
-          <tr class="group"><td colspan="3">Simulator, training and tests <code>sim/</code> (laptop)</td></tr>
-          <tr><td class="l"><a href="code/sim__tb3sim__burger.xml.html">tb3sim/burger.xml</a></td><td class="l wrap-cell">The robot model for MuJoCo (MJCF)</td><td>92</td></tr>
-          <tr><td class="l"><a href="code/sim__tb3sim__sim.py.html">tb3sim/sim.py</a>, <a href="code/sim__tb3sim__runners.py.html">runners.py</a></td><td class="l wrap-cell">Simulators (MJX, ideal and delayed unicycle), batched rollouts, the metrics</td><td>410 + 102</td></tr>
-          <tr><td class="l"><a href="code/sim__tb3sim__trajectories.py.html">tb3sim/trajectories.py</a>, <a href="code/sim__tb3sim__dataset.py.html">dataset.py</a></td><td class="l wrap-cell">The test paths and their slow copies; the 2,000 random training paths</td><td>574 + 284</td></tr>
-          <tr><td class="l"><a href="code/sim__tb3sim__rl.py.html">tb3sim/rl.py</a>, <a href="code/sim__train_rl.py.html">train_rl.py</a></td><td class="l wrap-cell">RL environment and reward; PPO training</td><td>280 + 410</td></tr>
-          <tr><td class="l"><a href="code/sim__tune_rl.py.html">tune_rl.py</a>, <a href="code/sim__tune_classical.py.html">tune_classical.py</a></td><td class="l wrap-cell">Optuna tuning of the RL settings and of the classical gains</td><td>260 + 388</td></tr>
-          <tr><td class="l"><a href="code/sim__compare_ros_runs.py.html">compare_ros_runs.py</a>, <a href="code/sim__benchmark_controllers.py.html">benchmark_controllers.py</a></td><td class="l wrap-cell">Replays logged runs in simulation; benchmarks every controller (more scripts in the code browser)</td><td>74 + 145</td></tr>
-          <tr><td class="l"><a href="code/sim__test_controller_parity.py.html">test_controller_parity.py</a>, <a href="code/sim__test_rl_parity.py.html">test_rl_parity.py</a>, <a href="code/sim__test_node_offline.py.html">test_node_offline.py</a>, <a href="code/sim__test_artag.py.html">test_artag.py</a></td><td class="l wrap-cell">The four parity and accuracy tests</td><td>116 + 138 + 252 + 130</td></tr>
-        </tbody>
-      </table>
-    </div>
-
     <h4 id="impl-node">The ROS 2 node</h4>
     <div class="prose">
       <p>One node, <code>tb3_tracker</code> (<code>ros2 run tb3_tracking track</code>), runs every controller, chosen with the <code>controller</code> parameter: Lab 8, pure pursuit, their tuned and terrain versions, or any RL policy file in <code>policies/</code>. A policy file's name is its controller name, so a new policy needs no code change. Before driving, the node checks that the file matches its base controller and its inputs, and refuses to run otherwise.</p>
     </div>
     <figure class="fig">
       <div class="diagram-wrap"><!-- include: diagrams/rosgraph.svg --></div>
-      <figcaption><b>ROS 2 graph of one run.</b> The bringup is ROBOTIS's code; the two nodes in the middle and on the right are the team's. Each topic box gives the message type, rate and QoS. The node always uses the newest odometry and never checks how old it is, which matters for the <a href="#jitter">jitter</a> and the <a href="#sim-to-real">sim-to-real gap</a>.</figcaption>
+      <figcaption><b>ROS 2 graph of one run.</b> The bringup is ROBOTIS's code; we wrote the two nodes in the middle and on the right. Each topic box gives the message type, rate and QoS. The node always uses the newest odometry and never checks how old it is, which matters for the <a href="#jitter">jitter</a> and the <a href="#sim-to-real">sim-to-real gap</a>.</figcaption>
     </figure>
     <details class="more">
       <summary>More: the node's parameters and their defaults</summary>
@@ -173,7 +148,7 @@ self.pub.publish(cmd)</code></pre>
 
     <h4 id="impl-launch">Launch file and run commands</h4>
     <div class="prose">
-      <p>The team wrote one launch file, for Gazebo on the laptop; the node is then started by hand on simulated time. On the real robot nothing of ours runs on board: the robot runs ROBOTIS's bringup, and each run is one <code>ros2 run</code> of the node on the lab PC, which exits when the run ends.</p>
+      <p>We wrote one launch file for Gazebo on the laptop. We then start the node manually using simulated time. On the real robot nothing of ours runs on board: the robot runs ROBOTIS's bringup, and each run is one <code>ros2 run</code> of the node on the lab PC, which exits when the run ends.</p>
     </div>
     <figure class="impl-code">
 <pre><code class="language-python">return LaunchDescription([
@@ -199,12 +174,12 @@ ros2 run tb3_tracking track --ros-args -p trajectory:=star_slow -p controller:=r
 # laptop: the same node in Gazebo
 ros2 launch tb3_tracking sim_world.launch.py gui:=false
 ros2 run tb3_tracking track --ros-args -p use_sim_time:=true -p trajectory:=eight -p controller:=lab8</code></pre>
-      <figcaption><b>How a run is started.</b> Commands from the team's <code>LAB_GUIDE.md</code> and <code>README.md</code>, with one path and controller filled in. Every terminal uses the robot's <code>ROS_DOMAIN_ID</code>; the lab guide's loop runs each path with each controller from the same starting spot.</figcaption>
+      <figcaption><b>How a run is started.</b> Commands from our <code>LAB_GUIDE.md</code> and <code>README.md</code>, with one path and controller filled in. Every terminal uses the robot's <code>ROS_DOMAIN_ID</code>; the lab guide's loop runs each path with each controller from the same starting spot.</figcaption>
     </figure>
 
     <h4 id="impl-model">The robot model: an MJCF file instead of a URDF</h4>
     <div class="prose">
-      <p>The team wrote no URDF: Gazebo uses ROBOTIS's own Burger model. For MuJoCo they wrote <code>sim/tb3sim/burger.xml</code> in MuJoCo's format (MJCF), "simplified for fast MJX simulation". Two sphere wheels and a ball caster are the only contacts; the body is lumped into a 0.85 kg box and a 0.05 kg lidar cylinder; each wheel motor is a velocity servo with a response time of about 25 ms, capped at 6.9 rad/s (0.228 m/s at the rim). Physics steps are 5 ms and the controller acts every 10 steps. ROBOTIS's meshes are attached for looks only; they are the 3D model above.</p>
+      <p>We used ROBOTIS's Burger model in Gazebo, so we didn't need to write a URDF. For MuJoCo we wrote <code>sim/tb3sim/burger.xml</code> in MuJoCo's format (MJCF), "simplified for fast MJX simulation". Two sphere wheels and a ball caster are the only contacts; the body is lumped into a 0.85 kg box and a 0.05 kg lidar cylinder; each wheel motor is a velocity servo with a response time of about 25 ms, capped at 6.9 rad/s (0.228 m/s at the rim). Physics steps are 5 ms and the controller acts every 10 steps. ROBOTIS's meshes are attached for looks only; they are the 3D model above.</p>
     </div>
     <figure class="impl-code">
 <pre><code class="language-xml">    &lt;!-- rear ball caster: a ball on a free-spinning joint, so it rolls instead of dragging
@@ -249,11 +224,11 @@ ros2 run tb3_tracking track --ros-args -p use_sim_time:=true -p trajectory:=eigh
 
     <h4 id="impl-rl">Reinforcement learning</h4>
     <div class="prose">
-      <p>Pure RL and residual RL share one environment (<code>sim/tb3sim/rl.py</code>), one policy module (<code>rl_policy.py</code>) and a PPO implementation the team wrote in JAX (<code>sim/train_rl.py</code>; no RL library). Every 50 ms a residual policy sees 25 numbers (pure RL 23), all in the robot's frame: the current error, the reference at 8 points from 0 to 1 s ahead, the reference velocity, its own last command and its base controller's command.</p>
+      <p>Pure RL and residual RL share one environment (<code>sim/tb3sim/rl.py</code>), one policy module (<code>rl_policy.py</code>) and a PPO implementation we wrote in JAX (<code>sim/train_rl.py</code>; no RL library). Every 50 ms a residual policy sees 25 numbers (pure RL 23), all in the robot's frame: the current error, the reference at 8 points from 0 to 1 s ahead, the reference velocity, its own last command and its base controller's command.</p>
     </div>
     <figure class="fig deck">
       <img src="assets/deck/sim_obs_vector.webp" width="1000" height="360" alt="Diagram of the RL observation, one cell per number: error now (2), reference ahead at 8 points from 0 to 1 s (16), reference velocity (3), last command (2), base command (2), and for the terrain policies IMU tilt (2) and odometry speed (2); then the actor network 256-256 tanh, clipped to minus 1 to 1, added as a bounded correction to the base controller's command and clipped to the robot limits" loading="lazy" data-zoom>
-      <figcaption><b>What the policy sees and what it outputs.</b> One cell per number. A network with two hidden layers of 256 (tanh) maps the observation to two numbers in [−1, 1]; a residual policy adds at most (dv, dω) to its base controller's command, then the command is clipped to the robot's limits. The terrain-trained v5 policies (simulation only) also see the IMU tilt and the odometry speed. Figure from the project's presentation, made from <code>rl_policy.py</code> and the policy files.</figcaption>
+      <figcaption><b>What the policy sees and what it outputs.</b> One cell per number. A network with two hidden layers of 256 (tanh) maps the observation to two numbers in [−1, 1]; a residual policy adds at most (dv, dω) to its base controller's command, then the command is clipped to the robot's limits. The terrain-trained v5 policies (simulation only) also see the IMU tilt and the odometry speed. Figure from our presentation, made from <code>rl_policy.py</code> and the policy files.</figcaption>
     </figure>
     <figure class="impl-code">
 <pre><code class="language-python">def command(a, base_cmd=None, xp=np, dv=DV, dw=DW):
@@ -303,13 +278,13 @@ def mlp(layers, x, xp=np):
     </details>
     <figure class="fig deck">
       <img src="assets/deck/sim_training.webp" width="1000" height="432" alt="PPO learning curves on a log scale for pure RL, three RL plus Lab 8 versions and three RL plus pure pursuit versions: validation error falls fastest early; pure RL reaches 0.10 cm, the Dec 9 RL plus Lab 8 retrain 0.010 cm, RL plus pure pursuit 0.34 cm" loading="lazy" data-zoom>
-      <figcaption><b>Training curves (PPO in MuJoCo MJX).</b> Markers: validation RMS on held-out paths; light lines: training-batch error; ring: the checkpoint kept. Pure RL learns from scratch, while residual policies start at their base controller and improve from there. The validation paths differ between versions, so compare the shapes, not the levels. These are simulation numbers; how they transfer to the robot is in <a href="#sim-to-real">Sim-to-real gap</a>. Figure from the project's presentation, made from the training logs.</figcaption>
+      <figcaption><b>Training curves (PPO in MuJoCo MJX).</b> Markers: validation RMS on held-out paths; light lines: training-batch error; ring: the checkpoint kept. Pure RL learns from scratch, while residual policies start at their base controller and improve from there. The validation paths differ between versions, so compare the shapes, not the levels. These are simulation numbers; how they transfer to the robot is in <a href="#sim-to-real">Sim-to-real gap</a>. Figure from our presentation, made from the training logs.</figcaption>
     </figure>
     <details class="more">
       <summary>More: the 2,000 random training paths</summary>
       <figure class="fig deck">
         <img src="assets/deck/sim_dataset.webp" width="1000" height="432" alt="Three example training paths from each of ten families: five smooth families (arc, clothoid, straight and arc, curl, lane change) and five with sharp corners where the reference stops (jagged, polygon, zigzag, manhattan, arc and line)" loading="lazy" data-zoom>
-        <figcaption><b>The training paths.</b> Ten families of 200 random paths each (<code>sim/tb3sim/dataset.py</code>), five smooth and five with sharp corners where the reference stops, each with its own random speed and turn-rate limits. None reuses the generators of the test paths. Figure from the project's presentation.</figcaption>
+        <figcaption><b>The training paths.</b> Ten families of 200 random paths each (<code>sim/tb3sim/dataset.py</code>), five smooth and five with sharp corners where the reference stops, each with its own random speed and turn-rate limits. None reuses the generators of the test paths. Figure from our presentation.</figcaption>
       </figure>
     </details>
 
@@ -350,7 +325,7 @@ def mlp(layers, x, xp=np):
     </div>
     <figure class="fig deck">
       <img src="assets/deck/history_tests.webp" width="1000" height="432" alt="Dot chart of the four test scripts: the largest difference between the node's and the simulator's commands for each check lies between exactly 0 and about 3 times 10 to the minus 14, far below the 10 to the minus 9 limit; the shared reference tables agree to within 5 times 10 to the minus 7, against a limit of 10 to the minus 4; the whole node matches the simulator to 6.4 times 10 to the minus 5 cm for 13 controllers; AR-tag errors on synthetic images are below their limits" loading="lazy" data-zoom>
-      <figcaption><b>All four tests pass, with a wide margin.</b> Left: largest difference between the node's code and the simulator's for each check (log axis; grey ticks are the pass limits). Right: AR-tag errors on synthetic images and the fused pose with simulated odometry. The tests show the code is consistent; they do not measure ROS timing, WiFi or the real robot, which is where the <a href="#sim-to-real">sim-to-real gap</a> comes from. Figure from the project's presentation.</figcaption>
+      <figcaption><b>All four tests pass, with a wide margin.</b> Left: largest difference between the node's code and the simulator's for each check (log axis; grey ticks are the pass limits). Right: AR-tag errors on synthetic images and the fused pose with simulated odometry. The tests show the code is consistent; they do not measure ROS timing, WiFi or the real robot, which is where the <a href="#sim-to-real">sim-to-real gap</a> comes from. Figure from our presentation.</figcaption>
     </figure>
     <details class="more">
       <summary>More: how the test runs the whole node without ROS (code)</summary>
@@ -382,7 +357,7 @@ def mlp(layers, x, xp=np):
     <div class="prose">
       <ul>
         <li><strong>Every run logs itself:</strong> <code>&lt;run&gt;.csv</code>, one row per 50 ms tick with 24 values (pose, reference, command, raw odometry, IMU tilt and more), and <code>&lt;run&gt;.json</code> with the settings, the end reason and the score, <code>offset_point_rms_err_cm</code>. (Its <code>center_*</code> fields include the 10 cm offset; this site never quotes them.)</li>
-        <li><strong>Pictures:</strong> <code>live_plot</code> draws each run and saves a GIF; <code>plot_run</code> redraws one from a saved log. The team's 110 GIFs are these odometry plots, not camera video.</li>
+        <li><strong>Pictures:</strong> <code>live_plot</code> draws each run and saves a GIF; <code>plot_run</code> redraws one from a saved log. Our 110 GIFs are these odometry plots, not camera video.</li>
         <li><strong>Replays:</strong> <code>compare_ros_runs.py</code> replays each logged run in MuJoCo and on the unicycle models; five rosbags (Nov 19 and 23) keep the raw <code>/odom</code> messages (four of them also <code>/cmd_vel</code>).</li>
         <li><strong>This website:</strong> <code>website/analysis/</code> recomputes this site's tables and measured numbers from the logs, policies and simulators (last group of the <a href="code/index.html">code browser</a>).</li>
       </ul>
@@ -408,12 +383,12 @@ def mlp(layers, x, xp=np):
       <div class="prose">
         <h4>What one run looks like</h4>
         <p>One real run, start to stop: residual RL on Lab 8 (v4) on the slow spiral, flat floor, Dec 8. Dashed grey is the reference, red the tracked point, faint blue the robot's centre, and the black ring is where the point should be at that moment. The run ended "goal reached" at 0.70 cm RMS; a repeat of the same configuration logged 0.76 cm.</p>
-        <p>This is the team's live view of the robot's own wheel odometry, not camera video, so wheel slip or drift would not show.</p>
+        <p>This is our live view of the robot's own wheel odometry, not camera video, so wheel slip or drift would not show.</p>
       </div>
       <figure class="fig">
         <span class="media-label">Real robot · odometry animation</span>
         <video controls muted playsinline preload="metadata" poster="assets/video/real_one_run.jpg" width="576" height="696" aria-label="Real-robot odometry animation of one run: residual RL on Lab 8 (v4) following the slow spiral on a flat floor and reaching the goal at 0.70 cm RMS"><source src="assets/video/real_one_run.mp4" type="video/mp4"></video>
-        <figcaption><b>One real run, start to finish</b> (real time, 45 s). RL + Lab 8 v4 · late-pose data, slow spiral, flat floor, Dec 8: 0.70 cm RMS, goal reached. Plot of logged wheel odometry drawn live by the team's <code>live_plot</code> node, not camera video; errors are odometry errors.</figcaption>
+        <figcaption><b>One real run, start to finish</b> (real time, 45 s). RL + Lab 8 v4 · late-pose data, slow spiral, flat floor, Dec 8: 0.70 cm RMS, goal reached. Plot of logged wheel odometry drawn live by our <code>live_plot</code> node, not camera video; errors are odometry errors.</figcaption>
       </figure>
     </div>
   </div></div>

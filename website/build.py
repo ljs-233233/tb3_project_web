@@ -7,8 +7,8 @@ What it does:
   1. copies fonts, CSS and JS into docs/assets/ (fonts from website/node_modules; run
      `npm install` in website/ once),
   2. bundles the three.js model viewer (website/js/viewer.js -> docs/assets/js/viewer.min.js),
-  3. assembles docs/index.html from website/templates/page.html and website/sections/*.html
-     (in file-name order), expanding <!-- include: path --> (relative to website/) and
+  3. renders the hero to docs/index.html and each section to docs/<section>.html,
+     expanding <!-- include: path --> (relative to website/) and
      rendering TeX written as \\( inline \\) or \\[ display \\] with KaTeX (HTML + MathML),
   4. renders each extra page website/pages/<name>.html to docs/<name>/index.html the same way,
   5. writes docs/404.html (GitHub Pages shows it for a missing page),
@@ -184,14 +184,17 @@ def render_math(html):
     return re.sub(r"\x00(\d+)\x00", lambda m: protected[int(m.group(1))], html)
 
 
-def page(content, *, root="", title=TITLE, description=DESCRIPTION, head="", scripts="", nav_root=None, url=None):
+def page(content, *, root="", title=TITLE, description=DESCRIPTION, head="", scripts="", url=None):
     """Fill templates/page.html. title and description are plain text (escaped here). url: the page's
     address relative to SITE_URL ("" for the home page), for the canonical link and og:url; None leaves
     them out. Placeholders are filled in one pass over the template, so text inside content (such as a
     code page showing this file) is never substituted: replace {{root}} in content before calling."""
     tpl = (WEB / "templates" / "page.html").read_text()
-    nr = root if nav_root is None else nav_root
-    nav = "".join(f'<a href="{nr}index.html#{i}">{t}</a>' if nr else f'<a href="#{i}">{t}</a>' for i, t in NAV)
+    nav = ""
+    for slug, label in NAV:
+        path = f"{slug}.html"
+        active = ' class="on" aria-current="page"' if url == path else ""
+        nav += f'<a href="{root}{path}"{active}>{label}</a>'
     canonical = SITE_URL + url if SITE_URL and url is not None else ""
     if not canonical:
         tpl = re.sub(r"^.*\{\{canonical\}\}.*\n", "", tpl, flags=re.M)
@@ -244,12 +247,37 @@ def keep_together(html):
 LAZY_POSTER = re.compile(r'<video(?![^>]*autoplay)([^>]*?) poster="')
 
 
-def build_index():
-    parts = [p.read_text() for p in sorted((WEB / "sections").glob("*.html"))]
-    content = add_section_nav(render_math(strip_comments(expand_includes("\n".join(parts)))))
-    content = LAZY_POSTER.sub(r'<video\1 data-poster="', keep_together(content.replace("{{root}}", "")))
-    (DOCS / "index.html").write_text(page(content, url="", **extras(content, "")))
-    print(f"docs/index.html: {len(parts)} sections, {len(content) // 1024} KB")
+def build_sections():
+    sections = {}
+    targets = {}
+    for src in sorted((WEB / "sections").glob("*.html")):
+        slug = src.stem.split("-", 1)[1]
+        content = add_section_nav(render_math(strip_comments(expand_includes(src.read_text()))))
+        content = keep_together(content.replace("{{root}}", ""))
+        sections[slug] = LAZY_POSTER.sub(r'<video\1 data-poster="', content)
+        if slug != "hero":
+            for anchor in re.findall(r'\bid="([\w-]+)"', content):
+                targets[anchor] = f"{slug}.html"
+
+    for slug, content in sections.items():
+        home = slug == "hero"
+        path = "index.html" if home else f"{slug}.html"
+        title = TITLE if home else f"{dict(NAV)[slug]} · TurtleBot3 tracking"
+
+        # Keep local jumps local and route cross-references to the page owning the ID.
+        def link(match):
+            target = targets.get(match.group(1))
+            return f'href="{target}#{match.group(1)}"' if target and target != path else match.group(0)
+
+        content = re.sub(r'href="#([\w-]+)"', link, content)
+        options = extras(content, "")
+        if home:
+            # Preserve bookmarks to sections of the former single-page site.
+            options["head"] += ('<script>{const pages=' + json.dumps(targets) + ';'
+                                'const id=location.hash.slice(1);'
+                                'if(Object.hasOwn(pages,id))location.replace(pages[id]+location.hash);}</script>')
+        (DOCS / path).write_text(page(content, title=title, url="" if home else path, **options))
+        print(f"docs/{path}: {len(content) // 1024} KB")
 
 
 PAGE_TITLE = re.compile(r"<!--\s*title:\s*(.+?)\s*-->")
@@ -295,7 +323,7 @@ def main():
     copy_static()
     if not a.fast:
         bundle_viewer()
-    build_index()
+    build_sections()
     build_pages()
     build_404()
     if not a.fast:

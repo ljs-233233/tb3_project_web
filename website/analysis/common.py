@@ -1,6 +1,6 @@
-"""Shared helpers for the website's analysis of the team's run logs and simulators.
+"""Shared helpers for our analysis of the run logs and simulators.
 
-These scripts were written for the project website (they are not part of the team's code). They
+We wrote these scripts specifically for our project website. They
 only READ the repository (runs/, trajectories/, policies/, results/, presentation/, git history)
 and write to website/analysis/.cache/ (intermediate results), docs/data/ (published CSVs),
 website/partials/tables/ (HTML tables), website/data/ (canonical numbers) and

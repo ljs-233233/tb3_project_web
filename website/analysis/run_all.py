@@ -1,4 +1,4 @@
-"""Regenerate everything the website quotes from the team's logs and simulators, in order.
+"""Regenerate everything the website quotes from our logs and simulators, in order.
 
     .venv-sim/bin/python -B website/analysis/run_all.py               # everything (about 28 min on 4 cores)
     .venv-sim/bin/python -B website/analysis/run_all.py --reuse-sim   # keep cached simulator results if present

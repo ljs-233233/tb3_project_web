@@ -5,7 +5,7 @@
 writes website/diagrams/intro-task.svg, design-lab8-pp.svg and design-residual.svg (included by
 website/sections/10-intro.html and 20-design.html). Only the shared d-* classes of site.css are used.
 
-The robot's top view is to scale, from the team's MuJoCo model (sim/tb3sim/burger.xml): chassis box
+The robot's top view is to scale, from our MuJoCo model (sim/tb3sim/burger.xml): chassis box
 x in [-0.102, 0.038] m and y in [-0.07, 0.07] m around the wheel axle, wheels (radius 0.033 m) at
 y = +-0.08 m, rear ball caster at x = -0.081 m, lidar (radius 0.035 m) at x = -0.032 m; the tracked
 point is 0.10 m ahead of the axle (track.py, offset_l). Paths, errors, lookahead and arrows are
@@ -152,7 +152,7 @@ def task():
     P = "intro-task"
     H = 520
     o = [svg_open(P, H, "The task: keep a point 10 cm ahead of the robot on a timed reference",
-                  "Top view of the TurtleBot3 Burger at one moment of a run, drawn to scale from the team's MuJoCo "
+                  "Top view of the TurtleBot3 Burger at one moment of a run, drawn to scale from our MuJoCo "
                   "model: two wheels on one axle, a rear ball caster and the lidar on top. The tracked point p sits "
                   "0.10 m ahead of the midpoint of the wheel axle, beyond the robot's front edge. A grey reference "
                   "path shows where p must be and when: the reference point p_d(t) moves along it on a timetable "
@@ -169,7 +169,7 @@ def task():
     o.append('<rect class="d-lane" x="0" y="0" width="770" height="520" rx="16"/>')
     o.append('<rect class="d-lane" x="790" y="0" width="410" height="520" rx="16"/>')
     o.append(text(22, 34, "One moment of a run, seen from above", "d-lt"))
-    o.append(text(22, 54, "robot to scale (team's MuJoCo model); the error is exaggerated", "d-ls"))
+    o.append(text(22, 54, "robot to scale (our MuJoCo model); the error is exaggerated", "d-ls"))
 
     # reference path: an S-bend through p_d, steepest at p_d and flattening both ways
     pd = (392.0, 246.0)

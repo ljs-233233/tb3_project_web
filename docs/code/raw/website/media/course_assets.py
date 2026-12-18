@@ -1,4 +1,4 @@
-"""3D model and CAD files of the team's printable terrain course (courses/course2.npz) for the website.
+"""3D model and CAD files of our printable terrain course (courses/course2.npz) for the website.
 
 The course is a design: a 2.5 x 2.5 m height map on a 5 mm grid (10 x 10 tiles of 250 mm, smooth
 bumps up to 95 mm on a 2 mm base plate, so 97 mm above the floor), made by sim/tb3sim/terrain.py.

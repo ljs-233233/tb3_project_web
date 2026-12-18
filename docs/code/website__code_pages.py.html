@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>website/code_pages.py · TurtleBot3 tracking</title>
-<meta name="description" content="Render the team&#x27;s source files as readable pages under docs/code/ (called by build.py).">
+<meta name="description" content="Render our source files as readable pages under docs/code/ (called by build.py).">
 <link rel="canonical" href="https://ljs-233233.github.io/tb3_project_clone/code/website__code_pages.py.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="TurtleBot3 tracking">
 <meta property="og:url" content="https://ljs-233233.github.io/tb3_project_clone/code/website__code_pages.py.html">
 <meta property="og:title" content="website/code_pages.py · TurtleBot3 tracking">
-<meta property="og:description" content="Render the team&#x27;s source files as readable pages under docs/code/ (called by build.py).">
+<meta property="og:description" content="Render our source files as readable pages under docs/code/ (called by build.py).">
 <meta property="og:image" content="https://ljs-233233.github.io/tb3_project_clone/assets/img/social.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -20,7 +20,7 @@
 <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/inter-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/css/site.css?v=e3acb29c">
+<link rel="stylesheet" href="../assets/css/site.css?v=0c2db1cd">
 <style>pre { line-height: 125%; }
 td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
 span.linenos { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
@@ -101,11 +101,11 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
       <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#13151f"/><path d="M6 22c4-9 8-12 11-8s6 1 9-6" fill="none" stroke="#a99cff" stroke-width="2.4" stroke-linecap="round"/><circle cx="26" cy="8" r="3" fill="#fff"/></svg>
       TurtleBot3 tracking
     </a>
-    <nav class="nav" aria-label="Sections"><a href="../index.html#intro">Introduction</a><a href="../index.html#design">Design</a><a href="../index.html#implementation">Implementation</a><a href="../index.html#results">Results</a><a href="../index.html#conclusion">Conclusion</a><a href="../index.html#team">Team</a><a href="../index.html#materials">Materials</a></nav>
+    <nav class="nav" aria-label="Sections"><a href="../intro.html">Introduction</a><a href="../design.html">Design</a><a href="../implementation.html">Implementation</a><a href="../results.html">Results</a><a href="../conclusion.html">Conclusion</a><a href="../team.html">Team</a><a href="../materials.html">Materials</a></nav>
   </div>
 </header>
 <main id="main">
-<section class="band"><div class="wrap"><p class="kicker"><a href="index.html">Source code</a> · Figures, videos and pages of this website</p><div class="code-head"><h1>website/<wbr>code_pages.py</h1><p><a href="raw/website/code_pages.py" download>Download</a> · 244 lines</p></div><p class="lede">Render the team&#x27;s source files as readable pages under docs/code/ (called by build.py).</p><div class="hl"><table class="hltable"><tr><td class="linenos"><div class="linenodiv"><pre><span class="normal"><a href="#L-1">  1</a></span>
+<section class="band"><div class="wrap"><p class="kicker"><a href="index.html">Source code</a> · Figures, videos and pages of this website</p><div class="code-head"><h1>website/<wbr>code_pages.py</h1><p><a href="raw/website/code_pages.py" download>Download</a> · 244 lines</p></div><p class="lede">Render our source files as readable pages under docs/code/ (called by build.py).</p><div class="hl"><table class="hltable"><tr><td class="linenos"><div class="linenodiv"><pre><span class="normal"><a href="#L-1">  1</a></span>
 <span class="normal"><a href="#L-2">  2</a></span>
 <span class="normal"><a href="#L-3">  3</a></span>
 <span class="normal"><a href="#L-4">  4</a></span>
@@ -348,7 +348,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 <span class="normal"><a href="#L-241">241</a></span>
 <span class="normal"><a href="#L-242">242</a></span>
 <span class="normal"><a href="#L-243">243</a></span>
-<span class="normal"><a href="#L-244">244</a></span></pre></div></td><td class="code"><div><pre><span></span><span id="L-1"></span><span class="sd">"""Render the team's source files as readable pages under docs/code/ (called by build.py).</span>
+<span class="normal"><a href="#L-244">244</a></span></pre></div></td><td class="code"><div><pre><span></span><span id="L-1"></span><span class="sd">"""Render our source files as readable pages under docs/code/ (called by build.py).</span>
 <span id="L-2"></span>
 <span id="L-3"></span><span class="sd">Every file gets a syntax-highlighted page with line numbers (docs/code/&lt;flat-name&gt;.html) and a</span>
 <span id="L-4"></span><span class="sd">raw copy for download (docs/code/raw/&lt;original path&gt;). The course-provided Lab 8 planner</span>
@@ -402,16 +402,16 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 <span id="L-52"></span>    <span class="p">(</span><span class="s2">"Python environment"</span><span class="p">,</span> <span class="s2">"Package lists for the laptop and the lab PC."</span><span class="p">,</span>
 <span id="L-53"></span>     <span class="p">[</span><span class="s2">"requirements-sim.txt"</span><span class="p">,</span> <span class="s2">"requirements-train.txt"</span><span class="p">]),</span>
 <span id="L-54"></span>    <span class="p">(</span><span class="s2">"Analysis for this website"</span><span class="p">,</span>
-<span id="L-55"></span>     <span class="s2">"Not part of the team's project: these scripts were written for this website to compute its tables, figures' data and "</span>
-<span id="L-56"></span>     <span class="s2">"numbers from the team's run logs, policies and simulators (read-only); see website/analysis/README.md."</span><span class="p">,</span>
+<span id="L-55"></span>     <span class="s2">"For this website, we used these scripts to compute the tables, figures' data and "</span>
+<span id="L-56"></span>     <span class="s2">"numbers from our run logs, policies and simulators (read-only); see website/analysis/README.md."</span><span class="p">,</span>
 <span id="L-57"></span>     <span class="p">[</span><span class="sa">f</span><span class="s2">"website/analysis/</span><span class="si">{</span><span class="n">n</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="p">(</span>
 <span id="L-58"></span>         <span class="s2">"run_all.py"</span><span class="p">,</span> <span class="s2">"common.py"</span><span class="p">,</span> <span class="s2">"01_run_metrics.py"</span><span class="p">,</span> <span class="s2">"14_policy_replay.py"</span><span class="p">,</span> <span class="s2">"15_inventory.py"</span><span class="p">,</span> <span class="s2">"02_sim_rollouts.py"</span><span class="p">,</span>
 <span id="L-59"></span>         <span class="s2">"07_identified_model.py"</span><span class="p">,</span> <span class="s2">"03_plant_id.py"</span><span class="p">,</span> <span class="s2">"04_pp_vs_lab8.py"</span><span class="p">,</span> <span class="s2">"05_sensitivity.py"</span><span class="p">,</span> <span class="s2">"06_residual_usage.py"</span><span class="p">,</span>
 <span id="L-60"></span>         <span class="s2">"08_sim2real.py"</span><span class="p">,</span> <span class="s2">"09_ablation.py"</span><span class="p">,</span> <span class="s2">"10_jitter_effects.py"</span><span class="p">,</span> <span class="s2">"13_odom_timing_stats.py"</span><span class="p">,</span> <span class="s2">"16_pp_mechanism.py"</span><span class="p">,</span>
 <span id="L-61"></span>         <span class="s2">"17_sim_benchmarks.py"</span><span class="p">,</span> <span class="s2">"18_terrain.py"</span><span class="p">,</span> <span class="s2">"19_compute_cost.py"</span><span class="p">,</span> <span class="s2">"data.py"</span><span class="p">,</span> <span class="s2">"tables.py"</span><span class="p">,</span> <span class="s2">"canonical_numbers.py"</span><span class="p">,</span> <span class="s2">"fmt.py"</span><span class="p">)]),</span>
 <span id="L-62"></span>    <span class="p">(</span><span class="s2">"Figures, videos and pages of this website"</span><span class="p">,</span>
-<span id="L-63"></span>     <span class="s2">"Not part of the team's project either: the scripts that drew this website's figures and diagrams, made its videos, "</span>
-<span id="L-64"></span>     <span class="s2">"3D models and run replays from the team's files (read-only), and build its pages; see website/media/README.md."</span><span class="p">,</span>
+<span id="L-63"></span>     <span class="s2">"We used these scripts to draw the figures and diagrams, generate the videos, "</span>
+<span id="L-64"></span>     <span class="s2">"3D models and run replays from our files (read-only), and build the pages. See website/media/README.md."</span><span class="p">,</span>
 <span id="L-65"></span>     <span class="p">[</span><span class="s2">"website/build.py"</span><span class="p">,</span> <span class="s2">"website/code_pages.py"</span><span class="p">,</span> <span class="s2">"website/runs_page.py"</span><span class="p">,</span>
 <span id="L-66"></span>      <span class="o">*</span><span class="p">[</span><span class="sa">f</span><span class="s2">"website/figures/</span><span class="si">{</span><span class="n">n</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"webstyle.py"</span><span class="p">,</span> <span class="s2">"intro_diagrams.py"</span><span class="p">,</span> <span class="s2">"results_slow_runs.py"</span><span class="p">,</span>
 <span id="L-67"></span>                                         <span class="s2">"results_repeatability.py"</span><span class="p">,</span> <span class="s2">"deep_common.py"</span><span class="p">,</span> <span class="s2">"deep_s2r.py"</span><span class="p">,</span> <span class="s2">"deep_jitter.py"</span><span class="p">,</span>
@@ -420,7 +420,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 <span id="L-70"></span>                                       <span class="s2">"course_assets.py"</span><span class="p">,</span> <span class="s2">"export_burger_glb.py"</span><span class="p">,</span> <span class="s2">"social_image.py"</span><span class="p">,</span>
 <span id="L-71"></span>                                       <span class="s2">"make_media_json.py"</span><span class="p">)]]),</span>
 <span id="L-72"></span><span class="p">]</span>
-<span id="L-73"></span><span class="n">SITE_GROUPS</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"Analysis for this website"</span><span class="p">,</span> <span class="s2">"Figures, videos and pages of this website"</span><span class="p">}</span>   <span class="c1"># not in the team's line total</span>
+<span id="L-73"></span><span class="n">SITE_GROUPS</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"Analysis for this website"</span><span class="p">,</span> <span class="s2">"Figures, videos and pages of this website"</span><span class="p">}</span>   <span class="c1"># not in our line total</span>
 <span id="L-74"></span><span class="n">SITE_GROUP</span> <span class="o">=</span> <span class="s2">"Analysis for this website"</span>     <span class="c1"># the group the footer links to (#analysis)</span>
 <span id="L-75"></span><span class="c1"># Personal e-mail addresses (package.xml's maintainer) are not republished on the website.</span>
 <span id="L-76"></span><span class="n">EMAIL</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="sa">r</span><span class="s2">"""(?&lt;=["'&lt;\s])[\w.+-]+@[\w-]+(?:\.[\w-]+)*\.[A-Za-z]{2,}(?=["'&gt;\s])"""</span><span class="p">)</span>
@@ -514,7 +514,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 <span id="L-164"></span>
 <span id="L-165"></span>
 <span id="L-166"></span><span class="k">def</span><span class="w"> </span><span class="nf">presentation_count</span><span class="p">():</span>
-<span id="L-167"></span><span class="w">    </span><span class="sd">"""The team's code size as counted for the project's presentation (website/data/numbers.json)."""</span>
+<span id="L-167"></span><span class="w">    </span><span class="sd">"""Our code size as counted for our presentation (website/data/numbers.json)."""</span>
 <span id="L-168"></span>    <span class="k">try</span><span class="p">:</span>
 <span id="L-169"></span>        <span class="n">topics</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">((</span><span class="n">WEB</span> <span class="o">/</span> <span class="s2">"data"</span> <span class="o">/</span> <span class="s2">"numbers.json"</span><span class="p">)</span><span class="o">.</span><span class="n">read_text</span><span class="p">())[</span><span class="s2">"topics"</span><span class="p">]</span>
 <span id="L-170"></span>        <span class="k">return</span> <span class="nb">next</span><span class="p">(</span><span class="n">n</span><span class="p">[</span><span class="s2">"display"</span><span class="p">]</span> <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">topics</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="n">t</span><span class="p">[</span><span class="s2">"numbers"</span><span class="p">]</span> <span class="k">if</span> <span class="n">n</span><span class="p">[</span><span class="s2">"key"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"team_code_lines"</span><span class="p">)</span>
@@ -584,7 +584,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 <span id="L-234"></span>             <span class="s1">'&lt;h1&gt;Source code&lt;/h1&gt;'</span>
 <span id="L-235"></span>             <span class="sa">f</span><span class="s1">'&lt;p class="lede"&gt;Everything we wrote for the robot, the simulator and the analysis: </span><span class="si">{</span><span class="n">total_lines</span><span class="si">:</span><span class="s1">,</span><span class="si">}</span><span class="s1"> lines, '</span>
 <span id="L-236"></span>             <span class="s1">'blank lines included, across the files below ('</span>
-<span id="L-237"></span>             <span class="o">+</span> <span class="p">(</span><span class="sa">f</span><span class="s2">"the project's presentation counted </span><span class="si">{</span><span class="n">html</span><span class="o">.</span><span class="n">escape</span><span class="p">(</span><span class="n">counted</span><span class="p">)</span><span class="si">}</span><span class="s2">; "</span> <span class="k">if</span> <span class="n">counted</span> <span class="k">else</span> <span class="s2">""</span><span class="p">)</span>
+<span id="L-237"></span>             <span class="o">+</span> <span class="p">(</span><span class="sa">f</span><span class="s2">"our presentation counted </span><span class="si">{</span><span class="n">html</span><span class="o">.</span><span class="n">escape</span><span class="p">(</span><span class="n">counted</span><span class="p">)</span><span class="si">}</span><span class="s2">; "</span> <span class="k">if</span> <span class="n">counted</span> <span class="k">else</span> <span class="s2">""</span><span class="p">)</span>
 <span id="L-238"></span>             <span class="o">+</span> <span class="s1">'the last two groups, written for this website, are not counted). '</span>
 <span id="L-239"></span>             <span class="s1">'Each page shows the file with line numbers and a download link. '</span>
 <span id="L-240"></span>             <span class="s1">'The Lab 8 trajectory planner provided by the course is not reproduced here.&lt;/p&gt;'</span>
@@ -598,14 +598,14 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 <footer class="foot">
   <div class="wrap">
     <p>EECS C106A final project, UC Berkeley, Fall 2026.<br>
-      <span class="foot-small">Site assembled with Claude Code from the project's repository, run logs and the analysis scripts in <a href="../code/index.html#analysis">website/analysis</a>.</span></p>
-    <p><a href="../index.html#team">Team</a> · <a href="../code/index.html">Source code</a> · <a href="../data/index.html">Data</a> · <a href="../runs/index.html">Every run</a> · <a href="../index.html#materials">Materials</a> · <a href="#top">Back to top</a></p>
+      <span class="foot-small">We assembled this site with Claude Code using our repository, run logs and the analysis scripts in <a href="../code/index.html#analysis">website/analysis</a>.</span></p>
+    <p><a href="../team.html">Team</a> · <a href="../code/index.html">Source code</a> · <a href="../data/index.html">Data</a> · <a href="../runs/index.html">Every run</a> · <a href="../materials.html">Materials</a> · <a href="#top">Back to top</a></p>
   </div>
 </footer>
 <dialog class="zoom" id="zoom" aria-label="Enlarged figure">
   <button type="button" data-close>Close</button>
 </dialog>
-<script src="../assets/js/site.js?v=e3acb29c" defer></script>
+<script src="../assets/js/site.js?v=0c2db1cd" defer></script>
 
 </body>
 </html>

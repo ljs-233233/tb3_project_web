@@ -130,6 +130,6 @@
   <text class="d-mono" x="940" y="536">trajectories/*.npz</text>
   <text class="d-mono" x="940" y="555">policies/*.npz</text>
 
-  <text class="d-bs" x="22" y="614">"spec": from the ROBOTIS TurtleBot3 specification, not recorded in the project's files. Dashed arrows: ssh to start the robot; run logs back by git.</text>
-  <text class="d-bs" x="22" y="636">The team built no hardware and changed nothing on the robot; the terrain course exists only as a design, and the AR tags were never used.</text>
+  <text class="d-bs" x="22" y="614">"spec": from the ROBOTIS TurtleBot3 specification, not recorded in our files. Dashed arrows: ssh to start the robot; run logs back by git.</text>
+  <text class="d-bs" x="22" y="636">We built no hardware and changed nothing on the robot; the terrain course exists only as a design, and the AR tags were never used.</text>
 </svg>

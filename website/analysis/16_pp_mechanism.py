@@ -1,4 +1,4 @@
-"""Why does Lab 8 track better than the team's pure pursuit? Ideal-unicycle analyses with the ROS
+"""Why does Lab 8 track better than our pure pursuit? Ideal-unicycle analyses with the ROS
 node's own controller functions (counterfactual experiments computed for this website).
 
 Unicycle = NumPy copy of sim/tb3sim/sim.py Unicycle (wheel clip 6.9 rad/s, midpoint heading,

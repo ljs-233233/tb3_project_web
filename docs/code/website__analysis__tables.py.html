@@ -20,7 +20,7 @@
 <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/inter-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/css/site.css?v=e3acb29c">
+<link rel="stylesheet" href="../assets/css/site.css?v=0c2db1cd">
 <style>pre { line-height: 125%; }
 td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
 span.linenos { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
@@ -101,7 +101,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
       <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#13151f"/><path d="M6 22c4-9 8-12 11-8s6 1 9-6" fill="none" stroke="#a99cff" stroke-width="2.4" stroke-linecap="round"/><circle cx="26" cy="8" r="3" fill="#fff"/></svg>
       TurtleBot3 tracking
     </a>
-    <nav class="nav" aria-label="Sections"><a href="../index.html#intro">Introduction</a><a href="../index.html#design">Design</a><a href="../index.html#implementation">Implementation</a><a href="../index.html#results">Results</a><a href="../index.html#conclusion">Conclusion</a><a href="../index.html#team">Team</a><a href="../index.html#materials">Materials</a></nav>
+    <nav class="nav" aria-label="Sections"><a href="../intro.html">Introduction</a><a href="../design.html">Design</a><a href="../implementation.html">Implementation</a><a href="../results.html">Results</a><a href="../conclusion.html">Conclusion</a><a href="../team.html">Team</a><a href="../materials.html">Materials</a></nav>
   </div>
 </header>
 <main id="main">
@@ -695,7 +695,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 <span id="L-43"></span>
 <span id="L-44"></span><span class="k">def</span><span class="w"> </span><span class="nf">src</span><span class="p">(</span><span class="o">*</span><span class="n">names</span><span class="p">):</span>
 <span id="L-45"></span>    <span class="k">return</span> <span class="s2">"Source: "</span> <span class="o">+</span> <span class="s2">", "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="sa">f</span><span class="s1">'&lt;a href="</span><span class="se">{{{{</span><span class="s1">root</span><span class="se">}}}}</span><span class="s1">data/</span><span class="si">{</span><span class="n">n</span><span class="si">}</span><span class="s1">.csv"&gt;data/</span><span class="si">{</span><span class="n">n</span><span class="si">}</span><span class="s1">.csv&lt;/a&gt;'</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="n">names</span><span class="p">)</span> <span class="o">+</span> \
-<span id="L-46"></span>        <span class="s1">' (computed for this site from the team</span><span class="se">\'</span><span class="s1">s logs and simulators; see the &lt;a href="{{root}}data/index.html"&gt;data page&lt;/a&gt;).'</span>
+<span id="L-46"></span>        <span class="s1">' (computed for this site from our logs and simulators; see the &lt;a href="{{root}}data/index.html"&gt;data page&lt;/a&gt;).'</span>
 <span id="L-47"></span>
 <span id="L-48"></span>
 <span id="L-49"></span><span class="k">def</span><span class="w"> </span><span class="nf">cell</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="bp">cls</span><span class="o">=</span><span class="s2">""</span><span class="p">):</span>
@@ -811,9 +811,9 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 <span id="L-159"></span>      <span class="p">[</span><span class="s2">"Controller"</span><span class="p">,</span> <span class="s2">"Real median (runs)"</span><span class="p">,</span> <span class="s2">"MuJoCo"</span><span class="p">,</span> <span class="s2">"Gazebo-like"</span><span class="p">,</span> <span class="s2">"Delay 50 ms model"</span><span class="p">,</span> <span class="s2">"Real-like model"</span><span class="p">,</span> <span class="s2">"Identified model"</span><span class="p">],</span>
 <span id="L-160"></span>      <span class="n">rows</span><span class="p">,</span>
 <span id="L-161"></span>      <span class="s2">"MuJoCo: the GPU simulator the RL policies were trained in (about 25 ms motor response, no delay, true pose). Gazebo-like: "</span>
-<span id="L-162"></span>      <span class="s2">"MuJoCo with the controller run twice per 0.1 s on a 50 ms-old pose, the team's description of Gazebo's timing. Delay "</span>
+<span id="L-162"></span>      <span class="s2">"MuJoCo with the controller run twice per 0.1 s on a 50 ms-old pose, our description of Gazebo's timing. Delay "</span>
 <span id="L-163"></span>      <span class="s2">"50 ms model: the kinematic model with one 50 ms step of command delay used to tune and select the controllers. Real-like: "</span>
-<span id="L-164"></span>      <span class="s2">"the team's model (50 ms delay, 0.18 s wheel lag, 0.19 m/s wheel cap). Identified model: fitted for this site to the "</span>
+<span id="L-164"></span>      <span class="s2">"our model (50 ms delay, 0.18 s wheel lag, 0.19 m/s wheel cap). Identified model: fitted for this site to the "</span>
 <span id="L-165"></span>      <span class="s2">"robot logs (150 ms delay, 50 ms lag, 94 </span><span class="si">% o</span><span class="s2">f the commanded wheel speed, 0.19 m/s cap). The smooth controllers degrade "</span>
 <span id="L-166"></span>      <span class="sa">f</span><span class="s2">"least; the chattering ones (marked) lose the most. </span><span class="si">{</span><span class="n">ODOM</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">RSF</span><span class="o">.</span><span class="n">runs</span><span class="o">.</span><span class="n">min</span><span class="p">()</span><span class="si">}</span><span class="s2">–</span><span class="si">{</span><span class="n">RSF</span><span class="o">.</span><span class="n">runs</span><span class="o">.</span><span class="n">max</span><span class="p">()</span><span class="si">}</span><span class="s2"> runs per controller."</span><span class="p">,</span>
 <span id="L-167"></span>      <span class="p">[</span><span class="s2">"real_slow_flat"</span><span class="p">])</span>
@@ -865,9 +865,9 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 <span id="L-213"></span>      <span class="p">[</span><span class="s2">"Path"</span><span class="p">,</span> <span class="s2">"Ideal model"</span><span class="p">,</span> <span class="s2">"MuJoCo"</span><span class="p">,</span> <span class="s2">"Gazebo"</span><span class="p">,</span> <span class="s2">"Real-like model"</span><span class="p">,</span> <span class="s2">"Real robot: median (runs)"</span><span class="p">,</span> <span class="s2">"Real ÷ MuJoCo"</span><span class="p">],</span>
 <span id="L-214"></span>      <span class="n">rows</span><span class="p">,</span>
 <span id="L-215"></span>      <span class="s2">"Ideal model: kinematic unicycle, no delay, wheels capped at 0.228 m/s. Gazebo: the one logged Gazebo Classic run (Nov 24; "</span>
-<span id="L-216"></span>      <span class="s2">"the team's ROS 2 node, full-size star). Real-like: the team's model with the measured 0.19 m/s wheel cap. "</span>
+<span id="L-216"></span>      <span class="s2">"our ROS 2 node, full-size star). Real-like: our model with the measured 0.19 m/s wheel cap. "</span>
 <span id="L-217"></span>      <span class="s2">"The full-speed paths ask a wheel for more than the robot's ≈0.19 m/s for much of the path, which dominates every "</span>
-<span id="L-218"></span>      <span class="sa">f</span><span class="s2">"controller's real error; the team's response was the slow paths. </span><span class="si">{</span><span class="n">ODOM</span><span class="si">}</span><span class="s2"> "</span>
+<span id="L-218"></span>      <span class="sa">f</span><span class="s2">"controller's real error. We added slow paths to account for this limit. </span><span class="si">{</span><span class="n">ODOM</span><span class="si">}</span><span class="s2"> "</span>
 <span id="L-219"></span>      <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="nb">int</span><span class="p">(</span><span class="n">LD</span><span class="p">[</span><span class="n">LD</span><span class="o">.</span><span class="n">real_n</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">real_n</span><span class="o">.</span><span class="n">min</span><span class="p">())</span><span class="si">}</span><span class="s2">–</span><span class="si">{</span><span class="nb">int</span><span class="p">(</span><span class="n">LD</span><span class="p">[</span><span class="n">LD</span><span class="o">.</span><span class="n">real_n</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">real_n</span><span class="o">.</span><span class="n">max</span><span class="p">())</span><span class="si">}</span><span class="s2"> runs per cell; "</span>
 <span id="L-220"></span>      <span class="s2">"real ÷ MuJoCo uses the real median. RL+Lab 8 v1 and RL+PP v1 are the Nov 24 policies the robot ran on these paths."</span><span class="p">,</span>
 <span id="L-221"></span>      <span class="p">[</span><span class="s2">"nominal_ladder"</span><span class="p">])</span>
@@ -903,9 +903,9 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 <span id="L-251"></span>      <span class="p">[</span><span class="s2">"Controller"</span><span class="p">,</span> <span class="s2">"MuJoCo"</span><span class="p">,</span> <span class="s2">"Delay 50 ms model"</span><span class="p">,</span> <span class="s2">"Real-like model"</span><span class="p">,</span> <span class="s2">"Turn jitter, delay 50 ms (rad/s per step)"</span><span class="p">,</span>
 <span id="L-252"></span>       <span class="s2">"At a v/ω limit, real-like (%)"</span><span class="p">,</span> <span class="s2">"Real-like, 4 slow paths"</span><span class="p">],</span>
 <span id="L-253"></span>      <span class="n">rows</span><span class="p">,</span>
-<span id="L-254"></span>      <span class="s2">"Re-run for this site with the team's code (sim/tune_classical.py) and the policy files of Dec 9; for the rows "</span>
+<span id="L-254"></span>      <span class="s2">"Re-run for this site with our code (sim/tune_classical.py) and the policy files of Dec 9; for the rows "</span>
 <span id="L-255"></span>      <span class="sa">f</span><span class="s2">"without * it reproduces results/classical_vs_rl.md (</span><span class="si">{</span><span class="n">repro</span><span class="p">(</span><span class="s1">'results/classical_vs_rl.md'</span><span class="p">)</span><span class="si">}</span><span class="s2">; data/reproduction.csv). "</span>
-<span id="L-256"></span>      <span class="s2">"* = not in the team's table, computed for this site: v5 was trained on terrain with domain randomisation and never ran on the robot; "</span>
+<span id="L-256"></span>      <span class="s2">"* = not in our table, computed for this site: v5 was trained on terrain with domain randomisation and never ran on the robot; "</span>
 <span id="L-257"></span>      <span class="s2">"pure RL is the Nov 23 policy. The 50 held-out paths were used to choose the v3/v4 RL settings (never to fit weights or "</span>
 <span id="L-258"></span>      <span class="s2">"gains). Simulation only: the robot starts on the path and sees its true pose."</span><span class="p">,</span>
 <span id="L-259"></span>      <span class="p">[</span><span class="s2">"sim_benchmark"</span><span class="p">])</span>
@@ -922,7 +922,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 <span id="L-270"></span>      <span class="p">[</span><span class="s2">"Controller"</span><span class="p">,</span> <span class="s2">"MuJoCo"</span><span class="p">,</span> <span class="s2">"Ideal model"</span><span class="p">,</span> <span class="s2">"50 ms delay"</span><span class="p">,</span> <span class="s2">"100 ms delay"</span><span class="p">,</span> <span class="s2">"150 ms delay"</span><span class="p">,</span> <span class="s2">"Gazebo (logged runs)"</span><span class="p">],</span>
 <span id="L-271"></span>      <span class="n">rows</span><span class="p">,</span>
 <span id="L-272"></span>      <span class="s2">"Delay = the kinematic model with commands applied 50/100/150 ms late and a 25 ms wheel lag. Gazebo = the 20 logged Gazebo "</span>
-<span id="L-273"></span>      <span class="s2">"runs of Nov 24 (one per controller and path; the team's ROS 2 node). Re-run for this site with the policies of the time "</span>
+<span id="L-273"></span>      <span class="s2">"runs of Nov 24 (one per controller and path; our ROS 2 node). Re-run for this site with the policies of the time "</span>
 <span id="L-274"></span>      <span class="sa">f</span><span class="s2">"(pure RL Nov 23, residual v1 Nov 24); it reproduces results/controllers_compare.md (</span><span class="si">{</span><span class="n">repro</span><span class="p">(</span><span class="s1">'results/controllers_compare.md'</span><span class="p">)</span><span class="si">}</span><span class="s2">). "</span>
 <span id="L-275"></span>      <span class="s2">"Pure pursuit barely changes with delay; high-gain Lab 8 (k = 8) is best up to 100 ms and unstable at 150 ms."</span><span class="p">,</span>
 <span id="L-276"></span>      <span class="p">[</span><span class="s2">"sim_benchmark"</span><span class="p">])</span>
@@ -1035,8 +1035,8 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 <span id="L-383"></span>       <span class="s2">"Gazebo ÷ robot (0.1 s)"</span><span class="p">],</span>
 <span id="L-384"></span>      <span class="n">rows</span><span class="p">,</span>
 <span id="L-385"></span>      <span class="s2">"Medians over runs, rad/s. Gazebo's simulated clock moved in 0.1 s jumps and the 20 Hz node ran twice per jump on the "</span>
-<span id="L-386"></span>      <span class="s2">"same pose, so it logged two rows per 0.1 s and effectively controlled at 10 Hz; the robot logged one row per 50 ms. The "</span>
-<span id="L-387"></span>      <span class="s2">"team's Gazebo jitter numbers are per logged row and cannot be compared with the robot's per-50 ms jitter; on the common "</span>
+<span id="L-386"></span>      <span class="s2">"same pose, so it logged two rows per 0.1 s and effectively controlled at 10 Hz; the robot logged one row per 50 ms. Our "</span>
+<span id="L-387"></span>      <span class="s2">"Gazebo jitter numbers are per logged row and cannot be compared with the robot's per-50 ms jitter; on the common "</span>
 <span id="L-388"></span>      <span class="s2">"0.1 s step Gazebo matches the robot for Lab 8 and overstates the RL zigzag."</span><span class="p">,</span>
 <span id="L-389"></span>      <span class="p">[</span><span class="s2">"jitter_gazebo_vs_real"</span><span class="p">])</span>
 <span id="L-390"></span>
@@ -1073,7 +1073,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 <span id="L-421"></span>      <span class="p">[</span><span class="s2">"Path"</span><span class="p">,</span> <span class="s2">"Ideal model"</span><span class="p">,</span> <span class="s2">"MuJoCo"</span><span class="p">,</span> <span class="s2">"Gazebo"</span><span class="p">,</span> <span class="s2">"Real robot, flat floor (runs)"</span><span class="p">,</span> <span class="s2">"PP error along the path, MuJoCo (%)"</span><span class="p">,</span>
 <span id="L-422"></span>       <span class="s2">"PP error along the path, real (%)"</span><span class="p">],</span>
 <span id="L-423"></span>      <span class="n">rows</span><span class="p">,</span>
-<span id="L-424"></span>      <span class="s2">"Pure pursuit here is the team's adapted version (carrot 0.4 s ahead on a precomputed path for the robot's centre, speed "</span>
+<span id="L-424"></span>      <span class="s2">"Pure pursuit here is our adapted version (carrot 0.4 s ahead on a precomputed path for the robot's centre, speed "</span>
 <span id="L-425"></span>      <span class="s2">"loop with gain 4 /s, 5 cm lookahead floor, can drive backwards); a textbook pure pursuit was never run. Real cells are "</span>
 <span id="L-426"></span>      <span class="s2">"medians (runs in brackets; floor-uncertain runs left out). Gazebo drove only the full-size star (and the eight, sine and spiral). In every simulator the gap is large only "</span>
 <span id="L-427"></span>      <span class="s2">"on the sharp star: at each tip the robot's centre must back up, pure pursuit falls behind and "</span>
@@ -1184,7 +1184,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 <span id="L-532"></span>      <span class="sa">f</span><span class="s2">"The </span><span class="si">{</span><span class="n">nmiss</span><span class="si">}</span><span class="s2"> of </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">rr</span><span class="p">)</span><span class="si">}</span><span class="s2"> real-robot runs that ended “settle time over” (error still above 5 cm 3 s after the path ended), by "</span>
 <span id="L-533"></span>      <span class="sa">f</span><span class="s2">"controller version; </span><span class="si">{</span><span class="n">ppf</span><span class="si">}</span><span class="s2"> of them used pure pursuit or RL + pure pursuit."</span><span class="p">,</span>
 <span id="L-534"></span>      <span class="p">[</span><span class="s2">"Controller"</span><span class="p">,</span> <span class="s2">"Runs (all paths)"</span><span class="p">,</span> <span class="s2">"Missed the goal"</span><span class="p">,</span> <span class="s2">"Where (path, runs)"</span><span class="p">,</span> <span class="s2">"Median RMS of the missed runs (cm)"</span><span class="p">],</span> <span class="n">rows</span><span class="p">,</span>
-<span id="L-535"></span>      <span class="s2">"Lab 8's two misses were on the full-size star on Dec 6, which did not fit the lab floor; the team halved the star "</span>
+<span id="L-535"></span>      <span class="s2">"Lab 8's two misses were on the full-size star on Dec 6, which did not fit the lab floor; we halved the star "</span>
 <span id="L-536"></span>      <span class="s2">"that evening. In "</span>
 <span id="L-537"></span>      <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="nb">int</span><span class="p">(((</span><span class="o">~</span><span class="n">rr</span><span class="o">.</span><span class="n">reached_goal</span><span class="p">)</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="p">(</span><span class="n">rr</span><span class="o">.</span><span class="n">odom_longest_freeze_s</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">5</span><span class="p">))</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span><span class="si">}</span><span class="s2"> of the misses the odometry froze for 5 s or more "</span>
 <span id="L-538"></span>      <span class="sa">f</span><span class="s2">"(</span><span class="si">{</span><span class="s1">', '</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">F</span><span class="o">.</span><span class="n">num</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="ow">in</span><span class="w"> </span><span class="nb">sorted</span><span class="p">(</span><span class="n">rr</span><span class="p">[(</span><span class="o">~</span><span class="n">rr</span><span class="o">.</span><span class="n">reached_goal</span><span class="p">)</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="p">(</span><span class="n">rr</span><span class="o">.</span><span class="n">odom_longest_freeze_s</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">5</span><span class="p">)]</span><span class="o">.</span><span class="n">odom_longest_freeze_s</span><span class="p">))</span><span class="si">}</span><span class="s2"> s) "</span>
@@ -1202,14 +1202,14 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 <footer class="foot">
   <div class="wrap">
     <p>EECS C106A final project, UC Berkeley, Fall 2026.<br>
-      <span class="foot-small">Site assembled with Claude Code from the project's repository, run logs and the analysis scripts in <a href="../code/index.html#analysis">website/analysis</a>.</span></p>
-    <p><a href="../index.html#team">Team</a> · <a href="../code/index.html">Source code</a> · <a href="../data/index.html">Data</a> · <a href="../runs/index.html">Every run</a> · <a href="../index.html#materials">Materials</a> · <a href="#top">Back to top</a></p>
+      <span class="foot-small">We assembled this site with Claude Code using our repository, run logs and the analysis scripts in <a href="../code/index.html#analysis">website/analysis</a>.</span></p>
+    <p><a href="../team.html">Team</a> · <a href="../code/index.html">Source code</a> · <a href="../data/index.html">Data</a> · <a href="../runs/index.html">Every run</a> · <a href="../materials.html">Materials</a> · <a href="#top">Back to top</a></p>
   </div>
 </footer>
 <dialog class="zoom" id="zoom" aria-label="Enlarged figure">
   <button type="button" data-close>Close</button>
 </dialog>
-<script src="../assets/js/site.js?v=e3acb29c" defer></script>
+<script src="../assets/js/site.js?v=0c2db1cd" defer></script>
 
 </body>
 </html>

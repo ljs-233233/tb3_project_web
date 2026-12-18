@@ -99,7 +99,7 @@ dataset("runs", "Every logged run", "one run of the ROS 2 tracking node: 161 on 
          ("ref_duration_s", "s", "duration of the reference path"),
          ("distance_m", "m", "path length of the robot centre by odometry, whole log"),
          ("jitter_rad_s_per_step", "rad/s per step", "mean absolute change of the turn-rate command between consecutive "
-                                                     "logged rows (the team's jitter); real robot: one row per 50 ms tick; "
+                                                     "logged rows (our jitter); real robot: one row per 50 ms tick; "
                                                      "Gazebo: 2 rows per 0.1 s simulated tick, so not comparable"),
          ("jitter_per_0p1s_rad_s", "rad/s", "mean absolute change of the applied turn-rate command over 0.1 s "
                                             "(comparable between the real robot and Gazebo)"),
@@ -113,7 +113,7 @@ dataset("runs", "Every logged run", "one run of the ROS 2 tracking node: 161 on 
                                  "no new odometry arrived (real robot only)"),
          ("odom_longest_freeze_s", "s", "longest stretch of the whole log (path and settling) in which no new pose arrived while "
                                         "the robot was commanded to move: number of repeated-pose ticks × 50 ms (real robot only)"),
-         ("gif", "", "the team's live-plot GIF of this run in the repository, if one exists (each GIF shows the last run of "
+         ("gif", "", "our live-plot GIF of this run in the repository, if one exists (each GIF shows the last run of "
                      "its configuration, except runs/slower_real/spiral_rl_lab8_v4.gif: the first of two)"),
          ("replay_mp4", "", "the website's MP4 replay of that GIF (path relative to the site root)")],
         runs,
@@ -170,7 +170,7 @@ for ck in [k for k in C.ORDER if k in set(QF.ckey)]:
 RSF = pd.DataFrame(rows)
 sim_cols = []
 for s, lab in (("mujoco", "MuJoCo"), ("gzlate", "the Gazebo-like stand-in"), ("delay50", "the delay 50 ms model"),
-               ("reallike", "the team's real-like model"), ("identified", "the identified model")):
+               ("reallike", "our real-like model"), ("identified", "the identified model")):
     sim_cols += [(f"{s}_pred_cm", "cm", f"prediction by {lab}: median over this controller's runs of the simulated RMS on "
                                          "each run's path (same controller version, same path)"),
                  (f"real_over_{s}", "x", f"median over runs of (real RMS / {lab}'s RMS on the same path); computed run by run, "
@@ -219,9 +219,9 @@ dataset("sim_to_real_by_path", "Simulators vs the robot, per controller and path
         "one controller version on one path: every simulator's prediction, the Gazebo run and the real runs",
         ["02_sim_rollouts.py", "07_identified_model.py", "08_sim2real.py"], s2r_cols, BP[[c[0] for c in s2r_cols]],
         about="Simulators: ideal unicycle (kinematic, wheels capped at 0.228 m/s); MuJoCo (the MJX Burger the RL policies were "
-              "trained on); Gazebo-like stand-in (MuJoCo with the controller run twice per 0.1 s on a 50 ms-old pose, as the "
-              "team described Gazebo's timing in sim/tune_rl.py); delay 50 ms model (1-step command delay, "
-              "25 ms wheel lag: the model the tuning and checkpoint selection used); the team's real-like model (1-step delay, "
+              "trained on); Gazebo-like stand-in (MuJoCo with the controller run twice per 0.1 s on a 50 ms-old pose, as we "
+              "described Gazebo's timing in sim/tune_rl.py); delay 50 ms model (1-step command delay, "
+              "25 ms wheel lag: the model the tuning and checkpoint selection used); our real-like model (1-step delay, "
               "0.18 s wheel lag, wheels capped at 0.19 m/s); real-like with 100 ms delay; the identified model (fitted to the "
               "robot logs for this site: 150 ms delay, 50 ms lag, wheels reach 0.94 of the command, 0.19 m/s cap) and its "
               "variant b (100 ms delay, 100 ms lag).",
@@ -279,7 +279,7 @@ dataset("nominal_ladder", "Full-speed paths: ideal model, MuJoCo, Gazebo, robot"
         [("controller_key", "", "controller version"), ("label", "", "short name"), ("path", "", "path (star_full = the 2.7 × 1.8 m star "
                                                                                                   "driven on Nov 19 and Dec 6 and in Gazebo)"),
          ("ideal_cm", "cm", "ideal unicycle (kinematic, wheel cap 0.228 m/s)"), ("mujoco_cm", "cm", "MuJoCo"),
-         ("gazebo_cm", "cm", "the one Gazebo run (Nov 24), if any"), ("reallike_cm", "cm", "the team's real-like model"),
+         ("gazebo_cm", "cm", "the one Gazebo run (Nov 24), if any"), ("reallike_cm", "cm", "our real-like model"),
          ("identified_cm", "cm", "the identified model"), ("real_n", "runs", "real runs (flat floor)"),
          ("real_median_cm", "cm", "median RMS of the real runs"), ("real_min_cm", "cm", "best real run"),
          ("real_max_cm", "cm", "worst real run"), ("real_goals", "runs", "real runs that reached the goal"),
@@ -341,7 +341,7 @@ dataset("sim_benchmark", "Simulation benchmarks (re-run)",
          ("mean_at_limit_pct", "%", "mean share of steps with v or omega at the limit"),
          ("mean_jitter_rad_s_per_step", "rad/s per step", "mean turn-command jitter (Gen B only)"),
          ("lower_than_base_paths", "paths", "residual RL rows of the 100 held-out paths: paths where it beat its base controller"),
-         ("team_file", "", "the team's results file that reports the same benchmark (cell-by-cell comparison in "
+         ("team_file", "", "our results file that reports the same benchmark (cell-by-cell comparison in "
                            "reproduction.csv), or 'computed for this site'")],
         BEN, caveats="All simulation: the robot starts exactly on the path, sees its true pose and has no odometry error.")
 
@@ -468,7 +468,7 @@ dataset("jitter_gazebo_vs_real", "Jitter time bases: Gazebo vs the real robot",
         ["01_run_metrics.py", "data.py"],
         [("controller_key", "", "controller version (the same policy files in Gazebo and on the robot)"), ("label", "", "short name"),
          ("gazebo_runs", "runs", "Gazebo runs (eight, sine, spiral, full star)"),
-         ("gazebo_jitter_per_row", "rad/s per row", "median of the team's jitter: mean |change| between logged rows (2 rows per "
+         ("gazebo_jitter_per_row", "rad/s per row", "median jitter using our original definition: mean |change| between logged rows (2 rows per "
                                                     "0.1 s simulated tick)"),
          ("gazebo_jitter_per_0p1s", "rad/s", "median mean |change| of the applied command per 0.1 s (comparable with the robot)"),
          ("gazebo_within_pair_change", "rad/s", "median |change| between the 2 commands logged for the same 0.1 s tick (same pose: "
@@ -627,7 +627,7 @@ cols_ideal = [("path", "", "path"), ("controller_key", "", "lab8 or pp"), ("labe
 dataset("lab8_vs_pp_ideal", "Lab 8 vs pure pursuit on the ideal unicycle (no delay, no motor)",
         "Lab 8 or pure pursuit on one path, simulated with the ROS node's own controller code on a kinematic unicycle",
         ["16_pp_mechanism.py"], cols_ideal, PIP[[c[0] for c in cols_ideal]],
-        caveats="Computed for this site (counterfactual analysis, not a team result). Pure-pursuit-only columns are empty for Lab 8.")
+        caveats="Computed for this site (a counterfactual analysis we added after the original experiments). Pure-pursuit-only columns are empty for Lab 8.")
 AV = C.read_out("pp_ablation_ideal.csv")
 LF = C.read_out("pp_lookahead_floor.csv")
 lfm = LF.melt(id_vars=["path"], value_vars=["pp_floor_5cm", "pp_floor_2cm", "pp_floor_0p1cm", "lab8"], var_name="v", value_name="rms_cm")
@@ -650,14 +650,14 @@ FA = FA[["family", "group", "paths", "lab8", "pp", "pp_over_lab8", "pp_worse_pat
 dataset("lab8_vs_pp_families", "Lab 8 vs pure pursuit by kind of path (50 random paths)",
         "one family of random paths from tune_rl.py's 50-path tuning set (5 paths each), or a group of families",
         ["16_pp_mechanism.py"],
-        [("family", "", "path family of the team's path generator (sim/tb3sim/dataset.py), or a group mean"),
+        [("family", "", "path family of our path generator (sim/tb3sim/dataset.py), or a group mean"),
          ("group", "", "smooth families or families with corners (dataset.GROUPS)"), ("paths", "paths", "paths"),
          ("lab8_rms_cm", "cm", "Lab 8 mean RMS"), ("pp_rms_cm", "cm", "pure pursuit mean RMS"),
          ("pp_over_lab8", "x", "pure pursuit / Lab 8 (means)"), ("pp_worse_paths", "paths", "paths where pure pursuit is worse"),
          ("pp_floor_2cm_rms_cm", "cm", "pure pursuit with a 2.05 cm lookahead floor"),
          ("pp_v_cap_pct", "%", "pure pursuit steps at |v| = 0.22 m/s"), ("pp_w_cap_pct", "%", "steps at |omega| = 2 rad/s"),
          ("centre_backs_up_pct", "%", "share of the path where the centre reference reverses")],
-        FA, caveats="Computed for this site on the ideal unicycle. The paths are built in memory exactly as the team's "
+        FA, caveats="Computed for this site on the ideal unicycle. The paths are built in memory exactly as our "
                     "dataset.make_set(5, 8000, t_max=60).")
 TR = C.read_out("pp_corner_trace.csv")
 dataset("pp_star_tip", "Pure pursuit at the half star's worst tip, step by step (ideal unicycle)",
@@ -737,7 +737,7 @@ dataset("compute_cost", "How long one control step takes (indicative)", "one pie
          ("python", "", "Python version"), ("numpy", "", "NumPy version")],
         CC, caveats="Machine-dependent; it shows the order of magnitude only.")
 
-# ================================================================== reproduction.csv (the team's result tables vs the re-run)
+# ================================================================== reproduction.csv (our result tables vs the re-run)
 def md_tables(path):
     """[(heading, header cells, [(line number, cells)])] of every markdown table in a repo file"""
     out, heading, cur = [], "", None
@@ -856,17 +856,17 @@ for heading, head, rows_ in md_tables("results/controllers_gazebo.md"):
                 check("results/controllers_gazebo.md", line, cells[0], "Gazebo at v/w limit % (worst run)", v,
                       q.saturated_pct.max(), "%")
 RP_ = pd.DataFrame(REPRO)
-dataset("reproduction", "The team's simulation tables, re-run",
-        "one number in one of the team's result tables, next to the same number from this site's re-run",
+dataset("reproduction", "Our simulation tables, re-run",
+        "one number in one of our result tables, next to the same number from this site's re-run",
         ["17_sim_benchmarks.py", "01_run_metrics.py", "data.py"],
-        [("team_file", "", "the team's results file and line"), ("table_row", "", "the row (controller or path kind)"),
+        [("team_file", "", "our results file and line"), ("table_row", "", "the row (controller or path kind)"),
          ("table_column", "", "what the column measures"), ("unit", "", "unit of the value"),
-         ("team_value", "", "the value printed in the team's file"), ("rerun_value", "", "the value from the re-run"),
-         ("rerun_rounded", "", "the re-run rounded to the team's printed digits"),
+         ("team_value", "", "the value printed in our file"), ("rerun_value", "", "the value from the re-run"),
+         ("rerun_rounded", "", "the re-run rounded to the precision we originally reported"),
          ("matches", "", "True if the rounded re-run equals the printed value"),
          ("abs_diff", "", "absolute difference between the unrounded re-run and the printed value")],
-        RP_, caveats="The Gazebo rows compare the team's table with the 20 logged Gazebo runs (no re-simulation).")
-print(f"reproduction: {int(RP_.matches.sum())} of {len(RP_)} cells match the team's printed values; largest difference "
+        RP_, caveats="The Gazebo rows compare our table with the 20 logged Gazebo runs (no re-simulation).")
+print(f"reproduction: {int(RP_.matches.sum())} of {len(RP_)} cells match our printed values; largest difference "
       f"{RP_.abs_diff.max():.3f}")
 
 # ================================================================== facts.csv
@@ -894,7 +894,7 @@ for r in C.read_out("imu_summary.csv").itertuples():
                 "tip_margin_median_mm", "tip_margin_lowest_mm"):
         fact("terrain", f"imu {r.floor} {col}", getattr(r, col), "", "IMU statistics per floor (imu.csv)", "18_terrain.py")
 for f_, g_ in RP_.groupby(RP_.team_file.str.split(":").str[0]):
-    fact("reproduction", f"{f_}: cells compared", len(g_), "cells", "numbers in the team's table compared with the re-run", "data.py")
+    fact("reproduction", f"{f_}: cells compared", len(g_), "cells", "numbers in our table compared with the re-run", "data.py")
     fact("reproduction", f"{f_}: cells that match", int(g_.matches.sum()), "cells", "rounded re-run equals the printed value", "data.py")
     nm = g_[~g_.matches]
     fact("reproduction", f"{f_}: largest difference where it does not match", float(nm.abs_diff.max()) if len(nm) else 0.0,
@@ -946,13 +946,13 @@ def code_link(script):
 
 P = ["<!-- title: Data -->",
      f"<!-- description: The {len(DATASETS)} CSV files behind the results of the TurtleBot3 tracking project, computed for this "
-     "website from the team's run logs, policy files and simulators, with every column defined. -->",
+     "website from our run logs, policy files and simulators, with every column defined. -->",
      "<!-- generated by website/analysis/data.py from the same schema that writes the CSVs; edit data.py, not this file -->",
      '<section class="band data-page"><div class="wrap">',
      '<p class="kicker"><a href="{{root}}index.html">Project home</a></p>',
      "<h1>Data</h1>",
-     '<p class="lede">Every measured or re-simulated number in the website\'s results tables comes from one of the CSV files below. They were computed for '
-     "this website from the team's run logs, policy files and simulators by the scripts in "
+     '<p class="lede">Every measured or re-simulated number in our results tables comes from one of the CSV files below. '
+     "We generated these files from our run logs, policy files and simulators using the scripts in "
      '<a href="{{root}}code/index.html">website/analysis</a>, which only read the repository. Each file has one header row; '
      "units are in the column names or listed below.</p>",
      '<div class="note"><p><b>Read these numbers with three caveats.</b></p><ul>'
@@ -965,8 +965,8 @@ P = ["<!-- title: Data -->",
      "<li><b>One floor rule.</b> Three Lab 8 sine_slow runs of Dec 8 (15:35–15:37) were filed as flat-floor runs but "
      "committed together with an uneven-floor session that was later deleted. Their floor is uncertain, so they are left "
      "out of every flat-floor and uneven-floor statistic (floor = flat-uncertain in runs.csv).</li></ul>"
-     "<p>Simulated numbers come from the team's simulators re-run for this site with the exact policy file each run used "
-     "(taken from git history). Where the team published the same benchmark, the re-run matches "
+     "<p>Simulated numbers come from our simulators re-run for this site with the exact policy file each run used "
+     "(taken from git history). Where we published the same benchmark, the re-run matches "
      f"{int(RP_.matches.sum())} of its {len(RP_)} numbers to the printed digits; the other {int((~RP_.matches).sum())} differ by "
      f"at most {RP_[~RP_.matches].abs_diff.max():.3f} cm (reproduction.csv).</p></div>",
      '<h2 class="sub" id="data-files">Files</h2>']

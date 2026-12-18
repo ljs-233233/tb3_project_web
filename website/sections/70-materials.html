@@ -3,12 +3,12 @@
     <header class="section-head">
       <p class="kicker">7 · Additional materials</p>
       <h2 id="materials-h">Additional materials</h2>
-      <p class="lede">The code with the robot model and launch file, the terrain design files, data sheets for the parts, extra videos and data, and links.</p>
+      <p class="lede">We've collected our code, robot model, launch file and terrain designs here, along with data sheets, additional videos, data and links.</p>
     </header>
 
     <h3 id="mat-code" class="sub">Code, robot model and launch files</h3>
     <div class="prose">
-      <p>Every source file the team wrote is in the <a href="code/index.html">code browser</a>, with line numbers and a download link (the course-provided Lab 8 planner is left out). There is no URDF: the robot model is the MuJoCo file below, and Gazebo used ROBOTIS's own Burger model. Start with these:</p>
+      <p>Every source file we wrote is in the <a href="code/index.html">code browser</a>, with line numbers and a download link (the course-provided Lab 8 planner is left out). There is no URDF: the robot model is the MuJoCo file below, and Gazebo used ROBOTIS's own Burger model. Start with these:</p>
     </div>
     <ul class="files impl-files">
       <li><a href="code/ros2_ws__src__tb3_tracking__tb3_tracking__track.py.html">track.py</a><span>The ROS 2 node: every controller, the 20 Hz loop, the logs</span></li>
@@ -28,7 +28,7 @@
 
     <h3 id="mat-cad" class="sub">CAD models</h3>
     <div class="prose">
-      <p><strong>Robot.</strong> No hardware was designed; the Burger is stock. Its 3D model (in <a href="#impl-hardware">Hardware</a>) is built from ROBOTIS's meshes (Apache-2.0) as placed in the team's MuJoCo model.</p>
+      <p><strong>Robot.</strong> We used a stock Burger and designed no hardware. Its 3D model (in <a href="#impl-hardware">Hardware</a>) is built from ROBOTIS's meshes (Apache-2.0) as placed in our MuJoCo model.</p>
       <p><strong>Terrain course: designed, not printed.</strong> The terrain work designed a 3D-printable course, "course2": 2.5 × 2.5 m in 10 × 10 tiles of 250 mm, smooth bumps up to 95 mm on a 2 mm base plate (97 mm above the floor), slopes of at most 15°. Nothing in the repository shows it was printed or driven on; the "uneven floor" of the Dec 9 runs was very probably something else (<a href="#results-terrain">Results</a>).</p>
     </div>
     <div class="split impl-cad">
@@ -47,7 +47,7 @@
       <li><a href="assets/model/course2.glb" download>course2.glb</a> · <a href="assets/model/burger.glb" download>burger.glb</a><span>The two 3D models on this page (glTF)</span></li>
     </ul>
     <div class="prose">
-      <p>All 100 tiles can be regenerated with the team's code: <code>cd sim &amp;&amp; python -m tb3sim.terrain export-tiles course2 --out &lt;folder&gt;</code> writes 100 watertight STL files, a layout image and a README with the start poses. Solid, the course would take about 172 L of material; the team's README suggests hollow shells (2–3 walls, 0–5 % infill).</p>
+      <p>All 100 tiles can be regenerated with our code: <code>cd sim &amp;&amp; python -m tb3sim.terrain export-tiles course2 --out &lt;folder&gt;</code> writes 100 watertight STL files, a layout image and a README with the start poses. Solid, the course would take about 172 L of material; our README suggests hollow shells (2–3 walls, 0–5 % infill).</p>
       <p><strong>AR-tag boards.</strong> No board design is committed. <code>ros2 run tb3_tracking tag_tools sheet</code> prints the tags (ArUco, 300 dpi) and a tag-map template; <code>config/arena_tags.yaml</code> is an example map of 12 tags of 15 cm around an older, smaller course, marked "EXAMPLE: replace with the measured positions". Never used on the robot.</p>
     </div>
 
@@ -72,7 +72,7 @@
 
     <h3 id="mat-links" class="sub">Links</h3>
     <div class="prose">
-      <p><strong>Project repository.</strong> The project's GitHub repository is private, so this site carries copies of what a reader needs: the team's source files in the <a href="code/index.html">code browser</a>, the data behind every table on the <a href="data/index.html">data page</a>, and every logged run on the <a href="runs/index.html">runs page</a>.</p>
+      <p><strong>Project repository.</strong> Our GitHub repository is private, so this site carries copies of what a reader needs: our source files in the <a href="code/index.html">code browser</a>, the data behind every table on the <a href="data/index.html">data page</a>, and every logged run on the <a href="runs/index.html">runs page</a>.</p>
     </div>
     <div class="cols two impl-links">
       <div class="prose">

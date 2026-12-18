@@ -1,4 +1,4 @@
-"""The team's simulation benchmarks, re-run from the repo's own code with the policy files of the
+"""Our simulation benchmarks, re-run from the repo's own code with the policy files of the
 time (Gen A, Nov 22-24) and of Dec 9 (Gen B), plus extra metrics. Nothing is written into the
 repo (the path sets are rebuilt in memory instead of with the caching helpers rl.make_bank /
 dataset.make_bank).

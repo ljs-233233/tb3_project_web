@@ -1,4 +1,4 @@
-"""Render the team's source files as readable pages under docs/code/ (called by build.py).
+"""Render our source files as readable pages under docs/code/ (called by build.py).
 
 Every file gets a syntax-highlighted page with line numbers (docs/code/<flat-name>.html) and a
 raw copy for download (docs/code/raw/<original path>). The course-provided Lab 8 planner
@@ -52,16 +52,16 @@ GROUPS = [
     ("Python environment", "Package lists for the laptop and the lab PC.",
      ["requirements-sim.txt", "requirements-train.txt"]),
     ("Analysis for this website",
-     "Not part of the team's project: these scripts were written for this website to compute its tables, figures' data and "
-     "numbers from the team's run logs, policies and simulators (read-only); see website/analysis/README.md.",
+     "For this website, we used these scripts to compute the tables, figures' data and "
+     "numbers from our run logs, policies and simulators (read-only); see website/analysis/README.md.",
      [f"website/analysis/{n}" for n in (
          "run_all.py", "common.py", "01_run_metrics.py", "14_policy_replay.py", "15_inventory.py", "02_sim_rollouts.py",
          "07_identified_model.py", "03_plant_id.py", "04_pp_vs_lab8.py", "05_sensitivity.py", "06_residual_usage.py",
          "08_sim2real.py", "09_ablation.py", "10_jitter_effects.py", "13_odom_timing_stats.py", "16_pp_mechanism.py",
          "17_sim_benchmarks.py", "18_terrain.py", "19_compute_cost.py", "data.py", "tables.py", "canonical_numbers.py", "fmt.py")]),
     ("Figures, videos and pages of this website",
-     "Not part of the team's project either: the scripts that drew this website's figures and diagrams, made its videos, "
-     "3D models and run replays from the team's files (read-only), and build its pages; see website/media/README.md.",
+     "We used these scripts to draw the figures and diagrams, generate the videos, "
+     "3D models and run replays from our files (read-only), and build the pages. See website/media/README.md.",
      ["website/build.py", "website/code_pages.py", "website/runs_page.py",
       *[f"website/figures/{n}" for n in ("webstyle.py", "intro_diagrams.py", "results_slow_runs.py",
                                          "results_repeatability.py", "deep_common.py", "deep_s2r.py", "deep_jitter.py",
@@ -70,7 +70,7 @@ GROUPS = [
                                        "course_assets.py", "export_burger_glb.py", "social_image.py",
                                        "make_media_json.py")]]),
 ]
-SITE_GROUPS = {"Analysis for this website", "Figures, videos and pages of this website"}   # not in the team's line total
+SITE_GROUPS = {"Analysis for this website", "Figures, videos and pages of this website"}   # not in our line total
 SITE_GROUP = "Analysis for this website"     # the group the footer links to (#analysis)
 # Personal e-mail addresses (package.xml's maintainer) are not republished on the website.
 EMAIL = re.compile(r"""(?<=["'<\s])[\w.+-]+@[\w-]+(?:\.[\w-]+)*\.[A-Za-z]{2,}(?=["'>\s])""")
@@ -164,7 +164,7 @@ def describe(path):
 
 
 def presentation_count():
-    """The team's code size as counted for the project's presentation (website/data/numbers.json)."""
+    """Our code size as counted for our presentation (website/data/numbers.json)."""
     try:
         topics = json.loads((WEB / "data" / "numbers.json").read_text())["topics"]
         return next(n["display"] for t in topics for n in t["numbers"] if n["key"] == "team_code_lines")
@@ -234,7 +234,7 @@ def build(page):
              '<h1>Source code</h1>'
              f'<p class="lede">Everything we wrote for the robot, the simulator and the analysis: {total_lines:,} lines, '
              'blank lines included, across the files below ('
-             + (f"the project's presentation counted {html.escape(counted)}; " if counted else "")
+             + (f"our presentation counted {html.escape(counted)}; " if counted else "")
              + 'the last two groups, written for this website, are not counted). '
              'Each page shows the file with line numbers and a download link. '
              'The Lab 8 trajectory planner provided by the course is not reproduced here.</p>'

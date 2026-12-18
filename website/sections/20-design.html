@@ -1,6 +1,6 @@
 <!-- 2 · Design: design-criteria, design-chosen, design-tradeoffs, design-robustness.
      Diagrams: website/diagrams/design-lab8-pp.svg, design-residual.svg (website/figures/intro_diagrams.py).
-     Numbers: website/data/numbers.md; laws and settings from the team's code (controllers.py, pure_pursuit.py,
+     Numbers: website/data/numbers.md; laws and settings from our code (controllers.py, pure_pursuit.py,
      rl_policy.py, sim/tb3sim/rl.py, sim/train_rl.py, results/tuned_classical.json, the policy files);
      training-failure counts from results/*_training_log.csv; criteria from track.py, LAB_GUIDE.md, README.md.
      The conclusion's scorecard (#concl-criteria) uses the same 14 criteria in the same order. -->
@@ -9,7 +9,7 @@
     <header class="section-head">
       <p class="kicker">2 · Design</p>
       <h2 id="design-h">Design</h2>
-      <p class="lede">Every controller gets the same task, limits, paths and score, and runs from one code base in the simulators and on the robot. Most of the learned controllers are bounded corrections on top of a trusted classical controller (residual RL), trained in a fast GPU simulator; that choice, and what the simulator leaves out, shaped most of what followed.</p>
+      <p class="lede">We gave every controller the same task, limits, paths and score. We used one code base in the simulators and on the robot. Most of the learned controllers are bounded corrections on top of a trusted classical controller (residual RL), trained in a fast GPU simulator; that choice, and what the simulator leaves out, shaped most of what followed.</p>
     </header>
 
     <h3 id="design-criteria" class="sub">Design criteria and desired functionality</h3>
@@ -22,7 +22,7 @@
         <li>Run the identical controller code in simulation and on the robot.</li>
         <li>Extension: cross uneven ground, sensing slopes only through the IMU, without tipping.</li>
       </ul>
-      <p><strong>How we judge it.</strong> The criteria below come from the team's code and lab guide; where the team set no number, the table says so. The <a href="#concl-criteria">conclusion's scorecard</a> holds each one against the results.</p>
+      <p><strong>How we judge it.</strong> We drew these criteria from our code and lab guide. The table indicates where we set no numerical target. The <a href="#concl-criteria">conclusion's scorecard</a> holds each one against the results.</p>
     </div>
     <div class="table-wrap">
       <table class="stack design-table">
@@ -71,7 +71,7 @@
       <p>One ROS 2 node and one simulator package run every controller; only the control law changes. The node reads odometry, looks up where the tracked point should be, asks the chosen controller for \((v, \omega)\), clips it to the shared limits and publishes it, every 50 ms (<a href="#impl-software">how it is built</a>). The controllers:</p>
       <ul class="design-controllers">
         <li><span class="key lab8"></span><strong>Lab 8</strong>, the course's point-offset controller (gains k = 1 /s), and the same law with Optuna-tuned gains.</li>
-        <li><span class="key pp"></span><strong>Pure pursuit</strong>, the team's adaptation of the classic path follower to timed paths, also with Optuna-tuned settings.</li>
+        <li><span class="key pp"></span><strong>Pure pursuit</strong>, our adaptation of the classic path follower to timed paths, also with Optuna-tuned settings.</li>
         <li><span class="key rl"></span><strong>Pure RL</strong>: a neural network that outputs \((v, \omega)\) directly.</li>
         <li><span class="key rl-lab8"></span><span class="key rl-pp"></span><strong>Residual RL</strong>: the same network adds a bounded correction to Lab 8 (RL + Lab 8) or to pure pursuit (RL + pure pursuit).</li>
       </ul>
@@ -92,7 +92,7 @@
 
     <h4 class="design-sub">Pure pursuit, adapted to timed paths</h4>
     <div class="prose">
-      <p>Textbook pure pursuit follows a geometric path at a set speed; it has no notion of time, so it cannot do this task unmodified and was never run. The team's version (<a href="code/ros2_ws__src__tb3_tracking__tb3_tracking__pure_pursuit.py.html">pure_pursuit.py</a>) first computes, once per path, the centre path \(c(t)\) that would keep the tracked point on the reference, then every 50 ms aims at a carrot on that path 0.4 s ahead in time:</p>
+      <p>Textbook pure pursuit follows a geometric path at a set speed; it has no notion of time, so it cannot do this task unmodified and was never run. Our version (<a href="code/ros2_ws__src__tb3_tracking__tb3_tracking__pure_pursuit.py.html">pure_pursuit.py</a>) first computes, once per path, the centre path \(c(t)\) that would keep the tracked point on the reference, then every 50 ms aims at a carrot on that path 0.4 s ahead in time:</p>
     </div>
     <div class="design-eqs">
     \[ \kappa = \frac{2\,y_b}{\max\!\left(L_d^2,\ L_{\mathrm{min}}^2\right)} \]
@@ -104,7 +104,7 @@
     </div>
     <figure class="fig">
       <div class="diagram-wrap"><!-- include: diagrams/design-lab8-pp.svg --></div>
-      <figcaption><b>What each controller looks at.</b> Left: Lab 8 tells the tracked point to move with \(u = \dot p_d + k\,e\); with k = 1 /s, u points from p to roughly where the reference will be 1 s later. Its part along the heading becomes v, its sideways part \(l\omega\). Right: pure pursuit steers the robot's centre along the arc through a carrot on the precomputed centre path, so its turn rate is tied to its speed. The robot outline is to scale; the error, arrows and lookahead are drawn larger than in a run (the lookahead was 6–8 cm in simulation). The point p is scored for both controllers. What this difference does on the star: <a href="#lab8-vs-pp">why Lab 8 beat pure pursuit</a>. Diagram drawn for this site from the team's code.</figcaption>
+      <figcaption><b>What each controller looks at.</b> Left: Lab 8 tells the tracked point to move with \(u = \dot p_d + k\,e\); with k = 1 /s, u points from p to roughly where the reference will be 1 s later. Its part along the heading becomes v, its sideways part \(l\omega\). Right: pure pursuit steers the robot's centre along the arc through a carrot on the precomputed centre path, so its turn rate is tied to its speed. The robot outline is to scale; the error, arrows and lookahead are drawn larger than in a run (the lookahead was 6–8 cm in simulation). The point p is scored for both controllers. What this difference does on the star: <a href="#lab8-vs-pp">why Lab 8 beat pure pursuit</a>. Diagram drawn for this site from our code.</figcaption>
     </figure>
 
     <h4 class="design-sub">Pure RL and residual RL</h4>
@@ -124,7 +124,7 @@
       <figcaption><b>Residual RL, one 50 ms tick.</b> The base controller computes its command; the network sees the error, a 1 s preview of the reference and both commands, and may move the base command only within the band; the sum is clipped to the robot's limits and sent on <code>/cmd_vel</code>. Bottom: what changes during training, and the envelope the band guarantees (schematic). Diagram drawn for this site from <code>rl_policy.py</code>, <code>sim/tb3sim/rl.py</code> and <code>sim/train_rl.py</code>.</figcaption>
     </figure>
     <div class="prose">
-      <p id="design-training"><strong>Training.</strong> The policies were trained with PPO, written by the team in JAX, in MuJoCo MJX with 2,048 simulated robots at once (pure RL: 4,096); 50 M steps took 15.6 min for the Dec 9 RL + Lab 8 run (the hardware is not logged). The reward per 50 ms step is</p>
+      <p id="design-training"><strong>Training.</strong> We implemented PPO in JAX and trained our policies in MuJoCo MJX with 2,048 simulated robots at once (4,096 for pure RL). Our Dec 9 RL + Lab 8 run took 15.6 min for 50 M steps. We did not log the hardware. The reward per 50 ms step is</p>
     </div>
     \[ \begin{aligned} r_t = {} & 0.5\,e^{-\lVert e_{t+1}\rVert/0.05} + 0.5\,e^{-\lVert e_{t+1}\rVert/0.01} \\ & - 0.02\,\lVert c_t - c_{t-1}\rVert^2 \\ & - w_s\,\lVert \bar a_t - \bar a_{t-1}\rVert^2 \end{aligned} \]
     <div class="prose">
@@ -177,11 +177,11 @@
           <tr><td class="l wrap-cell">One code base: NumPy on the robot, JAX in training, with parity tests</td><td class="l wrap-cell">Two implementations, or a learning library on the lab PC</td><td class="l wrap-cell">Nothing to install on the lab PC; the node's controllers and network match the simulator's to within 10<sup>−13</sup></td><td class="l wrap-cell">Array-style code that must run under both; four test scripts to maintain</td></tr>
         </tbody>
       </table>
-      <p class="tnote">Sources: <code>results/benchmark_lab8_summary.md</code> and <code>results/controllers_compare.md</code> (gain and delay), the training logs <code>results/*_training_log.csv</code> (failed episodes), <a href="data/real_slow_flat.csv">real_slow_flat.csv</a>, <a href="data/jitter.csv">jitter.csv</a>, <a href="data/sim_benchmark.csv">sim_benchmark.csv</a>, <a href="data/compute_cost.csv">compute_cost.csv</a> and <a href="data/facts.csv">facts.csv</a> (computed for this site from the team's logs and code).</p>
+      <p class="tnote">Sources: <code>results/benchmark_lab8_summary.md</code> and <code>results/controllers_compare.md</code> (gain and delay), the training logs <code>results/*_training_log.csv</code> (failed episodes), <a href="data/real_slow_flat.csv">real_slow_flat.csv</a>, <a href="data/jitter.csv">jitter.csv</a>, <a href="data/sim_benchmark.csv">sim_benchmark.csv</a>, <a href="data/compute_cost.csv">compute_cost.csv</a> and <a href="data/facts.csv">facts.csv</a> (computed for this site from our logs and code).</p>
     </div>
     <figure class="fig deck design-narrow">
       <img src="assets/deck/sim_gain_sweep.webp" width="1000" height="662" alt="Lab 8's mean error over the four paths of the Nov 22–24 benchmarks (figure-eight, sine, spiral and the full-size star) against its feedback gain, log scales: in MuJoCo and on an ideal unicycle the error keeps falling as the gain rises, but with 100 or 150 ms of command delay it jumps above a gain of about 5 to 8, reaching over 5 cm at k = 8 with 150 ms." loading="lazy" data-zoom>
-      <figcaption><b>More gain helps only while the delay is small.</b> Mean RMS error of Lab 8 over the four paths of the Nov 22–24 benchmarks (figure-eight, sine, spiral and the full-size star) against its gain, on a unicycle with 0–150 ms of command delay (lines) and in MuJoCo (dots). With 150 ms, about the robot's delay, the best gain is about 5, and k = 8 jumps to 5.76 cm. Simulation, not the robot; MuJoCo dots from <code>results/benchmark_lab8_summary.md</code>, delay curves computed with the team's simulator. Figure from the project's presentation.</figcaption>
+      <figcaption><b>More gain helps only while the delay is small.</b> Mean RMS error of Lab 8 over the four paths of the Nov 22–24 benchmarks (figure-eight, sine, spiral and the full-size star) against its gain, on a unicycle with 0–150 ms of command delay (lines) and in MuJoCo (dots). With 150 ms, about the robot's delay, the best gain is about 5, and k = 8 jumps to 5.76 cm. Simulation, not the robot; MuJoCo dots from <code>results/benchmark_lab8_summary.md</code>, delay curves computed with our simulator. Figure from our presentation.</figcaption>
     </figure>
   </div></div>
 
@@ -221,7 +221,7 @@
     </div>
     <figure class="fig deck">
       <img src="assets/deck/explain_residual_idea.webp" width="1000" height="360" alt="Speed and turn-rate commands over 21 s of a real run on the sine path: the first residual policy's final command (green) stays inside the band around Lab 8's command (blue, shaded band) but sits at the band's edges most of the time; this run scored 5.08 cm against 2.25 cm for Lab 8 alone that day." loading="lazy" data-zoom>
-      <figcaption><b>Bounded, but not smooth.</b> Real robot, sine path, Nov 24: the first residual policy (RL + Lab 8 v1) could only move Lab 8's command within the shaded band, and it spent most of the run at the band's edges. This run scored 5.08 cm, Lab 8 alone 2.25 cm that day. Lab 8's command is recomputed from the logged poses; errors by wheel odometry. Figure from the project's presentation.</figcaption>
+      <figcaption><b>Bounded, but not smooth.</b> Real robot, sine path, Nov 24: the first residual policy (RL + Lab 8 v1) could only move Lab 8's command within the shaded band, and it spent most of the run at the band's edges. This run scored 5.08 cm, Lab 8 alone 2.25 cm that day. Lab 8's command is recomputed from the logged poses; errors by wheel odometry. Figure from our presentation.</figcaption>
     </figure>
   </div></div>
 </section>

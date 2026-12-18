@@ -1,4 +1,4 @@
-"""The team's chart style (presentation/figures/style.py) resized for the web.
+"""Our chart style (presentation/figures/style.py) resized for the web.
 
 Same colours, controller families, markers and rules as the deck (dataviz method: colour follows
 the controller family, text never in a series colour, one y-axis, hairline grid, log axis with dots

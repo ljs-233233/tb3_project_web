@@ -18,14 +18,14 @@
 
   <figure class="fig">
     <img src="assets/fig/s2r-predictions.png" width="1060" height="515" alt="Dot plot, one row per controller version, log scales. Left, tracking error: MuJoCo's predictions sit far left of the real robot's medians for the chattering controllers (for example 0.006 cm predicted vs 6.31 cm real for RL plus Lab 8 Dec 9), while the model identified from the robot logs lands near the real medians for 7 of 10 controllers. Right, turn jitter: MuJoCo predicts about 0.01 for every controller, the identified model predicts high jitter for exactly the controllers that chatter on the robot." loading="lazy" data-zoom>
-    <figcaption><b>MuJoCo did not predict the robot; the model fitted to its logs for this site mostly did.</b> Slow paths, flat floor; one row per controller version with 3 or more runs, split by whether its turn command chatters on the robot. Coloured dot: the robot's median (line: range of runs); grey and black markers: the same controller simulated. MuJoCo (hollow circle), the training simulator, is 33× to 1,094× too optimistic for the chattering controllers and shows no chatter at all. The model identified from the robot logs (black diamond) lands near the robot for most rows, for error and for jitter; it misses three controllers by 6.6–8.8× (RL + Lab 8 Dec 9, tuned pure pursuit, RL + pure pursuit v3), whose real runs drifted or ran away, which a deterministic simulation does not reproduce. Error predictions use each run's own path; simulated jitter is over the 4 slow paths. Real errors are measured by wheel odometry. Simulations re-run for this site with the team's code; data: <a href="data/real_slow_flat.csv">real_slow_flat.csv</a>, <a href="data/jitter.csv">jitter.csv</a>.</figcaption>
+    <figcaption><b>MuJoCo did not predict the robot; the model fitted to its logs for this site mostly did.</b> Slow paths, flat floor; one row per controller version with 3 or more runs, split by whether its turn command chatters on the robot. Coloured dot: the robot's median (line: range of runs); grey and black markers: the same controller simulated. MuJoCo (hollow circle), the training simulator, is 33× to 1,094× too optimistic for the chattering controllers and shows no chatter at all. The model identified from the robot logs (black diamond) lands near the robot for most rows, for error and for jitter; it misses three controllers by 6.6–8.8× (RL + Lab 8 Dec 9, tuned pure pursuit, RL + pure pursuit v3), whose real runs drifted or ran away, which a deterministic simulation does not reproduce. Error predictions use each run's own path; simulated jitter is over the 4 slow paths. Real errors are measured by wheel odometry. Simulations re-run for this site with our code; data: <a href="data/real_slow_flat.csv">real_slow_flat.csv</a>, <a href="data/jitter.csv">jitter.csv</a>.</figcaption>
   </figure>
 
   <h4>The gap, controller by controller</h4>
   <div class="prose">
     <ul>
       <li><strong>Smooth, gentle controllers transfer best:</strong> pure pursuit 1.6×, RL + pure pursuit v4 2.7×, RL + Lab 8 v4 5.0×, Lab 8 6.7×. The fresh-pose RL policies and the tuned gains, nearly perfect in MuJoCo (0.006–0.088 cm), lost 33× to 1,094×: on the robot they chatter, and some runs drift away.</li>
-      <li><strong>The closer a simulator comes to the robot's delay and wheel limits, the better it predicts:</strong> rank correlation 0.12 for MuJoCo (p = 0.75), 0.55 for the team's real-like model (one 50 ms step of delay, a 0.18 s wheel lag, the 0.19 m/s cap) and 0.70 (p = 0.03) for the identified model, which gets the real median within 0.8–1.4× for 7 of the 10 controllers.</li>
+      <li><strong>The closer a simulator comes to the robot's delay and wheel limits, the better it predicts:</strong> rank correlation 0.12 for MuJoCo (p = 0.75), 0.55 for our real-like model (one 50 ms step of delay, a 0.18 s wheel lag, the 0.19 m/s cap) and 0.70 (p = 0.03) for the identified model, which gets the real median within 0.8–1.4× for 7 of the 10 controllers.</li>
     </ul>
   </div>
   <!-- include: partials/tables/sim_to_real.html -->
@@ -35,7 +35,7 @@
   </details>
 
   <div class="prose">
-    <p>The extreme case is pure RL (its network outputs speed and turn directly; it drove only the full-speed paths). On the spiral it beat Lab 8 in MuJoCo, 0.04 against 0.12 cm, and lost badly on the robot, 15.5 against 0.80 cm. The team's diagnosis: it “overfits MuJoCo's motor response and has almost no tolerance for delay” (<code>README.md</code>), hence the move to residual RL.</p>
+    <p>The extreme case is pure RL (its network outputs speed and turn directly; it drove only the full-speed paths). On the spiral it beat Lab 8 in MuJoCo, 0.04 against 0.12 cm, and lost badly on the robot, 15.5 against 0.80 cm. In our README, we wrote that pure RL “overfits MuJoCo's motor response and has almost no tolerance for delay”. That's why we moved to residual RL.</p>
   </div>
   <div class="video-grid deep-pair">
     <figure class="fig">
@@ -52,14 +52,14 @@
 
   <h4>Three measured differences cause most of it</h4>
   <div class="prose">
-    <p>Each difference was measured in the run logs (the delay and the shortfall for this site, the wheel cap by the team), then switched off one at a time in a simple simulation of the robot (tables under “More” below).</p>
+    <p>We measured the wheel speed limit during the project. For this site, we used our run logs to estimate the delay and speed shortfall. We then switched off each effect in turn in a simple simulation of the robot (tables under “More” below).</p>
   </div>
   <div class="split deep-split">
     <div class="prose">
-      <p><strong>1. The robot responds about 150 ms late.</strong> Fitting a delay plus a lag from the logged turn command to the turn seen in the odometry gives about 150 ms (interquartile range 150–160 ms on the 13 runs that rarely asked a wheel for its top speed), shaped like a pure delay; the same fit recovers the known answers on simulated runs. MuJoCo, where every policy was trained, has about 25 ms and no delay; Gazebo about 80 ms. The team's real-like model is slower in total (about 230 ms) but mostly a 0.18 s lag, which damps an oscillation instead of feeding it. The 150 ms include WiFi, motors and odometry, which the logs cannot separate. This delay makes the high-gain controllers chatter (<a href="#jitter">next part</a>).</p>
+      <p><strong>1. The robot responds about 150 ms late.</strong> Fitting a delay plus a lag from the logged turn command to the turn seen in the odometry gives about 150 ms (interquartile range 150–160 ms on the 13 runs that rarely asked a wheel for its top speed), shaped like a pure delay; the same fit recovers the known answers on simulated runs. MuJoCo, where every policy was trained, has about 25 ms and no delay; Gazebo about 80 ms. Our real-like model is slower in total (about 230 ms) but mostly a 0.18 s lag, which damps an oscillation instead of feeding it. The 150 ms include WiFi, motors and odometry, which the logs cannot separate. This delay makes the high-gain controllers chatter (<a href="#jitter">next part</a>).</p>
     </div>
     <figure class="fig">
-      <img src="assets/fig/s2r-delay.png" width="526" height="330" alt="Dot plot of the fitted response time from turn command to odometry heading: MuJoCo 25 ms, the 50 ms tuning model 70 ms, Gazebo 80 ms, the team's real-like model 230 ms (mostly lag), the real robot 150 ms on the flat floor and on unsaturated runs, 175 ms on the uneven floor, all like a pure delay." loading="lazy" data-zoom>
+      <img src="assets/fig/s2r-delay.png" width="526" height="330" alt="Dot plot of the fitted response time from turn command to odometry heading: MuJoCo 25 ms, the 50 ms tuning model 70 ms, Gazebo 80 ms, our real-like model 230 ms (mostly lag), the real robot 150 ms on the flat floor and on unsaturated runs, 175 ms on the uneven floor, all like a pure delay." loading="lazy" data-zoom>
       <figcaption><b>The robot's turn command takes effect about 150 ms late; MuJoCo's in about 25 ms.</b> Median fitted delay + lag (dot) and interquartile range (line), from the turn command to the odometry heading; the label says whether the fit is a pure delay or mostly a lag. Simulators in grey, the real robot in black. Computed for this site from the logs (<a href="data/plant_id.csv">plant_id.csv</a>).</figcaption>
     </figure>
   </div>
@@ -68,12 +68,12 @@
   </div>
   <div class="split text-wide deep-split">
     <div class="prose">
-      <p><strong>3. The wheels top out near 0.19 m/s</strong> (the team's measurement; MuJoCo allows 0.228 m/s, Gazebo has no limit). The full-speed paths need more than that at a wheel for 40–68 % of the time (peak 0.248 m/s), so there every controller falls behind. Hence the team's slow copies of four paths, which never need more than 0.17 m/s and which the results table uses. On them the cap matters only for controllers that ask for more than the path needs: the chattering ones and pure pursuit's speed loop (<a href="#lab8-vs-pp">below</a>).</p>
+      <p><strong>3. The wheels top out near 0.19 m/s</strong> (our measurement; MuJoCo allows 0.228 m/s, Gazebo has no limit). The full-speed paths need more than that at a wheel for 40–68 % of the time (peak 0.248 m/s), so there every controller falls behind. For our results table, we used slower versions of four paths that never require more than 0.17 m/s. On them the cap matters only for controllers that ask for more than the path needs: the chattering ones and pure pursuit's speed loop (<a href="#lab8-vs-pp">below</a>).</p>
       <p><strong>Smaller effects.</strong> Odometry arrives late, not at all, or out of order: in the median run 2.5 % of moving ticks get no new pose, 111 of 161 runs freeze for 0.25 s or more, and 118 show isolated backward jumps of 3.2–12.8 mm, most likely an older message arriving after a newer one (inferred: no message time stamps were logged; the node uses whatever arrived last). In Gazebo the clock moved in 0.1 s steps, so the node effectively controlled at 10 Hz.</p>
     </div>
     <figure class="fig deck">
       <img src="assets/deck/explain_wheel_limit.webp" width="800" height="720" alt="Measured wheel speed against commanded wheel speed: in Gazebo the measured speed keeps rising with the command; on the real robot it follows the command about 5 percent low up to about 0.19 m/s and then levels off between 0.18 and 0.19 m/s." loading="lazy" data-zoom>
-      <figcaption><b>The real wheels top out near 0.19 m/s; Gazebo's do not.</b> Wheel speed from the logged odometry pose over 0.5 s windows against the command (the 58 real runs filed in <code>runs/real</code>, all but one at full speed; 20 Gazebo runs). Odometry-measured, not ground truth. Figure from the project's presentation.</figcaption>
+      <figcaption><b>The real wheels top out near 0.19 m/s; Gazebo's do not.</b> Wheel speed from the logged odometry pose over 0.5 s windows against the command (the 58 real runs filed in <code>runs/real</code>, all but one at full speed; 20 Gazebo runs). Odometry-measured, not ground truth. Figure from our presentation.</figcaption>
     </figure>
   </div>
   <details class="more">
@@ -88,16 +88,16 @@
   <h4>What was done about it, and what to do next</h4>
   <div class="cols two deep-cols">
     <div class="prose">
-      <p><strong>Done in the project</strong></p>
+      <p><strong>What we did during the project</strong></p>
       <ul>
-        <li>A real-like simulator with the measured wheel cap and a 0.18 s wheel lag, used to compare the controllers, though “nobody was tuned or trained on it” (the team's words).</li>
+        <li>We compared controllers in a real-like simulator with the measured wheel cap and a 0.18 s wheel lag. We didn't tune or train any controller in it.</li>
         <li>Slow copies of four paths (sine, spiral, star, rounded star).</li>
         <li>Residual RL instead of pure RL, so a policy can only nudge a classical controller.</li>
         <li>Late-pose training (v4), which removed the RL policies' chatter on the robot (<a href="#jitter">jitter</a>).</li>
       </ul>
     </div>
     <div class="prose">
-      <p><strong>Next steps</strong> (suggested by this site's analysis)</p>
+      <p><strong>Next steps</strong> (based on our analysis for this site)</p>
       <ul>
         <li>Train and tune on a model of the robot (the identified delay, lag, shortfall and cap) with the delay randomised, and score jitter there.</li>
         <li>Use the odometry time stamps to drop out-of-order poses and predict the pose forward by the measured latency.</li>
@@ -119,7 +119,7 @@
     <ul>
       <li><strong>Who has it:</strong> on the slow paths, only the Optuna-tuned classical gains and the RL policies trained on fresh (exact, undelayed) poses (v1, Dec 9 retrain, v3): 0.098–0.164 rad/s per step, against 0.014–0.017 for Lab 8 and RL + Lab 8 v4 and 0.042–0.045 for pure pursuit and RL + pure pursuit v4. Pure RL, which drove only the full-speed paths, also had a high jitter there (0.110, against 0.018 for Lab 8 at full speed).</li>
       <li><strong>Why:</strong> the robot's ≈150 ms loop delay combined with a strong reaction to small errors.</li>
-      <li><strong>Why it was missed:</strong> the controllers were tuned and compared in MuJoCo and in a model with only 50 ms of delay; in the team's Dec 9 comparison there, all of them except RL + pure pursuit v3 were smooth.</li>
+      <li><strong>Why we missed it.</strong> We tuned and compared the controllers in MuJoCo and in a model with only 50 ms of delay; in our Dec 9 comparison there, all of them except RL + pure pursuit v3 were smooth.</li>
       <li><strong>What fixed it:</strong> for the RL policies, training on late poses (0–100 ms old, sometimes not updated, like odometry over WiFi), at similar accuracy. RL + pure pursuit went from 0.139 (v3) to 0.045 rad/s per step (v4) with the same turn band (±0.58 rad/s), RL + Lab 8 from 0.153 to 0.014 (its v4 band is also much narrower); all 15 slow-path runs of the two v4 policies (both floors) reached the goal. The tuned classical gains were never re-tuned and still chatter; Lab 8's default gain (k = 1) stayed smooth on every slow-path run.</li>
       <li><strong>How sure:</strong> the jitter is read directly from the logged turn commands. The cause is shown in simulation: the model fitted to the robot's logs for this site reproduces each controller's jitter (correlation of log jitter 0.98) and stops chattering when only its delay is removed. That model is fitted to the same logs, so this is a consistency check, not an independent test. The v4 medians rest on 4–5 flat-floor runs per policy.</li>
     </ul>
@@ -131,7 +131,7 @@
   <h4>What it looks like</h4>
   <figure class="fig">
     <img src="assets/fig/jitter-traces.png" width="1031" height="464" alt="Turn-rate command of four real runs on the slow spiral over 12 seconds. Lab 8 and RL plus Lab 8 v4 lie on the reference turn rate of about 0.3 rad/s. Tuned Lab 8 swings between about minus 1.3 and plus 2 rad/s about once per second; RL plus Lab 8 v3 switches like a square wave between about minus 0.4 and plus 1 rad/s at about 1 Hz." loading="lazy" data-zoom>
-    <figcaption><b>The jitter is a ≈1 Hz swing, not noise.</b> Real robot, slow spiral, flat floor, Dec 8, first run of each controller on that path; grey: the turn rate the path needs. Left: Lab 8 and RL + Lab 8 v4 (trained on late poses) sit on it. Right: the same base controller with Optuna-tuned gains, and RL + Lab 8 v3 (trained on fresh poses), swing about it once per second. The short ramps on the left are odometry stalls: while no new pose arrives the error seems to grow, then the pose jumps and the command snaps back. RMS errors are single runs (v3's other run on this path: 0.86 cm). Data: the team's run logs.</figcaption>
+    <figcaption><b>The jitter is a ≈1 Hz swing, not noise.</b> Real robot, slow spiral, flat floor, Dec 8, first run of each controller on that path; grey: the turn rate the path needs. Left: Lab 8 and RL + Lab 8 v4 (trained on late poses) sit on it. Right: the same base controller with Optuna-tuned gains, and RL + Lab 8 v3 (trained on fresh poses), swing about it once per second. The short ramps on the left are odometry stalls: while no new pose arrives the error seems to grow, then the pose jumps and the command snaps back. RMS errors are single runs (v3's other run on this path: 0.86 cm). Data: our run logs.</figcaption>
   </figure>
   <div class="video-grid deep-pair">
     <figure class="fig">
@@ -155,7 +155,7 @@
   <h4>Why: a late loop and a strong reaction</h4>
   <figure class="fig">
     <div class="diagram-wrap"><!-- include: diagrams/delay-loop.svg --></div>
-    <figcaption><b>The loop that produces the limit cycle.</b> The controller acts on a pose that is about 150 ms old, so a strong correction arrives after the error has already turned around. Right: the delay each gain tolerates by the textbook rule (rule of thumb only; the 50 ms sampling makes it worse). Delay measured for this site from the run logs; gains from the team's code and <code>results/tuned_classical.json</code>.</figcaption>
+    <figcaption><b>The loop that produces the limit cycle.</b> The controller acts on a pose that is about 150 ms old, so a strong correction arrives after the error has already turned around. Right: the delay each gain tolerates by the textbook rule (rule of thumb only; the 50 ms sampling makes it worse). Delay measured for this site from the run logs; gains from our code and <code>results/tuned_classical.json</code>.</figcaption>
   </figure>
   <div class="prose">
     <p>For the tracked point, Lab 8 makes the error decay as \(\dot e = -k\,e\). If the loop is late by \(D\), this becomes</p>
@@ -180,7 +180,7 @@
 
   <h4>Why tuning and testing in simulation missed it</h4>
   <div class="prose">
-    <p>The Optuna score did penalise jitter above 1.3× the base controller's, but it was computed in MuJoCo and in the 50 ms delay model, where most of the controllers that later chattered were smooth: on the 50 held-out paths of the team's comparison, tuned Lab 8 0.019, RL + Lab 8 v3 0.021, RL + Lab 8 Dec 9 0.024 rad/s per step (on the robot: 0.162, 0.153, 0.098). The team suspected the risk: the lab guide says to press Ctrl+C “if the robot shakes side to side … the simulation does not predict that” (<code>LAB_GUIDE.md</code>, lines 227–229). The RL zigzag first appeared in Gazebo, whose 0.1 s clock made the node act twice on each pose; that led to the v3 and v4 work.</p>
+    <p>The Optuna score did penalise jitter above 1.3× the base controller's, but it was computed in MuJoCo and in the 50 ms delay model, where most of the controllers that later chattered were smooth: on the 50 held-out paths of our comparison, tuned Lab 8 0.019, RL + Lab 8 v3 0.021, RL + Lab 8 Dec 9 0.024 rad/s per step (on the robot: 0.162, 0.153, 0.098). We anticipated this risk. In our lab guide, we advised pressing Ctrl+C “if the robot shakes side to side … the simulation does not predict that” (<code>LAB_GUIDE.md</code>, lines 227–229). The RL zigzag first appeared in Gazebo, whose 0.1 s clock made the node act twice on each pose; that led to the v3 and v4 work.</p>
   </div>
   <details class="more">
     <summary>More: jitter in Gazebo vs on the robot, on the same time step</summary>
@@ -190,7 +190,7 @@
   <h4>What fixed it, and what it cost</h4>
   <div class="prose">
     <p><strong>Late-pose training.</strong> The v4 policies were trained on poses 0–100 ms old (at times older or not updated), with a jitter penalty when picking the checkpoint; the smoothness penalty and simulated jitter term used for v3 had not been enough. On the robot v4 is as smooth as its base controller: RL + Lab 8 v4 0.014 vs Lab 8 0.017, RL + pure pursuit v4 0.045 vs pure pursuit 0.042. The cleanest evidence is RL + pure pursuit, whose v3 and v4 may correct the turn rate by the same ±0.58 rad/s, so the training data made the difference (0.139 → 0.045); RL + Lab 8 v4 also got a band about five times narrower than v3's (±0.084 vs ±0.467 rad/s), which helps too. The price was paid in MuJoCo (RL + Lab 8: 0.19 cm for v4 against 0.008 cm for v3 on the same paths), hardly on the robot: RL + Lab 8 v4's median is 1.01 cm against v3's 0.86 cm, well inside the 2.3× repeat spread, and the two v4 policies reached the goal in all 15 of their slow-path runs on both floors (v3: 15 of 19).</p>
-    <p><strong>The tuned classical gains.</strong> They were never re-tuned (<code>results/tuned_classical.json</code> is unchanged since Dec 8), so they still chatter. On this robot the smooth choice is Lab 8's default gain, k = 1: every one of its slow-path runs stayed at 0.010–0.025 rad/s per step, every run with its tuned gains at 0.077–0.213 (both floors). The gain sweep in the project's presentation pointed the same way: with 150 ms of command delay, the best Lab 8 gain was about 5, not the ≈8.4–8.6 that Optuna chose with at most 50 ms of delay (<a href="#design-tradeoffs">design</a>).</p>
+    <p><strong>The tuned classical gains.</strong> They were never re-tuned (<code>results/tuned_classical.json</code> is unchanged since Dec 8), so they still chatter. On this robot the smooth choice is Lab 8's default gain, k = 1: every one of its slow-path runs stayed at 0.010–0.025 rad/s per step, every run with its tuned gains at 0.077–0.213 (both floors). The gain sweep in our presentation pointed the same way: with 150 ms of command delay, the best Lab 8 gain was about 5, not the ≈8.4–8.6 that Optuna chose with at most 50 ms of delay (<a href="#design-tradeoffs">design</a>).</p>
     <p><strong>Chatter is not only cosmetic.</strong> A swinging turn command spends the wheel-speed budget the robot needs to keep up: over all slow-path runs the chattering controllers' median error was 4.63 cm, with 48 % of runs above 5 cm and 23 % missing the goal, against 1.33 cm, 6.1 % and 3.0 % for the smooth ones (an association, not a controlled test).</p>
   </div>
   <!-- include: partials/tables/jitter_groups.html -->
@@ -213,7 +213,7 @@
   <h4>What “pure pursuit” means here</h4>
   <div class="cols two deep-cols">
     <div class="prose">
-      <p>Textbook pure pursuit follows a geometric path at a set speed and has no notion of time, so it could not do this task unmodified; it was never run. The team's version (<a href="code/ros2_ws__src__tb3_tracking__tb3_tracking__pure_pursuit.py.html">pure_pursuit.py</a>) first computes the path the robot's centre must follow for the point to stay on the reference, then aims at a carrot 0.4 s ahead in time on it. Its speed is the reference speed plus 4 /s times how far behind it is; it slows down when the turn would exceed 2 rad/s, may drive backwards, and keeps the lookahead at least 5 cm. Its timing defaults (0.4 s, 4 /s) are, by the team's code comment, near the best average error over the four test paths of the Nov 24 benchmark (figure-eight, sine, spiral and the full-size star), on the ideal unicycle and with 100 ms of command delay; only lowering the 5 cm lookahead floor helps much there (below). Not a straw man.</p>
+      <p>Textbook pure pursuit follows a geometric path at a set speed and has no notion of time, so it could not do this task unmodified; it was never run. Our version (<a href="code/ros2_ws__src__tb3_tracking__tb3_tracking__pure_pursuit.py.html">pure_pursuit.py</a>) first computes the path the robot's centre must follow for the point to stay on the reference, then aims at a carrot 0.4 s ahead in time on it. Its speed is the reference speed plus 4 /s times how far behind it is; it slows down when the turn would exceed 2 rad/s, may drive backwards, and keeps the lookahead at least 5 cm. Its timing defaults (0.4 s, 4 /s) are, as we noted in the code, near the best average error over the four test paths of the Nov 24 benchmark (figure-eight, sine, spiral and the full-size star), on the ideal unicycle and with 100 ms of command delay; only lowering the 5 cm lookahead floor helps much there (below). Not a straw man.</p>
     </div>
     <div class="prose">
       <p><strong>Lab 8</strong> (feedback linearisation of the tracked point \(p\), gain \(K = k I\), \(k = 1\) /s):</p>
@@ -255,7 +255,7 @@
   </div>
   <figure class="fig">
     <img src="assets/fig/pp-real-divergence.png" width="1000" height="464" alt="Real pure-pursuit run on the slow spiral. Top: the faster wheel's commanded speed hovers near 0.15 to 0.2 m/s until 12.65 s, then jumps after a 7.8 mm backward odometry jump and stays near 0.3 m/s, far above the robot's 0.19 m/s top speed, while the reference needs 0.14 to 0.16 m/s. Bottom, log scale: the error grows steadily from about 2 cm to over 100 cm; a second run on the same path stays mostly below 1 cm." loading="lazy" data-zoom>
-    <figcaption><b>How a pure-pursuit run diverged on the robot.</b> Slow spiral, flat floor, Dec 8. Top: the faster wheel's commanded speed against the reference point's speed and the robot's ≈0.19 m/s top speed. Bottom: tracked-point error (log scale) of this run and of the repeat later the same day, whose error also started to grow after about 32 s, but the path ended first. Odometry-measured. Data: the team's run logs.</figcaption>
+    <figcaption><b>How a pure-pursuit run diverged on the robot.</b> Slow spiral, flat floor, Dec 8. Top: the faster wheel's commanded speed against the reference point's speed and the robot's ≈0.19 m/s top speed. Bottom: tracked-point error (log scale) of this run and of the repeat later the same day, whose error also started to grow after about 32 s, but the path ended first. Odometry-measured. Data: our run logs.</figcaption>
   </figure>
   <details class="more">
     <summary>More: Lab 8 vs pure pursuit on the robot, side by side</summary>
@@ -274,7 +274,7 @@
     </div>
     <figure class="fig deck">
       <img src="assets/deck/sim_delay.webp" width="1000" height="662" alt="Mean RMS error over the 4 test paths of the Nov 24 benchmark (with the full-size star) against command delay from 0 to 150 ms, log scale: pure pursuit stays near 1.4 to 1.6 cm at every delay; Lab 8 rises from 0.15 to 1.10 cm; Lab 8 with gain 8 rises from 0.07 to 5.76 cm at 150 ms; the RL policies rise too." loading="lazy" data-zoom>
-      <figcaption><b>Pure pursuit barely notices delay; high gains break.</b> Mean error over the 4 test paths of the Nov 24 benchmark (with the full-size star) on a unicycle whose commands arrive 0–150 ms late (plus a 25 ms wheel lag), v1 residual policies. Simulation, not the robot. Figure from the project's presentation (data: <code>results/controllers_compare.md</code>).</figcaption>
+      <figcaption><b>Pure pursuit barely notices delay; high gains break.</b> Mean error over the 4 test paths of the Nov 24 benchmark (with the full-size star) on a unicycle whose commands arrive 0–150 ms late (plus a 25 ms wheel lag), v1 residual policies. Simulation, not the robot. Figure from our presentation (data: <code>results/controllers_compare.md</code>).</figcaption>
     </figure>
   </div>
   <div class="note deep-caveat">

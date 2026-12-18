@@ -43,7 +43,7 @@ def read(name):
 
 def src(*names):
     return "Source: " + ", ".join(f'<a href="{{{{root}}}}data/{n}.csv">data/{n}.csv</a>' for n in names) + \
-        ' (computed for this site from the team\'s logs and simulators; see the <a href="{{root}}data/index.html">data page</a>).'
+        ' (computed for this site from our logs and simulators; see the <a href="{{root}}data/index.html">data page</a>).'
 
 
 def cell(x, cls=""):
@@ -159,9 +159,9 @@ write("sim_to_real", "How much worse the robot was than each simulator predicted
       ["Controller", "Real median (runs)", "MuJoCo", "Gazebo-like", "Delay 50 ms model", "Real-like model", "Identified model"],
       rows,
       "MuJoCo: the GPU simulator the RL policies were trained in (about 25 ms motor response, no delay, true pose). Gazebo-like: "
-      "MuJoCo with the controller run twice per 0.1 s on a 50 ms-old pose, the team's description of Gazebo's timing. Delay "
+      "MuJoCo with the controller run twice per 0.1 s on a 50 ms-old pose, our description of Gazebo's timing. Delay "
       "50 ms model: the kinematic model with one 50 ms step of command delay used to tune and select the controllers. Real-like: "
-      "the team's model (50 ms delay, 0.18 s wheel lag, 0.19 m/s wheel cap). Identified model: fitted for this site to the "
+      "our model (50 ms delay, 0.18 s wheel lag, 0.19 m/s wheel cap). Identified model: fitted for this site to the "
       "robot logs (150 ms delay, 50 ms lag, 94 % of the commanded wheel speed, 0.19 m/s cap). The smooth controllers degrade "
       f"least; the chattering ones (marked) lose the most. {ODOM} {RSF.runs.min()}–{RSF.runs.max()} runs per controller.",
       ["real_slow_flat"])
@@ -213,9 +213,9 @@ write("nominal_ladder", "From the ideal model to the robot: the full-speed paths
       ["Path", "Ideal model", "MuJoCo", "Gazebo", "Real-like model", "Real robot: median (runs)", "Real ÷ MuJoCo"],
       rows,
       "Ideal model: kinematic unicycle, no delay, wheels capped at 0.228 m/s. Gazebo: the one logged Gazebo Classic run (Nov 24; "
-      "the team's ROS 2 node, full-size star). Real-like: the team's model with the measured 0.19 m/s wheel cap. "
+      "our ROS 2 node, full-size star). Real-like: our model with the measured 0.19 m/s wheel cap. "
       "The full-speed paths ask a wheel for more than the robot's ≈0.19 m/s for much of the path, which dominates every "
-      f"controller's real error; the team's response was the slow paths. {ODOM} "
+      f"controller's real error. We added slow paths to account for this limit. {ODOM} "
       f"{int(LD[LD.real_n > 0].real_n.min())}–{int(LD[LD.real_n > 0].real_n.max())} runs per cell; "
       "real ÷ MuJoCo uses the real median. RL+Lab 8 v1 and RL+PP v1 are the Nov 24 policies the robot ran on these paths.",
       ["nominal_ladder"])
@@ -251,9 +251,9 @@ write("sim_benchmark", "Simulation benchmark on held-out paths (Dec 9 controller
       ["Controller", "MuJoCo", "Delay 50 ms model", "Real-like model", "Turn jitter, delay 50 ms (rad/s per step)",
        "At a v/ω limit, real-like (%)", "Real-like, 4 slow paths"],
       rows,
-      "Re-run for this site with the team's code (sim/tune_classical.py) and the policy files of Dec 9; for the rows "
+      "Re-run for this site with our code (sim/tune_classical.py) and the policy files of Dec 9; for the rows "
       f"without * it reproduces results/classical_vs_rl.md ({repro('results/classical_vs_rl.md')}; data/reproduction.csv). "
-      "* = not in the team's table, computed for this site: v5 was trained on terrain with domain randomisation and never ran on the robot; "
+      "* = not in our table, computed for this site: v5 was trained on terrain with domain randomisation and never ran on the robot; "
       "pure RL is the Nov 23 policy. The 50 held-out paths were used to choose the v3/v4 RL settings (never to fit weights or "
       "gains). Simulation only: the robot starts on the path and sees its true pose.",
       ["sim_benchmark"])
@@ -270,7 +270,7 @@ write("sim_benchmark_gen_a", "How each controller copes with delay (Nov 24 bench
       ["Controller", "MuJoCo", "Ideal model", "50 ms delay", "100 ms delay", "150 ms delay", "Gazebo (logged runs)"],
       rows,
       "Delay = the kinematic model with commands applied 50/100/150 ms late and a 25 ms wheel lag. Gazebo = the 20 logged Gazebo "
-      "runs of Nov 24 (one per controller and path; the team's ROS 2 node). Re-run for this site with the policies of the time "
+      "runs of Nov 24 (one per controller and path; our ROS 2 node). Re-run for this site with the policies of the time "
       f"(pure RL Nov 23, residual v1 Nov 24); it reproduces results/controllers_compare.md ({repro('results/controllers_compare.md')}). "
       "Pure pursuit barely changes with delay; high-gain Lab 8 (k = 8) is best up to 100 ms and unstable at 150 ms.",
       ["sim_benchmark"])
@@ -383,8 +383,8 @@ write("jitter_gazebo_vs_real", "Jitter in Gazebo vs on the robot: compare on the
        "Gazebo ÷ robot (0.1 s)"],
       rows,
       "Medians over runs, rad/s. Gazebo's simulated clock moved in 0.1 s jumps and the 20 Hz node ran twice per jump on the "
-      "same pose, so it logged two rows per 0.1 s and effectively controlled at 10 Hz; the robot logged one row per 50 ms. The "
-      "team's Gazebo jitter numbers are per logged row and cannot be compared with the robot's per-50 ms jitter; on the common "
+      "same pose, so it logged two rows per 0.1 s and effectively controlled at 10 Hz; the robot logged one row per 50 ms. Our "
+      "Gazebo jitter numbers are per logged row and cannot be compared with the robot's per-50 ms jitter; on the common "
       "0.1 s step Gazebo matches the robot for Lab 8 and overstates the RL zigzag.",
       ["jitter_gazebo_vs_real"])
 
@@ -421,7 +421,7 @@ write("lab8_vs_pp", "Lab 8 vs pure pursuit, path by path.",
       ["Path", "Ideal model", "MuJoCo", "Gazebo", "Real robot, flat floor (runs)", "PP error along the path, MuJoCo (%)",
        "PP error along the path, real (%)"],
       rows,
-      "Pure pursuit here is the team's adapted version (carrot 0.4 s ahead on a precomputed path for the robot's centre, speed "
+      "Pure pursuit here is our adapted version (carrot 0.4 s ahead on a precomputed path for the robot's centre, speed "
       "loop with gain 4 /s, 5 cm lookahead floor, can drive backwards); a textbook pure pursuit was never run. Real cells are "
       "medians (runs in brackets; floor-uncertain runs left out). Gazebo drove only the full-size star (and the eight, sine and spiral). In every simulator the gap is large only "
       "on the sharp star: at each tip the robot's centre must back up, pure pursuit falls behind and "
@@ -532,7 +532,7 @@ write("failures", "Which runs missed the goal.",
       f"The {nmiss} of {len(rr)} real-robot runs that ended “settle time over” (error still above 5 cm 3 s after the path ended), by "
       f"controller version; {ppf} of them used pure pursuit or RL + pure pursuit.",
       ["Controller", "Runs (all paths)", "Missed the goal", "Where (path, runs)", "Median RMS of the missed runs (cm)"], rows,
-      "Lab 8's two misses were on the full-size star on Dec 6, which did not fit the lab floor; the team halved the star "
+      "Lab 8's two misses were on the full-size star on Dec 6, which did not fit the lab floor; we halved the star "
       "that evening. In "
       f"{int(((~rr.reached_goal) & (rr.odom_longest_freeze_s >= 5)).sum())} of the misses the odometry froze for 5 s or more "
       f"({', '.join(F.num(x, 1) for x in sorted(rr[(~rr.reached_goal) & (rr.odom_longest_freeze_s >= 5)].odom_longest_freeze_s))} s) "

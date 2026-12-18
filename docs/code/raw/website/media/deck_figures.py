@@ -1,4 +1,4 @@
-"""Convert the team's deck figures (presentation/out/*.png, top level only) to WebP for the website.
+"""Convert our deck figures (presentation/out/*.png, top level only) to WebP for the website.
 
     python website/media/deck_figures.py            # all -> docs/assets/deck/<name>.webp
     python website/media/deck_figures.py --quality 92 --only real_slow_flat sim_classical_vs_rl

@@ -126,16 +126,16 @@ terrain,imu uneven roll_change_median_deg,3.21428,,IMU statistics per floor (imu
 terrain,imu uneven roll_change_max_deg,4.029295,,IMU statistics per floor (imu.csv),18_terrain.py
 terrain,imu uneven tip_margin_median_mm,25.143195,,IMU statistics per floor (imu.csv),18_terrain.py
 terrain,imu uneven tip_margin_lowest_mm,19.41328,,IMU statistics per floor (imu.csv),18_terrain.py
-reproduction,results/classical_vs_rl.md: cells compared,270,cells,numbers in the team's table compared with the re-run,data.py
+reproduction,results/classical_vs_rl.md: cells compared,270,cells,numbers in our table compared with the re-run,data.py
 reproduction,results/classical_vs_rl.md: cells that match,262,cells,rounded re-run equals the printed value,data.py
 reproduction,results/classical_vs_rl.md: largest difference where it does not match,0.033574400000000004,cm,largest |re-run - printed value| among the cells whose rounded re-run differs,data.py
-reproduction,results/controllers_compare.md: cells compared,119,cells,numbers in the team's table compared with the re-run,data.py
+reproduction,results/controllers_compare.md: cells compared,119,cells,numbers in our table compared with the re-run,data.py
 reproduction,results/controllers_compare.md: cells that match,118,cells,rounded re-run equals the printed value,data.py
 reproduction,results/controllers_compare.md: largest difference where it does not match,0.005066100000000073,cm,largest |re-run - printed value| among the cells whose rounded re-run differs,data.py
-reproduction,results/controllers_gazebo.md: cells compared,30,cells,numbers in the team's table compared with the re-run,data.py
+reproduction,results/controllers_gazebo.md: cells compared,30,cells,numbers in our table compared with the re-run,data.py
 reproduction,results/controllers_gazebo.md: cells that match,30,cells,rounded re-run equals the printed value,data.py
 reproduction,results/controllers_gazebo.md: largest difference where it does not match,0.0,cm,largest |re-run - printed value| among the cells whose rounded re-run differs,data.py
-reproduction,results/residual_check.md: cells compared,36,cells,numbers in the team's table compared with the re-run,data.py
+reproduction,results/residual_check.md: cells compared,36,cells,numbers in our table compared with the re-run,data.py
 reproduction,results/residual_check.md: cells that match,35,cells,rounded re-run equals the printed value,data.py
 reproduction,results/residual_check.md: largest difference where it does not match,0.005326394999999984,cm,largest |re-run - printed value| among the cells whose rounded re-run differs,data.py
 simulation,gen A sweep lab8 gain k (k1 = k2) k=0.25,0.65232015,cm,"mean RMS over the 4 shared paths (full star), MuJoCo",17_sim_benchmarks.py
