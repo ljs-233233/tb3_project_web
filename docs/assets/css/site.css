@@ -61,10 +61,11 @@ h2 { font-size: clamp(30px, 3.8vw, 44px); font-weight: 800; letter-spacing: -0.0
 h3 { font-size: clamp(21px, 2.1vw, 26px); margin-top: 1.8em; }
 h4 { font-size: 18px; margin-top: 1.4em; }
 code, kbd { font-family: var(--mono); font-size: 0.86em; background: var(--paper2); padding: 0.1em 0.35em; border-radius: 6px; overflow-wrap: anywhere; }
-/* "In one minute" boxes at the top of Design, Implementation and Conclusion, and the glossary in the intro */
+/* summary boxes at the top of Design, Implementation and Conclusion, and the glossary in the intro */
 .brief { margin: 0 0 2em; }
 .brief .brief-k { margin: 0 0 8px; font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent-ink); }
 .dark .brief .brief-k { color: var(--accent-on-ink); }
+.brief .brief-lead { margin: 0 0 6px; font-weight: 600; }
 .brief ul { margin: 0; padding-left: 1.2em; max-width: 84ch; }
 .brief li + li { margin-top: 0.45em; }
 .glossary { margin: 2em 0 0; }
