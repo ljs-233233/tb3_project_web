@@ -20,16 +20,22 @@ import fmt as F  # noqa: E402
 C.TABLES.mkdir(parents=True, exist_ok=True)
 e = html.escape
 WRITTEN = []
-NAME = {"lab8": "Lab 8 (gains k = 1)", "lab8_tuned": "Lab 8 · Optuna-tuned gains", "pp": "Pure pursuit",
-        "pp_tuned": "Pure pursuit · Optuna-tuned gains", "rl_pure": "Pure RL",
-        "rl_lab8_v1": "RL+Lab 8 v1 (Nov 24)", "rl_lab8_dec9": "RL+Lab 8 · Dec 9 retrain", "rl_lab8_v2": "RL+Lab 8 v2",
-        "rl_lab8_op": "RL+Lab 8 v3 · Optuna settings", "rl_lab8_smo": "RL+Lab 8 v4 · late-pose data",
-        "rl_lab8_v5": "RL+Lab 8 v5 · terrain-trained (simulation only)",
-        "rl_pp_v1": "RL+PP v1 (Nov 24)", "rl_pp_dec9": "RL+PP · Dec 9 retrain", "rl_pp_op": "RL+PP v3 · Optuna settings",
-        "rl_pp_smo": "RL+PP v4 · late-pose data", "rl_pp_v5": "RL+PP v5 · terrain-trained (simulation only)",
+NAME = {"lab8": "<code>lab8</code> · Lab 8, k = 1", "lab8_tuned": "<code>lab8_tuned</code> · Lab 8, Optuna gains",
+        "pp": "<code>pp</code> · pure pursuit", "pp_tuned": "<code>pp_tuned</code> · pure pursuit, Optuna settings",
+        "rl_pure": "<code>rl_pure</code> · pure RL (not compared)",
+        "rl_lab8_v1": "<code>rl_lab8</code>, first version (not compared)", "rl_lab8_dec9": "<code>rl_lab8</code> · RL on Lab 8",
+        "rl_lab8_v2": "<code>rl_lab8_v2</code> (not compared)",
+        "rl_lab8_op": "<code>rl_lab8_op</code> · RL on Lab 8, Optuna settings",
+        "rl_lab8_smo": "<code>rl_lab8_smo</code> · RL on Lab 8, smooth",
+        "rl_lab8_v5": "<code>rl_lab8_v5</code> · terrain-trained (simulation only)",
+        "rl_pp_v1": "<code>rl_pp</code>, first version (not compared)", "rl_pp_dec9": "<code>rl_pp</code> · RL on pure pursuit",
+        "rl_pp_op": "<code>rl_pp_op</code> · RL on pure pursuit, Optuna settings",
+        "rl_pp_smo": "<code>rl_pp_smo</code> · RL on pure pursuit, smooth",
+        "rl_pp_v5": "<code>rl_pp_v5</code> · terrain-trained (simulation only)",
         "lab8_k8": "Lab 8 with k = 8 (best of the gain grid)", "pp_best": "Pure pursuit 0.4 s, 8 /s (best of the grid)"}
-FAMILY = {"lab8": "Lab 8", "pp": "Pure pursuit", "rl_lab8": "RL + Lab 8 (residual RL on Lab 8)",
-          "rl_pp": "RL + pure pursuit (residual RL on pure pursuit)", "rl": "Pure RL"}
+TEN = set(C.TEN)
+FAMILY = {"lab8": "Lab 8", "pp": "Pure pursuit", "rl_lab8": "RL on Lab 8 (residual RL)",
+          "rl_pp": "RL on pure pursuit (residual RL)", "rl": "Pure RL"}
 PATH = {"eight": "Figure-eight", "sine": "Sine", "spiral": "Spiral", "star": "Star (half size)", "star_round": "Rounded star",
         "star_full": "Full-size star", "sine_slow": "Sine, slow", "spiral_slow": "Spiral, slow", "star_slow": "Star, slow",
         "star_round_slow": "Rounded star, slow"}
@@ -79,6 +85,7 @@ def write(name, title, caption, headers, rows, notes, sources, first_col_wide=Fa
 
 
 RSF = read("real_slow_flat")
+RSF = RSF[RSF.controller_key.isin(TEN)].copy()      # the ten compared controllers
 REPRO = read("reproduction")
 
 
@@ -121,15 +128,14 @@ lab = RUNS[(RUNS.controller_key == "lab8") & (RUNS.speed == "slow") & RUNS.floor
 unc = RUNS[RUNS.floor == "flat-uncertain"].sort_values("start_time")
 smooth_rank = RSF[~RSF.chatters & (RSF.runs >= 3)].sort_values("median_rms_cm")
 write("real_slow_flat", "Results on the real robot: the slow paths on the flat floor.",
-      f"Every logged run of each controller version on the four slow paths (Dec 8–9; {int(RSF.runs.sum())} runs), with "
+      f"Every logged run of each of the ten compared controllers on the four slow paths ({int(RSF.runs.sum())} runs), with "
       "what MuJoCo and a model fitted to the robot's logs for this site predicted for the same runs. Lower is better; the best "
       "median is in bold.",
       ["Controller", "Runs", "Reached goal", "Median RMS error (cm)", "Range (cm)", "Turn jitter (rad/s per step)",
        "MuJoCo prediction (cm)", "Real ÷ MuJoCo", "Identified-model prediction (cm)"],
       rows,
       f"RMS error = root-mean-square distance between the tracked point (10 cm ahead of the wheel axle) and the timed reference "
-      f"point over the whole path. {ODOM} Short names: PP = pure pursuit; RL+Lab 8 and RL+PP = residual RL on Lab 8 and on "
-      "pure pursuit. Range = best–worst run. Reached goal = error below 5 cm within 3 s after the path ended. "
+      f"point over the whole path. {ODOM} Controller names are those of our repository (legend above). Range = best–worst run. Reached goal = error below 5 cm within 3 s after the path ended. "
       "Turn jitter = mean change of the turn-rate command between consecutive 50 ms commands (median over runs); "
       f"“chatters” marks a median above 0.06 (every chattering controller is at {F.jit(RSF[RSF.chatters].median_jitter_rad_s_per_step.min())} "
       f"or more, every smooth one at {F.jit(RSF[~RSF.chatters].median_jitter_rad_s_per_step.max())} or less). "
@@ -142,7 +148,7 @@ write("real_slow_flat", "Results on the real robot: the slow paths on the flat f
       "controllers, best median first: "
       + ", ".join(f"{C.SHORT[r.controller_key]} {F.cm(r.median_rms_cm)} cm" for r in smooth_rank.itertuples()) + ". "
       f"Not counted: {len(unc)} Lab 8 sine runs whose floor is uncertain ({', '.join(F.cm(x) for x in unc.rms_cm)} cm); "
-      f"with them Lab 8's median is {F.cm(lab.rms_cm.median())} cm (n = {len(lab)}). No pure-RL run used the slow paths.",
+      f"with them Lab 8's median is {F.cm(lab.rms_cm.median())} cm (n = {len(lab)}).",
       ["real_slow_flat", "runs"])
 
 # ================================================================== sim_to_real (ratios per controller)
@@ -198,7 +204,7 @@ write("sim_rank", "Which simulator predicts the robot?",
 # ================================================================== nominal_ladder
 LD = read("nominal_ladder")
 rows = []
-for ck in ["lab8", "pp", "rl_pure", "rl_lab8_v1", "rl_pp_v1"]:
+for ck in ["lab8", "pp"]:
     g = LD[LD.controller_key == ck].set_index("path")
     rows.append(("group", NAME[ck]))
     for p in [x for x in ["eight", "sine", "spiral", "star_full", "star", "star_round"] if x in g.index]:
@@ -207,17 +213,17 @@ for ck in ["lab8", "pp", "rl_pure", "rl_lab8_v1", "rl_pp_v1"]:
             (f"; {int(r.real_n - r.real_goals)} missed the goal)" if r.real_goals < r.real_n else ")")
         rows.append([PATH[p], F.cm3(r.ideal_cm), F.cm3(r.mujoco_cm), F.cm(r.gazebo_cm), F.cm(r.reallike_cm), real,
                      F.ratio(r.real_over_mujoco) if r.real_n else F.DASH])
-write("nominal_ladder", "From the ideal model to the robot: the full-speed paths.",
+write("nominal_ladder", "From the ideal model to the robot: the full-speed paths, classical controllers.",
       "RMS error (cm) of the same controller version on the same path, from the kinematic ideal model through MuJoCo and "
       "Gazebo to the real robot (flat floor).",
       ["Path", "Ideal model", "MuJoCo", "Gazebo", "Real-like model", "Real robot: median (runs)", "Real ÷ MuJoCo"],
       rows,
-      "Ideal model: kinematic unicycle, no delay, wheels capped at 0.228 m/s. Gazebo: the one logged Gazebo Classic run (Nov 24; "
-      "our ROS 2 node, full-size star). Real-like: our model with the measured 0.19 m/s wheel cap. "
+      "Ideal model: kinematic unicycle, no delay, wheels capped at 0.228 m/s. Gazebo: the one logged Gazebo Classic run "
+      "(our ROS 2 node, full-size star). Real-like: our model with the measured 0.19 m/s wheel cap. "
       "The full-speed paths ask a wheel for more than the robot's ≈0.19 m/s for much of the path, which dominates every "
       f"controller's real error. We added slow paths to account for this limit. {ODOM} "
       f"{int(LD[LD.real_n > 0].real_n.min())}–{int(LD[LD.real_n > 0].real_n.max())} runs per cell; "
-      "real ÷ MuJoCo uses the real median. RL+Lab 8 v1 and RL+PP v1 are the Nov 24 policies the robot ran on these paths.",
+      "real ÷ MuJoCo uses the real median.",
       ["nominal_ladder"])
 
 # ================================================================== sim_benchmark (Gen B held-out) + Gen A + residual check
@@ -230,8 +236,7 @@ def bget(ps, sim, ck, col="mean_rms_cm"):
     return float(x[col].iloc[0]) if len(x) else np.nan
 
 
-ctrls = ["lab8", "lab8_tuned", "pp", "pp_tuned", "rl_lab8_dec9", "rl_lab8_op", "rl_lab8_smo", "rl_lab8_v5", "rl_pp_dec9",
-         "rl_pp_op", "rl_pp_smo", "rl_pp_v5", "rl_pure"]
+ctrls = list(C.TEN)
 HO = "50 held-out paths"
 best = {s: min(ctrls, key=lambda c: bget(HO, s, c)) for s in ("MuJoCo", "delay 50 ms", "real-like")}
 best_slow = min(ctrls, key=lambda c: bget("4 slow paths", "real-like", c))
@@ -240,62 +245,25 @@ rows = []
 for fam, g in fam_groups(df_):
     rows.append(("group", FAMILY[fam]))
     for ck in g.controller_key:
-        extra = " *" if ck in ("rl_lab8_v5", "rl_pp_v5", "rl_pure") else ""
-        rows.append([NAME[ck] + extra] +
+        rows.append([NAME[ck]] +
                     [cell(F.cm3(bget(HO, s, ck)), "best" if best[s] == ck else "") for s in ("MuJoCo", "delay 50 ms", "real-like")] +
                     [F.jit(bget(HO, "delay 50 ms", ck, "mean_jitter_rad_s_per_step")), F.pct(bget(HO, "real-like", ck, "mean_at_limit_pct")),
                      cell(F.cm(bget("4 slow paths", "real-like", ck)), "best" if best_slow == ck else "")])
-write("sim_benchmark", "Simulation benchmark on held-out paths (Dec 9 controllers).",
+write("sim_benchmark", "Simulation benchmark on held-out paths (the ten compared controllers).",
       "Mean RMS error (cm) over 50 random paths on which no policy was trained and no gain was tuned, in three simulators, plus the "
       "real-like model on the 4 slow paths. Lower is better; the best value in each column is in bold.",
       ["Controller", "MuJoCo", "Delay 50 ms model", "Real-like model", "Turn jitter, delay 50 ms (rad/s per step)",
        "At a v/ω limit, real-like (%)", "Real-like, 4 slow paths"],
       rows,
-      "Re-run for this site with our code (sim/tune_classical.py) and the policy files of Dec 9; for the rows "
-      f"without * it reproduces results/classical_vs_rl.md ({repro('results/classical_vs_rl.md')}; data/reproduction.csv). "
-      "* = not in our table, computed for this site: v5 was trained on terrain with domain randomisation and never ran on the robot; "
-      "pure RL is the Nov 23 policy. The 50 held-out paths were used to choose the v3/v4 RL settings (never to fit weights or "
+      "Re-run for this site with our code (sim/tune_classical.py) and the policy files in policies/; it reproduces "
+      f"results/classical_vs_rl.md ({repro('results/classical_vs_rl.md')}; data/reproduction.csv). "
+      "The 50 held-out paths were used to choose the settings of the _op and _smo policies (never to fit weights or "
       "gains). Simulation only: the robot starts on the path and sees its true pose.",
       ["sim_benchmark"])
-ga = BEN[(BEN.generation == "A") & (BEN.path_set == "4 shared paths (full star)")]
-rows = []
-for ck in ["lab8", "lab8_k8", "pp", "pp_best", "rl_pure", "rl_lab8_v1", "rl_pp_v1"]:
-    def gv(sim):
-        x = ga[(ga.sim == sim) & (ga.controller_key == ck)]
-        return float(x.mean_rms_cm.iloc[0]) if len(x) else np.nan
-    rows.append([NAME[ck]] + [F.cm(gv(s)) for s in ("MuJoCo", "ideal", "delay 50 ms", "delay 100 ms", "delay 150 ms",
-                                                      "Gazebo (logged runs)")])
-write("sim_benchmark_gen_a", "How each controller copes with delay (Nov 24 benchmark).",
-      "Mean RMS error (cm) over the 4 shared test paths (figure-eight, full-size star, sine, spiral).",
-      ["Controller", "MuJoCo", "Ideal model", "50 ms delay", "100 ms delay", "150 ms delay", "Gazebo (logged runs)"],
-      rows,
-      "Delay = the kinematic model with commands applied 50/100/150 ms late and a 25 ms wheel lag. Gazebo = the 20 logged Gazebo "
-      "runs of Nov 24 (one per controller and path; our ROS 2 node). Re-run for this site with the policies of the time "
-      f"(pure RL Nov 23, residual v1 Nov 24); it reproduces results/controllers_compare.md ({repro('results/controllers_compare.md')}). "
-      "Pure pursuit barely changes with delay; high-gain Lab 8 (k = 8) is best up to 100 ms and unstable at 150 ms.",
-      ["sim_benchmark"])
-gr = BEN[BEN.path_set.str.startswith("100 held-out")]
-rows = []
-for ps in ["100 held-out paths"] + [p for p in gr.path_set.unique() if p != "100 held-out paths"]:
-    def gv(ck, col="mean_rms_cm"):
-        x = gr[(gr.path_set == ps) & (gr.controller_key == ck)]
-        return float(x[col].iloc[0]) if len(x) else np.nan
-    lab_ = "All 100 paths" if ps == "100 held-out paths" else ps.split(": ")[1].replace(" (20)", "") + " (20 paths)"
-    rows.append([lab_, F.cm(gv("lab8")), f"{F.cm(gv('rl_lab8_v1'))} ({int(gv('rl_lab8_v1', 'lower_than_base_paths'))})",
-                 F.cm(gv("pp")), f"{F.cm(gv('rl_pp_v1'))} ({int(gv('rl_pp_v1', 'lower_than_base_paths'))})"])
-write("residual_check", "Does the learned correction help? (MuJoCo, held-out paths)",
-      "Mean RMS error (cm) of each base controller and of the same controller plus the v1 residual policy on 100 random held-out "
-      "paths; in brackets, on how many paths the residual version was better.",
-      ["Paths", "Lab 8", "RL+Lab 8 v1 (better on)", "Pure pursuit", "RL+PP v1 (better on)"],
-      rows,
-      f"Simulation only (MuJoCo, the training simulator). Re-run for this site; it reproduces results/residual_check.md "
-      f"({repro('results/residual_check.md')}). The "
-      "held-out paths come from the same generator families as the v1 training paths (different random seed).",
-      ["sim_benchmark"])
-
 # ================================================================== uneven_vs_flat
 UV = read("uneven_vs_flat")
 rows = []
+UV = UV[UV.controller_key.isin(TEN)]
 for fam, g in fam_groups(UV):
     for ck in g.controller_key.unique():
         h = UV[UV.controller_key == ck].set_index("path")
@@ -313,8 +281,8 @@ n_up = int((UV.uneven_median_cm > UV.flat_median_cm).sum())
 UNF = FACTS[FACTS.topic == "terrain"]
 p2 = float(UNF.loc["sign test p, two-sided", "value"])
 write("uneven_vs_flat", "Uneven floor vs flat floor (real robot, slow paths).",
-      f"Median RMS error (cm; runs in brackets) of the same controller version on the same path on the flat floor (Dec 8–9) and "
-      f"on the uneven floor (Dec 9). The uneven floor was worse in {n_up} of {len(UV)} cells.",
+      f"Median RMS error (cm; runs in brackets) of the same controller version on the same path on the flat floor and "
+      f"on the uneven floor. The uneven floor was worse in {n_up} of {len(UV)} cells.",
       ["Controller", "Sine: flat", "Sine: uneven", "Spiral: flat", "Spiral: uneven", "Star: flat", "Star: uneven",
        "Uneven worse in"],
       rows,
@@ -322,13 +290,13 @@ write("uneven_vs_flat", "Uneven floor vs flat floor (real robot, slow paths).",
       "sessions. The controllers ran unchanged on both floors (none used the IMU), and errors are by wheel odometry, which does "
       "not see wheel slip. What the uneven floor was is not documented; on it the robot's IMU recorded pitch changes of at "
       f"most {F.num(float(FACTS.loc['imu uneven pitch_change_max_deg', 'value']), 1)}° and roll changes of at most "
-      f"{F.num(float(FACTS.loc['imu uneven roll_change_max_deg', 'value']), 1)}° (data/imu.csv). No v1 policy and no rounded "
+      f"{F.num(float(FACTS.loc['imu uneven roll_change_max_deg', 'value']), 1)}° (data/imu.csv). No rounded "
       "star ran on the uneven floor.",
       ["uneven_vs_flat"])
 
 # ================================================================== jitter (flat, slow)
 JT = read("jitter")
-jf = JT[JT.floor == "flat"].copy()
+jf = JT[(JT.floor == "flat") & JT.controller_key.isin(TEN)].copy()
 rows = []
 for grp, title in ((False, "Smooth"), (True, "Chattering")):
     g = jf[jf.chatters == grp].sort_values("jitter_median")
@@ -340,7 +308,7 @@ for grp, title in ((False, "Smooth"), (True, "Chattering")):
                      F.pct(r.residual_at_edge_pct) if not np.isnan(r.residual_at_edge_pct) else F.DASH,
                      F.jit(r.sim_mujoco), F.jit(r.sim_identified)])
 write("jitter", "Who chatters: turn-command jitter on the real robot.",
-      "Slow paths, flat floor (Dec 8–9), medians over runs, sorted by jitter. The same controllers in MuJoCo and in the model "
+      "Slow paths, flat floor, medians over runs, sorted by jitter. The same controllers in MuJoCo and in the model "
       "identified from the robot logs, for comparison.",
       ["Controller", "Runs", "Turn jitter (rad/s per step; range)", "Turn reversals per s", "Heading wobble (°)",
        "Ticks asking a wheel for ≥ 0.19 m/s (%)", "RL correction at its band edge (% of ticks)", "Jitter in MuJoCo",
@@ -351,19 +319,24 @@ write("jitter", "Who chatters: turn-command jitter on the real robot.",
       "of the odometry heading around its 1 s moving average. Band edge: the residual policies may add at most ±Δω to their "
       "base controller's turn command; a policy that sits at +Δω or −Δω most of the time acts like a switch. Simulated jitter: "
       "median over the 4 slow paths. Five of the six chattering controllers with 3 or more runs swing the turn command at "
-      "about 1 Hz (spectral peak 1.09–1.25 Hz; the single RL+Lab 8 v1 run: 1.41 Hz); tuned pure pursuit and RL+PP v1 wobble "
+      "about 1 Hz (spectral peak 1.09–1.25 Hz); pp_tuned wobbles "
       "without a clear peak. MuJoCo shows no chatter for any controller; the identified model (150 ms delay) shows it for "
-      "exactly the ones that chatter on the robot. PP = pure pursuit. Uneven-floor values are in data/jitter.csv.",
+      "exactly the ones that chatter on the robot. Uneven-floor values are in data/jitter.csv.",
       ["jitter"])
-JG = read("jitter_groups")
-jg = JG[JG.run_set != "all slow runs"]
+# what the chatter costs: recomputed here from runs.csv for the ten compared controllers only
+_sl = RUNS[(RUNS.env == "real") & (RUNS.speed == "slow") & (RUNS.floor != "flat-uncertain") & RUNS.controller_key.isin(TEN)]
 rows = []
-for _, r in jg.sort_values("group", ascending=False).iterrows():
-    rows.append([r.group.capitalize(), cell(e(r.controllers), "wrap-cell l"), str(r.runs), F.jit(r.jitter_median), F.cm(r.rms_median_cm),
-                 f"{r.runs_over_5cm} ({F.pct(r.runs_over_5cm_pct)} %)", f"{r.no_goal} ({F.pct(r.no_goal_pct)} %)",
-                 F.pct(r.wheel_ge_0p19_median_pct), F.num(r.heading_wobble_median_deg, 1)])
+for chat, title in ((False, "Smooth"), (True, "Chattering")):
+    keys = [k for k in C.TEN if (k not in C.SMOOTH) == chat]
+    g = _sl[_sl.controller_key.isin(keys)]
+    over, miss = int((g.rms_cm > 5).sum()), int((~g.reached_goal).sum())
+    rows.append([title, cell(", ".join(f"<code>{C.SHORT[k]}</code>" for k in keys), "wrap-cell l"), str(len(g)),
+                 F.jit(g.jitter_rad_s_per_step.median()), F.cm(g.rms_cm.median()),
+                 f"{over} ({F.pct(100 * over / len(g))} %)", f"{miss} ({F.pct(100 * miss / len(g))} %)",
+                 F.pct(g.wheel_ge_0p19_pct.median()), F.num(g.heading_wobble_deg.median(), 1)])
 write("jitter_groups", "What the chatter costs.",
-      "All real-robot slow-path runs (flat and uneven floor), grouped by whether the controller chatters.",
+      "All real-robot slow-path runs of the ten compared controllers (flat and uneven floor), grouped by whether the "
+      "controller chatters.",
       ["Group", "Controllers", "Runs", "Median jitter (rad/s per step)", "Median RMS (cm)", "Runs above 5 cm",
        "Runs that missed the goal", "Ticks asking a wheel for ≥ 0.19 m/s (median %)", "Heading wobble (median °)"],
       rows,
@@ -371,22 +344,7 @@ write("jitter_groups", "What the chatter costs.",
       "robot tops out near 0.19 m/s, so chattering runs saturate more, fall behind and miss the goal more often. The groups mix "
       f"controllers, paths and floors, so this shows an association, not a controlled comparison. {ODOM} The 3 floor-uncertain "
       "runs are left out.",
-      ["jitter_groups"])
-GV = read("jitter_gazebo_vs_real")
-rows = []
-for _, r in GV.iterrows():
-    rows.append([NAME[r.controller_key], F.jit(r.gazebo_jitter_per_row), F.jit(r.gazebo_jitter_per_0p1s),
-                 F.jit(r.real_jitter_per_50ms), F.jit(r.real_jitter_per_0p1s), F.ratio(r.gazebo_jitter_per_0p1s / r.real_jitter_per_0p1s)])
-write("jitter_gazebo_vs_real", "Jitter in Gazebo vs on the robot: compare on the same time step.",
-      "Same controller versions on the same full-speed paths (Gazebo: 4 runs each, Nov 24; robot: flat floor).",
-      ["Controller", "Gazebo, per logged row", "Gazebo, per 0.1 s", "Robot, per 50 ms", "Robot, per 0.1 s",
-       "Gazebo ÷ robot (0.1 s)"],
-      rows,
-      "Medians over runs, rad/s. Gazebo's simulated clock moved in 0.1 s jumps and the 20 Hz node ran twice per jump on the "
-      "same pose, so it logged two rows per 0.1 s and effectively controlled at 10 Hz; the robot logged one row per 50 ms. Our "
-      "Gazebo jitter numbers are per logged row and cannot be compared with the robot's per-50 ms jitter; on the common "
-      "0.1 s step Gazebo matches the robot for Lab 8 and overstates the RL zigzag.",
-      ["jitter_gazebo_vs_real"])
+      ["runs", "jitter"])
 
 # ================================================================== lab8_vs_pp (per path and environment)
 LP = read("lab8_vs_pp")
@@ -448,7 +406,7 @@ write("lab8_vs_pp_robot", "Lab 8 vs pure pursuit on the robot.",
       "Pure pursuit's speed loop (gain 4 /s on the distance it is behind, against Lab 8's 1 /s) asks for wheel speeds above the "
       "robot's ≈0.19 m/s top speed far more often; the real wheels cannot deliver them, so it falls behind and occasionally "
       "runs away (the misses: half star, rounded star, and one slow spiral run). It is also less sensitive to delay, so it "
-      f"loses less than Lab 8 on the way from MuJoCo to the robot. {ODOM} Lab 8's two misses were on the full-size star of Dec 6.",
+      f"loses less than Lab 8 on the way from MuJoCo to the robot. {ODOM} Lab 8's two misses were on the full-size star, before it was halved to fit the floor.",
       ["real_slow_flat", "jitter", "runs", "lab8_vs_pp"])
 
 # ================================================================== plant_id
@@ -499,23 +457,12 @@ write("ablation", "Which difference between simulator and robot causes what (sim
       "commanded speed, capped at 0.19 m/s. Removing only the delay removes the chatter of the aggressive controllers; removing "
       "the 6 % speed shortfall removes most of Lab 8's steady lag behind schedule (negative along-track error = behind); the "
       "cap matters little on the slow paths (it dominates the full-speed ones). Simulation only, computed for this site. "
-      f"The other {AB.controller_key.nunique() - len(AB_SHOWN)} controllers (the Dec 9 policies and RL+PP v3/v4) are in "
+      f"The other {AB.controller_key.nunique() - len(AB_SHOWN)} controllers (rl_lab8, rl_pp, rl_pp_op and rl_pp_smo) are in "
       "data/ablation.csv and show the same pattern.",
       ["ablation"])
 
-# ================================================================== sessions
-SE = read("sessions")
-rows = []
-for _, r in SE.iterrows():
-    rows.append([e(r.session), str(r.runs), f"{r.goals}/{r.runs}", F.cm(r.median_rms_cm), F.cm(r.best_rms_cm),
-                 cell(e(r.paths.replace("_", " ")), "wrap-cell l"), cell(e(r.controllers), "wrap-cell l")])
-write("sessions", "The robot sessions.", f"All {int(SE.runs.sum())} logged real-robot runs, by session (local times in the "
-      "data file).", ["Session", "Runs", "Reached goal", "Median RMS (cm)", "Best run (cm)", "Paths", "Controllers"], rows,
-      "Sessions differ in paths and controllers, so their medians show a trend (the full-speed paths of Dec 6–7 vs the slow "
-      f"paths from Dec 8), not a controlled comparison. {ODOM}", ["sessions"])
-
 # ================================================================== failures (runs that missed the goal)
-rr = RUNS[RUNS.env == "real"]
+rr = RUNS[(RUNS.env == "real") & RUNS.controller_key.isin(TEN)]
 rows = []
 for fam, g in fam_groups(rr.drop_duplicates("controller_key")[["controller_key"]]):
     for ck in g.controller_key:
@@ -529,11 +476,10 @@ for fam, g in fam_groups(rr.drop_duplicates("controller_key")[["controller_key"]
 nmiss = int((~rr.reached_goal).sum())
 ppf = int((~rr.reached_goal & rr.family.isin(["pp", "rl_pp"])).sum())
 write("failures", "Which runs missed the goal.",
-      f"The {nmiss} of {len(rr)} real-robot runs that ended “settle time over” (error still above 5 cm 3 s after the path ended), by "
-      f"controller version; {ppf} of them used pure pursuit or RL + pure pursuit.",
+      f"The {nmiss} of {len(rr)} real-robot runs of the ten compared controllers that ended “settle time over” (error still above 5 cm 3 s after the path ended), by "
+      f"controller; {ppf} of them used pure pursuit or RL on pure pursuit.",
       ["Controller", "Runs (all paths)", "Missed the goal", "Where (path, runs)", "Median RMS of the missed runs (cm)"], rows,
-      "Lab 8's two misses were on the full-size star on Dec 6, which did not fit the lab floor; we halved the star "
-      "that evening. In "
+      "Lab 8's two misses were on the full-size star, which did not fit the lab floor; we then halved the star. In "
       f"{int(((~rr.reached_goal) & (rr.odom_longest_freeze_s >= 5)).sum())} of the misses the odometry froze for 5 s or more "
       f"({', '.join(F.num(x, 1) for x in sorted(rr[(~rr.reached_goal) & (rr.odom_longest_freeze_s >= 5)].odom_longest_freeze_s))} s) "
       f"while the robot was told to move. Every run is listed in data/runs.csv. {ODOM}",
@@ -543,4 +489,5 @@ write("failures", "Which runs missed the goal.",
 print("wrote", len(WRITTEN), "tables:", ", ".join(WRITTEN))
 for p in C.TABLES.glob("*.html"):
     if p.stem not in WRITTEN:
-        print("note: not written by this script (left alone):", p.name)
+        p.unlink()
+        print("removed stale table:", p.name)

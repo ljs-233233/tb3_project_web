@@ -1,6 +1,6 @@
 <svg class="diagram" viewBox="0 0 1200 512" role="img" aria-labelledby="design-residual-t design-residual-d" xmlns="http://www.w3.org/2000/svg">
 <title id="design-residual-t">Residual RL: a trusted controller drives, a small network may only nudge it</title>
-<desc id="design-residual-d">Every 50 ms in the ROS node, with plain NumPy: from the odometry pose and the reference (now and 8 points over the next second), the base controller, Lab 8 or pure pursuit, computes its command v_b, omega_b. The policy sees 25 numbers in the robot's frame: the tracking error, a 1 s preview of the reference, the reference velocity, its own last command and the base command. A network with two hidden layers of 256 tanh units (72,962 weights) outputs two numbers, clipped to between -1 and 1 and scaled by the correction band, plus or minus 0.05 m/s and 0.5 rad/s for the first version (each later policy stores its own band). The correction is added to the base command and the sum is clipped to the robot's limits, 0.22 m/s and 2.0 rad/s, then published on /cmd_vel. Pure RL has no base controller: its two outputs are scaled straight to the limits. Bottom left, training only: PPO in MuJoCo MJX with 2,048 simulated robots at once (4,096 for pure RL); the reward is high when the tracked point is on the reference (two exponentials with 5 cm and 1 cm scales) minus small penalties for changing the command; the network starts near zero, so training starts at the base controller; the v4 policies saw poses 0 to 100 ms old, sometimes not updated, while the reward used the true pose. Bottom right: the final command can never leave the band around the base command.</desc>
+<desc id="design-residual-d">Every 50 ms in the ROS node, with plain NumPy: from the odometry pose and the reference (now and 8 points over the next second), the base controller, Lab 8 or pure pursuit, computes its command v_b, omega_b. The policy sees 25 numbers in the robot's frame: the tracking error, a 1 s preview of the reference, the reference velocity, its own last command and the base command. A network with two hidden layers of 256 tanh units (72,962 weights) outputs two numbers, clipped to between -1 and 1 and scaled by the correction band, plus or minus 0.05 m/s and 0.5 rad/s for the first version (each later policy stores its own band). The correction is added to the base command and the sum is clipped to the robot's limits, 0.22 m/s and 2.0 rad/s, then published on /cmd_vel. Bottom left, training only: PPO in MuJoCo MJX with 2,048 simulated robots at once; the reward is high when the tracked point is on the reference (two exponentials with 5 cm and 1 cm scales) minus small penalties for changing the command; the network starts near zero, so training starts at the base controller; the smo policies saw poses 0 to 100 ms old, sometimes not updated, while the reward used the true pose. Bottom right: the final command can never leave the band around the base command.</desc>
 
 <defs>
 <marker id="design-residual-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#5b47e0"/></marker>
@@ -37,7 +37,7 @@
 <rect class="d-box" x="848" y="182" width="150" height="88" rx="12"/>
 <text class="d-bt" x="862" y="208">Scale to band</text>
 <text class="d-bs" x="862" y="228">Δv·a₀, Δω·a₁</text>
-<text class="d-bs" x="862" y="246">v1: ±0.05 m/s,</text>
+<text class="d-bs" x="862" y="246">rl_lab8: ±0.05 m/s,</text>
 <text class="d-bs" x="862" y="264">±0.5 rad/s</text>
 <rect class="d-box" x="1034" y="74" width="146" height="78" rx="12"/>
 <text class="d-bt" x="1048" y="100">Clip to limits</text>
@@ -60,13 +60,12 @@
 <path class="d-flow" d="M1107 152 L1107 222" marker-end="url(#design-residual-a)"/>
 <text class="d-mono" x="1107" y="244" text-anchor="middle">/cmd_vel</text>
 <text class="d-small" x="1107" y="262" text-anchor="middle">to the robot, 20 Hz</text>
-<text class="d-small" x="462" y="298">Pure RL instead: no base controller (23 inputs); v = 0.22 a₀, ω = 2.0 a₁, so the network has full authority.</text>
 <rect class="d-lane" x="0" y="332" width="770" height="180" rx="16"/>
-<text class="d-lt" x="22" y="364">Training only: PPO in MuJoCo MJX, 2,048 robots at once (pure RL 4,096)</text>
+<text class="d-lt" x="22" y="364">Training only: PPO in MuJoCo MJX, 2,048 robots at once</text>
 <text class="d-bs" x="22" y="392">Reward per step: high when the tracked point is on the reference</text>
 <text class="d-bs" x="22" y="410">(two exponentials, 5 cm and 1 cm scales), minus small penalties for changing the command.</text>
 <text class="d-bs" x="22" y="436">The network's last layer starts near zero, so training starts from the base controller.</text>
-<text class="d-bs" x="22" y="462">v4 (late-pose data): the pose the policy and its base see is 0–100 ms old and sometimes</text>
+<text class="d-bs" x="22" y="462">smo policies (late-pose data): the pose the policy and its base see is 0–100 ms old and sometimes</text>
 <text class="d-bs" x="22" y="480">not updated, like odometry over WiFi; the reward always uses the true pose.</text>
 <rect class="d-lane" x="790" y="332" width="410" height="180" rx="16"/>
 <text class="d-lt" x="812" y="364">The envelope</text>

@@ -67,22 +67,32 @@ NOMINAL = ["eight", "sine", "spiral", "star_full", "star", "star_round"]
 
 # ----------------------------------------------------------------- names (the deck's, presentation/figures/style.py)
 # Controller key = logged controller name with the RL policy version resolved (fig_real.py ckey_of).
-SHORT = {"lab8": "Lab 8", "lab8_tuned": "Lab 8 tuned", "pp": "PP", "pp_tuned": "PP tuned", "rl_pure": "Pure RL",
-         "rl_lab8_v1": "RL+Lab 8 v1", "rl_lab8_dec9": "RL+Lab 8 Dec 9", "rl_lab8_v2": "RL+Lab 8 v2",
-         "rl_lab8_op": "RL+Lab 8 v3", "rl_lab8_smo": "RL+Lab 8 v4", "rl_lab8_v5": "RL+Lab 8 v5",
-         "rl_pp_v1": "RL+PP v1", "rl_pp_dec9": "RL+PP Dec 9", "rl_pp_op": "RL+PP v3", "rl_pp_smo": "RL+PP v4",
-         "rl_pp_v5": "RL+PP v5"}
-LONG = {"lab8": "Lab 8 (point-offset controller, gains k = 1)", "lab8_tuned": "Lab 8 · Optuna-tuned gains",
-        "pp": "Pure pursuit", "pp_tuned": "Pure pursuit · Optuna-tuned gains", "rl_pure": "Pure RL",
-        "rl_lab8_v1": "RL + Lab 8 v1 (Nov 24)", "rl_lab8_dec9": "RL + Lab 8 · Dec 9 retrain",
-        "rl_lab8_v2": "RL + Lab 8 v2", "rl_lab8_op": "RL + Lab 8 v3 · Optuna settings",
-        "rl_lab8_smo": "RL + Lab 8 v4 · late-pose data",
-        "rl_lab8_v5": "RL + Lab 8 v5 · terrain-trained (simulation only)",
-        "rl_pp_v1": "RL + pure pursuit v1 (Nov 24)", "rl_pp_dec9": "RL + pure pursuit · Dec 9 retrain",
-        "rl_pp_op": "RL + pure pursuit v3 · Optuna settings", "rl_pp_smo": "RL + pure pursuit v4 · late-pose data",
-        "rl_pp_v5": "RL + pure pursuit v5 · terrain-trained (simulation only)"}
+# Names as in our repository (README.md, policies/*.npz). The ten controllers of the comparison keep the
+# repository's own names; the earlier policy versions that the comparison leaves out get a bracketed note.
+SHORT = {"lab8": "lab8", "lab8_tuned": "lab8_tuned", "pp": "pp", "pp_tuned": "pp_tuned", "rl_pure": "rl_pure",
+         "rl_lab8_v1": "rl_lab8 (first version)", "rl_lab8_dec9": "rl_lab8", "rl_lab8_v2": "rl_lab8_v2",
+         "rl_lab8_op": "rl_lab8_op", "rl_lab8_smo": "rl_lab8_smo", "rl_lab8_v5": "rl_lab8_v5",
+         "rl_pp_v1": "rl_pp (first version)", "rl_pp_dec9": "rl_pp", "rl_pp_op": "rl_pp_op", "rl_pp_smo": "rl_pp_smo",
+         "rl_pp_v5": "rl_pp_v5"}
+LONG = {"lab8": "Lab 8 point-offset controller, gain k = 1", "lab8_tuned": "Lab 8 with Optuna-tuned gains",
+        "pp": "Pure pursuit, adapted to timed paths", "pp_tuned": "Pure pursuit with Optuna-tuned settings",
+        "rl_pure": "Pure RL (network outputs v and \u03c9 directly; not part of the comparison)",
+        "rl_lab8_v1": "Residual RL on Lab 8, first version (replaced by rl_lab8; not part of the comparison)",
+        "rl_lab8_dec9": "Residual RL on Lab 8, hand-set band \u00b10.05 m/s / \u00b10.5 rad/s",
+        "rl_lab8_v2": "Residual RL on Lab 8, narrow band (not part of the comparison)",
+        "rl_lab8_op": "Residual RL on Lab 8, settings chosen by Optuna",
+        "rl_lab8_smo": "Residual RL on Lab 8, trained on late poses (smooth)",
+        "rl_lab8_v5": "Residual RL on Lab 8, terrain-trained (simulation only)",
+        "rl_pp_v1": "Residual RL on pure pursuit, first version (replaced by rl_pp; not part of the comparison)",
+        "rl_pp_dec9": "Residual RL on pure pursuit, hand-set band \u00b10.05 m/s / \u00b10.5 rad/s",
+        "rl_pp_op": "Residual RL on pure pursuit, settings chosen by Optuna",
+        "rl_pp_smo": "Residual RL on pure pursuit, trained on late poses (smooth)",
+        "rl_pp_v5": "Residual RL on pure pursuit, terrain-trained (simulation only)"}
+# the ten controllers the site compares (every one drove the slow paths on the robot)
+TEN = ["lab8", "lab8_tuned", "pp", "pp_tuned", "rl_lab8_dec9", "rl_lab8_op", "rl_lab8_smo", "rl_pp_dec9",
+       "rl_pp_op", "rl_pp_smo"]
 LABEL = SHORT
-FAMILY_LABEL = {"lab8": "Lab 8", "pp": "Pure pursuit", "rl_lab8": "RL + Lab 8", "rl_pp": "RL + pure pursuit",
+FAMILY_LABEL = {"lab8": "Lab 8", "pp": "Pure pursuit", "rl_lab8": "RL on Lab 8", "rl_pp": "RL on pure pursuit",
                 "rl": "Pure RL"}
 # family order and variant order of the team's deck (style.py FAMILY_ORDER, VARIANTS)
 ORDER = ["lab8", "lab8_tuned", "pp", "pp_tuned", "rl_lab8_v1", "rl_lab8_dec9", "rl_lab8_v2", "rl_lab8_op",

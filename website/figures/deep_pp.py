@@ -5,7 +5,7 @@ pp-star-tip.png         one tip of the half-size star, simulated on the ideal un
                         speed and turn commands and the tracked point's error. Computed for this site; the same
                         model and code as website/analysis/16_pp_mechanism.py (checked against
                         docs/data/lab8_vs_pp_ideal.csv below).
-pp-real-divergence.png  the real pure-pursuit run on the slow spiral that diverged (Dec 8): the faster wheel's
+pp-real-divergence.png  the real pure-pursuit run on the slow spiral that diverged: the faster wheel's
                         commanded speed against the robot's top wheel speed, and the error (odometry), next to
                         the second pure-pursuit run on the same path.
 
@@ -205,10 +205,10 @@ def divergence():
     ax.set_xlabel("Time in the run (s)")
     ok = "reached the goal" if bool(runs.loc[other, "reached_goal"]) else "missed the goal"
     h = [Line2D([], [], color=c, lw=W.px(1.6),
-                label=f"Pure pursuit, run of 14:00 ({fmt_cm(runs.loc[rid, 'rms_cm'])} cm RMS, missed the goal): "
+                label=f"Pure pursuit, the run that diverged ({fmt_cm(runs.loc[rid, 'rms_cm'])} cm RMS, missed the goal): "
                       "faster wheel's commanded speed (top), error (bottom)"),
          Line2D([], [], color=W.REF, lw=W.px(1.6),
-                label=f"Same controller and path, run of 15:11 ({fmt_cm(runs.loc[other, 'rms_cm'])} cm RMS, {ok}): error"),
+                label=f"Same controller and path, the repeat run ({fmt_cm(runs.loc[other, 'rms_cm'])} cm RMS, {ok}): error"),
          Line2D([], [], color=W.REF, lw=W.px(5), alpha=0.6, label="speed of the reference point")]
     fig.legend(handles=h, loc="outside upper left", ncol=1, frameon=False)
     W.save(fig, "pp-real-divergence")

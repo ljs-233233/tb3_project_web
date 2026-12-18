@@ -61,6 +61,8 @@ h2 { font-size: clamp(30px, 3.8vw, 44px); font-weight: 800; letter-spacing: -0.0
 h3 { font-size: clamp(21px, 2.1vw, 26px); margin-top: 1.8em; }
 h4 { font-size: 18px; margin-top: 1.4em; }
 code, kbd { font-family: var(--mono); font-size: 0.86em; background: var(--paper2); padding: 0.1em 0.35em; border-radius: 6px; overflow-wrap: anywhere; }
+/* controller names (lab8_tuned, rl_pp_smo, ...) stay on one line inside tables and stats */
+td code, th code, .stat code, summary code { overflow-wrap: normal; white-space: nowrap; }
 pre { font-family: var(--mono); font-size: 14px; line-height: 1.55; overflow-x: auto; background: var(--card); border: 1px solid var(--grid); border-radius: 10px; padding: 14px 16px; }
 pre code { background: none; padding: 0; font-size: inherit; overflow-wrap: normal; }
 hr { border: 0; border-top: 1px solid var(--grid); margin: 2.5em 0; }

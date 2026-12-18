@@ -3,20 +3,18 @@
 <thead><tr><th scope="col" class=l>Controller</th><th scope="col">Real median (runs)</th><th scope="col">MuJoCo</th><th scope="col">Gazebo-like</th><th scope="col">Delay 50 ms model</th><th scope="col">Real-like model</th><th scope="col">Identified model</th></tr></thead>
 <tbody>
 <tr class="group"><td colspan="7" data-l="">Lab 8</td></tr>
-<tr><td class="l">Lab 8 (gains k = 1)</td><td>1.36 (6)</td><td>6.7×</td><td>2.2×</td><td>3.5×</td><td>1.21×</td><td>1.04×</td></tr>
-<tr><td class="l">Lab 8 · Optuna-tuned gains <span class="pill warn">chatters</span></td><td>1.26 (5)</td><td>47×</td><td>2.0×</td><td>22×</td><td>5.6×</td><td>0.95×</td></tr>
+<tr><td class="l"><code>lab8</code> · Lab 8, k = 1</td><td>1.36 (6)</td><td>6.7×</td><td>2.2×</td><td>3.5×</td><td>1.21×</td><td>1.04×</td></tr>
+<tr><td class="l"><code>lab8_tuned</code> · Lab 8, Optuna gains <span class="pill warn">chatters</span></td><td>1.26 (5)</td><td>47×</td><td>2.0×</td><td>22×</td><td>5.6×</td><td>0.95×</td></tr>
 <tr class="group"><td colspan="7" data-l="">Pure pursuit</td></tr>
-<tr><td class="l">Pure pursuit</td><td>2.49 (5)</td><td>1.61×</td><td>1.37×</td><td>1.47×</td><td>1.17×</td><td>1.10×</td></tr>
-<tr><td class="l">Pure pursuit · Optuna-tuned gains <span class="pill warn">chatters</span></td><td>26.8 (7)</td><td>240×</td><td>40×</td><td>178×</td><td>19×</td><td>8.8×</td></tr>
-<tr class="group"><td colspan="7" data-l="">RL + Lab 8 (residual RL on Lab 8)</td></tr>
-<tr><td class="l">RL+Lab 8 v1 (Nov 24) <span class="pill warn">chatters</span></td><td>7.54 (1)</td><td>954×</td><td>9.9×</td><td>96×</td><td>20×</td><td>7.4×</td></tr>
-<tr><td class="l">RL+Lab 8 · Dec 9 retrain <span class="pill warn">chatters</span></td><td>6.31 (5)</td><td>1,094×</td><td>7.3×</td><td>269×</td><td>19×</td><td>6.6×</td></tr>
-<tr><td class="l">RL+Lab 8 v3 · Optuna settings <span class="pill warn">chatters</span></td><td>0.86 (5)</td><td>109×</td><td>1.20×</td><td>27×</td><td>2.4×</td><td>0.96×</td></tr>
-<tr><td class="l">RL+Lab 8 v4 · late-pose data</td><td>1.01 (5)</td><td>5.0×</td><td>2.3×</td><td>4.7×</td><td>1.72×</td><td>1.14×</td></tr>
-<tr class="group"><td colspan="7" data-l="">RL + pure pursuit (residual RL on pure pursuit)</td></tr>
-<tr><td class="l">RL+PP v1 (Nov 24) <span class="pill warn">chatters</span></td><td>7.65 (1)</td><td>189×</td><td>11×</td><td>119×</td><td>25×</td><td>6.2×</td></tr>
-<tr><td class="l">RL+PP · Dec 9 retrain <span class="pill warn">chatters</span></td><td>1.34 (5)</td><td>33×</td><td>1.94×</td><td>21×</td><td>3.2×</td><td>1.03×</td></tr>
-<tr><td class="l">RL+PP v3 · Optuna settings <span class="pill warn">chatters</span></td><td>8.96 (4)</td><td>454×</td><td>10×</td><td>49×</td><td>19×</td><td>6.6×</td></tr>
-<tr><td class="l">RL+PP v4 · late-pose data</td><td>0.97 (4)</td><td>2.7×</td><td>2.1×</td><td>2.7×</td><td>1.93×</td><td>1.35×</td></tr>
+<tr><td class="l"><code>pp</code> · pure pursuit</td><td>2.49 (5)</td><td>1.61×</td><td>1.37×</td><td>1.47×</td><td>1.17×</td><td>1.10×</td></tr>
+<tr><td class="l"><code>pp_tuned</code> · pure pursuit, Optuna settings <span class="pill warn">chatters</span></td><td>26.8 (7)</td><td>240×</td><td>40×</td><td>178×</td><td>19×</td><td>8.8×</td></tr>
+<tr class="group"><td colspan="7" data-l="">RL on Lab 8 (residual RL)</td></tr>
+<tr><td class="l"><code>rl_lab8</code> · RL on Lab 8 <span class="pill warn">chatters</span></td><td>6.31 (5)</td><td>1,094×</td><td>7.3×</td><td>269×</td><td>19×</td><td>6.6×</td></tr>
+<tr><td class="l"><code>rl_lab8_op</code> · RL on Lab 8, Optuna settings <span class="pill warn">chatters</span></td><td>0.86 (5)</td><td>109×</td><td>1.20×</td><td>27×</td><td>2.4×</td><td>0.96×</td></tr>
+<tr><td class="l"><code>rl_lab8_smo</code> · RL on Lab 8, smooth</td><td>1.01 (5)</td><td>5.0×</td><td>2.3×</td><td>4.7×</td><td>1.72×</td><td>1.14×</td></tr>
+<tr class="group"><td colspan="7" data-l="">RL on pure pursuit (residual RL)</td></tr>
+<tr><td class="l"><code>rl_pp</code> · RL on pure pursuit <span class="pill warn">chatters</span></td><td>1.34 (5)</td><td>33×</td><td>1.94×</td><td>21×</td><td>3.2×</td><td>1.03×</td></tr>
+<tr><td class="l"><code>rl_pp_op</code> · RL on pure pursuit, Optuna settings <span class="pill warn">chatters</span></td><td>8.96 (4)</td><td>454×</td><td>10×</td><td>49×</td><td>19×</td><td>6.6×</td></tr>
+<tr><td class="l"><code>rl_pp_smo</code> · RL on pure pursuit, smooth</td><td>0.97 (4)</td><td>2.7×</td><td>2.1×</td><td>2.7×</td><td>1.93×</td><td>1.35×</td></tr>
 </tbody></table>
-<p class="tnote">MuJoCo: the GPU simulator the RL policies were trained in (about 25 ms motor response, no delay, true pose). Gazebo-like: MuJoCo with the controller run twice per 0.1 s on a 50 ms-old pose, our description of Gazebo's timing. Delay 50 ms model: the kinematic model with one 50 ms step of command delay used to tune and select the controllers. Real-like: our model (50 ms delay, 0.18 s wheel lag, 0.19 m/s wheel cap). Identified model: fitted for this site to the robot logs (150 ms delay, 50 ms lag, 94 % of the commanded wheel speed, 0.19 m/s cap). The smooth controllers degrade least; the chattering ones (marked) lose the most. Real-robot errors are measured by the robot's own wheel odometry (no ground truth). 1–7 runs per controller. Source: <a href="{{root}}data/real_slow_flat.csv">data/real_slow_flat.csv</a> (computed for this site from our logs and simulators; see the <a href="{{root}}data/index.html">data page</a>).</p></div>
+<p class="tnote">MuJoCo: the GPU simulator the RL policies were trained in (about 25 ms motor response, no delay, true pose). Gazebo-like: MuJoCo with the controller run twice per 0.1 s on a 50 ms-old pose, our description of Gazebo's timing. Delay 50 ms model: the kinematic model with one 50 ms step of command delay used to tune and select the controllers. Real-like: our model (50 ms delay, 0.18 s wheel lag, 0.19 m/s wheel cap). Identified model: fitted for this site to the robot logs (150 ms delay, 50 ms lag, 94 % of the commanded wheel speed, 0.19 m/s cap). The smooth controllers degrade least; the chattering ones (marked) lose the most. Real-robot errors are measured by the robot's own wheel odometry (no ground truth). 4–7 runs per controller. Source: <a href="{{root}}data/real_slow_flat.csv">data/real_slow_flat.csv</a> (computed for this site from our logs and simulators; see the <a href="{{root}}data/index.html">data page</a>).</p></div>

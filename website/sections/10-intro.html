@@ -12,7 +12,7 @@
 
     <h3 id="intro-goal" class="sub">The end goal</h3>
     <div class="prose">
-      <p><strong>We wanted to compare classical control and reinforcement learning (RL) on equal terms. To do that, we built one trajectory-tracking system for a TurtleBot3 Burger that runs unchanged in simulation and on the real robot.</strong> We tested the course's Lab 8 point-offset controller and our adaptation of pure pursuit. We also re-tuned both with Optuna, an automatic parameter-search library. We compared them with pure RL and residual RL, which adds a small learned correction to each classical controller.</p>
+      <p><strong>We wanted to compare classical control and reinforcement learning (RL) on equal terms. To do that, we built one trajectory-tracking system for a TurtleBot3 Burger that runs unchanged in simulation and on the real robot.</strong> We tested the course's Lab 8 point-offset controller and our adaptation of pure pursuit. We also re-tuned both with Optuna, an automatic parameter-search library. We compared them with residual RL, which adds a small learned correction to each classical controller (a first attempt with pure RL did not transfer to the robot).</p>
       <p><strong>The task.</strong> A reference point moves along a path on a timetable, \(x_d(t), y_d(t)\) every 50&nbsp;ms. The robot must keep its <em>tracked point</em>, 10 cm ahead of the wheel axle, on top of it, using only a forward speed \(v\) and a turn rate \(\omega\) within the same limits for every controller. The score is the root-mean-square (RMS) distance between the tracked point and where it should be at that moment.</p>
     </div>
     <figure class="fig">
@@ -20,7 +20,7 @@
       <figcaption><b>The task at one instant.</b> The tracked point p (violet) must sit on the reference point \(p_d(t)\), which moves along the grey path on a timetable (dots: where it will be 0.5, 1 and 1.5 s later). The error e(t) is the arrow between them; the score is its RMS over the path. We drew the robot to scale using our MuJoCo model of the Burger and exaggerated the error for clarity.</figcaption>
     </figure>
     <div class="prose">
-      <p><strong>The test paths.</strong> We used a common set of five test paths, each lasting 21–42 s. We kept all five out of policy training. The real wheels top out near 0.19 m/s, while these paths ask a wheel for up to 0.248 m/s (turning adds speed to the outer wheel), so we made slower versions of four paths that never ask a wheel for more than 0.17 m/s. We used those paths for our main comparison on the real robot. The benchmarks of Nov 22–24 used four paths: the figure-eight, sine, spiral and a full-size star, halved on Dec 6 to fit the lab floor.</p>
+      <p><strong>The test paths.</strong> We used a common set of five test paths, each lasting 21–42 s. We kept all five out of policy training. The real wheels top out near 0.19 m/s, while these paths ask a wheel for up to 0.248 m/s (turning adds speed to the outer wheel), so we made slower versions of four paths that never ask a wheel for more than 0.17 m/s. We used those paths for our main comparison on the real robot. Our earliest benchmarks used four paths: the figure-eight, sine, spiral and a full-size star, later halved to fit the lab floor.</p>
     </div>
     <figure class="fig deck">
       <img src="assets/deck/explain_trajectories.webp" width="1000" height="432" alt="The five shared test paths at one scale, coloured by the reference speed of the tracked point: a figure-eight (24 s), a spiral (38 s), a half-size star with sharp tips (42 s), the star with 10 cm round corners (38 s) and a sine whose bends grow (21 s); the slow copies take 28 to 62 s." loading="lazy" data-zoom>
@@ -43,7 +43,7 @@
       </div>
       <div class="note">
         <h4>The sim-to-real gap</h4>
-        <p>The robot responds to a command after about 150&nbsp;ms (MuJoCo: 25&nbsp;ms), its wheels top out near 0.19&nbsp;m/s, and its only pose comes from wheel odometry over WiFi, which froze for 0.25&nbsp;s or more in 111 of 161 runs (delay and freezes measured for this site from the run logs). Pure RL, about four times more accurate than Lab&nbsp;8 in MuJoCo (0.08 vs 0.30&nbsp;cm on the four paths of the Nov 24 benchmark), scored 1.82&nbsp;cm in Gazebo and 5.45–&#8288;17.6&nbsp;cm on the robot.</p>
+        <p>The robot responds to a command after about 150&nbsp;ms (MuJoCo: 25&nbsp;ms), its wheels top out near 0.19&nbsp;m/s, and its only pose comes from wheel odometry over WiFi, which froze for 0.25&nbsp;s or more in 111 of all 161 logged runs (delay and freezes measured for this site from the run logs). Our first learned controller, a pure RL policy, was about four times more accurate than Lab&nbsp;8 in MuJoCo (0.08 vs 0.30&nbsp;cm on the four early test paths) but scored 1.82&nbsp;cm in Gazebo and 5.45–&#8288;17.6&nbsp;cm on the robot; that is why every learned controller we compare is a residual policy.</p>
       </div>
       <div class="note">
         <h4>Accuracy against smoothness</h4>

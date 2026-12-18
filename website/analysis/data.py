@@ -70,10 +70,10 @@ dataset("runs", "Every logged run", "one run of the ROS 2 tracking node: 161 on 
         [("run_id", "", "log file name without extension (runs/&lt;folder&gt;/&lt;run_id&gt;.csv and .json); "
                         "real-robot names end with the local start time, Gazebo names have no time"),
          ("folder", "", "folder of the log in the repository"),
-         ("start_time", "local time", "start of the run, from the log name (lab PC clock, Pacific time); empty for Gazebo (Nov 24)"),
-         ("session", "", "date, plus speed on Dec 8 (nominal / slow) and floor on Dec 9 (flat / uneven); Gazebo Nov 24"),
+         ("start_time", "local time", "start of the run, from the log name (lab PC clock); empty for Gazebo"),
+         ("session", "", "the run's session: date, plus speed (nominal / slow) or floor (flat / uneven); Gazebo"),
          ("env", "", "real = the TurtleBot3 Burger; gazebo = Gazebo Classic 11 with the same ROS 2 node"),
-         ("floor", "", "flat, uneven (Dec 9), flat-uncertain (3 Lab 8 sine_slow runs of Dec 8 15:35–15:37, filed as flat but "
+         ("floor", "", "flat, uneven, flat-uncertain (3 Lab 8 sine_slow runs filed as flat but "
                        "committed with a deleted uneven-floor session; left out of every floor statistic) or sim (Gazebo)"),
          ("path", "", "physical reference path: eight, sine, spiral, star (half size, 1.36 × 0.91 m), star_round, star_full "
                       "(2.7 × 1.8 m), or a slow copy *_slow (no wheel needs more than 0.17 m/s)"),
@@ -128,13 +128,13 @@ ses = pd.DataFrame({"session": ses.session, "date": ses.date, "first_run": ses["
                     "best_rms_cm": ses.best_rms_cm, "worst_rms_cm": ses.worst_rms_cm, "paths": ses.paths,
                     "controllers": ses.controllers})
 dataset("sessions", "Real-robot sessions", "one session on the real robot", ["15_inventory.py"],
-        [("session", "", "date, plus speed (Dec 8) or floor (Dec 9)"), ("date", "", "YYYY-MM-DD"),
+        [("session", "", "the run's session: date, plus speed or floor"), ("date", "", "YYYY-MM-DD"),
          ("first_run", "local time", "start of the first run (HH:MM)"), ("last_run", "local time", "start of the last run"),
          ("floor", "", "flat or uneven"), ("runs", "runs", "logged runs"), ("goals", "runs", "runs that reached the goal"),
          ("median_rms_cm", "cm", "median RMS tracking error of the session's runs"), ("best_rms_cm", "cm", "lowest RMS"),
          ("worst_rms_cm", "cm", "highest RMS"), ("paths", "", "paths driven"), ("controllers", "", "controller versions driven")],
         ses, caveats="Sessions differ in paths and controllers, so session medians show a trend, not a controlled comparison. "
-                     "The 3 floor-uncertain runs are in 'Dec 8 slow'.")
+                     "The 3 floor-uncertain runs are in the slow flat-floor session.")
 
 # ================================================================== repeatability.csv
 rp = C.read_out("repeatability.csv")
@@ -205,11 +205,11 @@ s2r_cols = [("controller_key", "", "controller version"), ("label", "", "short n
             ("speed", "", "nominal or slow")]
 for s in ("ideal", "mujoco", "gzlate", "delay50", "reallike", "reallike_d2", "identified", "identified_b"):
     s2r_cols.append((f"{s}_cm", "cm", f"simulated RMS, {SIM_LABEL[s]} (same controller version and path; robot starts on the path)"))
-s2r_cols += [("gazebo_cm", "cm", "RMS of the one Gazebo run of this controller and path (Nov 24 logs), if any"),
+s2r_cols += [("gazebo_cm", "cm", "RMS of the one Gazebo run of this controller and path, if any"),
              ("real_flat_n", "runs", "real runs on the flat floor (floor-uncertain runs left out)"),
              ("real_flat_median_cm", "cm", "median RMS of those runs"), ("real_flat_min_cm", "cm", "best"),
              ("real_flat_max_cm", "cm", "worst"), ("real_flat_goals", "runs", "runs that reached the goal"),
-             ("real_uneven_n", "runs", "real runs on the uneven floor (Dec 9)"), ("real_uneven_median_cm", "cm", "median RMS"),
+             ("real_uneven_n", "runs", "real runs on the uneven floor"), ("real_uneven_median_cm", "cm", "median RMS"),
              ("real_uneven_min_cm", "cm", "best"), ("real_uneven_max_cm", "cm", "worst"),
              ("real_uneven_goals", "runs", "runs that reached the goal"),
              ("real_over_mujoco", "x", "real flat median / MuJoCo"), ("real_over_reallike", "x", "real flat median / real-like model"),
@@ -279,7 +279,7 @@ dataset("nominal_ladder", "Full-speed paths: ideal model, MuJoCo, Gazebo, robot"
         [("controller_key", "", "controller version"), ("label", "", "short name"), ("path", "", "path (star_full = the 2.7 × 1.8 m star "
                                                                                                   "driven on Nov 19 and Dec 6 and in Gazebo)"),
          ("ideal_cm", "cm", "ideal unicycle (kinematic, wheel cap 0.228 m/s)"), ("mujoco_cm", "cm", "MuJoCo"),
-         ("gazebo_cm", "cm", "the one Gazebo run (Nov 24), if any"), ("reallike_cm", "cm", "our real-like model"),
+         ("gazebo_cm", "cm", "the one Gazebo run, if any"), ("reallike_cm", "cm", "our real-like model"),
          ("identified_cm", "cm", "the identified model"), ("real_n", "runs", "real runs (flat floor)"),
          ("real_median_cm", "cm", "median RMS of the real runs"), ("real_min_cm", "cm", "best real run"),
          ("real_max_cm", "cm", "worst real run"), ("real_goals", "runs", "real runs that reached the goal"),
@@ -287,7 +287,7 @@ dataset("nominal_ladder", "Full-speed paths: ideal model, MuJoCo, Gazebo, robot"
          ("gazebo_over_mujoco", "x", "Gazebo / MuJoCo")],
         lad, caveats="The full-speed paths ask a wheel for more than the real robot's ≈0.19 m/s for much of the path, so "
                      "every controller is speed-limited on the robot; MuJoCo caps the wheels at 0.228 m/s and Gazebo does not "
-                     "cap them. RL+Lab 8 v1 / RL+PP v1 rows use the Nov 24 policy files (the version the robot ran then).")
+                     "cap them. The first-version rl_lab8 / rl_pp rows use the first policy files (the version the robot ran on these paths).")
 
 # ================================================================== sim_benchmark.csv
 GA = C.read_out("bench_gen_a.csv")
@@ -326,10 +326,10 @@ for (ps, sim, ck), g in GB.groupby(["path_set", "sim", "ckey"], sort=False):
 BEN = pd.DataFrame(bench)
 dataset("sim_benchmark", "Simulation benchmarks (re-run)",
         "one controller in one simulator on one set of paths (mean over the paths)", ["17_sim_benchmarks.py", "data.py"],
-        [("generation", "", "A = the Nov 22–24 benchmarks (full-size star, v1 policies, pure RL); B = the Dec 9 comparison "
-                            "(half-size star, Optuna-tuned classical gains, Dec 9 / v3 / v4 policies; v5 and pure RL added here)"),
+        [("generation", "", "A = the earliest benchmarks (full-size star, first-version policies, pure RL); B = the final comparison "
+                            "(half-size star, Optuna-tuned classical gains, rl_lab8, rl_pp and the _op and _smo policies; v5 and pure RL added here)"),
          ("path_set", "", "which paths: the shared test paths, the slow paths, or held-out random paths never trained on "
-                          "(Gen B's 50 held-out paths were used to pick the v3/v4 RL settings, never to fit weights or gains)"),
+                          "(Gen B's 50 held-out paths were used to pick the settings of the _op and _smo policies, never to fit weights or gains)"),
          ("sim", "", "MuJoCo (Gen B: contact solver capped at 4 iterations, as in training), ideal unicycle (with or without "
                      "the wheel cap), unicycle with 50/100/150 ms command delay + 25 ms lag, real-like model, or the logged "
                      "Gazebo runs"),
@@ -434,7 +434,7 @@ JG = pd.DataFrame({"group": JG.group, "run_set": np.where(JG.runs == "all", "all
                    "turn_reversals_median_per_s": JG.w_rev_rate_median, "odom_stall_median_pct": JG.stale_median})
 dataset("jitter_groups", "What the chatter costs: smooth vs chattering controllers",
         "one group of controllers, all their real-robot slow-path runs (flat and uneven floor together)", ["10_jitter_effects.py"],
-        [("group", "", "smooth = Lab 8, PP, RL+Lab 8 v4, RL+PP v4 (median jitter <= 0.06); chattering = the tuned classical "
+        [("group", "", "smooth = Lab 8, PP, rl_lab8_smo, rl_pp_smo (median jitter <= 0.06); chattering = the tuned classical "
                        "controllers and the v1, Dec 9 and v3 residual policies (>= 0.09)"),
          ("run_set", "", "the website uses the row with the floor-uncertain runs left out"),
          ("runs", "runs", "runs in the group"), ("controllers", "", "controllers in the group"),
@@ -464,7 +464,7 @@ for ck, paths in want.items():
                     real_rms_cm=rr.rms_cm.median()))
 GV = pd.DataFrame(gzv)
 dataset("jitter_gazebo_vs_real", "Jitter time bases: Gazebo vs the real robot",
-        "one controller version: its 4 Gazebo runs (Nov 24) and its real runs on the same full-speed paths",
+        "one controller version: its 4 Gazebo runs and its real runs on the same full-speed paths",
         ["01_run_metrics.py", "data.py"],
         [("controller_key", "", "controller version (the same policy files in Gazebo and on the robot)"), ("label", "", "short name"),
          ("gazebo_runs", "runs", "Gazebo runs (eight, sine, spiral, full star)"),
@@ -684,10 +684,10 @@ dataset("error_decay", "How fast each controller removes an error (ideal unicycl
 
 # ================================================================== uneven_vs_flat.csv, imu.csv
 UC = C.read_out("uneven_cells.csv").rename(columns={"ckey": "controller_key", "flat_goal": "flat_goals", "uneven_goal": "uneven_goals"})
-dataset("uneven_vs_flat", "Uneven floor vs flat floor (real robot, Dec 9)",
+dataset("uneven_vs_flat", "Uneven floor vs flat floor (real robot)",
         "one controller version on one slow path that it drove on both floors", ["18_terrain.py"],
         [("controller_key", "", "controller version"), ("label", "", "short name"), ("path", "", "sine_slow, spiral_slow or star_slow"),
-         ("n_flat", "runs", "flat-floor runs (Dec 8–9)"), ("n_uneven", "runs", "uneven-floor runs (Dec 9)"),
+         ("n_flat", "runs", "flat-floor runs"), ("n_uneven", "runs", "uneven-floor runs"),
          ("flat_median_cm", "cm", "median RMS, flat"), ("flat_min_cm", "cm", "best, flat"), ("flat_max_cm", "cm", "worst, flat"),
          ("uneven_median_cm", "cm", "median RMS, uneven"), ("uneven_min_cm", "cm", "best, uneven"), ("uneven_max_cm", "cm", "worst, uneven"),
          ("flat_goals", "runs", "goals, flat"), ("uneven_goals", "runs", "goals, uneven"),
@@ -695,7 +695,7 @@ dataset("uneven_vs_flat", "Uneven floor vs flat floor (real robot, Dec 9)",
         UC, caveats="1–3 runs per cell, different sessions, odometry-measured (wheel slip on the uneven floor is invisible). "
                     "The flat-floor controllers ran unchanged; none used the IMU. What the uneven floor was is not documented.")
 IM = C.read_out("imu_runs.csv").rename(columns={"ckey": "controller_key"})
-dataset("imu", "What the IMU recorded on each floor", "one real run with IMU logging (Dec 9 flat and uneven, slow paths)",
+dataset("imu", "What the IMU recorded on each floor", "one real run with IMU logging (slow paths, flat and uneven floor)",
         ["18_terrain.py"],
         [("floor", "", "flat or uneven"), ("run_id", "", "run"), ("controller_key", "", "controller version"),
          ("label", "", "short name"), ("path", "", "path"),
@@ -715,7 +715,7 @@ PRD = pd.DataFrame({"run_id": PR.run_id, "folder": "runs/" + PR.folder, "control
 dataset("policy_replay", "Which policy file each RL run used (offline replay)", "one logged RL run (101 real, 12 Gazebo)",
         ["14_policy_replay.py"],
         [("run_id", "", "run"), ("folder", "", "log folder"), ("controller", "", "logged controller name"),
-         ("controller_key", "", "version from the run's name and time (style.controller_meta + the Dec 9 12:34 cut-off)"),
+         ("controller_key", "", "version from the run's name and time (style.controller_meta + the retrain cut-off)"),
          ("label", "", "short name"), ("policy_logged", "", "policy file name the node logged"),
          ("best_file", "", "the historical policy file whose replay reproduces the logged commands best"),
          ("best_blob", "", "its git blob id (7 characters)"),
@@ -962,7 +962,7 @@ P = ["<!-- title: Data -->",
      "the same configuration differ by a median factor of "
      + "{:.1f}".format(float(FT.set_index("key").loc["repeat_median_ratio", "value"])) +
      " (worst / best), so smaller differences cannot be ranked.</li>"
-     "<li><b>One floor rule.</b> Three Lab 8 sine_slow runs of Dec 8 (15:35–15:37) were filed as flat-floor runs but "
+     "<li><b>One floor rule.</b> Three Lab 8 sine_slow runs were filed as flat-floor runs but "
      "committed together with an uneven-floor session that was later deleted. Their floor is uncertain, so they are left "
      "out of every flat-floor and uneven-floor statistic (floor = flat-uncertain in runs.csv).</li></ul>"
      "<p>Simulated numbers come from our simulators re-run for this site with the exact policy file each run used "
