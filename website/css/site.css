@@ -72,6 +72,9 @@ code, kbd { font-family: var(--mono); font-size: 0.86em; background: var(--paper
 .glossary dt { font-weight: 600; }
 .glossary dd { margin: 0; color: var(--text2); max-width: 84ch; }
 @media (max-width: 600px) { .glossary dl { grid-template-columns: 1fr; gap: 2px; } .glossary dd { margin-bottom: 8px; } }
+/* the two photos of the robot and the shower mat (Results) */
+.res-photos { margin-block: 1.2em; }
+.res-photos img { width: 100%; height: auto; border-radius: 12px; }
 /* controller names (lab8_tuned, rl_pp_smo, ...) stay on one line inside tables and stats */
 td code, th code, .stat code, summary code { overflow-wrap: normal; white-space: nowrap; }
 pre { font-family: var(--mono); font-size: 14px; line-height: 1.55; overflow-x: auto; background: var(--card); border: 1px solid var(--grid); border-radius: 10px; padding: 14px 16px; }

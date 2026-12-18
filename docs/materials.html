@@ -20,7 +20,7 @@
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/inter-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/site.css?v=6dc263e7">
+<link rel="stylesheet" href="assets/css/site.css?v=4e37e391">
 
 </head>
 <body id="top">
@@ -67,7 +67,7 @@
     <h3 id="mat-cad" class="sub">CAD models</h3>
     <div class="prose">
       <p><strong>Robot.</strong> We used a stock Burger and designed no hardware. Its 3D model (in <a href="implementation.html#impl-hardware">Hardware</a>) is built from ROBOTIS's meshes (Apache-2.0) as placed in our MuJoCo model.</p>
-      <p><strong>Terrain course: designed, not printed.</strong> The terrain work designed a 3D-printable course, "course2": 2.5 × 2.5&nbsp;m in 10 × 10 tiles of 250&nbsp;mm, smooth bumps up to 95&nbsp;mm on a 2&nbsp;mm base plate (97&nbsp;mm above the floor), slopes of at most 15°. Nothing in the repository shows it was printed or driven on; the "uneven floor" of the slow-path runs was very probably something else (<a href="results.html#results-terrain">Results</a>).</p>
+      <p><strong>Terrain course: designed, not printed.</strong> The terrain work designed a 3D-printable course, "course2": 2.5 × 2.5&nbsp;m in 10 × 10 tiles of 250&nbsp;mm, smooth bumps up to 95&nbsp;mm on a 2&nbsp;mm base plate (97&nbsp;mm above the floor), slopes of at most 15°. Nothing in the repository shows it was printed or driven on; the uneven-terrain runs used a textured shower mat taped to the carpet instead (<a href="results.html#results-terrain">Results</a>).</p>
     </div>
     <div class="split impl-cad">
       <figure class="fig deck">
@@ -158,9 +158,9 @@
         <figure class="fig deck"><img src="assets/deck/thumb/real_bag_speed.webp" width="800" height="720" alt="Presentation figure: Commanded vs measured speed, from the rosbags" loading="lazy" data-zoom="assets/deck/real_bag_speed.webp"><figcaption><b>Commanded vs measured speed, from the rosbags.</b> Commanding the 0.22&nbsp;m/s limit, the robot did about 0.19&nbsp;m/s under Lab&nbsp;8 and about 0.16&nbsp;m/s under pure RL.</figcaption></figure>
         <figure class="fig deck"><img src="assets/deck/thumb/real_slow_uneven.webp" width="1000" height="432" alt="Presentation figure: Every slow-path run on the uneven floor" loading="lazy" data-zoom="assets/deck/real_slow_uneven.webp"><figcaption><b>Every slow-path run on the uneven floor.</b> The 40 uneven-floor runs in the same layout as the flat-floor figure; 36 reached the goal.</figcaption></figure>
       </div>
-      <h4>Uneven floor and terrain</h4>
+      <h4>The shower mat and the terrain design</h4>
       <div class="figs more-gallery">
-        <figure class="fig deck"><img src="assets/deck/thumb/terrain_real_uneven.webp" width="1000" height="432" alt="Presentation figure: Flat vs uneven floor, run by run" loading="lazy" data-zoom="assets/deck/terrain_real_uneven.webp"><figcaption><b>Flat vs uneven floor, run by run.</b> Worse on the uneven floor in 20 of 30 controller-and-path cells: weak evidence.</figcaption></figure>
+        <figure class="fig deck"><img src="assets/deck/thumb/terrain_real_uneven.webp" width="1000" height="432" alt="Presentation figure: Flat vs uneven floor, run by run" loading="lazy" data-zoom="assets/deck/terrain_real_uneven.webp"><figcaption><b>Flat floor vs the shower mat, run by run.</b> Worse on the mat in 20 of 30 controller-and-path cells; the chattering controllers worst.</figcaption></figure>
         <figure class="fig deck"><img src="assets/deck/thumb/terrain_imu_stats.webp" width="1000" height="360" alt="Presentation figure: What the IMU saw" loading="lazy" data-zoom="assets/deck/terrain_imu_stats.webp"><figcaption><b>What the IMU saw.</b> Pitch, roll and tip margin on the flat and the uneven floor, and what the designed course would have given.</figcaption></figure>
         <figure class="fig deck"><img src="assets/deck/thumb/terrain_imu_trace.webp" width="1000" height="432" alt="Presentation figure: One run&#x27;s IMU trace, flat vs uneven" loading="lazy" data-zoom="assets/deck/terrain_imu_trace.webp"><figcaption><b>One run&#x27;s IMU trace, flat vs uneven.</b> Lab&nbsp;8 on the slow sine: pitch, roll, tip margin and error on both floors.</figcaption></figure>
         <figure class="fig deck"><img src="assets/deck/thumb/terrain_course.webp" width="800" height="720" alt="Presentation figure: The terrain course design" loading="lazy" data-zoom="assets/deck/terrain_course.webp"><figcaption><b>The terrain course design.</b> A 2.5&nbsp;m square of bumps up to 97&nbsp;mm in 10 × 10 tiles, with the robot&#x27;s start poses. Designed, not printed.</figcaption></figure>
@@ -227,7 +227,7 @@
 <dialog class="zoom" id="zoom" aria-label="Enlarged figure">
   <button type="button" data-close>Close</button>
 </dialog>
-<script src="assets/js/site.js?v=6dc263e7" defer></script>
+<script src="assets/js/site.js?v=4e37e391" defer></script>
 <script type="module">const v=document.querySelectorAll(".viewer[data-model]");const o=new IntersectionObserver((e)=>{if(e.some((x)=>x.isIntersecting)){o.disconnect();import("./assets/js/viewer.min.js");}},{rootMargin:"1500px"});v.forEach((x)=>o.observe(x));</script>
 </body>
 </html>

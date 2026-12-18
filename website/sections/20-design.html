@@ -3,7 +3,7 @@
      Numbers: website/data/numbers.md; laws and settings from our code (controllers.py, pure_pursuit.py,
      rl_policy.py, sim/tb3sim/rl.py, sim/train_rl.py, results/tuned_classical.json, the policy files);
      training-failure counts from results/*_training_log.csv; criteria from track.py, LAB_GUIDE.md, README.md.
-     The conclusion's scorecard (#concl-criteria) uses the same 14 criteria in the same order. -->
+     The conclusion's scorecard (#concl-criteria) uses the same 15 criteria in the same order. -->
 <section id="design" class="sec" aria-labelledby="design-h">
   <div class="band alt"><div class="wrap">
     <header class="section-head">
@@ -56,6 +56,7 @@
           <tr class="group"><td colspan="3" data-l="">Strength of the evidence and extensions</td></tr>
           <tr><td class="l wrap-cell">Repeat runs</td><td class="l wrap-cell">Runs per controller and path</td><td class="l wrap-cell">3: “run each controller 3 times and compare the averages” (<code>LAB_GUIDE.md</code>)</td></tr>
           <tr><td class="l wrap-cell">Ground truth for the real errors</td><td class="l wrap-cell">A position measurement independent of the wheels</td><td class="l wrap-cell">Optional AR-tag localisation, built into the node for this</td></tr>
+          <tr><td class="l wrap-cell">Track on uneven terrain</td><td class="l wrap-cell">RMS error and goal on a rough surface the robot can cross, with the flat-floor controllers unchanged</td><td class="l wrap-cell">No fixed number; compared with the same controller and path on the flat floor</td></tr>
           <tr><td class="l wrap-cell">Uneven terrain without tipping</td><td class="l wrap-cell">Tips and scrapes in simulation; slope sensed by the IMU only</td><td class="l wrap-cell">Slopes up to 15°; the tipping point kept at least 3 mm inside the wheel–caster triangle</td></tr>
         </tbody>
       </table>
@@ -166,7 +167,7 @@
       <p class="tnote">Bands as stored in each policy file. The <code>_op</code> and <code>_smo</code> settings were picked by four Optuna studies of 16 trainings each. Not compared: our earlier, superseded policies (the first residual policies, a narrow-band variant and a terrain-trained variant that stayed in simulation) and pure RL; their runs are listed on the <a href="runs/index.html#runs-other">every-run page</a>. Videos and figures from our presentation still carry the older labels: v3 = <code>_op</code>, v4 = <code>_smo</code>, “Dec 9” = <code>rl_lab8</code> / <code>rl_pp</code>. Sources: <code>sim/train_rl.py</code>, <code>sim/tune_rl.py</code>, <code>results/tuned_classical.json</code>, the policy files.</p>
     </div>
     <div class="prose">
-      <p><strong>The terrain extension (simulation only).</strong> A second branch added terrain worlds, IMU-aware Lab 8 and pure pursuit, a tip guard that limits braking and turning from the IMU's tilt, and AR-tag localisation; after it was merged, terrain-trained residual policies followed. None of it ran on the robot, which drove the flat-floor controllers over an uneven floor instead (<a href="#results-terrain">results</a>).</p>
+      <p><strong>The terrain extension (simulation only).</strong> A second branch added terrain worlds, IMU-aware Lab 8 and pure pursuit, a tip guard that limits braking and turning from the IMU's tilt, and AR-tag localisation; after it was merged, terrain-trained residual policies followed. None of it ran on the robot, which drove the flat-floor controllers over a textured shower mat instead (<a href="#results-terrain">results</a>).</p>
     </div>
   </div></div>
 

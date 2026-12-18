@@ -21,7 +21,7 @@
     <div class="prose">
       <h4>What the table says</h4>
       <ul class="res-takeaways">
-        <li><b>The best smooth controllers reach about 1 cm.</b> The two late-pose policies (<code>rl_pp_smo</code> 0.97 cm, <code>rl_lab8_smo</code> 1.01 cm) and <code>lab8</code> (1.36 cm) are the most accurate controllers whose turn command stays smooth. Their run ranges overlap, so with 4–6 runs each they cannot be ranked; <code>rl_lab8_smo</code> is the smoothest of all (0.014 rad/s per step).</li>
+        <li><b>The best smooth controllers reach about 1 cm.</b> The two late-pose policies (<code>rl_pp_smo</code> 0.97 cm, <code>rl_lab8_smo</code> 1.01 cm) and <code>lab8</code> (1.36 cm) are the most accurate controllers whose turn command stays smooth. Their run ranges overlap, so with 4–6 runs each they cannot be ranked by median alone; <code>rl_lab8_smo</code> is the smoothest of all (0.014 rad/s per step). Paired against its own base controller on the same path and floor, each smooth policy won nearly every cell: 13 of 14 (<code>rl_lab8_smo</code> 7 of 7, <code>rl_pp_smo</code> 6 of 7, losing only the spiral on the mat), by a median 25&nbsp;% and 37&nbsp;%. A sign test on 13 of 14 gives p = 0.002, with 1–2 runs per cell.</li>
         <li><b>The lowest median belongs to a controller that chatters.</b> <code>rl_lab8_op</code> has the best median (0.86 cm) and the best single run (0.61 cm), but its turn command reverses about twice a second. Chattering controllers are also less reliable: over all slow-path runs (both floors) they missed the goal in 24&nbsp;% of runs, the smooth ones in 3.0&nbsp;% (<a href="#jitter">why it jittered</a>).</li>
         <li><b>Tuning and retraining in simulation did not carry over.</b> <code>pp_tuned</code> reached the goal in 1 of 7 runs; <code>rl_lab8</code>, the best controller in MuJoCo, had a 6.31 cm median.</li>
         <li><b>MuJoCo was optimistic by a factor of 1.6 (pure pursuit) to 1,094 (<code>rl_lab8</code>)</b>, and its ranking of the controllers does not predict the robot's (rank correlation, Spearman ρ = 0.12). A simple model fitted to the robot's own logs for this site does (ρ = 0.70): see <a href="#sim-to-real">the sim-to-real gap</a>.</li>
@@ -42,7 +42,7 @@
   <div class="band"><div class="wrap">
     <h4 class="res-h4 res-h4-top" id="results-pair">One path, four controllers: the robot and the simulator</h4>
     <div class="prose">
-      <p>The same four controllers on the same slow star, once on the robot and once in MuJoCo, in the same layout. In simulation <code>rl_lab8_op</code> is almost perfect (0.01 cm); on the robot every controller is worse, by very different factors. <a href="#sim-to-real">The next part</a> explains why. Every “real robot” video on this site is an animated plot of the run's logged wheel odometry, drawn while the robot drove; we have no camera footage.</p>
+      <p>The same four controllers on the same slow star, once on the robot and once in MuJoCo, in the same layout. In simulation <code>rl_lab8_op</code> is almost perfect (0.01 cm); on the robot every controller is worse, by very different factors. <a href="#sim-to-real">The next part</a> explains why. Every “real robot” video on this site is an animated plot of the run's logged wheel odometry, drawn while the robot drove; the only camera footage is the two demo clips under <a href="#results-media">Pictures and videos</a>.</p>
     </div>
     <div class="video-grid res-pair">
       <figure class="fig">
@@ -90,7 +90,7 @@
     <div class="prose">
       <p>28 of the 135 real runs of the ten controllers ended “settle time over”: the error was still above 5 cm three seconds after the path ended.</p>
       <ul>
-        <li><b>Pure pursuit, at sharp corners and the wheel limit.</b> 24 of the 28 used pure pursuit or RL on top of it, among them 7 of the 10 runs of <code>pp_tuned</code>. Its speed loop asks for wheel speeds the robot cannot reach, and it falls behind where the star's tips make the robot reverse (<a href="#lab8-vs-pp">explained here</a>).</li>
+        <li><b>Pure pursuit, at sharp corners and the wheel limit.</b> 24 of the 28 used pure pursuit or RL on top of it, among them 7 of the 10 runs of <code>pp_tuned</code>. Its speed loop asks for wheel speeds the robot cannot reach, and it falls behind where the star's tips make the robot reverse (<a href="#lab8-vs-pp">explained here</a>). The tuned speed gain is also past the delay limit: 12.7 /s times the robot's 150–200 ms delay is 1.9–2.5, above π/2, so <code>pp_tuned</code>'s speed loop oscillates by the same textbook rule that explains the chatter.</li>
         <li><b>A path too big for the floor.</b> Lab 8's only two misses were on the full-size star; we then halved the star.</li>
         <li><b>Odometry that stopped.</b> In 3 misses the odometry froze for 5 s or more (5.6, 5.6 and 13.1 s) while the robot was told to move, among them the one miss of <code>lab8_tuned</code>.</li>
       </ul>
@@ -112,29 +112,41 @@
   </div></div>
 
   <div class="band alt res-band"><div class="wrap">
-    <h3 id="results-terrain" class="sub">On an uneven floor, and the terrain work</h3>
+    <h3 id="results-terrain" class="sub">On uneven terrain: the shower mat</h3>
     <div class="prose">
-      <p>The robot drove 40 slow-path runs on an uneven floor, with the flat-floor controllers unchanged (none of them uses the IMU) and the IMU logged. <b>36 of the 40 reached the goal</b>, at a median of 2.59 cm against 1.92 cm for the 41 flat-floor runs of the same controllers and paths. The uneven floor was worse in 20 of 30 controller-and-path cells (median ratio 1.28×), which is weak evidence: a sign test gives p = 0.10, with 1–3 runs per cell from different sessions. <code>lab8</code> and <code>rl_lab8_smo</code> stayed between 1.2 and 2.5 cm; the worst uneven-floor runs came from chattering controllers (<code>rl_pp_op</code> 74.7 cm, <code>rl_lab8_op</code> 40.4 cm, both on the spiral).</p>
-      <p>We did not document the floor surface. The robot rolled far less on it than it would have on the terrain course we designed (median largest roll change 3.2° against 10.1° predicted for the course on the same paths), so it was very probably not that course, which, as far as the repository shows, was designed but never printed (<a href="#mat-cad">CAD</a>).</p>
+      <p>Our uneven terrain was a textured rubber shower mat taped to the lab carpet (photos below). The robot drove 40 slow-path runs on it, with the flat-floor controllers unchanged (none of them uses the IMU) and the IMU logged. <b>36 of the 40 reached the goal</b>, at a median of 2.59 cm against 1.92 cm for the 41 flat-floor runs of the same controllers and paths.</p>
+      <p><b>The mat is where the controllers separate.</b> On the flat floor six controllers have medians within 0.5 cm of each other; on the mat the smooth ones held (<code>rl_lab8_smo</code> 1.24 cm, <code>pp</code> 1.48 cm, <code>lab8</code> 1.95 cm, medians of their mat runs) while the chattering ones fell apart (<code>lab8_tuned</code> 4.74 cm, <code>rl_pp_op</code> 4.52 cm, <code>pp_tuned</code> 15.3 cm; the single worst runs were <code>rl_pp_op</code> at 74.7 cm and <code>rl_lab8_op</code> at 40.4 cm, both on the spiral). All four misses on the mat were runs of chattering controllers. Mat versus flat floor for the same controller and path: worse on the mat in 20 of 30 cells (median ratio 1.28×), which on its own is weak evidence (sign test p = 0.10, 1–3 runs per cell from different sessions).</p>
+      <p>The mat was the roughest surface we found that the Burger, with its low ground clearance and rear caster, could cross reliably. It tilted the robot by a median 6.2° in pitch, far less than the 3D-printed course we designed would have (10.1° of roll predicted on the same paths); that course was never printed (<a href="#mat-cad">CAD</a>).</p>
     </div>
+    <div class="figs two res-photos">
+      <figure class="fig">
+        <img src="assets/img/mat-photo-1.webp" width="1200" height="675" alt="Photo: the TurtleBot3 Burger on the lab carpet beside a grey textured shower mat held down with masking tape; blue tape marks the start pose" loading="lazy" data-zoom>
+        <figcaption><b>The uneven terrain: a textured shower mat taped to the lab carpet.</b> The robot beside it before a run; blue tape marks a start pose. Photo from our presentation.</figcaption>
+      </figure>
+      <figure class="fig">
+        <img src="assets/img/mat-photo-2.webp" width="1200" height="675" alt="Photo: the TurtleBot3 Burger, with its AR tag on top, next to the taped-down shower mat on the carpet" loading="lazy" data-zoom>
+        <figcaption><b>The robot and the mat.</b> The Burger with its AR tag on top (never used for localisation on the robot). Photo from our presentation.</figcaption>
+      </figure>
+    </div>
+
     <details class="more">
-      <summary>More: uneven vs flat floor, cell by cell (30 cells)</summary>
+      <summary>More: shower mat vs flat floor, cell by cell (30 cells)</summary>
       <!-- include: partials/tables/uneven_vs_flat.html -->
     </details>
     <figure class="fig deck">
       <img src="assets/deck/terrain_real_uneven.webp" width="1000" height="432" alt="Real-robot error per controller on the slow sine, spiral and star, flat-floor runs in grey and uneven-floor runs in the controller colour, medians joined by a line: most lines point to higher error on the uneven floor, but not all; lab8 and rl_lab8_smo stay below 2.5 cm on both floors." loading="lazy" data-zoom>
-      <figcaption><b>Mostly worse on the uneven floor, but weak evidence.</b> Grey: flat-floor runs; colour: uneven-floor runs of the same controller and path; the line joins the two medians. Worse on the uneven floor in 20 of 30 cells, but with 1–3 runs per cell. Real robot, wheel odometry, which cannot see wheel slip on bumps; figure from our presentation.</figcaption>
+      <figcaption><b>Mostly worse on the mat, and the chattering controllers worst.</b> Grey: flat-floor runs; colour: mat runs of the same controller and path; the line joins the two medians. Worse on the mat in 20 of 30 cells, with 1–3 runs per cell. Real robot, wheel odometry, which cannot see wheel slip on bumps; figure from our presentation (it still says “uneven floor”).</figcaption>
     </figure>
     <div class="split res-two">
       <figure class="fig">
         <span class="media-label">Real robot · odometry animation</span>
         <video controls muted playsinline preload="none" poster="assets/video/real_spiral_slow_flat_vs_uneven.jpg" width="1152" height="1320" aria-label="Real-robot odometry animation: lab8 and rl_lab8_smo on the slow spiral, flat floor on the left, uneven floor on the right"><source src="assets/video/real_spiral_slow_flat_vs_uneven.mp4" type="video/mp4"></video>
-        <figcaption><b>Slow spiral, flat floor (left) vs uneven floor (right).</b> <code>lab8</code> (top) went from 0.81 to 1.68 cm, <code>rl_lab8_smo</code> (bottom) from 0.70 to 1.24 cm. The plot cannot show the bumps: wheel odometry knows nothing about tilt. Single runs from different sessions.</figcaption>
+        <figcaption><b>Slow spiral, flat floor (left) vs the mat (right).</b> <code>lab8</code> (top) went from 0.81 to 1.68 cm, <code>rl_lab8_smo</code> (bottom) from 0.70 to 1.24 cm. The plot cannot show the bumps: wheel odometry knows nothing about tilt. Single runs from different sessions.</figcaption>
       </figure>
       <div class="prose">
         <h4 class="res-h4-top">What the IMU saw</h4>
-        <p>No controller used the IMU, but it was logged in every uneven-floor run. The floor tilted the robot more than the flat floor did: the largest pitch change in a run had a median of 6.2° against 2.2°, the largest roll change 3.2° against 1.5°. The tip margin, which the node computes from the IMU as the distance between the centre of mass's footprint and the nearest edge of the robot's support, never came near its 5 mm warning: the lowest was 19.4 mm (28.8 mm on the flat floor).</p>
-        <p>The figure below also shows what the designed course would have done on the same paths: far more roll. That is why the floor was very probably something milder than the course.</p>
+        <p>No controller used the IMU, but it was logged in every mat run. The mat tilted the robot more than the flat floor did: the largest pitch change in a run had a median of 6.2° against 2.2°, the largest roll change 3.2° against 1.5°. The tip margin, which the node computes from the IMU as the distance between the centre of mass's footprint and the nearest edge of the robot's support, never came near its 5 mm warning: the lowest was 19.4 mm (28.8 mm on the flat floor).</p>
+        <p>The figure below also shows what the designed course would have done on the same paths: about three times the roll of the mat.</p>
         <div class="note res-simonly">
           <p><span class="pill sim">Simulation only</span> The terrain extension itself never ran on the robot: the terrain-trained policies, the IMU-aware controllers, the tip guard and the AR-tag localisation (1.58 cm in a synthetic test) were tested in simulation only.</p>
         </div>
@@ -142,7 +154,7 @@
     </div>
     <figure class="fig deck">
       <img src="assets/deck/terrain_imu_stats.webp" width="1000" height="360" alt="IMU statistics of the real runs: largest pitch change median 2.2 degrees on the flat floor, 6.2 on the uneven floor and 8.1 predicted for the designed course; roll 1.5, 3.2 and 10.1 degrees; median smallest tip margin 29.3 and 25.1 millimetres (lowest single run 19.4), far above the 5 millimetre warning." loading="lazy" data-zoom>
-      <figcaption><b>What the IMU saw, run by run.</b> Largest pitch and roll change in each run and the smallest tip margin, on the flat floor (9 runs with IMU logging), on the uneven floor (40 runs) and as predicted for the designed course on the same 40 paths (“course2, predicted”, a geometric estimate from the height map). Real robot; figure from our presentation.</figcaption>
+      <figcaption><b>What the IMU saw, run by run.</b> Largest pitch and roll change in each run and the smallest tip margin, on the flat floor (9 runs with IMU logging), on the mat (40 runs) and as predicted for the designed course on the same 40 paths (“course2, predicted”, a geometric estimate from the height map). Real robot; figure from our presentation.</figcaption>
     </figure>
     <figure class="fig deck">
       <img src="assets/deck/terrain_tip_sim.webp" width="1000" height="432" alt="MuJoCo simulation of stopping while driving downhill: an abrupt stop tips the robot over from 11 degrees at 0.2 metres per second, 12.5 at 0.15 and 14.5 at 0.10, while stops through the tip guard keep the pitch below 0.7 degrees on every slope up to 17 degrees." loading="lazy" data-zoom>
@@ -153,7 +165,15 @@
   <div class="band res-band"><div class="wrap">
     <h3 id="results-media" class="sub">Pictures and videos</h3>
     <div class="prose">
-      <p>Every video is labelled. <b>“Real robot · odometry animation”</b> is our live plot of a run: the robot's logged wheel odometry drawn over the reference while it drove; there is no camera video. <b>“MuJoCo simulation”</b> is a render of the simulator. No camera footage or photo of the robot is in our repository. All 110 run replays, one per surviving GIF, are on the <a href="runs/index.html">every-run page</a>. The videos were rendered before we renamed the controllers, so their own labels still say v3 for <code>_op</code>, v4 for <code>_smo</code> and “Dec 9” for <code>rl_lab8</code> / <code>rl_pp</code>.</p>
+      <p>Every video is labelled. <b>“Real robot · odometry animation”</b> is our live plot of a run: the robot's logged wheel odometry drawn over the reference while it drove. <b>“MuJoCo simulation”</b> is a render of the simulator. The only camera footage is the two demo clips from our presentation, linked below; the two photos of the robot are in <a href="#results-terrain">the shower-mat part</a>. All 110 run replays, one per surviving GIF, are on the <a href="runs/index.html">every-run page</a>. The videos were rendered before we renamed the controllers, so their own labels still say v3 for <code>_op</code>, v4 for <code>_smo</code> and “Dec 9” for <code>rl_lab8</code> / <code>rl_pp</code>.</p>
+    </div>
+    <div class="prose">
+      <h4 class="res-h4">Camera video (Google Drive)</h4>
+      <ul>
+        <li><a href="https://drive.google.com/file/d/1J-xc6uQ6LB7xrEWLLeIHiND8lQpn9EXT/view" rel="noopener">Demo: <code>rl_lab8</code> on the robot</a>, residual RL on Lab 8 with the hand-set band.</li>
+        <li><a href="https://drive.google.com/file/d/1R0BO-jXyUr-mC5yu3cUrjj9L2FQDkWqR/view" rel="noopener">Demo: <code>rl_lab8_op</code> on the robot</a>, the Optuna-settings policy; this is the chattering policy, so its zigzag is what the course staff remarked on.</li>
+      </ul>
+      <p>The clips are the ones we showed in our presentation; a UC Berkeley account may be needed to open them.</p>
     </div>
     <div class="video-grid res-wall">
       <figure class="fig">
@@ -189,7 +209,7 @@
       <figure class="fig">
         <span class="media-label">Real robot · odometry animation</span>
         <video controls muted playsinline preload="none" poster="assets/video/real_spiral_slow_flat_vs_uneven.jpg" width="1152" height="1320" aria-label="Real-robot odometry animation: lab8 and rl_lab8_smo on the slow spiral, flat floor on the left, uneven floor on the right"><source src="assets/video/real_spiral_slow_flat_vs_uneven.mp4" type="video/mp4"></video>
-        <figcaption><b>Flat vs uneven floor, slow spiral.</b> <code>lab8</code> 0.81 → 1.68 cm, <code>rl_lab8_smo</code> 0.70 → 1.24 cm. <a class="res-where" href="#results-terrain">Discussed in: on an uneven floor</a></figcaption>
+        <figcaption><b>Flat floor vs the mat, slow spiral.</b> <code>lab8</code> 0.81 → 1.68 cm, <code>rl_lab8_smo</code> 0.70 → 1.24 cm. <a class="res-where" href="#results-terrain">Discussed in: the shower mat</a></figcaption>
       </figure>
       <figure class="fig">
         <span class="media-label">Real robot · odometry animation</span>

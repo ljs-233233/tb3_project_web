@@ -16,7 +16,8 @@
     <dt>Late poses</dt><dd>Training with the pose the policy sees 0–100 ms old and sometimes not updated, like odometry over WiFi. The <code>_smo</code> policies were trained this way and stayed smooth on the robot.</dd>
     <dt>Optuna</dt><dd>A library that searches settings automatically. The <code>_tuned</code> gains and the <code>_op</code> policies were chosen by it, in simulation.</dd>
     <dt>MuJoCo, MJX, Gazebo</dt><dd>MuJoCo is the fast physics simulator the policies were trained in (MJX is its GPU version, stepping thousands of robots at once). Gazebo is the ROS simulator in which the real node was also run.</dd>
-    <dt>Delay</dt><dd>The robot acts on a command about 150 ms after it is sent (fitted from the run logs); MuJoCo's robot in about 25 ms. Most of the trouble on the robot traces back to this.</dd>
+    <dt>Delay</dt><dd>The robot acts on a command 150–200 ms after it is sent (150 ms from fitting its response in the run logs, 200 ms from the frequency of the chatter); MuJoCo's robot in about 25 ms. Most of the trouble on the robot traces back to this.</dd>
+    <dt>The mat</dt><dd>Our uneven terrain: a textured rubber shower mat taped to the lab carpet. The 40 uneven-terrain runs drove on it with the flat-floor controllers unchanged.</dd>
     <dt>Sim-to-real gap</dt><dd>How much worse a controller does on the robot than in the simulator it was tuned or trained in, here given as the ratio of the two errors.</dd>
   </dl>
 </div>

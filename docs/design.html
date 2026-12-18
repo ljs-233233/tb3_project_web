@@ -20,7 +20,7 @@
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/inter-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/site.css?v=6dc263e7">
+<link rel="stylesheet" href="assets/css/site.css?v=4e37e391">
 <link rel="stylesheet" href="assets/vendor/katex/katex.min.css">
 </head>
 <body id="top">
@@ -88,6 +88,7 @@
           <tr class="group"><td colspan="3" data-l="">Strength of the evidence and extensions</td></tr>
           <tr><td class="l wrap-cell">Repeat runs</td><td class="l wrap-cell">Runs per controller and path</td><td class="l wrap-cell">3: “run each controller 3 times and compare the averages” (<code>LAB_GUIDE.md</code>)</td></tr>
           <tr><td class="l wrap-cell">Ground truth for the real errors</td><td class="l wrap-cell">A position measurement independent of the wheels</td><td class="l wrap-cell">Optional AR-tag localisation, built into the node for this</td></tr>
+          <tr><td class="l wrap-cell">Track on uneven terrain</td><td class="l wrap-cell">RMS error and goal on a rough surface the robot can cross, with the flat-floor controllers unchanged</td><td class="l wrap-cell">No fixed number; compared with the same controller and path on the flat floor</td></tr>
           <tr><td class="l wrap-cell">Uneven terrain without tipping</td><td class="l wrap-cell">Tips and scrapes in simulation; slope sensed by the IMU only</td><td class="l wrap-cell">Slopes up to 15°; the tipping point kept at least 3&nbsp;mm inside the wheel–caster triangle</td></tr>
         </tbody>
       </table>
@@ -374,7 +375,7 @@ c100.7 8.3 195.3 44 280 108 55.3 42 101.7 93 139 153l9 14c2.7-4 5.7-8.7 9-14
       <p class="tnote">Bands as stored in each policy file. The <code>_op</code> and <code>_smo</code> settings were picked by four Optuna studies of 16 trainings each. Not compared: our earlier, superseded policies (the first residual policies, a narrow-band variant and a terrain-trained variant that stayed in simulation) and pure RL; their runs are listed on the <a href="runs/index.html#runs-other">every-run page</a>. Videos and figures from our presentation still carry the older labels: v3 = <code>_op</code>, v4 = <code>_smo</code>, “Dec 9” = <code>rl_lab8</code> / <code>rl_pp</code>. Sources: <code>sim/train_rl.py</code>, <code>sim/tune_rl.py</code>, <code>results/tuned_classical.json</code>, the policy files.</p>
     </div>
     <div class="prose">
-      <p><strong>The terrain extension (simulation only).</strong> A second branch added terrain worlds, IMU-aware Lab&nbsp;8 and pure pursuit, a tip guard that limits braking and turning from the IMU's tilt, and AR-tag localisation; after it was merged, terrain-trained residual policies followed. None of it ran on the robot, which drove the flat-floor controllers over an uneven floor instead (<a href="results.html#results-terrain">results</a>).</p>
+      <p><strong>The terrain extension (simulation only).</strong> A second branch added terrain worlds, IMU-aware Lab&nbsp;8 and pure pursuit, a tip guard that limits braking and turning from the IMU's tilt, and AR-tag localisation; after it was merged, terrain-trained residual policies followed. None of it ran on the robot, which drove the flat-floor controllers over a textured shower mat instead (<a href="results.html#results-terrain">results</a>).</p>
     </div>
   </div></div>
 
@@ -463,7 +464,7 @@ c100.7 8.3 195.3 44 280 108 55.3 42 101.7 93 139 153l9 14c2.7-4 5.7-8.7 9-14
 <dialog class="zoom" id="zoom" aria-label="Enlarged figure">
   <button type="button" data-close>Close</button>
 </dialog>
-<script src="assets/js/site.js?v=6dc263e7" defer></script>
+<script src="assets/js/site.js?v=4e37e391" defer></script>
 
 </body>
 </html>

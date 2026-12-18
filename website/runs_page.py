@@ -44,7 +44,7 @@ TEN = ["lab8", "lab8_tuned", "pp", "pp_tuned", "rl_lab8_dec9", "rl_lab8_op", "rl
 GROUPS = ["slow-flat", "slow-uneven", "full-flat", "other"]
 GROUP_TITLE = {
     "slow-flat": "Slow paths · flat floor",
-    "slow-uneven": "Slow paths · uneven floor",
+    "slow-uneven": "Slow paths · shower mat",
     "full-flat": "Full-speed paths · flat floor",
     "other": "Other runs: earlier policy versions, pure RL and Gazebo (not in the comparison)",
 }
@@ -53,8 +53,8 @@ GROUP_NOTES = {
     "slow-flat": "The slow paths, re-timed so that no wheel needs more than 0.17 m/s, on the flat lab floor. "
                  "The results table is built from these runs. Three Lab 8 sine runs have an uncertain floor "
                  "(“flat?”) and are left out of every floor statistic.",
-    "slow-uneven": "The same slow paths on an uneven floor, with the flat-floor controllers unchanged and the IMU "
-                   "logged. What the floor was is not documented. One Lab 8 run was filed with the full-speed "
+    "slow-uneven": "The same slow paths on our uneven terrain, a textured shower mat taped to the lab carpet, with the "
+                   "flat-floor controllers unchanged and the IMU logged. One Lab 8 run was filed with the full-speed "
                    "logs; its IMU record shows it was on this floor.",
     "full-flat": "The five paths at full speed, where the wheels' ≈0.19 m/s limit dominates the error. Both "
                  "full-size star runs missed the goal: the star did not fit the lab floor and was then halved. "

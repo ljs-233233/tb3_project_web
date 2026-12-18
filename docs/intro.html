@@ -20,7 +20,7 @@
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/inter-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/site.css?v=6dc263e7">
+<link rel="stylesheet" href="assets/css/site.css?v=4e37e391">
 <link rel="stylesheet" href="assets/vendor/katex/katex.min.css">
 </head>
 <body id="top">
@@ -152,7 +152,8 @@
     <dt>Late poses</dt><dd>Training with the pose the policy sees 0–100&nbsp;ms old and sometimes not updated, like odometry over WiFi. The <code>_smo</code> policies were trained this way and stayed smooth on the robot.</dd>
     <dt>Optuna</dt><dd>A library that searches settings automatically. The <code>_tuned</code> gains and the <code>_op</code> policies were chosen by it, in simulation.</dd>
     <dt>MuJoCo, MJX, Gazebo</dt><dd>MuJoCo is the fast physics simulator the policies were trained in (MJX is its GPU version, stepping thousands of robots at once). Gazebo is the ROS simulator in which the real node was also run.</dd>
-    <dt>Delay</dt><dd>The robot acts on a command about 150&nbsp;ms after it is sent (fitted from the run logs); MuJoCo's robot in about 25&nbsp;ms. Most of the trouble on the robot traces back to this.</dd>
+    <dt>Delay</dt><dd>The robot acts on a command 150–200&nbsp;ms after it is sent (150&nbsp;ms from fitting its response in the run logs, 200&nbsp;ms from the frequency of the chatter); MuJoCo's robot in about 25&nbsp;ms. Most of the trouble on the robot traces back to this.</dd>
+    <dt>The mat</dt><dd>Our uneven terrain: a textured rubber shower mat taped to the lab carpet. The 40 uneven-terrain runs drove on it with the flat-floor controllers unchanged.</dd>
     <dt>Sim-to-real gap</dt><dd>How much worse a controller does on the robot than in the simulator it was tuned or trained in, here given as the ratio of the two errors.</dd>
   </dl>
 </div>
@@ -182,7 +183,7 @@
       </div>
       <div class="note">
         <h4>Slopes and tipping (simulation only)</h4>
-        <p>The Burger has a rear caster but nothing in front: in MuJoCo an abrupt stop from 0.2&nbsp;m/s tips it forward on any downhill of 11° or more, and the controllers feel the slope only through the IMU. This work stayed in simulation; the robot drove the flat-floor controllers over an uneven floor (40 runs).</p>
+        <p>The Burger has a rear caster but nothing in front: in MuJoCo an abrupt stop from 0.2&nbsp;m/s tips it forward on any downhill of 11° or more, and the controllers feel the slope only through the IMU. This work stayed in simulation; on the robot, the flat-floor controllers drove 40 runs over a textured shower mat, the roughest surface the low-slung Burger could cross.</p>
       </div>
     </div>
 
@@ -212,7 +213,7 @@
 <dialog class="zoom" id="zoom" aria-label="Enlarged figure">
   <button type="button" data-close>Close</button>
 </dialog>
-<script src="assets/js/site.js?v=6dc263e7" defer></script>
+<script src="assets/js/site.js?v=4e37e391" defer></script>
 
 </body>
 </html>
