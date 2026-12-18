@@ -22,11 +22,11 @@
 
 /* ---------------------------------------------------------------- team */
 .team-grid .member h4 { margin: 0 0 10px; font-size: 21px; }
-.team-grid .member .placeholder { font-size: 14.5px; padding: 8px 12px; }
-.team-grid .member .placeholder + .placeholder { margin-top: 8px; }
-.team-grid .member ul { color: var(--text2); }
-.team-grid .team-other { border-style: dashed; }
-.team-grid .avatar.team-avatar-unknown { background: var(--paper2); color: var(--text2); border: 2px dashed #b9b2f2; }
+.team-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr)); }
+.team-grid .member-email { margin: 0 0 10px; font-family: var(--mono); font-size: 13.5px; overflow-wrap: anywhere; }
+.team-grid .member-bio { margin: 0; font-size: 15.5px; }
+.team-commits { margin: 0 0 8px; color: var(--text2); font-size: 15px; }
+.team-contrib-ph { margin-top: 1.2em; }
 .team-note { margin-top: 1.2em; font-size: 15.5px; color: var(--text2); max-width: 80ch; }
 .team-contrib { margin-top: 0.6em; }
 .team-contrib h4 { margin-top: 0; }

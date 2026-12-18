@@ -3,35 +3,34 @@
     <header class="section-head">
       <p class="kicker">6 · Team</p>
       <h2 id="team-h">Team</h2>
-      <p class="lede">The team's git history (Nov 19 – Dec 9) records two people: Xueheng Zhou, who built the simulator, the ROS 2 node and the learning and tuning pipeline, and Dylan Zu, who built the uneven-terrain extension, very probably the live run plots too, and committed the robot's run logs.</p>
+      <p class="lede">Four people worked on the project. The git history (Nov 19 – Dec 9) records two of them: Kevin Zhou, who built the simulator, the ROS 2 node and the learning and tuning pipeline, and Dylan Zu, who built the uneven-terrain extension, very probably the live run plots too, and committed the robot's run logs.</p>
     </header>
 
     <h3 id="team-members" class="sub">Team members: names and short bios</h3>
     <div class="team team-grid">
       <article class="member">
-        <div class="avatar" aria-hidden="true">XZ</div>
-        <h4>Xueheng Zhou</h4>
-        <div class="placeholder team-role">Team: add a role</div>
-        <div class="placeholder">Team: add a 2–3 sentence bio</div>
-        <ul>
-          <li>21 commits, Nov 19 – Dec 9</li>
-          <li>Simulator and robot model, the ROS 2 node, reinforcement learning, tuning and benchmarks</li>
-        </ul>
+        <div class="avatar" aria-hidden="true">JL</div>
+        <h4>Jinsheng Li</h4>
+        <p class="member-email"><a href="mailto:ljs233233@berkeley.edu">ljs233233@berkeley.edu</a></p>
+        <p class="member-bio">Jinsheng is an undergraduate studying Physics and Computer Science. His main strengths are physical modeling and simulation, and he has completed the graduate sequence ELENG 221A and C222 (linear and nonlinear systems). His research is in theoretical condensed matter physics.</p>
+      </article>
+      <article class="member">
+        <div class="avatar" aria-hidden="true">KZ</div>
+        <h4>Kevin Zhou</h4>
+        <p class="member-email"><a href="mailto:kvxv@berkeley.edu">kvxv@berkeley.edu</a></p>
+        <p class="member-bio">Kevin is a master's student in EECS, concentrating in Robotics and Embedded Systems. He has taken courses in reinforcement learning and has trained RL models. His research focuses on machine learning and physical AI.</p>
       </article>
       <article class="member">
         <div class="avatar" aria-hidden="true">DZ</div>
         <h4>Dylan Zu</h4>
-        <div class="placeholder team-role">Team: add a role</div>
-        <div class="placeholder">Team: add a 2–3 sentence bio</div>
-        <ul>
-          <li>8 commits, Dec 5 – Dec 9, plus 2 on Nov 23 under a second git identity that is very probably his (not confirmed)</li>
-          <li>Live run plots, the uneven-terrain extension, the robot's run logs</li>
-        </ul>
+        <p class="member-email"><a href="mailto:dcz252@berkeley.edu">dcz252@berkeley.edu</a></p>
+        <p class="member-bio">Dylan is a master's student in EECS specializing in robotics. He has a strong background in control systems, physical simulation and robotics algorithms. His research focuses on safety-critical policies for robot learning.</p>
       </article>
-      <article class="member team-other">
-        <div class="avatar team-avatar-unknown" aria-hidden="true">+</div>
-        <h4>Other team members</h4>
-        <div class="placeholder">Team: add the name, role, bio and contributions of any member who does not appear in the git history.</div>
+      <article class="member">
+        <div class="avatar" aria-hidden="true">JZ</div>
+        <h4>Joe Zhou</h4>
+        <p class="member-email"><a href="mailto:jzhou7@berkeley.edu">jzhou7@berkeley.edu</a></p>
+        <p class="member-bio">Joe is an undergraduate in EECS. His coursework spans machine learning and natural language processing, and he has substantial experience with vision-language models. His current research focuses on machine learning and AI for science (AI4S).</p>
       </article>
     </div>
     <p class="team-note">The contributions below are summarised from the project's git history up to the team's last commit (Dec 9). Git records who committed each change; it does not record work done outside the repository, and who drove the robot in each session is not recorded at all.</p>
@@ -39,7 +38,8 @@
     <h3 id="team-contrib" class="sub">Each member's major contributions</h3>
     <div class="cols two team-contrib">
       <div class="prose">
-        <h4>Xueheng Zhou</h4>
+        <h4>Kevin Zhou</h4>
+        <p class="team-commits">21 commits, Nov 19 – Dec 9, under the git name Xueheng Zhou</p>
         <ul>
           <li><b>Simulator and robot model</b> (Nov 19): the MuJoCo/MJX simulator of the Burger with batched rollouts, the robot model with the ROBOTIS meshes, and the first Lab 8 benchmark. <a href="code/sim__tb3sim__sim.py.html">sim.py</a>, <a href="code/sim__tb3sim__burger.xml.html">burger.xml</a>, <a href="code/sim__benchmark_lab8.py.html">benchmark_lab8.py</a></li>
           <li><b>The ROS 2 tracking node and the paths</b> (Nov 19 – Dec 6): the node with its logs and the Gazebo launch file, the shared reference paths capped at the wheel-speed limit, and the half-size and rounded stars. <a href="code/ros2_ws__src__tb3_tracking__tb3_tracking__track.py.html">track.py</a>, <a href="code/ros2_ws__src__tb3_tracking__tb3_tracking__controllers.py.html">controllers.py</a>, <a href="code/ros2_ws__src__tb3_tracking__tb3_tracking__reference.py.html">reference.py</a>, <a href="code/ros2_ws__src__tb3_tracking__launch__sim_world.launch.py.html">sim_world.launch.py</a>, <a href="code/sim__tb3sim__trajectories.py.html">trajectories.py</a></li>
@@ -50,6 +50,7 @@
       </div>
       <div class="prose">
         <h4>Dylan Zu</h4>
+        <p class="team-commits">8 commits, Dec 5 – Dec 9, plus 2 on Nov 23 under a second git identity (dz3849) that is very probably his (not confirmed)</p>
         <ul>
           <li><b>Live run plots</b> (Nov 23, under the second identity): the node that draws a run while the robot drives and saves it as a GIF, behind every replay on this site. <a href="code/ros2_ws__src__tb3_tracking__tb3_tracking__live_plot.py.html">live_plot.py</a>, <a href="code/ros2_ws__src__tb3_tracking__tb3_tracking__plot_run.py.html">plot_run.py</a></li>
           <li><b>The uneven-terrain extension</b> (Dec 5): the terrain generator and the printable course design, terrain physics in the MuJoCo simulator, the IMU-aware controllers and the tip guard, terrain gain tuning and benchmark, and the terrain system summary. <a href="code/sim__tb3sim__terrain.py.html">terrain.py</a>, <a href="code/ros2_ws__src__tb3_tracking__tb3_tracking__lab8_imu.py.html">lab8_imu.py</a>, <a href="code/ros2_ws__src__tb3_tracking__tb3_tracking__tip_guard.py.html">tip_guard.py</a>, <a href="code/sim__tune_gains.py.html">tune_gains.py</a>, <a href="code/sim__benchmark_terrain.py.html">benchmark_terrain.py</a></li>
@@ -59,5 +60,6 @@
         </ul>
       </div>
     </div>
+    <div class="placeholder team-contrib-ph">Team: add the major contributions of Jinsheng Li and Joe Zhou. Neither appears in the git history, so this section cannot list their work from it.</div>
   </div></div>
 </section>

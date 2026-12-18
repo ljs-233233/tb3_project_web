@@ -4,7 +4,6 @@
 .intro-hero .hero-media.intro-hero-media { aspect-ratio: 16 / 9; }
 .intro-hero .intro-hero-fig .media-label { margin-bottom: 10px; }
 .intro-hero .byline { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
-.intro-hero .intro-ph { display: inline-block; font-size: 13px; padding: 2px 9px; margin-left: 0; border-radius: 999px; }
 .intro-hero .intro-stats .stat b { font-size: clamp(26px, 2.8vw, 34px); }
 .intro-hero .intro-new-h { font-size: clamp(22px, 2.2vw, 27px); margin: 1.7em 0 0.35em; }
 .intro-hero .intro-new-lede { color: var(--on-ink2); margin: 0; max-width: 78ch; }
