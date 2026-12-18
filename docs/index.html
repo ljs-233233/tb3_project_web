@@ -20,7 +20,7 @@
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/inter-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/site.css?v=9dfe58a7">
+<link rel="stylesheet" href="assets/css/site.css?v=01fffc9f">
 <link rel="stylesheet" href="assets/vendor/katex/katex.min.css">
 </head>
 <body id="top">
@@ -42,7 +42,7 @@
         <p class="kicker">EECS C106A final project · UC Berkeley · Fall 2026</p>
         <h1 id="hero-h">Classical control vs reinforcement learning on a real TurtleBot3</h1>
         <p class="lede">We made a TurtleBot3 Burger follow timed paths with the course's Lab&nbsp;8 controller, an adapted pure pursuit and learned controllers trained in a GPU simulator. In simulation, learning won by an order of magnitude; on the real robot, most of that edge disappeared.</p>
-        <p class="byline">Jinsheng Li · Kevin Zhou · Dylan Zu · Joe Zhou</p>
+        <p class="byline">Kevin Zhou · Dylan Zu · Joe Zhou · Jinsheng Li</p>
       </div>
       <figure class="intro-hero-fig">
         <span class="media-label">MuJoCo simulation · Lab&nbsp;8 · figure-eight · 2× speed</span>
@@ -2521,18 +2521,12 @@ def mlp(layers, x, xp=np):
     <header class="section-head">
       <p class="kicker">6 · Team</p>
       <h2 id="team-h">Team</h2>
-      <p class="lede">Four people worked on the project. The git history (Nov 19 – Dec 9) records two of them: Kevin Zhou, who built the simulator, the ROS 2 node and the learning and tuning pipeline, and Dylan Zu, who built the uneven-terrain extension, very probably the live run plots too, and committed the robot's run logs.</p>
+      <p class="lede">Kevin Zhou, Dylan Zu, Joe Zhou and Jinsheng Li contributed equally to every part of the project.</p>
     <nav class="secnav" aria-label="Team: in this section"><a href="#team-members">Members</a><a href="#team-contrib">Contributions</a></nav>
     </header>
 
     <h3 id="team-members" class="sub">Team members: names and short bios</h3>
     <div class="team team-grid">
-      <article class="member">
-        <div class="avatar" aria-hidden="true">JL</div>
-        <h4>Jinsheng Li</h4>
-        <p class="member-email"><a href="mailto:ljs233233@berkeley.edu">ljs233233@berkeley.edu</a></p>
-        <p class="member-bio">Jinsheng is an undergraduate studying Physics and Computer Science. His main strengths are physical modeling and simulation, and he has completed the graduate sequence ELENG 221A and C222 (linear and nonlinear systems). His research is in theoretical condensed matter physics.</p>
-      </article>
       <article class="member">
         <div class="avatar" aria-hidden="true">KZ</div>
         <h4>Kevin Zhou</h4>
@@ -2551,35 +2545,22 @@ def mlp(layers, x, xp=np):
         <p class="member-email"><a href="mailto:jzhou7@berkeley.edu">jzhou7@berkeley.edu</a></p>
         <p class="member-bio">Joe is an undergraduate in EECS. His coursework spans machine learning and natural language processing, and he has substantial experience with vision-language models. His current research focuses on machine learning and AI for science (AI4S).</p>
       </article>
+      <article class="member">
+        <div class="avatar" aria-hidden="true">JL</div>
+        <h4>Jinsheng Li</h4>
+        <p class="member-email"><a href="mailto:ljs233233@berkeley.edu">ljs233233@berkeley.edu</a></p>
+        <p class="member-bio">Jinsheng is an undergraduate studying Physics and Computer Science. His main strengths are physical modeling and simulation, and he has completed the graduate sequence ELENG 221A and C222 (linear and nonlinear systems). His research is in theoretical condensed matter physics.</p>
+      </article>
     </div>
-    <p class="team-note">The contributions below are summarised from the project's git history up to the team's last commit (Dec 9). Git records who committed each change; it does not record work done outside the repository, and who drove the robot in each session is not recorded at all.</p>
 
     <h3 id="team-contrib" class="sub">Each member's major contributions</h3>
-    <div class="cols two team-contrib">
-      <div class="prose">
-        <h4>Kevin Zhou</h4>
-        <p class="team-commits">21 commits, Nov 19 – Dec 9, under the git name Xueheng Zhou</p>
-        <ul>
-          <li><b>Simulator and robot model</b> (Nov 19): the MuJoCo/MJX simulator of the Burger with batched rollouts, the robot model with the ROBOTIS meshes, and the first Lab&nbsp;8 benchmark. <a href="code/sim__tb3sim__sim.py.html">sim.py</a>, <a href="code/sim__tb3sim__burger.xml.html">burger.xml</a>, <a href="code/sim__benchmark_lab8.py.html">benchmark_lab8.py</a></li>
-          <li><b>The ROS 2 tracking node and the paths</b> (Nov 19 – Dec 6): the node with its logs and the Gazebo launch file, the shared reference paths capped at the wheel-speed limit, and the half-size and rounded stars. <a href="code/ros2_ws__src__tb3_tracking__tb3_tracking__track.py.html">track.py</a>, <a href="code/ros2_ws__src__tb3_tracking__tb3_tracking__controllers.py.html">controllers.py</a>, <a href="code/ros2_ws__src__tb3_tracking__tb3_tracking__reference.py.html">reference.py</a>, <a href="code/ros2_ws__src__tb3_tracking__launch__sim_world.launch.py.html">sim_world.launch.py</a>, <a href="code/sim__tb3sim__trajectories.py.html">trajectories.py</a></li>
-          <li><b>Learning</b> (Nov 23 – Dec 9): pure RL with PPO; pure pursuit and residual RL on Lab&nbsp;8 and on pure pursuit; the 2,000-path training set, late-pose training (v4) and Optuna search of the RL settings; the Dec 9 retrain and the terrain-trained v5 policies. <a href="code/sim__train_rl.py.html">train_rl.py</a>, <a href="code/sim__tb3sim__rl.py.html">rl.py</a>, <a href="code/ros2_ws__src__tb3_tracking__tb3_tracking__rl_policy.py.html">rl_policy.py</a>, <a href="code/ros2_ws__src__tb3_tracking__tb3_tracking__pure_pursuit.py.html">pure_pursuit.py</a>, <a href="code/sim__tb3sim__dataset.py.html">dataset.py</a>, <a href="code/sim__tune_rl.py.html">tune_rl.py</a></li>
-          <li><b>Tuning, benchmarks and tests</b> (Nov 19 – Dec 9): the Gazebo runs of all five controllers (he committed their logs), the slow paths, Optuna-tuned Lab&nbsp;8 and pure pursuit, the classical-vs-RL tables, and the parity and whole-node tests. <a href="code/sim__tune_classical.py.html">tune_classical.py</a>, <a href="code/sim__benchmark_controllers.py.html">benchmark_controllers.py</a>, <a href="code/sim__check_residual.py.html">check_residual.py</a>, <a href="code/sim__test_controller_parity.py.html">test_controller_parity.py</a>, <a href="code/sim__test_rl_parity.py.html">test_rl_parity.py</a>, <a href="code/sim__test_node_offline.py.html">test_node_offline.py</a></li>
-          <li><b>Integration</b> (Dec 9): merged the terrain branch into the main line, and wrote most of the lab guide.</li>
-        </ul>
-      </div>
-      <div class="prose">
-        <h4>Dylan Zu</h4>
-        <p class="team-commits">8 commits, Dec 5 – Dec 9, plus 2 on Nov 23 under a second git identity (dz3849) that is very probably his (not confirmed)</p>
-        <ul>
-          <li><b>Live run plots</b> (Nov 23, under the second identity): the node that draws a run while the robot drives and saves it as a GIF, behind every replay on this site. <a href="code/ros2_ws__src__tb3_tracking__tb3_tracking__live_plot.py.html">live_plot.py</a>, <a href="code/ros2_ws__src__tb3_tracking__tb3_tracking__plot_run.py.html">plot_run.py</a></li>
-          <li><b>The uneven-terrain extension</b> (Dec 5): the terrain generator and the printable course design, terrain physics in the MuJoCo simulator, the IMU-aware controllers and the tip guard, terrain gain tuning and benchmark, and the terrain system summary. <a href="code/sim__tb3sim__terrain.py.html">terrain.py</a>, <a href="code/ros2_ws__src__tb3_tracking__tb3_tracking__lab8_imu.py.html">lab8_imu.py</a>, <a href="code/ros2_ws__src__tb3_tracking__tb3_tracking__tip_guard.py.html">tip_guard.py</a>, <a href="code/sim__tune_gains.py.html">tune_gains.py</a>, <a href="code/sim__benchmark_terrain.py.html">benchmark_terrain.py</a></li>
-          <li><b>AR-tag localisation</b> (Dec 5): tag detection, fusion with odometry, tag tools and their test, on synthetic data only (never used on the robot). <a href="code/ros2_ws__src__tb3_tracking__tb3_tracking__artag.py.html">artag.py</a>, <a href="code/ros2_ws__src__tb3_tracking__tb3_tracking__pose_fusion.py.html">pose_fusion.py</a>, <a href="code/ros2_ws__src__tb3_tracking__tb3_tracking__tag_tools.py.html">tag_tools.py</a>, <a href="code/ros2_ws__src__tb3_tracking__config__arena_tags.yaml.html">arena_tags.yaml</a>, <a href="code/sim__test_artag.py.html">test_artag.py</a></li>
-          <li><b>Choosing the RL policy on the robot</b> (Dec 6): policy names as arguments of the node. <a href="code/ros2_ws__src__tb3_tracking__tb3_tracking__rl_policy.py.html">rl_policy.py</a></li>
-          <li><b>The robot's run logs</b> (Dec 7 – 9): committed every real-robot run log and rosbag in the repository, the 161 runs behind the results.</li>
-        </ul>
-      </div>
-    </div>
-    <div class="placeholder team-contrib-ph">Team: add the major contributions of Jinsheng Li and Joe Zhou. Neither appears in the git history, so this section cannot list their work from it.</div>
+    <p class="team-note">For a few parts of the project, one or two members were the main contributors; everyone still worked on these parts too.</p>
+    <ul class="team-contrib">
+      <li><b>Kevin Zhou</b> was a main contributor to the code: his GitHub commits (under the name Xueheng Zhou) added the MuJoCo simulator, the ROS 2 tracking node, and the reinforcement-learning and tuning pipeline.</li>
+      <li><b>Dylan Zu</b> was the other main contributor to the code: his commits added the uneven-terrain extension, the AR-tag localisation and the real robot's run logs.</li>
+      <li><b>Joe Zhou</b> was the main contributor to hardware testing on the real TurtleBot3.</li>
+      <li><b>Jinsheng Li</b> was the main contributor to the project proposal and brainstorming.</li>
+    </ul>
   </div></div>
 </section>
 
@@ -2785,7 +2766,7 @@ def mlp(layers, x, xp=np):
 <dialog class="zoom" id="zoom" aria-label="Enlarged figure">
   <button type="button" data-close>Close</button>
 </dialog>
-<script src="assets/js/site.js?v=9dfe58a7" defer></script>
+<script src="assets/js/site.js?v=01fffc9f" defer></script>
 <script type="module">const v=document.querySelectorAll(".viewer[data-model]");const o=new IntersectionObserver((e)=>{if(e.some((x)=>x.isIntersecting)){o.disconnect();import("./assets/js/viewer.min.js");}},{rootMargin:"1500px"});v.forEach((x)=>o.observe(x));</script>
 </body>
 </html>

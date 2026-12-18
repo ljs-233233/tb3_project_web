@@ -25,12 +25,9 @@
 .team-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr)); }
 .team-grid .member-email { margin: 0 0 10px; font-family: var(--mono); font-size: 13.5px; overflow-wrap: anywhere; }
 .team-grid .member-bio { margin: 0; font-size: 15.5px; }
-.team-commits { margin: 0 0 8px; color: var(--text2); font-size: 15px; }
-.team-contrib-ph { margin-top: 1.2em; }
-.team-note { margin-top: 1.2em; font-size: 15.5px; color: var(--text2); max-width: 80ch; }
-.team-contrib { margin-top: 0.6em; }
-.team-contrib h4 { margin-top: 0; }
-.team-contrib li a { font-family: var(--mono); font-size: 13.5px; }
+.team-note { margin-top: 0; font-size: 15.5px; color: var(--text2); max-width: 80ch; }
+.team-contrib { margin-top: 0.6em; padding-left: 1.1em; max-width: 80ch; }
+.team-contrib li + li { margin-top: 8px; }
 
 /* ---------------------------------------------------------------- materials: more videos, images and data */
 .more-links { margin-top: 1em; }

@@ -96,7 +96,6 @@ grep -rn 'class="placeholder' website/sections website/parts
 ```
 
 The boxes are:
-- the major contributions of Jinsheng Li and Joe Zhou (Team section)
 - a photo of the robot (Implementation)
 - demo footage and photos (Results)
 - what the demo showed (Conclusion)
