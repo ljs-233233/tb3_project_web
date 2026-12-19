@@ -540,6 +540,7 @@ dialog.runs-player::backdrop { background: rgba(12, 14, 22, 0.82); }
 .res-band .drive li { max-width: none; }
 .res-band .drive a { display: inline-block; padding: 8px 14px; border: 1px solid var(--grid); border-radius: 999px; background: var(--card); font-weight: 600; text-decoration: none; }
 .res-band .drive a:hover { border-color: var(--accent); }
+.res-band .res-secnum-top { margin-top: 2.4em; }
 
 /* The three deep dives (website/parts/results-deep.html, inside #results) and section 5,
    Conclusion (website/sections/50-conclusion.html). Every rule is scoped to a .deep-* or .concl-* class
