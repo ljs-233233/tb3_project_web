@@ -20,7 +20,7 @@
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/inter-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/site.css?v=65bdf96c">
+<link rel="stylesheet" href="assets/css/site.css?v=54cd03f0">
 <link rel="stylesheet" href="assets/vendor/katex/katex.min.css">
 </head>
 <body id="top">
@@ -137,24 +137,13 @@
     </figure>
 
     <div class="note glossary" id="glossary">
-  <h4>The words we use</h4>
+  <h4>Five terms worth knowing</h4>
   <dl>
-    <dt>Tracked point</dt><dd>The point 10&nbsp;cm ahead of the wheel axle that every controller must keep on the reference. The robot's body trails behind it.</dd>
-    <dt>Reference</dt><dd>Where the tracked point should be at each instant. It moves along the path on a timetable, so being late counts as error.</dd>
-    <dt>RMS error</dt><dd>The root-mean-square distance between the tracked point and the reference over a run, in cm. Lower is better; about 1&nbsp;cm is the best any controller reached on the robot.</dd>
-    <dt>Reached the goal</dt><dd>The error fell below 5&nbsp;cm after the path ended. Otherwise the run stops 3&nbsp;s later as “settle time over” and counts as a miss.</dd>
-    <dt>Slow paths</dt><dd>Copies of four test paths re-timed so that no wheel needs more than 0.17&nbsp;m/s; the robot's wheels top out near 0.19&nbsp;m/s. The main results table uses them.</dd>
-    <dt>Wheel odometry</dt><dd>The robot's own estimate of its position, from how far each wheel turned, sent over WiFi. Every real-robot error on this site is measured with it; wheel slip is invisible to it.</dd>
-    <dt>Turn jitter</dt><dd>How much the turn command changes from one 50&nbsp;ms step to the next, in rad/s per step. Smooth controllers sit at 0.01–0.05.</dd>
-    <dt>Chatter</dt><dd>A turn command that swings side to side about once a second (jitter above about 0.06). In the videos it shows as a zigzag or wobble of the robot.</dd>
-    <dt>Residual RL</dt><dd>A small neural network, trained by reinforcement learning, that adds a bounded correction to a classical controller's command instead of replacing it.</dd>
-    <dt>Band</dt><dd>The largest correction a residual policy may add, for example ±0.05&nbsp;m/s and ±0.5&nbsp;rad/s. The final command can never leave the band around the base controller's.</dd>
-    <dt>Late poses</dt><dd>Training with the pose the policy sees 0–100&nbsp;ms old and sometimes not updated, like odometry over WiFi. The <code>_smo</code> policies were trained this way and stayed smooth on the robot.</dd>
-    <dt>Optuna</dt><dd>A library that searches settings automatically. The <code>_tuned</code> gains and the <code>_op</code> policies were chosen by it, in simulation.</dd>
-    <dt>MuJoCo, MJX, Gazebo</dt><dd>MuJoCo is the fast physics simulator the policies were trained in (MJX is its GPU version, stepping thousands of robots at once). Gazebo is the ROS simulator in which the real node was also run.</dd>
-    <dt>Delay</dt><dd>The robot acts on a command 150–200&nbsp;ms after it is sent (150&nbsp;ms from fitting its response in the run logs, 200&nbsp;ms from the frequency of the chatter); MuJoCo's robot in about 25&nbsp;ms. Most of the trouble on the robot traces back to this.</dd>
-    <dt>The mat</dt><dd>Our uneven terrain: a textured rubber shower mat taped to the lab carpet. The 40 uneven-terrain runs drove on it with the flat-floor controllers unchanged.</dd>
-    <dt>Sim-to-real gap</dt><dd>How much worse a controller does on the robot than in the simulator it was tuned or trained in, here given as the ratio of the two errors.</dd>
+    <dt>RMS error</dt><dd>The one number that scores a run: the root-mean-square distance between the tracked point (10&nbsp;cm ahead of the axle) and where it should be at that moment, over the whole run, in cm. Lower is better; about 1&nbsp;cm is the best any controller reached on the robot.</dd>
+    <dt>Residual RL</dt><dd>A small neural network (two layers of 256 units), trained by reinforcement learning, that <em>adds a correction</em> to a classical controller's command instead of replacing it: speed = Lab&nbsp;8's speed + Δv, turn = Lab&nbsp;8's turn + Δω. The correction is capped by a <em>band</em> (for example ±0.05&nbsp;m/s and ±0.5&nbsp;rad/s), so the robot can never behave very differently from the controller underneath, and training starts from that controller's behaviour rather than from scratch. All six learned controllers on this site are residual policies, on Lab&nbsp;8 or on pure pursuit.</dd>
+    <dt>PPO in MuJoCo MJX</dt><dd>How the network is trained. PPO (proximal policy optimisation) improves the network by trial and error over millions of simulated steps. We stepped 2,048 simulated robots at once in MuJoCo MJX, the GPU version of the MuJoCo physics simulator, so 50 million steps took about 16 minutes. Gazebo, the ROS simulator, was only a check that the real node runs.</dd>
+    <dt>Late poses (<code>_smo</code>)</dt><dd>A training trick: the pose the policy sees is 0–100&nbsp;ms old and sometimes not updated, like the robot's odometry over WiFi, while the reward still uses the true pose. It taught the two <code>_smo</code> policies not to overreact to stale information, and on the robot they stayed smooth where the other policies zigzagged.</dd>
+    <dt>Optuna</dt><dd>Automatic parameter search: it tries a setting, scores it in simulation, and proposes a better one, 60 or so times. It chose the <code>_tuned</code> gains of the classical controllers and, for the <code>_op</code> policies, the band, the smoothness weight and the learning rate. Because it scored everything in simulators without the robot's delay, its choices were too aggressive on the robot.</dd>
   </dl>
 </div>
 
@@ -213,7 +202,7 @@
 <dialog class="zoom" id="zoom" aria-label="Enlarged figure">
   <button type="button" data-close>Close</button>
 </dialog>
-<script src="assets/js/site.js?v=65bdf96c" defer></script>
+<script src="assets/js/site.js?v=54cd03f0" defer></script>
 
 </body>
 </html>

@@ -20,7 +20,7 @@
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/inter-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/site.css?v=65bdf96c">
+<link rel="stylesheet" href="assets/css/site.css?v=54cd03f0">
 <link rel="stylesheet" href="assets/vendor/katex/katex.min.css">
 </head>
 <body id="top">
@@ -53,7 +53,7 @@
 
     <h3 id="results-table" class="sub">How well it worked: the results table</h3>
     <div class="prose">
-      <p><strong>Controller names</strong> are those of our repository (terms such as RMS error, turn jitter and chatter: <a href="intro.html#glossary">glossary</a>). <code>lab8</code> and <code>pp</code> are Lab&nbsp;8 and our pure pursuit; <code>_tuned</code> = gains tuned by Optuna in simulation. <code>rl_lab8</code> and <code>rl_pp</code> = residual RL on that controller with a hand-set correction band; <code>_op</code> = band and training settings chosen by Optuna; <code>_smo</code> = trained on late poses (0–100&nbsp;ms old, sometimes not updated, like odometry over WiFi), which made them smooth. <a href="design.html#design-versions">The full legend</a>. Videos and figures from our presentation still carry our older labels: v3 = <code>_op</code>, v4 = <code>_smo</code>, “Dec 9” = <code>rl_lab8</code> / <code>rl_pp</code>.</p>
+      <p><strong>Controller names</strong> are those of our repository (RMS error, residual RL, late poses and Optuna are explained in <a href="intro.html#glossary">five terms worth knowing</a>). <code>lab8</code> and <code>pp</code> are Lab&nbsp;8 and our pure pursuit; <code>_tuned</code> = gains tuned by Optuna in simulation. <code>rl_lab8</code> and <code>rl_pp</code> = residual RL on that controller with a hand-set correction band; <code>_op</code> = band and training settings chosen by Optuna; <code>_smo</code> = trained on late poses (0–100&nbsp;ms old, sometimes not updated, like odometry over WiFi), which made them smooth. <a href="design.html#design-versions">The full legend</a>. Videos and figures from our presentation still carry our older labels: v3 = <code>_op</code>, v4 = <code>_smo</code>, “Dec 9” = <code>rl_lab8</code> / <code>rl_pp</code>.</p>
     </div>
     <div class="table-wrap"><table class="stack gen"><caption><b>Results on the real robot: the slow paths on the flat floor.</b> Every logged run of each of the ten compared controllers on the four slow paths (51 runs), with what MuJoCo and a model fitted to the robot's logs for this site predicted for the same runs. Lower is better; the best median is in bold.</caption>
 <thead><tr><th scope="col" class=l>Controller</th><th scope="col">Runs</th><th scope="col">Reached goal</th><th scope="col">Median RMS error (cm)</th><th scope="col">Range (cm)</th><th scope="col">Turn jitter (rad/s per step)</th><th scope="col">MuJoCo prediction (cm)</th><th scope="col">Real ÷ MuJoCo</th><th scope="col">Identified-model prediction (cm)</th></tr></thead>
@@ -79,7 +79,7 @@
       <h4>What the table says</h4>
       <ul class="res-takeaways">
         <li><b>The best smooth controllers reach about 1&nbsp;cm.</b> The two late-pose policies (<code>rl_pp_smo</code> 0.97&nbsp;cm, <code>rl_lab8_smo</code> 1.01&nbsp;cm) and <code>lab8</code> (1.36&nbsp;cm) are the most accurate controllers whose turn command stays smooth. Their run ranges overlap, so with 4–6 runs each they cannot be ranked by median alone; <code>rl_lab8_smo</code> is the smoothest of all (0.014&nbsp;rad/s per step). Paired against its own base controller on the same path and floor, each smooth policy won nearly every cell: 13 of 14 (<code>rl_lab8_smo</code> 7 of 7, <code>rl_pp_smo</code> 6 of 7, losing only the spiral on the mat), by a median 25&nbsp;% and 37&nbsp;%. A sign test on 13 of 14 gives p = 0.002, with 1–2 runs per cell.</li>
-        <li><b>The lowest median belongs to a controller that chatters.</b> <code>rl_lab8_op</code> has the best median (0.86&nbsp;cm) and the best single run (0.61&nbsp;cm), but its turn command reverses about twice a second. Chattering controllers are also less reliable: over all slow-path runs (both floors) they missed the goal in 24&nbsp;% of runs, the smooth ones in 3.0&nbsp;% (<a href="#jitter">why it jittered</a>).</li>
+        <li><b>The lowest median belongs to a controller that chatters</b>, that is, one whose turn command swings side to side about once a second, which shows as a zigzag. <code>rl_lab8_op</code> has the best median (0.86&nbsp;cm) and the best single run (0.61&nbsp;cm), but its turn command reverses about twice a second. Chattering controllers are also less reliable: over all slow-path runs (both floors) they missed the goal in 24&nbsp;% of runs, the smooth ones in 3.0&nbsp;% (<a href="#jitter">why it jittered</a>).</li>
         <li><b>Tuning and retraining in simulation did not carry over.</b> <code>pp_tuned</code> reached the goal in 1 of 7 runs; <code>rl_lab8</code>, the best controller in MuJoCo, had a 6.31&nbsp;cm median.</li>
         <li><b>MuJoCo was optimistic by a factor of 1.6 (pure pursuit) to 1,094 (<code>rl_lab8</code>)</b>, and its ranking of the controllers does not predict the robot's (rank correlation, Spearman ρ = 0.12). A simple model fitted to the robot's own logs for this site does (ρ = 0.70): see <a href="#sim-to-real">the sim-to-real gap</a>.</li>
         <li><b>Lab&nbsp;8 beat pure pursuit, 1.36 vs 2.49&nbsp;cm (1.8×)</b>; “pure pursuit” here is our version adapted to timed paths. Why: <a href="#lab8-vs-pp">Lab&nbsp;8 vs pure pursuit</a>.</li>
@@ -844,7 +844,7 @@
 <dialog class="zoom" id="zoom" aria-label="Enlarged figure">
   <button type="button" data-close>Close</button>
 </dialog>
-<script src="assets/js/site.js?v=65bdf96c" defer></script>
+<script src="assets/js/site.js?v=54cd03f0" defer></script>
 
 </body>
 </html>
