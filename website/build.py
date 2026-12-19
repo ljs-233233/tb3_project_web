@@ -113,7 +113,7 @@ SECNAV = {
     "intro-goal": "End goal", "intro-why": "Why it is interesting", "intro-apps": "Applications",
     "design-criteria": "Design criteria", "design-chosen": "The design chosen", "design-tradeoffs": "Trade-offs",
     "design-robustness": "Robustness, durability, efficiency",
-    "impl-hardware": "Hardware", "impl-parts": "Parts", "impl-software": "Software", "impl-system": "How it works, step by step",
+    "impl-hardware": "Hardware", "impl-parts": "Parts", "impl-software": "Software", "impl-rl": "Learning and tuning", "impl-tests": "Checks and logs", "impl-system": "Step by step",
     "results-table": "Results table", "results-tasks": "Runs and failures", "sim-to-real": "Sim-to-real gap",
     "jitter": "Why it zigzagged", "lab8-vs-pp": "Lab 8 vs pure pursuit", "results-terrain": "The shower mat",
     "results-media": "Pictures and videos",

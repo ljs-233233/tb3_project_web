@@ -449,6 +449,10 @@ tr.group td { background: var(--paper); font-weight: 600; color: var(--text); te
 .impl-credits { margin-top: 1.2em; }
 .impl-credits p { font-size: 14px; color: var(--text2); }
 
+/* explainer layout on the Implementation page */
+.res-band .hcards + .impl-code, .res-band .flow + .fig { margin-top: 1.2em; }
+.res-band .impl-hw { margin-top: 1.4em; }
+
 /* Section 4 (Results), section 6 (Team), the "more" part of section 7 and the every-run page
    (website/pages/runs.html). Every rule is scoped to a .res-*, .team-*, .more-* or .runs-* class used
    only in website/sections/40-results.html, 60-team.html, parts/materials-more.html and pages/runs.html. */

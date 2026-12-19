@@ -32,3 +32,7 @@
 .impl-links h4 { margin-top: 0.4em; }
 .impl-credits { margin-top: 1.2em; }
 .impl-credits p { font-size: 14px; color: var(--text2); }
+
+/* explainer layout on the Implementation page */
+.res-band .hcards + .impl-code, .res-band .flow + .fig { margin-top: 1.2em; }
+.res-band .impl-hw { margin-top: 1.4em; }
