@@ -18,11 +18,11 @@ LOG_NAME = {"lab8": "lab8", "lab8_tuned": "lab8_tuned", "pp": "pp", "pp_tuned": 
             "rl_lab8_dec9": "rl_lab8", "rl_lab8_op": "rl_lab8_op", "rl_lab8_smo": "rl_lab8_smo",
             "rl_pp_dec9": "rl_pp", "rl_pp_op": "rl_pp_op", "rl_pp_smo": "rl_pp_smo",
             "rl_lab8_v1": "rl_lab8", "rl_pp_v1": "rl_pp"}
-# short names used on the site (the deck's names, presentation/figures/style.py)
-SHORT = {"lab8": "Lab 8", "lab8_tuned": "Lab 8 tuned", "pp": "Pure pursuit", "pp_tuned": "PP tuned",
-         "rl_lab8_dec9": "RL+Lab 8 Dec 9", "rl_lab8_op": "RL+Lab 8 v3", "rl_lab8_smo": "RL+Lab 8 v4",
-         "rl_pp_dec9": "RL+PP Dec 9", "rl_pp_op": "RL+PP v3", "rl_pp_smo": "RL+PP v4",
-         "rl_lab8_v1": "RL+Lab 8 v1", "rl_pp_v1": "RL+PP v1"}
+# names used on the site: the repository's own controller names (README.md, policies/)
+SHORT = {"lab8": "lab8", "lab8_tuned": "lab8_tuned", "pp": "pp", "pp_tuned": "pp_tuned",
+         "rl_lab8_dec9": "rl_lab8", "rl_lab8_op": "rl_lab8_op", "rl_lab8_smo": "rl_lab8_smo",
+         "rl_pp_dec9": "rl_pp", "rl_pp_op": "rl_pp_op", "rl_pp_smo": "rl_pp_smo",
+         "rl_lab8_v1": "rl_lab8 (first version)", "rl_pp_v1": "rl_pp (first version)"}
 # rows of the per-controller dot plots: the 10 versions with 3+ slow-path runs on the flat floor,
 # split by whether their turn command chatters on the robot (docs/data/jitter.csv, column chatters)
 SMOOTH = ["lab8", "pp", "rl_lab8_smo", "rl_pp_smo"]

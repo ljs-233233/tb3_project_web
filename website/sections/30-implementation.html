@@ -2,14 +2,14 @@
      Ids kept for links from other pages: impl-hardware, impl-parts, impl-software, impl-pipeline, impl-node,
      impl-loop, impl-launch, impl-model, impl-sim, impl-rl, impl-tuning, impl-tests, impl-logs, impl-system, impl-demo.
      Diagrams: website/diagrams/hardware.svg, pipeline.svg, rosgraph.svg, loop.svg. Numbers: website/data/numbers.md.
-     The demo's camera clips and photo are made by website/media/camera_media.py, which also records how each
+     The demo's phone clips and photo are made by website/media/camera_media.py, which also records how each
      clip was matched to its run and trimmed so that it starts with the run; js/site.js (8) keeps each pair in sync. -->
 <section id="implementation" class="sec" aria-labelledby="implementation-h">
   <div class="band res-band"><div class="wrap">
     <header class="section-head">
       <p class="kicker">3 · Implementation</p>
       <h2 id="implementation-h">Implementation</h2>
-      <p class="lede">The robot is a stock TurtleBot3 Burger; everything we made is software. One ROS 2 node on a lab PC drives the robot over WiFi with any of the controllers, running the same controller and network code that a GPU simulator used for training. Four test scripts check that the two agree.</p>
+      <p class="lede">The robot is a stock TurtleBot3 Burger; everything we made is software. One ROS 2 node on a lab PC drives the robot over WiFi with any of the controllers, running the same controller and network code that a GPU simulator used for training. Three test scripts check that the two agree.</p>
     </header>
     <div class="note tinted brief">
       <p class="brief-k">Summary</p>
@@ -19,7 +19,7 @@
         <li><strong>One code base.</strong> The controllers and the network are the same Python functions under JAX (training) and NumPy (robot); the tests show they agree to 10<sup>−13</sup>.</li>
         <li><strong>One run.</strong> Anchor the path where the robot stands, then every 50 ms: read odometry, ask the controller, clip, publish, log.</li>
         <li><strong>Learning and tuning.</strong> Our own PPO in MuJoCo MJX; Optuna for the classical gains and the RL settings.</li>
-        <li><strong>A demo.</strong> Camera video of two runs on the shower mats, each next to the live plot of the same run.</li>
+        <li><strong>A demo.</strong> Phone video of two runs on the shower mats, each next to the live plot of the same run.</li>
       </ul>
     </div>
 
@@ -29,7 +29,7 @@
       <li><span class="n">1</span><b>Nothing built, nothing changed</b><p>One of the lab's TurtleBot3 Burgers: about 1 kg, two wheels, a rear ball caster and nothing in front, running ROBOTIS's stock software. We designed a 3D-printable terrain course but have no record of printing it; three textured shower mats stood in (<a href="#impl-demo">photo</a>).</p></li>
       <li><span class="n">2</span><b>Off-board over WiFi</b><p>All our code ran on a lab PC that talked to the robot over WiFi. A laptop with a GPU did the simulation, training, tuning and Gazebo tests. Files moved between the two through git.</p></li>
       <li><span class="n">3</span><b>Wheels</b><p>Two DYNAMIXEL XL430 servos in velocity mode; radius 33 mm, 160 mm apart. Rated 0.22 m/s and 2.84 rad/s; our commands are clipped at 0.22 m/s and 2.0 rad/s. This robot's wheels topped out near 0.19 m/s, hence the slow paths.</p></li>
-      <li><span class="n">4</span><b>Sensing: odometry only</b><p>The pose comes from wheel odometry at 20 Hz. The IMU's tilt was logged on the mat; the lidar and camera were not used. So every real-robot error on this site is the robot's own odometry, with no external ground truth.</p></li>
+      <li><span class="n">4</span><b>Sensing: odometry only</b><p>The pose comes from wheel odometry at 20 Hz. The IMU's tilt was logged on the mat; the lidar was not used. So every real-robot error on this site is the robot's own odometry, with no external ground truth.</p></li>
     </ol>
     <figure class="fig">
       <div class="diagram-wrap"><!-- include: diagrams/hardware.svg --></div>
@@ -61,7 +61,6 @@
           <tr><td class="l wrap-cell">Rear ball caster</td><td>1</td><td class="l wrap-cell">Third support point; nothing in front</td><td class="l">—</td></tr>
           <tr><td class="l wrap-cell">IMU (on the OpenCR board)</td><td>1</td><td class="l wrap-cell">Tilt logged on the mat; no controller used it on the robot</td><td class="l"><a href="https://emanual.robotis.com/docs/en/parts/controller/opencr10/">OpenCR 1.0</a></td></tr>
           <tr><td class="l wrap-cell">360° laser distance sensor</td><td>1</td><td class="l wrap-cell">Not used</td><td class="l"><a href="https://emanual.robotis.com/docs/en/platform/turtlebot3/appendix_lds_01/">LDS-01</a>, <a href="https://emanual.robotis.com/docs/en/platform/turtlebot3/appendix_lds_02/">LDS-02</a></td></tr>
-          <tr><td class="l wrap-cell">Camera, 640 × 480</td><td>1</td><td class="l wrap-cell">Only for the optional AR-tag pose; never used in a logged run</td><td class="l">—</td></tr>
           <tr><td class="l wrap-cell">Li-Po battery, 11.1 V, 1800 mAh</td><td>1</td><td class="l wrap-cell">Power</td><td class="l"><a href="https://emanual.robotis.com/docs/en/platform/turtlebot3/features/">TurtleBot3 specs</a></td></tr>
           <tr class="group"><td colspan="4">Off the robot</td></tr>
           <tr><td class="l wrap-cell">Lab PC</td><td>1</td><td class="l wrap-cell">Runs the tracking node and the live view (ROS 2 Humble in Distrobox; NumPy, matplotlib)</td><td class="l">—</td></tr>
@@ -69,7 +68,7 @@
           <tr><td class="l wrap-cell">WiFi network</td><td>—</td><td class="l wrap-cell">Robot to lab PC (ROS 2 / DDS, same <code>ROS_DOMAIN_ID</code>)</td><td class="l">—</td></tr>
         </tbody>
       </table>
-      <p class="tnote">Which lab robot ran each session is not recorded. The policies run on NumPy alone; no RL library was used. All data-sheet links are collected in <a href="#mat-datasheets">Data sheets</a>; the terrain course and tag map in <a href="#mat-cad">CAD models</a>.</p>
+      <p class="tnote">Which lab robot ran each session is not recorded. The policies run on NumPy alone; no RL library was used. All data-sheet links are collected in <a href="#mat-datasheets">Data sheets</a>; the terrain course in <a href="#mat-cad">CAD models</a>.</p>
     </div>
   </div></div>
 
@@ -251,7 +250,7 @@ def mlp(layers, x, xp=np):
   <div class="band alt res-band"><div class="wrap">
     <p class="secnum">04 — Checks and logs</p>
     <h3 id="impl-tests" class="sub">Tests: is the robot running what we trained?</h3>
-    <p class="lead">Four scripts check the robot-side code against the simulator code. We re-ran all four for this site, on a CPU: all pass, with the same numbers as the run recorded in the repository.</p>
+    <p class="lead">Three scripts check the robot-side code against the simulator code. We re-ran all three for this site, on a CPU: all pass, with the same numbers as the run recorded in the repository.</p>
     <div class="table-wrap">
       <table class="stack impl-tests">
         <caption><b>The repository's tests.</b> Worst case found against each script's pass limit.</caption>
@@ -260,20 +259,19 @@ def mlp(layers, x, xp=np):
           <tr><td class="l"><a href="code/sim__test_controller_parity.py.html">test_controller_parity.py</a></td><td class="l wrap-cell">Lab 8, the terrain controllers and the tip guard: node code (NumPy) vs simulator code (JAX) on random states</td><td class="l impl-num">1&nbsp;×&nbsp;10⁻⁹</td><td class="l impl-num">2.7&nbsp;×&nbsp;10⁻¹⁴</td></tr>
           <tr><td class="l"><a href="code/sim__test_rl_parity.py.html">test_rl_parity.py</a></td><td class="l wrap-cell">Policy inputs and network, pure pursuit, the reference look-ahead and centre path</td><td class="l impl-num">1&nbsp;×&nbsp;10⁻⁹; tables 1&nbsp;×&nbsp;10⁻⁴</td><td class="l impl-num">2.0&nbsp;×&nbsp;10⁻¹⁵; tables 4.8&nbsp;×&nbsp;10⁻⁷</td></tr>
           <tr><td class="l"><a href="code/sim__test_node_offline.py.html">test_node_offline.py</a></td><td class="l wrap-cell">The whole node, with ROS replaced by stand-ins, drives an ideal unicycle on 4 test paths; its logged RMS vs the simulation's, 17 controllers</td><td class="l impl-num">0.01 cm</td><td class="l impl-num">6.4&nbsp;×&nbsp;10⁻⁵ cm (13 flat); 4.9&nbsp;×&nbsp;10⁻³ cm (4 terrain)</td></tr>
-          <tr><td class="l"><a href="code/sim__test_artag.py.html">test_artag.py</a></td><td class="l wrap-cell">AR-tag pose on synthetic camera images; fusion with simulated drifting odometry</td><td class="l impl-num">median 3 cm; fused 2 cm</td><td class="l impl-num">median 2.31 cm; fused 1.58 cm</td></tr>
         </tbody>
       </table>
-      <p class="tnote">The first two rows mix units (m, m/s, rad). Run them from <code>sim/</code> with the four <code>python test_*.py</code> commands; the recorded output is in <code>presentation/data/history_tests_raw.txt</code>. How the third test drives the node without ROS: <a href="code/sim__test_node_offline.py.html#L-162">test_node_offline.py, lines 162–180</a>.</p>
+      <p class="tnote">The first two rows mix units (m, m/s, rad). Run them from <code>sim/</code> with the three <code>python test_*.py</code> commands; the recorded output is in <code>presentation/data/history_tests_raw.txt</code>. How the third test drives the node without ROS: <a href="code/sim__test_node_offline.py.html#L-162">test_node_offline.py, lines 162–180</a>.</p>
     </div>
     <figure class="fig deck">
-      <img src="assets/deck/history_tests.webp" width="1000" height="432" alt="Dot chart of the four test scripts: the largest difference between the node's and the simulator's commands for each check lies between exactly 0 and about 3 times 10 to the minus 14, far below the 10 to the minus 9 limit; the shared reference tables agree to within 5 times 10 to the minus 7, against a limit of 10 to the minus 4; the whole node matches the simulator to 6.4 times 10 to the minus 5 cm for 13 controllers; AR-tag errors on synthetic images are below their limits" loading="lazy" data-zoom>
-      <figcaption><b>All four tests pass, with a wide margin.</b> Left: largest difference between the node's code and the simulator's for each check (log axis; grey ticks are the pass limits). Right: AR-tag errors on synthetic images. The tests show the code is consistent; they do not measure ROS timing, WiFi or the real robot, which is where the <a href="#sim-to-real">sim-to-real gap</a> comes from.</figcaption>
+      <img src="assets/deck/history_tests.webp" width="1000" height="692" alt="Dot chart of the three test scripts: the largest difference between the node's and the simulator's commands for each check lies between exactly 0 and about 3 times 10 to the minus 14, far below the 10 to the minus 9 limit; the shared reference tables agree to within 5 times 10 to the minus 7, against a limit of 10 to the minus 4; the whole node matches the simulator to 6.4 times 10 to the minus 5 cm for 13 controllers" loading="lazy" data-zoom>
+      <figcaption><b>All three tests pass, with a wide margin.</b> Largest difference between the node's code and the simulator's for each check (log axis; grey ticks are the pass limits). The tests show the code is consistent; they do not measure ROS timing, WiFi or the real robot, which is where the <a href="#sim-to-real">sim-to-real gap</a> comes from.</figcaption>
     </figure>
 
     <h4 class="hblock" id="impl-logs">Logging and analysis tools</h4>
     <ol class="hcards">
       <li><span class="n">1</span><b>Every run logs itself</b><p>A CSV with one row per 50 ms tick (24 values: pose, reference, command, raw odometry, IMU tilt) and a JSON with the settings, the end reason and the score.</p></li>
-      <li><span class="n">2</span><b>Pictures</b><p><code>live_plot</code> draws each run as it happens and saves a GIF; <code>plot_run</code> redraws one from a log. Our 110 GIFs are these odometry plots, not camera video.</p></li>
+      <li><span class="n">2</span><b>Pictures</b><p><code>live_plot</code> draws each run as it happens and saves a GIF; <code>plot_run</code> redraws one from a log. Our 110 GIFs are these odometry plots, not video footage.</p></li>
       <li><span class="n">3</span><b>Replays</b><p><code>compare_ros_runs.py</code> replays each logged run in MuJoCo and on the unicycle models. Five rosbags from the earliest sessions keep the raw messages.</p></li>
       <li><span class="n">4</span><b>This website</b><p><code>website/analysis/</code> recomputes every table and measured number on this site from the logs, the policies and the simulators.</p></li>
     </ol>
@@ -285,7 +283,7 @@ def mlp(layers, x, xp=np):
     <ol class="flow">
       <li><b>Make the paths</b>Laptop: <code>tb3sim.trajectories export</code> writes the ten path files, the tracked point's position and velocity every 50 ms.</li>
       <li><b>Train and tune</b>Laptop, GPU: <code>train_rl.py --base lab8 --publish</code> trains a policy into <code>policies/</code>; <code>tune_classical.py</code> tunes the gains.</li>
-      <li><b>Check</b>Run the four tests; optionally drive the same node in Gazebo.</li>
+      <li><b>Check</b>Run the three tests; optionally drive the same node in Gazebo.</li>
       <li><b>Ship</b><code>git push</code>; on the lab PC <code>git pull</code> and <code>colcon build</code>. Nothing else to install.</li>
       <li><b>Start the robot</b>Over ssh, ROBOTIS's bringup; the same <code>ROS_DOMAIN_ID</code> in every terminal; check that <code>/odom</code> arrives.</li>
       <li><b>Place the robot</b>At the start, facing open space: the path starts where the robot stands, in the direction it faces.</li>
@@ -298,7 +296,7 @@ def mlp(layers, x, xp=np):
   <div class="band alt res-band"><div class="wrap">
     <p class="secnum">06 — Demo</p>
     <h3 id="impl-demo" class="sub">Demo: two runs on the shower mats</h3>
-    <p class="lead">Phone video of two real runs on our uneven terrain, each next to the live plot the node drew during the same run. Same path, same mats, same node: only Lab 8's gains differ. Play the camera clip and the plot follows it, in real time. The videos have no sound.</p>
+    <p class="lead">Phone video of two real runs on our uneven terrain, each next to the live plot the node drew during the same run. Same path, same mats, same node: only Lab 8's gains differ. Play the phone video and the plot follows it, in real time. The videos have no sound.</p>
     <div class="split impl-terrain">
       <figure class="fig">
         <img src="assets/img/uneven-terrain.webp" width="1200" height="960" alt="Photo from above: three clear textured shower mats side by side on the lab carpet, framed and divided by tape; a blue tape cross on the middle mat marks the start pose, with the TurtleBot3 Burger standing on it" loading="lazy" data-zoom>
@@ -307,18 +305,18 @@ def mlp(layers, x, xp=np):
       <div class="prose">
         <h4>How to read the plot</h4>
         <p>Dashed grey is the reference, red the tracked point, faint blue the robot's centre, and the black ring is where the tracked point should be at that moment.</p>
-        <p>The plot is the robot's own wheel odometry, not the camera's view, so slip on the mats does not show in it. Both runs drive the slow spiral from the cross; its outer turns leave the mats for the carpet. The clips are trimmed to start with the run, and the camera is handheld.</p>
+        <p>The plot is the robot's own wheel odometry, not the video, so slip on the mats does not show in it. Both runs drive the slow spiral from the cross; its outer turns leave the mats for the carpet. The clips are trimmed to start with the run, and the phone was handheld.</p>
       </div>
     </div>
     <figure class="fig impl-sync" data-sync-pair>
       <div class="impl-sync-media">
         <div>
-          <span class="media-label">Real robot · camera</span>
+          <span class="media-label">Real robot · phone video</span>
           <video data-sync="lead" controls muted playsinline preload="none" poster="assets/video/camera_spiral_lab8_uneven.jpg" width="960" height="540" aria-label="Phone video, no sound: the TurtleBot3 Burger drives the slow spiral outwards from the middle shower mat under Lab 8 with its default gain, smoothly"><source src="assets/video/camera_spiral_lab8_uneven.mp4" type="video/mp4"></video>
         </div>
         <div>
           <span class="media-label">Real robot · odometry animation</span>
-          <video data-sync="follow" controls muted playsinline preload="none" poster="assets/runs/slow_uneven/spiral_lab8.jpg" width="576" height="680" aria-label="Odometry animation of the same run, played in sync with the camera video: the tracked point follows the spiral reference closely"><source src="assets/runs/slow_uneven/spiral_lab8.mp4" type="video/mp4"></video>
+          <video data-sync="follow" controls muted playsinline preload="none" poster="assets/runs/slow_uneven/spiral_lab8.jpg" width="576" height="680" aria-label="Odometry animation of the same run, played in sync with the phone video: the tracked point follows the spiral reference closely"><source src="assets/runs/slow_uneven/spiral_lab8.mp4" type="video/mp4"></video>
         </div>
       </div>
       <figcaption><b>Lab 8, default gain k = 1 /s: smooth.</b> 1.68 cm RMS, goal reached; turn jitter 0.017 rad/s per step.</figcaption>
@@ -326,12 +324,12 @@ def mlp(layers, x, xp=np):
     <figure class="fig impl-sync" data-sync-pair>
       <div class="impl-sync-media">
         <div>
-          <span class="media-label">Real robot · camera</span>
+          <span class="media-label">Real robot · phone video</span>
           <video data-sync="lead" controls muted playsinline preload="none" poster="assets/video/camera_spiral_lab8_tuned_uneven.jpg" width="960" height="540" aria-label="Phone video, no sound: the TurtleBot3 Burger drives the same slow spiral under Lab 8 with the gains Optuna tuned in simulation, wobbling side to side"><source src="assets/video/camera_spiral_lab8_tuned_uneven.mp4" type="video/mp4"></video>
         </div>
         <div>
           <span class="media-label">Real robot · odometry animation</span>
-          <video data-sync="follow" controls muted playsinline preload="none" poster="assets/runs/slow_uneven/spiral_lab8_tuned.jpg" width="576" height="680" aria-label="Odometry animation of the same run, played in sync with the camera video: the tracked point weaves about the spiral reference"><source src="assets/runs/slow_uneven/spiral_lab8_tuned.mp4" type="video/mp4"></video>
+          <video data-sync="follow" controls muted playsinline preload="none" poster="assets/runs/slow_uneven/spiral_lab8_tuned.jpg" width="576" height="680" aria-label="Odometry animation of the same run, played in sync with the phone video: the tracked point weaves about the spiral reference"><source src="assets/runs/slow_uneven/spiral_lab8_tuned.mp4" type="video/mp4"></video>
         </div>
       </div>
       <figcaption><b>Lab 8 with the gains Optuna tuned in simulation, k ≈ 8.5 /s: chatter.</b> The robot wobbles side to side all the way round: 4.74 cm RMS, goal reached; turn jitter 0.125 rad/s per step. <a href="#jitter">Why it zigzags →</a></figcaption>

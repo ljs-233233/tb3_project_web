@@ -41,3 +41,7 @@
 .deep-pair .fig + .fig { margin-top: 0; }
 .concl-band h3.sub:first-child { margin-top: 0; }
 .concl-cards { align-items: stretch; }
+
+/* the four verdict cards under the conclusion's summary */
+.concl-four { margin-top: 1.6em; }
+.res-band .hblock + .hcards { margin-top: 0.9em; }

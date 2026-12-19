@@ -20,7 +20,7 @@
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/inter-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/site.css?v=7be5479e">
+<link rel="stylesheet" href="assets/css/site.css?v=9bee9a86">
 
 </head>
 <body id="top">
@@ -57,7 +57,7 @@
       <li><a href="code/sim__tb3sim__sim.py.html">sim/tb3sim/sim.py</a><span>Simulators and batched GPU rollouts</span></li>
       <li><a href="code/sim__train_rl.py.html">sim/train_rl.py</a> · <a href="code/sim__tb3sim__rl.py.html">rl.py</a><span>PPO training; the environment and reward</span></li>
       <li><a href="code/sim__tune_classical.py.html">sim/tune_classical.py</a> · <a href="code/sim__tune_rl.py.html">tune_rl.py</a><span>Optuna tuning of gains and RL settings</span></li>
-      <li><a href="code/sim__test_node_offline.py.html">sim/test_node_offline.py</a><span>The whole node run offline against the simulator (one of the four tests)</span></li>
+      <li><a href="code/sim__test_node_offline.py.html">sim/test_node_offline.py</a><span>The whole node run offline against the simulator (one of the three tests)</span></li>
       <li><a href="code/ros2_ws__src__tb3_tracking__package.xml.html">package.xml</a> · <a href="code/ros2_ws__src__tb3_tracking__setup.py.html">setup.py</a><span>The ROS 2 package (ament_python, MIT licence)</span></li>
     </ul>
     <div class="prose">
@@ -86,7 +86,6 @@
     </ul>
     <div class="prose">
       <p>All 100 tiles can be regenerated with our code: <code>cd sim &amp;&amp; python -m tb3sim.terrain export-tiles course2 --out &lt;folder&gt;</code> writes 100 watertight STL files, a layout image and a README with the start poses. Solid, the course would take about 172 L of material; our README suggests hollow shells (2–3 walls, 0–5&nbsp;% infill).</p>
-      <p><strong>AR-tag boards.</strong> No board design is committed. <code>ros2 run tb3_tracking tag_tools sheet</code> prints the tags (ArUco, 300 dpi) and a tag-map template; <code>config/arena_tags.yaml</code> is an example map of 12 tags of 15&nbsp;cm around an older, smaller course, marked "EXAMPLE: replace with the measured positions". Never used on the robot.</p>
     </div>
 
     <h3 id="mat-datasheets" class="sub">Data sheets</h3>
@@ -111,16 +110,16 @@
       <p>Everything behind the results is on this site: every logged run with its replay, the data behind every table and figure, the videos and all of our presentation figures.</p>
     </div>
     <ul class="files more-links">
-      <li><a href="runs/index.html">Every run</a><span>All 161 logged real-robot runs (135 of them by the ten compared controllers) and the 20 Gazebo runs, grouped by what was driven, with 110 replays (animations of the logged odometry, not camera video)</span></li>
+      <li><a href="runs/index.html">Every run</a><span>All 161 logged real-robot runs (135 of them by the ten compared controllers) and the 20 Gazebo runs, grouped by what was driven, with 110 replays (animations of the logged odometry, not video footage)</span></li>
       <li><a href="results.html#results-media">Videos</a><span>The labelled videos of the real robot (odometry animations) and of MuJoCo, in Results</span></li>
-      <li><a href="implementation.html#impl-demo">Camera demo</a><span>Phone video of two runs on the shower mats, no sound, each played in sync with the odometry animation of the same run, in Implementation</span></li>
+      <li><a href="implementation.html#impl-demo">Demo video</a><span>Phone video of two runs on the shower mats, no sound, each played in sync with the odometry animation of the same run, in Implementation</span></li>
       <li><a href="data/index.html">Data</a><span>The 26 CSV files behind the tables and figures, with every column defined</span></li>
       <li><a href="data/runs.csv" download>runs.csv</a><span>One row per logged run: 181 rows, errors, goal, jitter, odometry stalls, policy file</span></li>
       <li><a href="code/index.html#analysis">website/analysis</a><span>The scripts that computed this site's numbers from our logs and simulators</span></li>
     </ul>
     <figure class="fig impl-matphoto">
       <img src="assets/img/uneven-terrain.webp" width="1200" height="960" alt="Photo from above: three clear textured shower mats side by side on the lab carpet, framed and divided by tape; a blue tape cross on the middle mat marks the start pose, with the TurtleBot3 Burger standing on it" loading="lazy" data-zoom>
-      <figcaption><b>The uneven terrain the robot drove on.</b> Three textured shower mats taped side by side on the carpet, in place of the designed course above; the blue cross on the middle mat marks the start pose. The same photo is in the <a href="implementation.html#impl-demo">Implementation demo</a>, with camera video of two runs on it.</figcaption>
+      <figcaption><b>The uneven terrain the robot drove on.</b> Three textured shower mats taped side by side on the carpet, in place of the designed course above; the blue cross on the middle mat marks the start pose. The same photo is in the <a href="implementation.html#impl-demo">Implementation demo</a>, with phone video of two runs on it.</figcaption>
     </figure>
     <details class="more">
       <summary>Figures from our presentation, with notes where this site's numbers or names differ</summary>
@@ -179,7 +178,7 @@
       </div>
       <h4>Project history</h4>
       <div class="figs more-gallery">
-        <figure class="fig deck"><img src="assets/deck/thumb/history_tests.webp" width="1000" height="432" alt="Presentation figure: The four test scripts" loading="lazy" data-zoom="assets/deck/history_tests.webp"><figcaption><b>The four test scripts.</b> All pass: the node and the simulator compute the same commands to round-off.</figcaption></figure>
+        <figure class="fig deck"><img src="assets/deck/thumb/history_tests.webp" width="1000" height="692" alt="Presentation figure: The three test scripts" loading="lazy" data-zoom="assets/deck/history_tests.webp"><figcaption><b>The three test scripts.</b> All pass: the node and the simulator compute the same commands to round-off.</figcaption></figure>
         <figure class="fig deck"><img src="assets/deck/thumb/history_scope.webp" width="800" height="720" alt="Presentation figure: Code size by part" loading="lazy" data-zoom="assets/deck/history_scope.webp"><figcaption><b>Code size by part.</b> Non-blank lines of our code by subsystem at our last commit; lines say nothing about effort.</figcaption></figure>
         <figure class="fig deck"><img src="assets/deck/thumb/history_data_scope.webp" width="800" height="720" alt="Presentation figure: Our project by the numbers" loading="lazy" data-zoom="assets/deck/history_data_scope.webp"><figcaption><b>Our project by the numbers.</b> Runs, driving time, Gazebo runs, policies, Optuna trials, training paths and commits. <i>Note:</i> “uneven course” on one tile means the uneven floor, which was very probably not the designed course.</figcaption></figure>
       </div>
@@ -232,7 +231,7 @@
 <dialog class="zoom" id="zoom" aria-label="Enlarged figure">
   <button type="button" data-close>Close</button>
 </dialog>
-<script src="assets/js/site.js?v=7be5479e" defer></script>
+<script src="assets/js/site.js?v=9bee9a86" defer></script>
 <script type="module">const v=document.querySelectorAll(".viewer[data-model]");const o=new IntersectionObserver((e)=>{if(e.some((x)=>x.isIntersecting)){o.disconnect();import("./assets/js/viewer.min.js");}},{rootMargin:"1500px"});v.forEach((x)=>o.observe(x));</script>
 </body>
 </html>

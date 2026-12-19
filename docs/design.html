@@ -20,7 +20,7 @@
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/inter-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/site.css?v=7be5479e">
+<link rel="stylesheet" href="assets/css/site.css?v=9bee9a86">
 <link rel="stylesheet" href="assets/vendor/katex/katex.min.css">
 </head>
 <body id="top">
@@ -97,7 +97,7 @@ M1001 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">�
           <tr><td class="l wrap-cell">Stop safely</td><td class="l wrap-cell">The robot stops at the end and on Ctrl+C</td><td class="l wrap-cell">Three zero commands at the end; Ctrl+C sends zero</td></tr>
           <tr class="group"><td colspan="3" data-l="">Strength of the evidence and extensions</td></tr>
           <tr><td class="l wrap-cell">Repeat runs</td><td class="l wrap-cell">Runs per controller and path</td><td class="l wrap-cell">3 (<code>LAB_GUIDE.md</code>)</td></tr>
-          <tr><td class="l wrap-cell">Ground truth for the real errors</td><td class="l wrap-cell">A position measurement independent of the wheels</td><td class="l wrap-cell">Optional AR-tag localisation, built into the node</td></tr>
+          <tr><td class="l wrap-cell">Ground truth for the real errors</td><td class="l wrap-cell">A position measurement independent of the wheels</td><td class="l wrap-cell">None on the robot: wheel odometry only, a known limitation</td></tr>
           <tr><td class="l wrap-cell">Track on uneven terrain</td><td class="l wrap-cell">RMS error and goal on a rough surface, flat-floor controllers unchanged</td><td class="l wrap-cell">Compared with the same controller and path on the flat floor</td></tr>
           <tr><td class="l wrap-cell">Uneven terrain without tipping</td><td class="l wrap-cell">Tips and scrapes in simulation; slope sensed by the IMU only</td><td class="l wrap-cell">Slopes up to 15°; the tipping point at least 3&nbsp;mm inside the wheel–caster triangle</td></tr>
         </tbody>
@@ -349,7 +349,7 @@ c100.7 8.3 195.3 44 280 108 55.3 42 101.7 93 139 153l9 14c2.7-4 5.7-8.7 9-14
       </table>
       <p class="tnote">Bands as stored in each policy file. Not compared: our earlier, superseded policies and pure RL; their runs are on the <a href="runs/index.html#runs-other">every-run page</a>. Videos and figures from our presentation still carry the older labels: v3 = <code>_op</code>, v4 = <code>_smo</code>, “Dec 9” = <code>rl_lab8</code> / <code>rl_pp</code>.</p>
     </div>
-    <p class="readnote"><b>The terrain extension (simulation only).</b> A second branch added terrain worlds, IMU-aware Lab&nbsp;8 and pure pursuit, a tip guard that limits braking and turning from the IMU's tilt, and AR-tag localisation; terrain-trained residual policies followed. None of it ran on the robot, which drove the flat-floor controllers over three textured shower mats instead (<a href="results.html#results-terrain">results</a>).</p>
+    <p class="readnote"><b>The terrain extension (simulation only).</b> A second branch added terrain worlds, IMU-aware Lab&nbsp;8 and pure pursuit, and a tip guard that limits braking and turning from the IMU's tilt; terrain-trained residual policies followed. None of it ran on the robot, which drove the flat-floor controllers over three textured shower mats instead (<a href="results.html#results-terrain">results</a>).</p>
   </div></div>
 
   <div class="band alt res-band"><div class="wrap">
@@ -368,7 +368,7 @@ c100.7 8.3 195.3 44 280 108 55.3 42 101.7 93 139 153l9 14c2.7-4 5.7-8.7 9-14
           <tr><td class="l wrap-cell">Tune and select in MuJoCo plus a 50&nbsp;ms delay model</td><td class="l wrap-cell">A model fitted to the robot</td><td class="l wrap-cell">Cheap, and it did penalise jitter</td><td class="l wrap-cell">Most controllers that chattered on the robot were smooth there (<a href="results.html#jitter">why it zigzagged</a>)</td></tr>
           <tr><td class="l wrap-cell">Train the <code>_smo</code> policies on late poses</td><td class="l wrap-cell">Fresh, exact poses</td><td class="l wrap-cell">As smooth as their base controllers on the robot; all 15 slow-path runs reached the goal</td><td class="l wrap-cell">Less accurate in MuJoCo than the <code>_op</code> policies (0.19 vs 0.008&nbsp;cm)</td></tr>
           <tr><td class="l wrap-cell">Run the node off-board on the lab PC, over WiFi</td><td class="l wrap-cell">On the robot's own computer</td><td class="l wrap-cell">No changes to the robot; a live view</td><td class="l wrap-cell">WiFi is part of the 150–200&nbsp;ms loop; the odometry froze for 0.25&nbsp;s or more in 111 of 161 runs</td></tr>
-          <tr><td class="l wrap-cell">Wheel odometry as the only pose on the robot</td><td class="l wrap-cell">AR tags or an overhead camera</td><td class="l wrap-cell">No extra hardware; 20&nbsp;Hz</td><td class="l wrap-cell">Every real error is an odometry error; wheel slip is invisible</td></tr>
+          <tr><td class="l wrap-cell">Wheel odometry as the only pose on the robot</td><td class="l wrap-cell">Motion capture or another external position measurement</td><td class="l wrap-cell">No extra hardware; 20&nbsp;Hz</td><td class="l wrap-cell">Every real error is an odometry error; wheel slip is invisible</td></tr>
           <tr><td class="l wrap-cell">Slow copies of the paths (no wheel above 0.17&nbsp;m/s)</td><td class="l wrap-cell">Only the full-speed paths</td><td class="l wrap-cell">Separates control error from the ≈0.19&nbsp;m/s wheel limit</td><td class="l wrap-cell">Slower runs: the star takes 62&nbsp;s instead of 42&nbsp;s</td></tr>
           <tr><td class="l wrap-cell">One code base: NumPy on the robot, JAX in training</td><td class="l wrap-cell">Two implementations</td><td class="l wrap-cell">Nothing to install on the lab PC; node and simulator agree to 10<sup>−13</sup></td><td class="l wrap-cell">Array-style code and four parity tests to maintain</td></tr>
         </tbody>
@@ -407,7 +407,7 @@ c100.7 8.3 195.3 44 280 108 55.3 42 101.7 93 139 153l9 14c2.7-4 5.7-8.7 9-14
 <dialog class="zoom" id="zoom" aria-label="Enlarged figure">
   <button type="button" data-close>Close</button>
 </dialog>
-<script src="assets/js/site.js?v=7be5479e" defer></script>
+<script src="assets/js/site.js?v=9bee9a86" defer></script>
 
 </body>
 </html>

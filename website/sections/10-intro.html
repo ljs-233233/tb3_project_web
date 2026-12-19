@@ -1,73 +1,76 @@
-<!-- 1 · Introduction: intro-goal, intro-why, intro-apps.
+<!-- 1 · Introduction: intro-goal, intro-why, intro-apps, in explainer form (numbered blocks, one-idea cards).
      Diagram: website/diagrams/intro-task.svg (drawn by website/figures/intro_diagrams.py).
-     Numbers: website/data/numbers.md; path durations and wheel needs from the trajectory files
-     (trajectories/*.npz, presentation/out/explain_trajectories). -->
+     Glossary: parts/glossary.html (#glossary, five entries). Numbers: website/data/numbers.md. -->
 <section id="intro" class="sec" aria-labelledby="intro-h">
-  <div class="band"><div class="wrap">
+  <div class="band res-band"><div class="wrap">
     <header class="section-head">
       <p class="kicker">1 · Introduction</p>
       <h2 id="intro-h">Introduction</h2>
       <p class="lede">Learned controllers often look excellent in the simulator they were trained in. We wanted to know how much of that survives on a real robot, against classical controllers given a fair chance, on a task where a centimetre of error is measurable.</p>
     </header>
+    <div class="note tinted brief">
+      <p class="brief-k">Summary</p>
+      <p class="brief-lead">In this section we are going to talk about:</p>
+      <ul>
+        <li><strong>The goal.</strong> Classical control against reinforcement learning on equal terms, on a TurtleBot3 Burger, in simulation and on the real robot.</li>
+        <li><strong>The task.</strong> Keep a point 10 cm ahead of the axle on a reference that moves along a path on a timetable; the score is the RMS error.</li>
+        <li><strong>Why it is hard.</strong> A robot that cannot slide sideways, a fair comparison, millions of training steps, and a real robot that answers 150 ms late.</li>
+        <li><strong>Where it applies.</strong> Timed delivery robots, learning on top of a trusted controller, control over a network, slopes and rough ground.</li>
+      </ul>
+    </div>
 
+    <p class="secnum res-secnum-top">01 — The goal</p>
     <h3 id="intro-goal" class="sub">The end goal</h3>
-    <div class="prose">
-      <p><strong>We wanted to compare classical control and reinforcement learning (RL) on equal terms. To do that, we built one trajectory-tracking system for a TurtleBot3 Burger that runs unchanged in simulation and on the real robot.</strong> We tested the course's Lab 8 point-offset controller and our adaptation of pure pursuit. We also re-tuned both with Optuna, an automatic parameter-search library. We compared them with residual RL, which adds a small learned correction to each classical controller.</p>
-      <p><strong>The task.</strong> A reference point moves along a path on a timetable, \(x_d(t), y_d(t)\) every 50&nbsp;ms. The robot must keep its <em>tracked point</em>, 10 cm ahead of the wheel axle, on top of it, using only a forward speed \(v\) and a turn rate \(\omega\) within the same limits for every controller. The score is the root-mean-square (RMS) distance between the tracked point and where it should be at that moment.</p>
+    <ol class="hcards three">
+      <li><span class="n">1</span><b>Compare on equal terms</b><p>One trajectory-tracking system for a TurtleBot3 Burger that runs unchanged in simulation and on the robot. In it: the course's Lab 8 controller, our adaptation of pure pursuit, both re-tuned by Optuna, and residual RL, a small learned correction on top of each.</p></li>
+      <li><span class="n">2</span><b>The task</b><p>A reference point moves along a path on a timetable, a new position every 50 ms. The robot must keep its <em>tracked point</em>, 10 cm ahead of the wheel axle, on top of it, using only a forward speed and a turn rate within the same limits for every controller.</p></li>
+      <li><span class="n">3</span><b>The score</b><p>The root-mean-square (RMS) distance between the tracked point and where it should be at that moment, over the whole run, in centimetres. Being late counts as much as being off the path.</p></li>
+    </ol>
+    <div class="eqbox">
+      \[ e(t) = p(t) - p_d(t), \qquad \mathrm{RMS} = \sqrt{\tfrac{1}{N}\textstyle\sum_k \lVert e(t_k) \rVert^2} \]
+      <p class="eqlabel">the error: tracked point minus where it should be now &nbsp;·&nbsp; the score, over every 50 ms tick of the run</p>
     </div>
     <figure class="fig">
       <div class="diagram-wrap"><!-- include: diagrams/intro-task.svg --></div>
-      <figcaption><b>The task at one instant.</b> The tracked point p (violet) must sit on the reference point \(p_d(t)\), which moves along the grey path on a timetable (dots: where it will be 0.5, 1 and 1.5 s later). The error e(t) is the arrow between them; the score is its RMS over the path. We drew the robot to scale using our MuJoCo model of the Burger and exaggerated the error for clarity.</figcaption>
+      <figcaption><b>The task at one instant.</b> The tracked point p (violet) must sit on the reference point p<sub>d</sub>(t), which moves along the grey path on a timetable (dots: where it will be 0.5, 1 and 1.5 s later). The error e(t) is the arrow between them. The robot is drawn to scale from our MuJoCo model; the error is exaggerated.</figcaption>
     </figure>
-    <div class="prose">
-      <p><strong>The test paths.</strong> We used a common set of five test paths, each lasting 21–42 s. We kept all five out of policy training. The real wheels top out near 0.19 m/s, while these paths ask a wheel for up to 0.248 m/s (turning adds speed to the outer wheel), so we made slower versions of four paths that never ask a wheel for more than 0.17 m/s. We used those paths for our main comparison on the real robot. Our earliest benchmarks used four paths: the figure-eight, sine, spiral and a full-size star, later halved to fit the lab floor.</p>
-    </div>
+    <ol class="hcards three">
+      <li><span class="n">1</span><b>Five test paths</b><p>A figure-eight, a spiral, a half-size star with sharp tips, the star with round corners and a sine whose bends grow, 21–42 s each. None was used in training or tuning.</p></li>
+      <li><span class="n">2</span><b>Slow copies for the robot</b><p>The paths ask a wheel for up to 0.248 m/s, but this robot's wheels top out near 0.19 m/s. So four paths got slower copies that never ask a wheel for more than 0.17 m/s; those carried the main comparison on the robot.</p></li>
+      <li><span class="n">3</span><b>The hardest part</b><p>The star's tips. The reference almost stops and pivots there, and the robot's centre must back up for 17 % of the star's duration.</p></li>
+    </ol>
     <figure class="fig deck">
       <img src="assets/deck/explain_trajectories.webp" width="1000" height="432" alt="The five shared test paths at one scale, coloured by the reference speed of the tracked point: a figure-eight (24 s), a spiral (38 s), a half-size star with sharp tips (42 s), the star with 10 cm round corners (38 s) and a sine whose bends grow (21 s); the slow copies take 28 to 62 s." loading="lazy" data-zoom>
-      <figcaption><b>The five test paths</b>, drawn where the tracked point must go (0.5 m grid), coloured by its reference speed, which reaches 0.19 m/s. The star's tips are the hardest part: the point almost stops and pivots there. Slow-copy durations in brackets. Figure from our presentation, made from the path files.</figcaption>
+      <figcaption><b>The five test paths</b>, drawn where the tracked point must go (0.5 m grid), coloured by its reference speed, which reaches 0.19 m/s. Slow-copy durations in brackets. From our presentation, made from the path files.</figcaption>
     </figure>
 
     <!-- include: parts/glossary.html -->
+  </div></div>
 
-    <h3 id="intro-why" class="sub">Why it is interesting: the problems to solve</h3>
-    <div class="cols three intro-cards">
-      <div class="note">
-        <h4>A timed point on a robot that cannot slide sideways</h4>
-        <p>The Burger only drives along its heading and turns. Tracking a point 10 cm ahead makes that point steerable in any direction but leaves the heading free: at the star's tips the robot's centre must back up, for 17&nbsp;% of the star's duration. And on a timetable, being late is error too.</p>
-      </div>
-      <div class="note">
-        <h4>A fair fight</h4>
-        <p>RL gets millions of training steps; classical controllers usually get hand-picked gains. We gave every controller the same task, limits and score. We re-tuned Lab 8 and pure pursuit with Optuna using the same data and score as RL. We kept the test paths out of both RL training and Optuna tuning.</p>
-      </div>
-      <div class="note">
-        <h4>Millions of steps, one code base</h4>
-        <p>PPO needs tens of millions of steps, so training ran on a GPU, in MuJoCo MJX (see the terms above). The robot is driven by a ROS 2 node on a lab PC with plain NumPy. Both run the same controller and network code, and tests check that the robot computes what was trained: the two agree to within 10<sup>−13</sup>.</p>
-      </div>
-      <div class="note">
-        <h4>The sim-to-real gap</h4>
-        <p>The robot responds to a command about 150&nbsp;ms late (MuJoCo: 25&nbsp;ms), its wheels top out near 0.19&nbsp;m/s, and its only pose comes from wheel odometry over WiFi, which often freezes for a moment. Our first learned controller, a pure RL policy, beat Lab&nbsp;8 in MuJoCo but not on the robot (<a href="#concl-difficulties">how far it fell</a>); that is why every learned controller we compare is a residual policy.</p>
-      </div>
-      <div class="note">
-        <h4>Accuracy against smoothness</h4>
-        <p>Optuna raised Lab&nbsp;8's gains from 1 to about 8.5&nbsp;/s, which made it four times more accurate in MuJoCo. On the robot its turn command chattered, swinging side to side about once a second, and so did the RL policies trained on fresh, exact poses (<a href="#jitter">why</a>).</p>
-      </div>
-      <div class="note">
-        <h4>Slopes and tipping (simulation only)</h4>
-        <p>The Burger has a rear caster but nothing in front: in MuJoCo an abrupt stop from 0.2&nbsp;m/s tips it forward on any downhill of 11° or more, and the controllers feel the slope only through the IMU. This work stayed in simulation; on the robot, the flat-floor controllers drove 40 runs over three textured shower mats taped to the carpet, the roughest surface the low-slung Burger could cross.</p>
-      </div>
-    </div>
+  <div class="band alt res-band"><div class="wrap">
+    <p class="secnum">02 — Why it is interesting</p>
+    <h3 id="intro-why" class="sub">The problems to solve</h3>
+    <ol class="hcards">
+      <li><span class="n">1</span><b>A timed point on a robot that cannot slide sideways</b><p>The Burger only drives along its heading and turns. Tracking a point 10 cm ahead makes that point steerable in any direction but leaves the heading free, so at sharp corners the body must swing round or back up.</p></li>
+      <li><span class="n">2</span><b>A fair fight</b><p>RL gets millions of training steps; classical controllers usually get hand-picked gains. We gave every controller the same task, limits and score, re-tuned Lab 8 and pure pursuit with Optuna on the RL's data, and kept the test paths out of both.</p></li>
+      <li><span class="n">3</span><b>Millions of steps, one code base</b><p>PPO needs tens of millions of steps, so training ran on a GPU in MuJoCo MJX (see the terms above). The robot runs the same policy code in plain NumPy; tests show the two agree to 10<sup>−13</sup>.</p></li>
+      <li><span class="n warn">4</span><b>The sim-to-real gap</b><p>The robot answers a command after about 150 ms (MuJoCo: 25 ms), and its only pose is wheel odometry over WiFi, which often freezes for a moment. Our first learned controller, a pure RL policy, beat Lab 8 in MuJoCo but not on the robot (<a href="#concl-difficulties">how far it fell</a>). That is why every learned controller we compare is a residual policy.</p></li>
+      <li><span class="n warn">5</span><b>Accuracy against smoothness</b><p>Optuna raised Lab 8's gain from 1 to about 8.5 /s: four times more accurate in MuJoCo, but on the robot the turn command swung side to side about once a second. So did the RL policies trained on fresh, exact poses.</p></li>
+      <li><span class="n">6</span><b>Slopes and tipping (simulation only)</b><p>The Burger has a rear caster but nothing in front: in MuJoCo an abrupt stop from 0.2 m/s tips it forward on any downhill of 11° or more. On the robot the flat-floor controllers drove 40 runs over three textured shower mats instead.</p></li>
+    </ol>
+  </div></div>
 
+  <div class="band res-band"><div class="wrap">
+    <p class="secnum">03 — Where it applies</p>
     <h3 id="intro-apps" class="sub">Real-world robotics applications</h3>
-    <div class="prose">
-      <p>We tested these ideas only on a small teaching robot in a lab. We see the same challenges in the following applications, which we haven't tested ourselves.</p>
-    </div>
-    <ul class="intro-apps">
-      <li><b>Robots that must be somewhere at a given time</b>Warehouse and factory mobile robots, hospital and campus delivery robots, and fleets that share aisles by timing follow planned, timed paths on differential-drive bases, where pure-pursuit variants are common trackers.</li>
-      <li><b>Learning on top of a trusted controller</b>A residual policy can only nudge a validated controller within a fixed band, so its worst case stays close to known behaviour: a way to let learning compensate for actuator lag or a changing load without handing it full control.</li>
-      <li><b>Control over a network</b>Robots driven from an off-board computer, an edge server or the cloud get sensor data late and irregularly. Our jitter came from such a delay meeting a strong reaction; designing and training for the measured delay matters there.</li>
-      <li><b>Tip-over safety</b>Tall carts, mobile manipulators and service robots on ramps limit braking and turning so the tipping point stays inside the wheels' support polygon, as our IMU-based tip guard does in simulation.</li>
-      <li><b>Uneven ground without a map</b>Delivery, farm and field robots cross ramps, thresholds and bumps they have no map of; sensing the slope with an IMU and adapting, as our terrain controllers do in simulation, applies there.</li>
-      <li><b>Sim-to-real practice</b>When we move from simulation to hardware, we need to check that the deployed code computes exactly what we trained, keep test data out of training and fit a model of the real robot from its logs before tuning on it.</li>
-    </ul>
+    <p class="lead">We tested these ideas only on a small teaching robot in a lab. The same problems appear in the following settings, which we have not tested ourselves.</p>
+    <ol class="hcards three">
+      <li><span class="n">1</span><b>Robots that must be somewhere at a given time</b><p>Warehouse, factory, hospital and campus robots follow planned, timed paths on differential-drive bases, often with pure-pursuit trackers.</p></li>
+      <li><span class="n">2</span><b>Learning on top of a trusted controller</b><p>A residual policy can only nudge a validated controller within a fixed band, so its worst case stays near known behaviour while learning compensates for lag or a changing load.</p></li>
+      <li><span class="n">3</span><b>Control over a network</b><p>Robots driven from an off-board computer or the cloud get sensor data late and irregularly. Our zigzag came from such a delay meeting a strong reaction.</p></li>
+      <li><span class="n">4</span><b>Tip-over safety</b><p>Tall carts and mobile manipulators on ramps limit braking and turning so the tipping point stays inside the wheels' support polygon, as our IMU-based tip guard does in simulation.</p></li>
+      <li><span class="n">5</span><b>Uneven ground without a map</b><p>Delivery, farm and field robots cross ramps, thresholds and bumps they have no map of; sensing the slope with an IMU and adapting applies there.</p></li>
+      <li><span class="n">6</span><b>Sim-to-real practice</b><p>Check that the deployed code computes exactly what was trained, keep test data out of training, and fit a model of the real robot from its logs before tuning on it.</p></li>
+    </ol>
   </div></div>
 </section>

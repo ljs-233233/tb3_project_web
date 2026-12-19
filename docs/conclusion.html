@@ -20,7 +20,7 @@
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/inter-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/site.css?v=7be5479e">
+<link rel="stylesheet" href="assets/css/site.css?v=9bee9a86">
 
 </head>
 <body id="top">
@@ -36,108 +36,104 @@
 </header>
 <main id="main">
 <section id="conclusion" class="sec" aria-labelledby="conclusion-h">
-  <div class="band dark"><div class="wrap">
+  <div class="band alt res-band"><div class="wrap">
     <header class="section-head">
       <p class="kicker">5 · Conclusion</p>
       <h2 id="conclusion-h">Conclusion</h2>
-      <p class="lede">We ran the controllers under the same rules in simulation, in Gazebo and on the robot using one shared, parity-tested code base. On paths slow enough for its wheels, the best controllers tracked the point to about 1&nbsp;cm RMS error (by wheel odometry). Learning that wins by an order of magnitude in MuJoCo kept only a modest edge on the robot, a quarter to a third over its base controller, because MuJoCo leaves out the robot's 150–200&nbsp;ms delay and wheel limits; the gentle, smooth controllers transferred best, on the flat floor and on the shower mats.</p>
-    <nav class="secnav" aria-label="Conclusion: in this section"><a href="#concl-criteria">Results vs criteria</a><a href="#concl-difficulties">Difficulties</a><a href="#concl-flaws">Flaws and improvements</a></nav>
+      <p class="lede">One parity-tested code base ran every controller under the same rules in MuJoCo, in Gazebo and on the robot. On paths slow enough for its wheels, the best controllers tracked the point to about 1&nbsp;cm by wheel odometry. Learning that wins by an order of magnitude in MuJoCo kept a modest edge on the robot, a quarter to a third over its base controller, because MuJoCo leaves out the robot's 150–200&nbsp;ms delay and wheel limit. The gentle, smooth controllers transferred best, on the flat floor and on the shower mats.</p>
+    <nav class="secnav" aria-label="Conclusion: in this section"><a href="#concl-criteria">Scorecard</a><a href="#concl-difficulties">What was hard</a><a href="#concl-flaws">Flaws and next steps</a></nav>
     </header>
-
-    <div class="note brief">
+    <div class="note tinted brief">
       <p class="brief-k">Summary</p>
       <p class="brief-lead">In this section we are going to talk about:</p>
       <ul>
-        <li><strong>The robot, not the controller, set the floor.</strong> With a ≈150&nbsp;ms loop and wheels that top out near 0.19&nbsp;m/s, about 1&nbsp;cm on the slow paths was the best any controller reached; on the full-speed paths the wheels decided.</li>
-        <li><strong>Smooth residual RL helps, modestly; aggressive tuning hurts.</strong> Paired on the same path and floor, the smooth policies beat their base controller in 13 of 14 cells, by a quarter to a third; the controllers MuJoCo liked best chattered on the robot and fell apart on the mat.</li>
-        <li><strong>Smoothness predicted transfer.</strong> The smooth controllers' real errors stayed within 1.17–1.93× of our real-like prediction; the chattering ones were 2.4–19× worse.</li>
-        <li><strong>Model the plant before tuning on it.</strong> A simple model built for this site from the robot's own logs (a delay, a lag and a speed shortfall fitted to them, plus our measured wheel cap) reproduced what MuJoCo could not: the error ranking and which controllers would chatter.</li>
+        <li><strong>The scorecard.</strong> The fifteen design criteria against what we measured: five met, seven partly, two not met, one simulation only.</li>
+        <li><strong>What was hard.</strong> A simulator too kind, pure RL that did not transfer, chatter, slow wheels, odometry over WiFi, and too few runs.</li>
+        <li><strong>Flaws and hacks.</strong> No command smoothing, no stale-pose check, tuned on the wrong plant, odometry-only scoring.</li>
+        <li><strong>With more time.</strong> Model the robot first, handle the delay in the node, add ground truth and three interleaved repeats.</li>
       </ul>
     </div>
+    <ol class="hcards concl-four">
+      <li><span class="n warn">1</span><b>The robot, not the controller, set the floor</b><p>With a 150–200&nbsp;ms loop and wheels near 0.19&nbsp;m/s, about 1&nbsp;cm on the slow paths was the best any controller reached. On the full-speed paths the wheels decided.</p></li>
+      <li><span class="n good">2</span><b>Smooth residual RL helps, modestly</b><p>Paired on the same path and floor, the smooth policies beat their base controller in 13 of 14 cells, by a quarter to a third (p = 0.002).</p></li>
+      <li><span class="n bad">3</span><b>Aggressive tuning hurt</b><p>The controllers MuJoCo liked best chattered on the robot and fell apart on the mat. Smoothness, not simulated accuracy, predicted transfer.</p></li>
+      <li><span class="n">4</span><b>Model the plant before tuning on it</b><p>A simple model fitted to the robot's own logs (a delay, a lag, a speed shortfall, the wheel cap) reproduced what MuJoCo could not: the ranking and the chatter.</p></li>
+    </ol>
+  </div></div>
 
+  <div class="band res-band"><div class="wrap">
+    <p class="secnum res-secnum-top">01 — The scorecard</p>
     <h3 id="concl-criteria" class="sub">Results against the design criteria</h3>
-    <div class="prose">
-      <p>Each criterion from the <a href="design.html#design-criteria">design</a>, with the measured result next to it. “Met” means the evidence supports it; “partly” that it holds only under the stated conditions; “not met” or “inconclusive” that the evidence is missing or says no.</p>
-    </div>
+    <p class="lead">Each criterion from the <a href="design.html#design-criteria">design</a> with the measured result next to it. <span class="pill good">met</span> the evidence supports it; <span class="pill warn">partly</span> it holds only under the stated conditions; <span class="pill bad">not met</span> the evidence is missing or says no.</p>
     <div class="table-wrap concl-wrap">
       <table class="stack concl-score">
-        <caption><b>Scorecard.</b> Real-robot numbers are for the slow paths on the flat floor (medians over runs, n = runs) unless stated; real errors are measured by wheel odometry.</caption>
+        <caption><b>Scorecard.</b> Real-robot numbers are medians on the slow paths, flat floor, by wheel odometry, unless stated.</caption>
         <thead><tr><th scope="col" class="l">Criterion</th><th scope="col" class="l">Result</th><th scope="col" class="l">Verdict</th></tr></thead>
         <tbody>
           <tr class="group"><td colspan="3" data-l="">Tracking on the robot</td></tr>
-          <tr><td class="l wrap-cell">Accuracy: keep the tracked point on the timed path (RMS error)</td><td class="l wrap-cell">About 1&nbsp;cm for the best smooth controllers: <code>rl_pp_smo</code> 0.97&nbsp;cm (n = 4), <code>rl_lab8_smo</code> 1.01&nbsp;cm (n = 5); <code>lab8</code> 1.36&nbsp;cm (n = 6). On the full-speed paths the wheels' ≈0.19&nbsp;m/s limit costs several cm (Lab&nbsp;8 on the half-size star: 9.28&nbsp;cm at full speed, one run, against 1.79&nbsp;cm on its slow copy, n = 2). <a href="results.html#results-table">Results table</a></td><td class="l"><span class="pill warn">partly</span></td></tr>
-          <tr><td class="l wrap-cell">Reach the goal (within 5&nbsp;cm after the path ends)</td><td class="l wrap-cell">107 of the 135 real runs of the ten controllers and all 20 Gazebo runs. 24 of the 28 misses used pure pursuit or RL on pure pursuit; the two <code>_smo</code> policies reached the goal in all 15 of their slow-path runs (flat and uneven floor).</td><td class="l"><span class="pill warn">partly</span></td></tr>
-          <tr><td class="l wrap-cell">Smooth commands (low turn-command jitter)</td><td class="l wrap-cell"><code>lab8</code>, <code>pp</code> and the <code>_smo</code> policies: 0.014–0.045&nbsp;rad/s per step. The Optuna-tuned gains and the RL policies trained on fresh poses swung at ≈1&nbsp;Hz (0.098–0.164); late-pose training fixed it for RL, not for the tuned gains. <a href="results.html#jitter">Jitter</a></td><td class="l"><span class="pill warn">partly</span></td></tr>
-          <tr><td class="l wrap-cell">Tolerate the robot's command delay</td><td class="l wrap-cell">The robot answers 150–200&nbsp;ms late (response fit; chatter frequency). Lab&nbsp;8 with k = 1 tolerates ≈1.6&nbsp;s by the textbook rule; the tuned gains only ≈0.19&nbsp;s, and they chattered; pure pursuit's lookahead barely notices delay in simulation, but its tuned speed loop (12.7 /s) is past the limit on the robot and ran away.</td><td class="l"><span class="pill warn">partly</span></td></tr>
+          <tr><td class="l wrap-cell">Accuracy (RMS error)</td><td class="l wrap-cell">About 1&nbsp;cm for the best smooth controllers: <code>rl_pp_smo</code> 0.97, <code>rl_lab8_smo</code> 1.01, <code>lab8</code> 1.36&nbsp;cm. On the full-speed paths the wheel limit costs several cm (Lab&nbsp;8 on the half-size star: 9.28&nbsp;cm at full speed, 1.79&nbsp;cm on its slow copy). <a href="results.html#results-table">Results table</a></td><td class="l"><span class="pill warn">partly</span></td></tr>
+          <tr><td class="l wrap-cell">Reach the goal</td><td class="l wrap-cell">107 of 135 real runs and all 20 Gazebo runs. 24 of the 28 misses used pure pursuit or RL on it; the two <code>_smo</code> policies reached the goal in all 15 slow-path runs.</td><td class="l"><span class="pill warn">partly</span></td></tr>
+          <tr><td class="l wrap-cell">Smooth commands</td><td class="l wrap-cell"><code>lab8</code>, <code>pp</code> and the <code>_smo</code> policies: jitter 0.014–0.045. The tuned gains and the fresh-pose policies swung at about 1&nbsp;Hz (0.098–0.164). Late-pose training fixed it for RL, not for the tuned gains. <a href="results.html#jitter">Why it zigzagged</a></td><td class="l"><span class="pill warn">partly</span></td></tr>
+          <tr><td class="l wrap-cell">Tolerate the robot's delay</td><td class="l wrap-cell">Lab&nbsp;8 with k = 1 tolerates about 1.6&nbsp;s by the textbook rule; the tuned gains only about 0.19&nbsp;s, and they chattered. Pure pursuit's tuned speed loop (12.7 /s) is past the limit and ran away.</td><td class="l"><span class="pill warn">partly</span></td></tr>
           <tr class="group"><td colspan="3" data-l="">The comparison</td></tr>
-          <tr><td class="l wrap-cell">Learned vs classical, on the robot: a clear answer</td><td class="l wrap-cell">In MuJoCo, learning wins: 0.015 vs 0.26&nbsp;cm on 50 held-out paths (<code>rl_lab8</code> vs <code>lab8</code>, 17×). On the robot the best residual policies (0.97–1.01&nbsp;cm) beat Lab&nbsp;8 (1.36&nbsp;cm) by less than the 2.3× spread between repeats, but paired on the same path and floor each smooth policy beat its base controller in 13 of 14 cells (7 of 7 on Lab&nbsp;8, 6 of 7 on pure pursuit), by a median 25–37&nbsp;%; sign test p = 0.002, 1–2 runs per cell. Better, with few runs.</td><td class="l"><span class="pill warn">partly</span></td></tr>
-          <tr><td class="l wrap-cell">Know how far simulation can be trusted</td><td class="l wrap-cell">Measured per controller: on the slow paths the robot's error was 1.6× (<code>pp</code>) to 1,094× (<code>rl_lab8</code>) MuJoCo's. MuJoCo itself does not predict the robot: it ranks the controllers almost at random (Spearman ρ = 0.12), our real-like model better (0.55); a model fitted to the robot logs for this site reaches 0.70 and predicts the chatter. <a href="results.html#sim-to-real">Sim-to-real gap</a></td><td class="l"><span class="pill good">met</span></td></tr>
-          <tr><td class="l wrap-cell">A fair comparison</td><td class="l wrap-cell">Same tracked point, limits (0.22&nbsp;m/s, 2.0&nbsp;rad/s, 20&nbsp;Hz) and score for every controller; classical gains tuned by Optuna on the same data and score as the RL settings; test paths never used for training.</td><td class="l"><span class="pill good">met</span></td></tr>
+          <tr><td class="l wrap-cell">Learned vs classical, on the robot</td><td class="l wrap-cell">In MuJoCo learning wins 17× (0.015 vs 0.26&nbsp;cm). On the robot the best policies beat Lab&nbsp;8 by less than the 2.3× spread between repeats, but paired on the same path and floor each smooth policy beat its base in 13 of 14 cells, by a median 25–37&nbsp;%. Better, with few runs.</td><td class="l"><span class="pill warn">partly</span></td></tr>
+          <tr><td class="l wrap-cell">Know how far simulation can be trusted</td><td class="l wrap-cell">Real error 1.6× (<code>pp</code>) to 1,094× (<code>rl_lab8</code>) MuJoCo's. MuJoCo ranks the controllers almost at random (ρ = 0.12); the model fitted to the logs reaches 0.70 and predicts the chatter. <a href="results.html#sim-to-real">Sim-to-real gap</a></td><td class="l"><span class="pill good">met</span></td></tr>
+          <tr><td class="l wrap-cell">A fair comparison</td><td class="l wrap-cell">Same point, limits and score for every controller; classical gains tuned by Optuna on the RL's data and score; test paths never trained on.</td><td class="l"><span class="pill good">met</span></td></tr>
           <tr class="group"><td colspan="3" data-l="">Engineering</td></tr>
-          <tr><td class="l wrap-cell">One code base for simulation and robot</td><td class="l wrap-cell">The node's controllers equal the simulator's to within 2.7&nbsp;×&nbsp;10⁻¹⁴; the whole node run offline matches the simulator to within 6.4&nbsp;×&nbsp;10⁻⁵&nbsp;cm; all 4 test scripts pass. <a href="implementation.html#impl-tests">Tests</a></td><td class="l"><span class="pill good">met</span></td></tr>
-          <tr><td class="l wrap-cell">Runs on the lab PC with NumPy only, at 20&nbsp;Hz</td><td class="l wrap-cell">Compute per step: Lab&nbsp;8 0.8&nbsp;µs, pure pursuit 9&nbsp;µs, residual RL 43&nbsp;µs (+ 25&nbsp;µs look-ahead) against a 50&nbsp;ms period (measured on another machine, not the lab PC). The loop held its 50&nbsp;ms period (median per-run standard deviation 0.17&nbsp;ms).</td><td class="l"><span class="pill good">met</span></td></tr>
-          <tr><td class="l wrap-cell">Log every run</td><td class="l wrap-cell">161 real runs (135 of them by the ten compared controllers) and 20 Gazebo runs, each with a CSV row per 50&nbsp;ms tick and a JSON summary; 110 GIF animations. Gaps: one session of 20 runs was deleted from the repository without a recorded reason, and each GIF shows only one run of its configuration (the last, with one exception).</td><td class="l"><span class="pill good">met</span></td></tr>
-          <tr><td class="l wrap-cell">Stop safely</td><td class="l wrap-cell">Every run ends with three zero commands (seen at the end of all 7 runs whose commands our rosbags recorded). No logged run was stopped with Ctrl+C, so that path is untested, and there is no stale-odometry watchdog: in 3 runs the node kept commanding on a frozen pose for 5.5–13&nbsp;s.</td><td class="l"><span class="pill warn">partly</span></td></tr>
+          <tr><td class="l wrap-cell">One code base</td><td class="l wrap-cell">Node and simulator agree to 2.7 × 10⁻¹⁴ on commands and 6.4 × 10⁻⁵ cm on a run; all three tests pass. <a href="implementation.html#impl-tests">Tests</a></td><td class="l"><span class="pill good">met</span></td></tr>
+          <tr><td class="l wrap-cell">Runs on the lab PC, NumPy only, 20&nbsp;Hz</td><td class="l wrap-cell">0.8&nbsp;µs (Lab&nbsp;8) to about 68&nbsp;µs (residual RL) per step against a 50&nbsp;ms period; the loop held its period (median jitter 0.17&nbsp;ms).</td><td class="l"><span class="pill good">met</span></td></tr>
+          <tr><td class="l wrap-cell">Log every run</td><td class="l wrap-cell">161 real and 20 Gazebo runs, each with a CSV per tick and a JSON summary; 110 GIFs. One session of 20 runs was deleted without a recorded reason.</td><td class="l"><span class="pill good">met</span></td></tr>
+          <tr><td class="l wrap-cell">Stop safely</td><td class="l wrap-cell">Every run ends with three zero commands. The Ctrl+C path was never used in a logged run, and there is no stale-odometry watchdog: three runs kept commanding on a frozen pose for 5.5–13&nbsp;s.</td><td class="l"><span class="pill warn">partly</span></td></tr>
           <tr class="group"><td colspan="3" data-l="">Strength of the evidence and extensions</td></tr>
-          <tr><td class="l wrap-cell">Repeat runs (3 per controller and path, as planned)</td><td class="l wrap-cell">None of the 40 slow-path flat-floor configurations reached 3 runs; 70 of 98 configurations ran once; repeats differ by a median 2.3×.</td><td class="l"><span class="pill bad">not met</span></td></tr>
-          <tr><td class="l wrap-cell">Ground truth for the real errors</td><td class="l wrap-cell">All real errors come from wheel odometry. The AR-tag localisation was built and tested on synthetic images (1.58&nbsp;cm fused), never on the robot.</td><td class="l"><span class="pill bad">not met</span></td></tr>
-          <tr><td class="l wrap-cell">Track on uneven terrain (the shower mats)</td><td class="l wrap-cell">40 slow-path runs over three textured shower mats with the flat-floor controllers unchanged: 36 reached the goal; the smooth controllers held (<code>rl_lab8_smo</code> 1.24, <code>pp</code> 1.48, <code>lab8</code> 1.95&nbsp;cm, medians), the chattering ones did not (<code>lab8_tuned</code> 4.74, <code>pp_tuned</code> 15.3&nbsp;cm; all four misses). Mat worse than flat floor in 20 of 30 cells, 1–3 runs per cell. <a href="results.html#results-terrain">The mats</a></td><td class="l"><span class="pill warn">partly</span></td></tr>
-          <tr><td class="l wrap-cell">Uneven terrain: IMU control without tipping</td><td class="l wrap-cell">Simulation only: in MuJoCo an abrupt stop from 0.2&nbsp;m/s tips the robot on downhills from 11°, and the tip guard prevented every tip up to 17°; IMU controllers and terrain-trained policies exist. None ran on the robot. <a href="results.html#results-terrain">Terrain results</a></td><td class="l"><span class="pill sim">simulation only</span></td></tr>
+          <tr><td class="l wrap-cell">Repeat runs (3 planned)</td><td class="l wrap-cell">No slow-path configuration reached 3 runs; 70 of 98 configurations ran once; repeats differ by a median 2.3×.</td><td class="l"><span class="pill bad">not met</span></td></tr>
+          <tr><td class="l wrap-cell">Ground truth</td><td class="l wrap-cell">All real errors are wheel odometry; no independent position measurement was made.</td><td class="l"><span class="pill bad">not met</span></td></tr>
+          <tr><td class="l wrap-cell">Track on uneven terrain</td><td class="l wrap-cell">40 runs over three textured shower mats, 36 reached the goal. The smooth controllers held (<code>rl_lab8_smo</code> 1.24, <code>pp</code> 1.48, <code>lab8</code> 1.95&nbsp;cm); the chattering ones did not (<code>lab8_tuned</code> 4.74, <code>pp_tuned</code> 15.3&nbsp;cm, all four misses). <a href="results.html#results-terrain">The mats</a></td><td class="l"><span class="pill warn">partly</span></td></tr>
+          <tr><td class="l wrap-cell">Uneven terrain without tipping</td><td class="l wrap-cell">In MuJoCo the tip guard prevented every tip up to 17°; IMU controllers and terrain-trained policies exist. None ran on the robot.</td><td class="l"><span class="pill sim">simulation only</span></td></tr>
         </tbody>
       </table>
-      <p class="tnote">Sources: <a href="data/real_slow_flat.csv">real_slow_flat.csv</a>, <a href="data/runs.csv">runs.csv</a>, <a href="data/jitter.csv">jitter.csv</a>, <a href="data/sim_rank.csv">sim_rank.csv</a>, <a href="data/sim_benchmark.csv">sim_benchmark.csv</a>, <a href="data/compute_cost.csv">compute_cost.csv</a>, <a href="data/facts.csv">facts.csv</a> (computed for this site from our logs and code), our test log and run logs. The design criteria themselves are in the <a href="design.html#design-criteria">design section</a>.</p>
+      <p class="tnote">Sources: <a href="data/real_slow_flat.csv">real_slow_flat.csv</a>, <a href="data/runs.csv">runs.csv</a>, <a href="data/jitter.csv">jitter.csv</a>, <a href="data/sim_rank.csv">sim_rank.csv</a>, <a href="data/compute_cost.csv">compute_cost.csv</a>, <a href="data/facts.csv">facts.csv</a>, computed for this site from our logs and code. Every table is on the <a href="tables/index.html">all-tables page</a>.</p>
     </div>
   </div></div>
 
-  <div class="band alt concl-band"><div class="wrap">
+  <div class="band alt res-band"><div class="wrap">
+    <p class="secnum">02 — What was hard</p>
     <h3 id="concl-difficulties" class="sub">Particular difficulties</h3>
-    <div class="prose">
-      <p>The hard parts were the gap between the simulated robot and the real one, and getting trustworthy numbers out of a handful of runs.</p>
-    </div>
-    <div class="cols two concl-cards">
-      <div class="note"><h4>The simulator was too kind</h4><p>MuJoCo answers in ≈25&nbsp;ms and allows 0.228&nbsp;m/s wheels; the robot answers ≈150&nbsp;ms late and tops out near 0.19&nbsp;m/s. <em>Handled</em> with a real-like model, slow paths and late-pose training. <a href="results.html#sim-to-real">Sim-to-real gap</a></p></div>
-      <div class="note"><h4>Pure RL did not transfer</h4><p>Our first learned controller, pure RL, was nearly perfect in MuJoCo (0.08&nbsp;cm on the four early test paths) but scored 1.82&nbsp;cm in Gazebo and 5.45–17.6&nbsp;cm on the robot. <em>Handled</em> by residual RL, a bounded correction on top of Lab&nbsp;8 or pure pursuit.</p></div>
-      <div class="note"><h4>Chatter on the robot</h4><p>The ≈1&nbsp;Hz swing of the tuned gains and the fresh-pose RL policies did not show in the tuning simulators (except for <code>rl_pp_op</code>). <em>Handled</em> for RL by late-pose training; the tuned gains still chatter. <a href="results.html#jitter">Jitter</a></p></div>
-      <div class="note"><h4>Wheels slower than the paths</h4><p>The full-speed paths ask a wheel for up to 0.248&nbsp;m/s; the robot gives ≈0.19&nbsp;m/s. Gazebo has no wheel limit, so we found it only by measuring the robot, after the full-speed sessions. <em>Handled</em> with slow copies of four paths; the full-speed results stay limited by the wheels.</p></div>
-      <div class="note"><h4>Finding terrain the robot could cross</h4><p>The Burger sits low, with a rear caster and nothing in front, so rugs and thresholds stop it, and the 3D-printed course we designed was never made. <em>Handled</em> with three textured shower mats taped to the carpet, the roughest surface it crossed reliably (median pitch change 6.2°); only one kind of surface was tested.</p></div>
-      <div class="note"><h4>Odometry over WiFi</h4><p>Poses arrive late, freeze (0.25&nbsp;s or more in 111 of all 161 logged runs) or jump backwards (118 runs). <em>Handled</em> in training (late poses), not in the node.</p></div>
-      <div class="note"><h4>The star did not fit the floor</h4><p>Both Lab&nbsp;8 runs on the full-size star ended “settle time over” at 66.6 and 66.0&nbsp;cm. <em>Handled</em> by halving the star.</p></div>
-      <div class="note"><h4>Few runs, large spread</h4><p>With most configurations run once and repeat runs a median 2.3× apart (scorecard above), differences under about 2× cannot be ranked. <em>Handled</em> by reporting medians, ranges and n; the planned three repeats were not reached.</p></div>
-      <div class="note"><h4>Moving targets</h4><p>Several policy versions in a few weeks; <code>rl_lab8.npz</code> and <code>rl_pp.npz</code> were replaced under the same names after their first runs. <em>Handled</em> by telling the versions apart by each run's time stamp; for this site all 113 logged RL runs (101 on the robot, 12 in Gazebo) were replayed with the policy their label names and reproduce the logged commands.</p></div>
-      <div class="note"><h4>Terrain safety could not be tested</h4><p>The tip guard, IMU controllers and terrain-trained policies ran in simulation only, and the terrain course was designed, not printed, so none of them met a real slope. <a href="results.html#results-terrain">Terrain results</a></p></div>
-    </div>
+    <p class="lead">The hard parts were the gap between the simulated robot and the real one, and getting trustworthy numbers out of a handful of runs.</p>
+    <ol class="hcards">
+      <li><span class="n warn">1</span><b>The simulator was too kind</b><p>MuJoCo answers in 25&nbsp;ms and allows 0.228&nbsp;m/s wheels; the robot answers 150&nbsp;ms late and tops out near 0.19&nbsp;m/s.</p><p><em>Handled</em> with a real-like model, slow paths and late-pose training.</p></li>
+      <li><span class="n warn">2</span><b>Pure RL did not transfer</b><p>Our first learned controller was nearly perfect in MuJoCo (0.08&nbsp;cm) but scored 1.82&nbsp;cm in Gazebo and 5.45–17.6&nbsp;cm on the robot.</p><p><em>Handled</em> by residual RL, a bounded correction on top of Lab&nbsp;8 or pure pursuit.</p></li>
+      <li><span class="n warn">3</span><b>Chatter on the robot</b><p>The tuned gains and the fresh-pose policies swung the turn command at about 1&nbsp;Hz, which the tuning simulators did not show.</p><p><em>Handled</em> for RL by late-pose training (the <code>_smo</code> policies); the tuned gains still chatter.</p></li>
+      <li><span class="n warn">4</span><b>Wheels slower than the paths</b><p>The paths ask a wheel for up to 0.248&nbsp;m/s; the robot gives about 0.19, and Gazebo never showed it. We measured the limit only after the full-speed sessions.</p><p><em>Handled</em> with slow copies of four paths.</p></li>
+      <li><span class="n warn">5</span><b>Odometry over WiFi</b><p>Poses arrive late, freeze for 0.25&nbsp;s or more (111 of 161 runs) or jump backwards (118 runs).</p><p><em>Handled</em> in training (late poses), not in the node.</p></li>
+      <li><span class="n warn">6</span><b>Terrain the robot could cross</b><p>The Burger sits low with nothing in front, so rugs and thresholds stop it, and the 3D-printed course was never made.</p><p><em>Handled</em> with three textured shower mats taped to the carpet, the roughest surface it crossed reliably; one kind of surface only.</p></li>
+      <li><span class="n warn">7</span><b>Few runs, large spread</b><p>With most configurations run once and repeats a median 2.3× apart (scorecard above), differences under about 2× cannot be ranked.</p><p><em>Handled</em> by reporting medians, ranges and n; the planned three repeats were not reached.</p></li>
+      <li><span class="n warn">8</span><b>Moving targets</b><p>Several policy versions in a few weeks; two policy files were replaced under the same names after their first runs.</p><p><em>Handled</em> by replaying all 113 logged RL runs with the policy their label names; each reproduces the logged commands.</p></li>
+      <li><span class="n warn">9</span><b>The star did not fit the floor</b><p>Both Lab&nbsp;8 runs on the full-size star ended "settle time over" at 66&nbsp;cm.</p><p><em>Handled</em> by halving the star.</p></li>
+    </ol>
   </div></div>
 
-  <div class="band concl-band"><div class="wrap">
+  <div class="band res-band"><div class="wrap">
+    <p class="secnum">03 — Flaws and next steps</p>
     <h3 id="concl-flaws" class="sub">Flaws, hacks and what we would improve with more time</h3>
-    <div class="cols two concl-lists">
-      <div class="prose">
-        <h4>Flaws and hacks</h4>
-        <ul>
-          <li><strong>No command smoothing:</strong> every command is published as computed, with no rate limit or filter.</li>
-          <li><strong>No handling of late odometry:</strong> the node uses the newest <code>/odom</code> message without checking its time stamp, and has no watchdog.</li>
-          <li><strong>Tuned on the wrong plant:</strong> gains and policy settings were chosen in MuJoCo and a 50&nbsp;ms model, not in the real-like model.</li>
-          <li><strong>Commands the wheels cannot follow:</strong> commands are clipped at 0.22&nbsp;m/s, the wheels deliver ≈0.19&nbsp;m/s.</li>
-          <li><strong>Odometry-only scoring</strong> and <strong>1–2 runs per controller and path</strong>; Lab&nbsp;8 and pure pursuit were not always driven in the same session.</li>
-          <li><strong>Workarounds:</strong> slow paths retime the reference instead of making the controllers speed-aware; the star was shrunk to fit the room.</li>
-          <li><strong>Bookkeeping:</strong> policy files replaced under the same name; GIFs overwritten on each repeat (<code>runs/real/eight_lab8.gif</code> actually shows a pure-RL run); a session of 20 runs deleted without a recorded reason; 3 runs with an uncertain floor.</li>
-          <li><strong>Untested on hardware:</strong> terrain controllers and policies, tip guard and AR tags (the tuned terrain gains file was never committed); no logged run used the Ctrl+C stop path.</li>
-        </ul>
-      </div>
-      <div class="prose">
-        <h4>Improvements with more time</h4>
-        <ol>
-          <li><strong>Model the robot first:</strong> fit delay, lag, speed shortfall and wheel cap from logs (as done for this site), then train and tune on that model with the delay randomised and score jitter there. In our README, we already list delay and motor randomisation as the next step.</li>
-          <li><strong>Handle the delay in the node:</strong> use odometry time stamps, drop out-of-order messages, predict the pose forward by the measured latency, and stop when odometry goes stale.</li>
-          <li><strong>Limit how fast the command can change</strong> and keep residual bands small.</li>
-          <li><strong>Cap catch-up commands</strong> at what the wheels can deliver (≈0.19&nbsp;m/s).</li>
-          <li><strong>Ground truth:</strong> the AR-tag localisation already in the node, or an overhead camera.</li>
-          <li><strong>Three or more interleaved repeats</strong> per configuration, with the controllers being compared driven in the same session.</li>
-          <li><strong>Pure pursuit:</strong> an adaptive lookahead floor or turning in place at cusps (our suggestion, not tried).</li>
-          <li><strong>More terrain on hardware:</strong> test more kinds of uneven surface than shower mats, with repeats; print the course, measure the robot's real tip angle and centre of mass, test the tip guard on real slopes.</li>
-        </ol>
-      </div>
-    </div>
+    <h4 class="hblock">Flaws and hacks</h4>
+    <ol class="hcards">
+      <li><span class="n bad">1</span><b>No command smoothing</b><p>Every command is published as computed, with no rate limit or filter.</p></li>
+      <li><span class="n bad">2</span><b>No handling of late odometry</b><p>The node uses the newest pose without checking its time stamp, and has no watchdog.</p></li>
+      <li><span class="n bad">3</span><b>Tuned on the wrong plant</b><p>Gains and policy settings were chosen in MuJoCo and a 50&nbsp;ms model, not in a model of the robot.</p></li>
+      <li><span class="n bad">4</span><b>Commands the wheels cannot follow</b><p>Commands are clipped at 0.22&nbsp;m/s; the wheels deliver about 0.19.</p></li>
+      <li><span class="n bad">5</span><b>Thin evidence</b><p>Odometry-only scoring, one or two runs per cell, and the compared controllers not always driven in the same session.</p></li>
+      <li><span class="n bad">6</span><b>Workarounds and bookkeeping</b><p>Slow paths retime the reference instead of making the controllers speed-aware; the star was shrunk; policy files replaced under the same name; GIFs overwritten on each repeat; a session of 20 runs deleted.</p></li>
+      <li><span class="n bad">7</span><b>Untested on hardware</b><p>Terrain controllers and policies and the tip guard; no logged run used the Ctrl+C stop.</p></li>
+    </ol>
+    <h4 class="hblock">Improvements with more time</h4>
+    <ol class="hcards">
+      <li><span class="n good">1</span><b>Model the robot first</b><p>Fit delay, lag, speed shortfall and wheel cap from logs, then train and tune on that model with the delay randomised, scoring jitter there.</p></li>
+      <li><span class="n good">2</span><b>Handle the delay in the node</b><p>Use odometry time stamps, drop out-of-order messages, predict the pose forward by the measured latency, stop when odometry goes stale.</p></li>
+      <li><span class="n good">3</span><b>Limit how fast the command can change</b><p>A rate limit on the turn command, small residual bands, and catch-up speeds capped at what the wheels deliver.</p></li>
+      <li><span class="n good">4</span><b>Ground truth</b><p>Motion capture or another external position measurement, so real errors are no longer odometry errors.</p></li>
+      <li><span class="n good">5</span><b>Three or more interleaved repeats</b><p>Per configuration, with the controllers being compared driven in the same session.</p></li>
+      <li><span class="n good">6</span><b>More terrain on hardware</b><p>More kinds of surface than shower mats, with repeats; print the course, measure the real tip angle, test the tip guard on real slopes. For pure pursuit, an adaptive lookahead floor or turning in place at cusps.</p></li>
+    </ol>
   </div></div>
 </section>
 
@@ -152,7 +148,7 @@
 <dialog class="zoom" id="zoom" aria-label="Enlarged figure">
   <button type="button" data-close>Close</button>
 </dialog>
-<script src="assets/js/site.js?v=7be5479e" defer></script>
+<script src="assets/js/site.js?v=9bee9a86" defer></script>
 
 </body>
 </html>

@@ -414,6 +414,10 @@ tr.group td { background: var(--paper); font-weight: 600; color: var(--text); te
 .design-eqs { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 0 28px; align-items: center; margin-block: 0.4em; }
 .design-eqs .eq { padding: 2px 0; }
 
+/* explainer layout on the Introduction page */
+.res-band .eqbox + .fig, .res-band .fig + .hcards { margin-top: 1.4em; }
+.res-band .glossary { margin-top: 2em; }
+
 /* Sections 3 (Implementation) and 7 (Additional materials). Every rule is scoped to an
    .impl-* class used only in website/sections/30-implementation.html and 70-materials.html. */
 
@@ -600,6 +604,10 @@ dialog.runs-player::backdrop { background: rgba(12, 14, 22, 0.82); }
 .deep-pair .fig + .fig { margin-top: 0; }
 .concl-band h3.sub:first-child { margin-top: 0; }
 .concl-cards { align-items: stretch; }
+
+/* the four verdict cards under the conclusion's summary */
+.concl-four { margin-top: 1.6em; }
+.res-band .hblock + .hcards { margin-top: 0.9em; }
 
 /* Phones: make the design section's equation grid fit. */
 

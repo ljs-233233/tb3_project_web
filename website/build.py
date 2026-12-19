@@ -117,7 +117,7 @@ SECNAV = {
     "results-table": "Results table", "results-tasks": "Runs and failures", "sim-to-real": "Sim-to-real gap",
     "jitter": "Why it zigzagged", "lab8-vs-pp": "Lab 8 vs pure pursuit", "results-terrain": "The shower mats",
     "results-media": "Pictures and videos",
-    "concl-criteria": "Results vs criteria", "concl-difficulties": "Difficulties", "concl-flaws": "Flaws and improvements",
+    "concl-criteria": "Scorecard", "concl-difficulties": "What was hard", "concl-flaws": "Flaws and next steps",
     "team-members": "Members", "team-contrib": "Contributions",
     "mat-code": "Code", "mat-cad": "CAD models", "mat-datasheets": "Data sheets", "mat-more": "More videos, images and data",
     "mat-links": "Links",

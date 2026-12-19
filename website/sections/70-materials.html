@@ -19,7 +19,7 @@
       <li><a href="code/sim__tb3sim__sim.py.html">sim/tb3sim/sim.py</a><span>Simulators and batched GPU rollouts</span></li>
       <li><a href="code/sim__train_rl.py.html">sim/train_rl.py</a> · <a href="code/sim__tb3sim__rl.py.html">rl.py</a><span>PPO training; the environment and reward</span></li>
       <li><a href="code/sim__tune_classical.py.html">sim/tune_classical.py</a> · <a href="code/sim__tune_rl.py.html">tune_rl.py</a><span>Optuna tuning of gains and RL settings</span></li>
-      <li><a href="code/sim__test_node_offline.py.html">sim/test_node_offline.py</a><span>The whole node run offline against the simulator (one of the four tests)</span></li>
+      <li><a href="code/sim__test_node_offline.py.html">sim/test_node_offline.py</a><span>The whole node run offline against the simulator (one of the three tests)</span></li>
       <li><a href="code/ros2_ws__src__tb3_tracking__package.xml.html">package.xml</a> · <a href="code/ros2_ws__src__tb3_tracking__setup.py.html">setup.py</a><span>The ROS 2 package (ament_python, MIT licence)</span></li>
     </ul>
     <div class="prose">
@@ -48,7 +48,6 @@
     </ul>
     <div class="prose">
       <p>All 100 tiles can be regenerated with our code: <code>cd sim &amp;&amp; python -m tb3sim.terrain export-tiles course2 --out &lt;folder&gt;</code> writes 100 watertight STL files, a layout image and a README with the start poses. Solid, the course would take about 172 L of material; our README suggests hollow shells (2–3 walls, 0–5 % infill).</p>
-      <p><strong>AR-tag boards.</strong> No board design is committed. <code>ros2 run tb3_tracking tag_tools sheet</code> prints the tags (ArUco, 300 dpi) and a tag-map template; <code>config/arena_tags.yaml</code> is an example map of 12 tags of 15 cm around an older, smaller course, marked "EXAMPLE: replace with the measured positions". Never used on the robot.</p>
     </div>
 
     <h3 id="mat-datasheets" class="sub">Data sheets</h3>

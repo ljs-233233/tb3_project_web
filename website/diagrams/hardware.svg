@@ -1,6 +1,6 @@
 <svg class="diagram" viewBox="0 0 1200 650" role="img" aria-labelledby="hw-t hw-d" xmlns="http://www.w3.org/2000/svg">
   <title id="hw-t">Hardware and network: what runs where</title>
-  <desc id="hw-d">Three machines. Left, the TurtleBot3 Burger, the lab's robot, unmodified: an onboard computer (its model is not recorded in the repository; the ROBOTIS kit uses a Raspberry Pi) runs the stock ROBOTIS bringup, turtlebot3_bringup robot.launch.py; the bringup publishes the wheel odometry and the IMU and executes the velocity commands; an OpenCR 1.0 board drives the wheel servos and carries the IMU; two DYNAMIXEL XL430 wheel servos run in velocity mode (wheel radius 33 mm, 160 mm between the wheels); a rear ball caster with no front support; a Li-Po battery (11.1 V, 1800 mAh per the ROBOTIS spec). The LDS lidar and the 640 by 480 camera are on the robot but were not used. Middle, the lab PC (Distrobox, ROS 2 Humble) runs the tb3_tracker node (ros2 run tb3_tracking track), which runs every controller in plain NumPy every 50 ms (no learning library needed), and the tb3_live_plot node, which draws each run and saves a GIF; it writes the run logs (CSV, JSON, GIF) into its checkout of the repository. Robot and lab PC talk over WiFi with ROS 2 (the same ROS_DOMAIN_ID): the robot sends /odom and /imu at about 20 Hz, the lab PC sends /cmd_vel at 20 Hz, and the bringup is started over ssh. Right, a laptop with a GPU (WSL2 Ubuntu 22.04, JAX on CUDA 12) runs the MuJoCo/MJX simulator with 2,048 robots in parallel, PPO training and Optuna tuning, Gazebo Classic 11 with the same tracking node on simulated time, the parity tests and the analysis. Paths and policies go from the laptop to the lab PC through git; run logs come back the same way.</desc>
+  <desc id="hw-d">Three machines. Left, the TurtleBot3 Burger, the lab's robot, unmodified: an onboard computer (its model is not recorded in the repository; the ROBOTIS kit uses a Raspberry Pi) runs the stock ROBOTIS bringup, turtlebot3_bringup robot.launch.py; the bringup publishes the wheel odometry and the IMU and executes the velocity commands; an OpenCR 1.0 board drives the wheel servos and carries the IMU; two DYNAMIXEL XL430 wheel servos run in velocity mode (wheel radius 33 mm, 160 mm between the wheels); a rear ball caster with no front support; a Li-Po battery (11.1 V, 1800 mAh per the ROBOTIS spec). The LDS lidar is on the robot but was not used. Middle, the lab PC (Distrobox, ROS 2 Humble) runs the tb3_tracker node (ros2 run tb3_tracking track), which runs every controller in plain NumPy every 50 ms (no learning library needed), and the tb3_live_plot node, which draws each run and saves a GIF; it writes the run logs (CSV, JSON, GIF) into its checkout of the repository. Robot and lab PC talk over WiFi with ROS 2 (the same ROS_DOMAIN_ID): the robot sends /odom and /imu at about 20 Hz, the lab PC sends /cmd_vel at 20 Hz, and the bringup is started over ssh. Right, a laptop with a GPU (WSL2 Ubuntu 22.04, JAX on CUDA 12) runs the MuJoCo/MJX simulator with 2,048 robots in parallel, PPO training and Optuna tuning, Gazebo Classic 11 with the same tracking node on simulated time, the parity tests and the analysis. Paths and policies go from the laptop to the lab PC through git; run logs come back the same way.</desc>
   <defs>
     <marker id="hw-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#5b47e0"/></marker>
     <marker id="hw-arrow-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#5b6170"/></marker>
@@ -44,9 +44,6 @@
   <rect class="d-box" x="22" y="476" width="180" height="62" rx="12" stroke-dasharray="6 5"/>
   <text class="d-bt" x="38" y="502">LDS lidar</text>
   <text class="d-bs" x="38" y="522">on the robot, not used</text>
-  <rect class="d-box" x="218" y="476" width="180" height="62" rx="12" stroke-dasharray="6 5"/>
-  <text class="d-bt" x="234" y="502">Camera 640 × 480</text>
-  <text class="d-bs" x="234" y="522">AR tags only, not used</text>
   <text class="d-small" x="22" y="566">dashed: present on the robot but not used in any logged run</text>
 
   <path d="M210 174 V194" stroke="#c4c1b9" stroke-width="2.5" fill="none"/>
@@ -131,5 +128,5 @@
   <text class="d-mono" x="940" y="555">policies/*.npz</text>
 
   <text class="d-bs" x="22" y="614">"spec": from the ROBOTIS TurtleBot3 specification, not recorded in our files. Dashed arrows: ssh to start the robot; run logs back by git.</text>
-  <text class="d-bs" x="22" y="636">We built no hardware and changed nothing on the robot; the terrain course exists only as a design, and the AR tags were never used.</text>
+  <text class="d-bs" x="22" y="636">We built no hardware and changed nothing on the robot; the terrain course exists only as a design.</text>
 </svg>

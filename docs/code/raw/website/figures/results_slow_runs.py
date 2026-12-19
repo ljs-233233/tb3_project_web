@@ -1,4 +1,4 @@
-"""Every real-robot run on the four slow paths, flat floor, one row per controller version.
+"""Every real-robot run on the four slow paths, flat floor, one row per compared controller.
 
 Reads docs/data/runs.csv (one row per logged run) and docs/data/real_slow_flat.csv (the master table)
 and writes docs/assets/fig/results-slow-runs.png. Rows are sorted by median RMS (best on top); the
@@ -27,7 +27,10 @@ def read(name):
 
 runs = [r for r in read("runs.csv") if r["env"] == "real" and r["speed"] == "slow"
         and r["floor"] in ("flat", "flat-uncertain")]
-table = {r["controller_key"]: r for r in read("real_slow_flat.csv")}
+TEN = ["lab8", "lab8_tuned", "pp", "pp_tuned", "rl_lab8_dec9", "rl_lab8_op", "rl_lab8_smo", "rl_pp_dec9",
+       "rl_pp_op", "rl_pp_smo"]                      # the ten compared controllers (website/analysis/common.py TEN)
+SHORT = {"rl_lab8_dec9": "rl_lab8", "rl_pp_dec9": "rl_pp"}   # repository names (the rest are their own key)
+table = {r["controller_key"]: r for r in read("real_slow_flat.csv") if r["controller_key"] in TEN}
 
 rows = []
 for key, t in table.items():
@@ -36,10 +39,10 @@ for key, t in table.items():
     med = float(t["median_rms_cm"])
     assert abs(median(float(r["rms_cm"]) for r in rr) - med) < 1e-4, key
     assert len(rr) == int(t["runs"]) and sum(r["reached_goal"] == "True" for r in rr) == int(t["goals"]), key
-    rows.append(dict(key=key, label=t["label"], runs=rr, uncertain=unc, median=med, n=len(rr),
+    rows.append(dict(key=key, label=SHORT.get(key, key), runs=rr, uncertain=unc, median=med, n=len(rr),
                      goals=int(t["goals"]), chatters=t["chatters"] == "True"))
 rows.sort(key=lambda r: r["median"])
-assert sum(r["n"] for r in rows) == 53, "53 slow flat-floor runs expected"
+assert sum(r["n"] for r in rows) == 51, "51 slow flat-floor runs of the ten controllers expected"
 
 fig, ax = W.new_fig(1040, 520)
 ax.set_xscale("log")

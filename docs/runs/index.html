@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Every run · TurtleBot3 tracking</title>
-<meta name="description" content="Every logged run of the TurtleBot3 tracking project: all 161 real-robot runs and the 20 Gazebo runs, grouped by what was driven, with the replay (an animation of the logged odometry, not camera video) of each run that has one.">
+<meta name="description" content="Every logged run of the TurtleBot3 tracking project: all 161 real-robot runs and the 20 Gazebo runs, grouped by what was driven, with the replay (an animation of the logged odometry, not video footage) of each run that has one.">
 <link rel="canonical" href="https://ljs-233233.github.io/tb3_project_clone/runs/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="TurtleBot3 tracking">
 <meta property="og:url" content="https://ljs-233233.github.io/tb3_project_clone/runs/">
 <meta property="og:title" content="Every run · TurtleBot3 tracking">
-<meta property="og:description" content="Every logged run of the TurtleBot3 tracking project: all 161 real-robot runs and the 20 Gazebo runs, grouped by what was driven, with the replay (an animation of the logged odometry, not camera video) of each run that has one.">
+<meta property="og:description" content="Every logged run of the TurtleBot3 tracking project: all 161 real-robot runs and the 20 Gazebo runs, grouped by what was driven, with the replay (an animation of the logged odometry, not video footage) of each run that has one.">
 <meta property="og:image" content="https://ljs-233233.github.io/tb3_project_clone/assets/img/social.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -20,7 +20,7 @@
 <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/inter-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/css/site.css?v=7be5479e">
+<link rel="stylesheet" href="../assets/css/site.css?v=9bee9a86">
 
 </head>
 <body id="top">
@@ -69,7 +69,7 @@ Hover a name for its full form.</li>
 <h2 class="sub" id="replays">What the replays are</h2>
 <ul>
 <li>Each replay is our live-plot GIF of the run, converted to MP4: an <b>animated plot of the robot's
-logged wheel odometry</b> over the reference, drawn while the robot drove. It is not camera video. Grey
+logged wheel odometry</b> over the reference, drawn while the robot drove. It is not video footage. Grey
 dashed: reference; red: tracked point; faint blue: robot centre; blue disc: the robot; black ring: where the
 point should be at that moment. The strip above the plot gives the logged RMS error.</li>
 <li>The GIF file names carry no time, so a repeat overwrote the earlier GIF: each GIF shows the
@@ -307,7 +307,7 @@ allowed deleting bad runs).</p>
 
 <dialog class="runs-player" id="runs-player" aria-label="Run replay">
 <div class="runs-player-box">
-<p class="runs-player-head"><span class="media-label">Real robot · odometry animation (not camera video)</span>
+<p class="runs-player-head"><span class="media-label">Real robot · odometry animation (not video footage)</span>
 <button type="button" data-close-player>Close</button></p>
 <div class="runs-player-video"></div>
 <p class="runs-player-cap" id="runs-player-cap"></p>
@@ -367,7 +367,7 @@ allowed deleting bad runs).</p>
 <dialog class="zoom" id="zoom" aria-label="Enlarged figure">
   <button type="button" data-close>Close</button>
 </dialog>
-<script src="../assets/js/site.js?v=7be5479e" defer></script>
+<script src="../assets/js/site.js?v=9bee9a86" defer></script>
 
 </body>
 </html>
