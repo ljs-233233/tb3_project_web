@@ -51,7 +51,7 @@
         <li><strong>One code base.</strong> The controllers and the network are the same Python functions under JAX (training) and NumPy (robot); the tests show they agree to 10<sup>−13</sup>.</li>
         <li><strong>One run.</strong> Anchor the path where the robot stands, then every 50&nbsp;ms: read odometry, ask the controller, clip, publish, log.</li>
         <li><strong>Learning and tuning.</strong> Our own PPO in MuJoCo MJX; Optuna for the classical gains and the RL settings.</li>
-        <li><strong>A demo.</strong> Phone video of two runs on the shower mats, each next to the live plot of the same run.</li>
+        <li><strong>A demo.</strong> Phone video of three runs on the shower mats, each next to the live plot of the same run.</li>
       </ul>
     </div>
 
@@ -791,8 +791,8 @@ def mlp(layers, x, xp=np):
 
   <div class="band alt res-band"><div class="wrap">
     <p class="secnum">06 — Demo</p>
-    <h3 id="impl-demo" class="sub">Demo: two runs on the shower mats</h3>
-    <p class="lead">Phone video of two real runs on our uneven terrain, each next to the live plot the node drew during the same run. Same path, same mats, same node: only Lab&nbsp;8's gains differ. Play the phone video and the plot follows it, in real time. The videos have no sound.</p>
+    <h3 id="impl-demo" class="sub">Demo: three runs on the shower mats</h3>
+    <p class="lead">Phone video of three real runs on our uneven terrain, each next to the live plot the node drew during the same run. Same path, same mats, same node: the first two differ only in Lab&nbsp;8's gains, and the third swaps in a learned controller, RL on pure pursuit. Play the phone video and the plot follows it, in real time. The videos have no sound.</p>
     <div class="split impl-terrain">
       <figure class="fig">
         <img src="assets/img/uneven-terrain.webp" width="1200" height="960" alt="Photo from above: three clear textured shower mats side by side on the lab carpet, framed and divided by tape; a blue tape cross on the middle mat marks the start pose, with the TurtleBot3 Burger standing on it" loading="lazy" data-zoom>
@@ -801,7 +801,7 @@ def mlp(layers, x, xp=np):
       <div class="prose">
         <h4>How to read the plot</h4>
         <p>Dashed grey is the reference, red the tracked point, faint blue the robot's centre, and the black ring is where the tracked point should be at that moment.</p>
-        <p>The plot is the robot's own wheel odometry, not the video, so slip on the mats does not show in it. Both runs drive the slow spiral from the cross; its outer turns leave the mats for the carpet. The clips are trimmed to start with the run, and the phone was handheld.</p>
+        <p>The plot is the robot's own wheel odometry, not the video, so slip on the mats does not show in it. All three runs drive the slow spiral from the cross; its outer turns leave the mats for the carpet. The clips are trimmed to start with the run, and the phone was handheld.</p>
       </div>
     </div>
     <figure class="fig impl-sync" data-sync-pair>
@@ -829,6 +829,19 @@ def mlp(layers, x, xp=np):
         </div>
       </div>
       <figcaption><b>Lab&nbsp;8 with the gains Optuna tuned in simulation, k ≈ 8.5 /s: chatter.</b> The robot wobbles side to side all the way round: 4.74&nbsp;cm RMS, goal reached; turn jitter 0.125&nbsp;rad/s per step. <a href="results.html#jitter">Why it zigzags →</a></figcaption>
+    </figure>
+    <figure class="fig impl-sync" data-sync-pair>
+      <div class="impl-sync-media">
+        <div>
+          <span class="media-label">Real robot · phone video</span>
+          <video data-sync="lead" controls muted playsinline preload="none" data-poster="assets/video/camera_spiral_rl_pp_smo_uneven.jpg" width="960" height="540" aria-label="Phone video, no sound: the TurtleBot3 Burger drives the same slow spiral under rl_pp_smo, a learned controller (residual RL on pure pursuit)"><source src="assets/video/camera_spiral_rl_pp_smo_uneven.mp4" type="video/mp4"></video>
+        </div>
+        <div>
+          <span class="media-label">Real robot · odometry animation</span>
+          <video data-sync="follow" controls muted playsinline preload="none" data-poster="assets/runs/slow_uneven/spiral_rl_pp_smo.jpg" width="576" height="680" aria-label="Odometry animation of the same run, played in sync with the phone video: the tracked point swings wide of the inner turns, then follows the outer turns closely"><source src="assets/runs/slow_uneven/spiral_rl_pp_smo.mp4" type="video/mp4"></video>
+        </div>
+      </div>
+      <figcaption><b>RL on pure pursuit (<code>rl_pp_smo</code>): wide on the inner turns.</b> Up to 19.7&nbsp;cm off there, then within 2&nbsp;cm over the last 19&nbsp;s: 7.52&nbsp;cm RMS, goal reached; turn jitter 0.050&nbsp;rad/s per step. On the flat floor the same policy did 0.99&nbsp;cm on this path.</figcaption>
     </figure>
   </div></div>
 </section>

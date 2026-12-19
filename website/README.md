@@ -79,7 +79,7 @@ Run `website/build.py` again afterwards.
   Give jitter in rad/s per 50 ms step.
 - Honesty labels: the real-robot "videos" are animated plots of the robot's logged wheel odometry,
   not video footage, labelled "Real robot · odometry animation". The only video footage is the
-  Implementation demo (two phone clips on the shower mats, labelled "Real robot · phone video", each synced
+  Implementation demo (three phone clips on the shower mats, labelled "Real robot · phone video", each synced
   to the odometry animation of the same run) and the two presentation clips on Google Drive. Real-robot errors are measured by odometry, not ground truth. Terrain control,
   the tip guard, the v5 policies and the AR tags were tested in simulation only. Keep these labels
   when you edit.

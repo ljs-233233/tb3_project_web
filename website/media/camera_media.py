@@ -1,15 +1,17 @@
 """Camera footage and the terrain photo for the website: phone originals -> web files (reads only).
 
-Two phone clips (iPhone 15 Pro: 1080p30 HEVC, HDR (HLG), with sound) film two real runs on the uneven
+Three phone clips (iPhone 15 Pro: 1080p30 HEVC, HDR (HLG), with sound) film three real runs on the uneven
 terrain, and one photo (HEIC) shows that terrain from above: three textured shower mats taped to the carpet.
 Each clip started recording about a second before its run, and the clip's recording time matches the run
 log's name to the second:
 
     spiral_lab8_uneven.MOV        17:39:22  ->  runs/slow_uneven/spiral_slow_lab8_20261209-173923        1.68 cm
     spiral_lab8_tuned_uneven.MOV  17:41:52  ->  runs/slow_uneven/spiral_slow_lab8_tuned_20261209-174153  4.74 cm
+    rl_pp_smo_spiral.MOV          18:06:39  ->  runs/slow_uneven/spiral_slow_rl_pp_smo_20261209-180640   7.52 cm
 
-These are the runs that the GIFs runs/slow_uneven/spiral_lab8.gif and spiral_lab8_tuned.gif show
-(gif_runs.csv), so each clip plays beside that GIF's replay, docs/assets/runs/slow_uneven/<stem>.mp4.
+These are the runs that the GIFs runs/slow_uneven/spiral_lab8.gif, spiral_lab8_tuned.gif and
+spiral_rl_pp_smo.gif show (gif_runs.csv), so each clip plays beside that GIF's replay,
+docs/assets/runs/slow_uneven/<stem>.mp4.
 
 TRIM cuts each clip so that its t = 0 is the replay's t = 0 (the run's first tick, from which live_plot draws
 the odometry in real time). It was measured, not guessed: tracking the robot against the floor in the footage
@@ -20,10 +22,10 @@ Output: H.264, 960 x 540, 30 fps, tone-mapped from HLG to SDR (BT.709), no audio
 phone records the GPS position); poster = the first frame. Photo: Display P3 -> sRGB, cropped to the mats,
 WebP, no metadata.
 
-    python website/media/camera_media.py                  # the two clips and the photo
+    python website/media/camera_media.py                  # the three clips and the photo
     python website/media/camera_media.py --src <folder>   # where the originals are (default website/media/originals)
 
-The originals stay out of git (website/.gitignore): they are about 100 MB and carry the phone's GPS position.
+The originals stay out of git (website/.gitignore): they are about 150 MB and carry the phone's GPS position.
 
 Needs an ffmpeg with zscale (imageio-ffmpeg's build has it; otherwise ffmpeg on PATH), Pillow and pillow-heif.
 """
@@ -44,6 +46,7 @@ IMG_OUT = ROOT / "docs" / "assets" / "img"
 CLIPS = {
     "spiral_lab8_uneven.MOV": ("camera_spiral_lab8_uneven", 0.75),
     "spiral_lab8_tuned_uneven.MOV": ("camera_spiral_lab8_tuned_uneven", 0.95),
+    "rl_pp_smo_spiral.MOV": ("camera_spiral_rl_pp_smo_uneven", 0.70),
 }
 PHOTO = ("uneven_terrain.HEIC", "uneven-terrain.webp", (850, 760, 5100, 4160), 1200)   # crop box, width
 
