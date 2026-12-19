@@ -594,6 +594,13 @@ dialog.runs-player::backdrop { background: rgba(12, 14, 22, 0.82); }
 .concl-band h3.sub:first-child { margin-top: 0; }
 .concl-cards { align-items: stretch; }
 
+/* explainer cards inside the dark conclusion band */
+.band.dark .hcards li { background: var(--ink2); border-color: #2a2e40; }
+.band.dark .hcards b { color: #fff; }
+.band.dark .hcards p { color: var(--on-ink2); }
+.band.dark .concl-four { margin-top: 1.6em; }
+.res-band .hblock + .hcards { margin-top: 0.9em; }
+
 /* Phones: make the design section's equation grid fit. */
 
 /* On phones the pure-pursuit speed equation was 14 px wider than the column; shrink only the
