@@ -1,0 +1,37 @@
+/* Explainer components shared by the home page and the report pages: section numbers, numbered
+   step flow, numbered explanation cards, labelled equation boxes, "full detail" links. */
+.secnum { font-family: var(--mono); font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent-ink); margin: 0 0 10px; }
+.band.dark .secnum { color: var(--accent-on-ink); }
+.hsec { font-size: clamp(26px, 3vw, 36px); line-height: 1.15; letter-spacing: -0.015em; margin: 0 0 0.4em; }
+.hlede { color: var(--text2); max-width: 78ch; margin: 0; font-size: 17px; line-height: 1.55; }
+.band.dark .hlede { color: var(--on-ink2); }
+.hblock { display: flex; align-items: center; gap: 4px; font-size: clamp(19px, 2vw, 23px); margin: 2.2em 0 0; }
+.hblock + .hcards, .hblock + p { margin-top: 0.8em; }
+
+.flow { list-style: none; counter-reset: fl; padding: 0; margin: 1.4em 0 0; display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr)); }
+.flow li { counter-increment: fl; position: relative; max-width: none; background: var(--card); border: 1px solid var(--grid); border-radius: 12px; padding: 44px 14px 14px; font-size: 14.5px; line-height: 1.45; color: var(--text2); }
+.flow li::before { content: counter(fl); position: absolute; left: 14px; top: 12px; width: 24px; height: 24px; border-radius: 50%; background: var(--ink); color: #fff; font-weight: 700; font-size: 13px; display: grid; place-items: center; }
+.flow li:not(:last-child)::after { content: "\2192"; position: absolute; right: 10px; top: 10px; color: var(--accent-ink); font-size: 18px; }
+.flow li b { display: block; color: var(--text); margin-bottom: 4px; font-size: 15.5px; }
+
+.hcards { list-style: none; padding: 0; margin: 1em 0 0; display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); }
+.hcards.three { grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
+.hcards li { max-width: none; background: var(--card); border: 1px solid var(--grid); border-radius: 12px; padding: 14px 16px; }
+.hcards .n { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 8px; background: #efecfd; color: var(--accent-ink); font-weight: 700; font-size: 13px; margin-bottom: 8px; }
+.hcards .n.good { background: #e3f5e6; color: #0b6b1d; }
+.hcards .n.bad { background: #fbe6e6; color: #9a1f20; }
+.hcards .n.warn { background: #fdf1d8; color: #7a5200; }
+.hcards b { display: block; margin-bottom: 3px; }
+.hcards p { margin: 0; font-size: 15px; line-height: 1.5; color: var(--text2); }
+.hcards p + p { margin-top: 0.5em; }
+
+.eqbox { margin: 12px 0 0; padding: 10px 18px 12px; background: var(--card); border: 1px solid var(--grid); border-left: 4px solid var(--accent); border-radius: 12px; overflow-x: auto; }
+.eqbox .katex-display { margin: 0.4em 0; }
+.eqbox .eqlabel { margin: 0; text-align: center; font-size: 13.5px; color: var(--text2); }
+.more-link { margin: 10px 0 0; font-weight: 600; }
+.more-link a { text-decoration: none; }
+.more-link a:hover { text-decoration: underline; }
+
+/* One-line reading note under a results block */
+.readnote { margin: 14px 0 0; font-size: 14.5px; color: var(--text2); padding-left: 12px; border-left: 3px solid var(--grid); }
+.readnote b { color: var(--text); }

@@ -12,7 +12,7 @@ made by the scripts in this folder. They only **read** the rest of the repositor
 | path | what |
 |---|---|
 | `sections/*.html` | the home page, one file per section, joined in file-name order: `00-hero`, `10-intro`, `20-design`, `30-implementation`, `40-results`, `50-conclusion`, `60-team`, `70-materials` |
-| `parts/*.html` | larger pieces that sections include: `results-deep.html` (sim-to-real gap, jitter, Lab 8 vs pure pursuit), `materials-more.html` |
+| `parts/*.html` | larger pieces that sections include: `glossary.html`, `materials-more.html` (the three staff questions are blocks 02–04 of `sections/40-results.html`; every table is also on `pages/tables.html`) |
 | `partials/tables/*.html` | the generated results tables (do not edit; see below) |
 | `diagrams/*.svg` | inline diagrams (hardware, ROS graph, control loop, pipeline, task, design, delay loop) |
 | `pages/*.html` | extra pages: `data.html` → `docs/data/`, `runs.html` → `docs/runs/` (both generated) |

@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>All results tables · TurtleBot3 tracking</title>
+<meta name="description" content="The thirteen results tables of the TurtleBot3 tracking project in one place: real-robot results, the sim-to-real gap, the jitter, Lab 8 vs pure pursuit, the shower mat and the simulation benchmarks.">
+<link rel="canonical" href="https://ljs-233233.github.io/tb3_project_clone/tables/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TurtleBot3 tracking">
+<meta property="og:url" content="https://ljs-233233.github.io/tb3_project_clone/tables/">
+<meta property="og:title" content="All results tables · TurtleBot3 tracking">
+<meta property="og:description" content="The thirteen results tables of the TurtleBot3 tracking project in one place: real-robot results, the sim-to-real gap, the jitter, Lab 8 vs pure pursuit, the shower mat and the simulation benchmarks.">
+<meta property="og:image" content="https://ljs-233233.github.io/tb3_project_clone/assets/img/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Title card: TurtleBot3 trajectory tracking, classical control vs reinforcement learning, with a MuJoCo render of the TurtleBot3 Burger following the figure-eight under the Lab 8 controller">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#13151f">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/inter-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/site.css?v=6f810813">
+
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../index.html">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#13151f"/><path d="M6 22c4-9 8-12 11-8s6 1 9-6" fill="none" stroke="#a99cff" stroke-width="2.4" stroke-linecap="round"/><circle cx="26" cy="8" r="3" fill="#fff"/></svg>
+      TurtleBot3 tracking
+    </a>
+    <nav class="nav" aria-label="Sections"><a href="../intro.html">Introduction</a><a href="../design.html">Design</a><a href="../implementation.html">Implementation</a><a href="../results.html">Results</a><a href="../conclusion.html">Conclusion</a><a href="../team.html">Team</a><a href="../materials.html">Materials</a></nav>
+  </div>
+</header>
+<main id="main">
+<section class="band data-page tables-page"><div class="wrap">
+<p class="kicker"><a href="../results.html">Results</a> · all tables</p>
+<h1>All results tables</h1>
+<p class="lede">Every table behind the Results page, with its caption and the CSV it is drawn from. Real-robot errors are measured by wheel odometry; repeat runs of one configuration differ by a median 2.3×, so differences under about 2× between single runs are not evidence. The columns are defined on the <a href="../data/index.html">data page</a>.</p>
+
+<h2 class="sub" id="t-real">The real robot</h2>
+<div id="t-real_slow_flat"><div class="table-wrap"><table class="stack gen"><caption><b>Results on the real robot: the slow paths on the flat floor.</b> Every logged run of each of the ten compared controllers on the four slow paths (51 runs), with what MuJoCo and a model fitted to the robot's logs for this site predicted for the same runs. Lower is better; the best median is in bold.</caption>
+<thead><tr><th scope="col" class=l>Controller</th><th scope="col">Runs</th><th scope="col">Reached goal</th><th scope="col">Median RMS error (cm)</th><th scope="col">Range (cm)</th><th scope="col">Turn jitter (rad/s per step)</th><th scope="col">MuJoCo prediction (cm)</th><th scope="col">Real ÷ MuJoCo</th><th scope="col">Identified-model prediction (cm)</th></tr></thead>
+<tbody>
+<tr class="group"><td colspan="9" data-l="">Lab&nbsp;8</td></tr>
+<tr><td class="l"><code>lab8</code> · Lab&nbsp;8, k = 1</td><td>6</td><td>6/6</td><td>1.36</td><td>0.81–1.92</td><td>0.017</td><td>0.21</td><td>6.7×</td><td>1.26</td></tr>
+<tr><td class="l"><code>lab8_tuned</code> · Lab&nbsp;8, Optuna gains</td><td>5</td><td>4/5</td><td>1.26</td><td>0.94–23.4</td><td>0.162 <span class="pill warn">chatters</span></td><td>0.036</td><td>47×</td><td>1.39</td></tr>
+<tr class="group"><td colspan="9" data-l="">Pure pursuit</td></tr>
+<tr><td class="l"><code>pp</code> · pure pursuit</td><td>5</td><td>4/5</td><td>2.49</td><td>1.24–38.3</td><td>0.042</td><td>0.77</td><td>1.61×</td><td>1.21</td></tr>
+<tr><td class="l"><code>pp_tuned</code> · pure pursuit, Optuna settings</td><td>7</td><td>1/7</td><td>26.8</td><td>13.7–51.0</td><td>0.111 <span class="pill warn">chatters</span></td><td>0.088</td><td>240×</td><td>3.01</td></tr>
+<tr class="group"><td colspan="9" data-l="">RL on Lab&nbsp;8 (residual RL)</td></tr>
+<tr><td class="l"><code>rl_lab8</code> · RL on Lab&nbsp;8</td><td>5</td><td>5/5</td><td>6.31</td><td>2.25–14.0</td><td>0.098 <span class="pill warn">chatters</span></td><td>0.006</td><td>1,094×</td><td>0.98</td></tr>
+<tr><td class="l"><code>rl_lab8_op</code> · RL on Lab&nbsp;8, Optuna settings</td><td>5</td><td>5/5</td><td class="best">0.86</td><td>0.61–2.73</td><td>0.153 <span class="pill warn">chatters</span></td><td>0.008</td><td>109×</td><td>0.88</td></tr>
+<tr><td class="l"><code>rl_lab8_smo</code> · RL on Lab&nbsp;8, smooth</td><td>5</td><td>5/5</td><td>1.01</td><td>0.70–1.33</td><td>0.014</td><td>0.19</td><td>5.0×</td><td>0.96</td></tr>
+<tr class="group"><td colspan="9" data-l="">RL on pure pursuit (residual RL)</td></tr>
+<tr><td class="l"><code>rl_pp</code> · RL on pure pursuit</td><td>5</td><td>3/5</td><td>1.34</td><td>0.94–27.4</td><td>0.164 <span class="pill warn">chatters</span></td><td>0.040</td><td>33×</td><td>1.30</td></tr>
+<tr><td class="l"><code>rl_pp_op</code> · RL on pure pursuit, Optuna settings</td><td>4</td><td>3/4</td><td>8.96</td><td>1.84–38.1</td><td>0.139 <span class="pill warn">chatters</span></td><td>0.026</td><td>454×</td><td>1.35</td></tr>
+<tr><td class="l"><code>rl_pp_smo</code> · RL on pure pursuit, smooth</td><td>4</td><td>4/4</td><td>0.97</td><td>0.71–1.36</td><td>0.045</td><td>0.32</td><td>2.7×</td><td>0.64</td></tr>
+</tbody></table>
+<p class="tnote">RMS error = root-mean-square distance between the tracked point (10&nbsp;cm ahead of the wheel axle) and the timed reference point over the whole path. Real-robot errors are measured by the robot's own wheel odometry (no ground truth). Controller names are those of our repository (legend above). Range = best–worst run. Reached goal = error below 5&nbsp;cm within 3&nbsp;s after the path ended. Turn jitter = mean change of the turn-rate command between consecutive 50&nbsp;ms commands (median over runs); “chatters” marks a median above 0.06 (every chattering controller is at 0.098 or more, every smooth one at 0.045 or less). Predictions: the same controller version simulated on each run's path, median over the runs; real ÷ MuJoCo is the median of the run-by-run ratios, not the quotient of the two columns. Identified model: a simple model fitted to the robot's logs for this site (150&nbsp;ms delay, 50&nbsp;ms lag, wheels reach 94&nbsp;% of the command, 0.19&nbsp;m/s wheel cap). n is small (1–2 runs per controller and path); repeat runs of the same configuration differ by a median factor of 2.3, so medians that differ by less than that factor cannot be ranked against each other. Smooth controllers, best median first: rl_pp_smo 0.97&nbsp;cm, rl_lab8_smo 1.01&nbsp;cm, lab8 1.36&nbsp;cm, pp 2.49&nbsp;cm. Not counted: 3 Lab&nbsp;8 sine runs whose floor is uncertain (12.0, 4.78, 4.31&nbsp;cm); with them Lab&nbsp;8's median is 1.67&nbsp;cm (n = 9). Source: <a href="../data/real_slow_flat.csv">data/real_slow_flat.csv</a>, <a href="../data/runs.csv">data/runs.csv</a> (computed for this site from our logs and simulators; see the <a href="../data/index.html">data page</a>).</p></div>
+</div>
+<div id="t-failures"><div class="table-wrap"><table class="stack gen"><caption><b>Which runs missed the goal.</b> The 28 of 135 real-robot runs of the ten compared controllers that ended “settle time over” (error still above 5&nbsp;cm 3&nbsp;s after the path ended), by controller; 24 of them used pure pursuit or RL on pure pursuit.</caption>
+<thead><tr><th scope="col" class=l>Controller</th><th scope="col">Runs (all paths)</th><th scope="col">Missed the goal</th><th scope="col" class=l>Where (path, runs)</th><th scope="col">Median RMS of the missed runs (cm)</th></tr></thead>
+<tbody>
+<tr><td class="l"><code>lab8</code> · Lab&nbsp;8, k = 1</td><td>25</td><td>2</td><td class="wrap-cell l">full-size star 2</td><td>66.3</td></tr>
+<tr><td class="l"><code>lab8_tuned</code> · Lab&nbsp;8, Optuna gains</td><td>13</td><td>1</td><td class="wrap-cell l">star, slow 1</td><td>23.4</td></tr>
+<tr><td class="l"><code>pp</code> · pure pursuit</td><td>12</td><td>3</td><td class="wrap-cell l">star (half size) 1; rounded star 1; spiral, slow 1</td><td>38.3</td></tr>
+<tr><td class="l"><code>pp_tuned</code> · pure pursuit, Optuna settings</td><td>10</td><td>7</td><td class="wrap-cell l">sine, slow 2; spiral, slow 2; star, slow 2; rounded star, slow 1</td><td>22.9</td></tr>
+<tr><td class="l"><code>rl_lab8_op</code> · RL on Lab&nbsp;8, Optuna settings</td><td>15</td><td>1</td><td class="wrap-cell l">spiral, slow 1</td><td>40.4</td></tr>
+<tr><td class="l"><code>rl_pp</code> · RL on pure pursuit</td><td>9</td><td>2</td><td class="wrap-cell l">sine, slow 1; spiral, slow 1</td><td>17.8</td></tr>
+<tr><td class="l"><code>rl_pp_op</code> · RL on pure pursuit, Optuna settings</td><td>17</td><td>8</td><td class="wrap-cell l">spiral 2; star (half size) 2; rounded star 1; rounded star, slow 1; spiral, slow 1; star, slow 1</td><td>33.8</td></tr>
+<tr><td class="l"><code>rl_pp_smo</code> · RL on pure pursuit, smooth</td><td>14</td><td>4</td><td class="wrap-cell l">spiral 2; rounded star 2</td><td>65.3</td></tr>
+</tbody></table>
+<p class="tnote">Lab&nbsp;8's two misses were on the full-size star, which did not fit the lab floor; we then halved the star. In 3 of the misses the odometry froze for 5&nbsp;s or more (5.5, 5.7, 13.1&nbsp;s) while the robot was told to move. Every run is listed in data/runs.csv. Real-robot errors are measured by the robot's own wheel odometry (no ground truth). Source: <a href="../data/runs.csv">data/runs.csv</a> (computed for this site from our logs and simulators; see the <a href="../data/index.html">data page</a>).</p></div>
+</div>
+<div id="t-uneven_vs_flat"><div class="table-wrap"><table class="stack gen"><caption><b>The shower mat vs the flat floor (real robot, slow paths).</b> Median RMS error (cm; runs in brackets) of the same controller version on the same path on the flat floor and on the uneven floor. The uneven floor was worse in 20 of 30 cells.</caption>
+<thead><tr><th scope="col" class=l>Controller</th><th scope="col">Sine: flat</th><th scope="col">Sine: uneven</th><th scope="col">Spiral: flat</th><th scope="col">Spiral: uneven</th><th scope="col">Star: flat</th><th scope="col">Star: uneven</th><th scope="col">Uneven worse in</th></tr></thead>
+<tbody>
+<tr><td class="l"><code>lab8</code> · Lab&nbsp;8, k = 1</td><td>1.25 (2)</td><td>1.37 (1)</td><td>0.81 (1)</td><td>1.95 (2)</td><td>1.79 (2)</td><td>2.46 (1)</td><td>3 of 3</td></tr>
+<tr><td class="l"><code>lab8_tuned</code> · Lab&nbsp;8, Optuna gains</td><td>0.94 (1)</td><td>3.78 (3)</td><td>1.26 (1)</td><td>7.88 (2)</td><td>12.8 (2)</td><td>7.50 (2)</td><td>2 of 3</td></tr>
+<tr><td class="l"><code>pp</code> · pure pursuit</td><td>1.24 (1)</td><td>1.48 (1)</td><td>20.4 (2)</td><td>1.26 (1)</td><td>2.78 (1)</td><td>4.34 (1)</td><td>2 of 3</td></tr>
+<tr><td class="l"><code>pp_tuned</code> · pure pursuit, Optuna settings</td><td>17.4 (2)</td><td>6.89 (1)</td><td>43.4 (2)</td><td>16.7 (1)</td><td>31.4 (2)</td><td>15.3 (1)</td><td>0 of 3</td></tr>
+<tr><td class="l"><code>rl_lab8</code> · RL on Lab&nbsp;8</td><td>6.67 (1)</td><td>1.03 (1)</td><td>10.2 (2)</td><td>13.4 (1)</td><td>2.61 (1)</td><td>3.15 (1)</td><td>2 of 3</td></tr>
+<tr><td class="l"><code>rl_lab8_op</code> · RL on Lab&nbsp;8, Optuna settings</td><td>0.82 (1)</td><td>1.01 (1)</td><td>1.80 (2)</td><td>5.13 (3)</td><td>0.61 (1)</td><td>0.99 (1)</td><td>3 of 3</td></tr>
+<tr><td class="l"><code>rl_lab8_smo</code> · RL on Lab&nbsp;8, smooth</td><td>1.06 (1)</td><td>1.17 (1)</td><td>0.73 (2)</td><td>1.24 (1)</td><td>1.33 (1)</td><td>1.84 (1)</td><td>3 of 3</td></tr>
+<tr><td class="l"><code>rl_pp</code> · RL on pure pursuit</td><td>4.75 (2)</td><td>2.06 (1)</td><td>27.4 (1)</td><td>19.5 (1)</td><td>1.32 (1)</td><td>2.54 (2)</td><td>1 of 3</td></tr>
+<tr><td class="l"><code>rl_pp_op</code> · RL on pure pursuit, Optuna settings</td><td>2.14 (1)</td><td>0.97 (1)</td><td>15.8 (1)</td><td>42.8 (2)</td><td>1.84 (1)</td><td>3.42 (2)</td><td>2 of 3</td></tr>
+<tr><td class="l"><code>rl_pp_smo</code> · RL on pure pursuit, smooth</td><td>0.95 (1)</td><td>0.93 (1)</td><td>0.99 (1)</td><td>7.52 (1)</td><td>1.36 (1)</td><td>3.09 (1)</td><td>2 of 3</td></tr>
+</tbody></table>
+<p class="tnote">Weak evidence: a sign test over the 30 cells gives p = 0.10 (two-sided), with 1–3 runs per cell from different sessions. The controllers ran unchanged on both floors (none used the IMU), and errors are by wheel odometry, which does not see wheel slip. The uneven floor was a textured shower mat taped to the carpet; on it the robot's IMU recorded pitch changes of at most 9.9° and roll changes of at most 4.0° (data/imu.csv). No rounded star ran on the uneven floor. Source: <a href="../data/uneven_vs_flat.csv">data/uneven_vs_flat.csv</a> (computed for this site from our logs and simulators; see the <a href="../data/index.html">data page</a>).</p></div>
+</div>
+<div id="t-nominal_ladder"><div class="table-wrap"><table class="stack gen"><caption><b>From the ideal model to the robot: the full-speed paths, classical controllers.</b> RMS error (cm) of the same controller version on the same path, from the kinematic ideal model through MuJoCo and Gazebo to the real robot (flat floor).</caption>
+<thead><tr><th scope="col" class=l>Path</th><th scope="col">Ideal model</th><th scope="col">MuJoCo</th><th scope="col">Gazebo</th><th scope="col">Real-like model</th><th scope="col">Real robot: median (runs)</th><th scope="col">Real ÷ MuJoCo</th></tr></thead>
+<tbody>
+<tr class="group"><td colspan="7" data-l=""><code>lab8</code> · Lab&nbsp;8, k = 1</td></tr>
+<tr><td class="l">Figure-eight</td><td>0.094</td><td>0.22</td><td>0.49</td><td>2.69</td><td>2.08 (4)</td><td>9.3×</td></tr>
+<tr><td class="l">Sine</td><td>0.15</td><td>0.32</td><td>0.62</td><td>2.62</td><td>2.25 (1)</td><td>7.1×</td></tr>
+<tr><td class="l">Spiral</td><td>0.034</td><td>0.12</td><td>0.23</td><td>3.91</td><td>1.02 (2)</td><td>8.2×</td></tr>
+<tr><td class="l">Full-size star</td><td>0.33</td><td>0.53</td><td>0.79</td><td>10.3</td><td>66.0 (3; 2 missed the goal)</td><td>124×</td></tr>
+<tr><td class="l">Star (half size)</td><td>0.43</td><td>0.73</td><td>–</td><td>8.47</td><td>9.28 (1)</td><td>13×</td></tr>
+<tr><td class="l">Rounded star</td><td>0.32</td><td>0.51</td><td>–</td><td>6.01</td><td>7.18 (1)</td><td>14×</td></tr>
+<tr class="group"><td colspan="7" data-l=""><code>pp</code> · pure pursuit</td></tr>
+<tr><td class="l">Figure-eight</td><td>0.13</td><td>0.15</td><td>0.35</td><td>2.96</td><td>–</td><td>–</td></tr>
+<tr><td class="l">Sine</td><td>0.56</td><td>0.61</td><td>0.69</td><td>6.47</td><td>5.78 (1)</td><td>9.5×</td></tr>
+<tr><td class="l">Spiral</td><td>0.20</td><td>0.19</td><td>0.27</td><td>3.39</td><td>0.92 (1)</td><td>4.8×</td></tr>
+<tr><td class="l">Full-size star</td><td>4.79</td><td>4.76</td><td>2.38</td><td>21.3</td><td>–</td><td>–</td></tr>
+<tr><td class="l">Star (half size)</td><td>5.35</td><td>5.33</td><td>–</td><td>17.8</td><td>29.7 (1; 1 missed the goal)</td><td>5.6×</td></tr>
+<tr><td class="l">Rounded star</td><td>1.11</td><td>1.18</td><td>–</td><td>8.21</td><td>64.4 (1; 1 missed the goal)</td><td>55×</td></tr>
+</tbody></table>
+<p class="tnote">Ideal model: kinematic unicycle, no delay, wheels capped at 0.228&nbsp;m/s. Gazebo: the one logged Gazebo Classic run (our ROS 2 node, full-size star). Real-like: our model with the measured 0.19&nbsp;m/s wheel cap. The full-speed paths ask a wheel for more than the robot's ≈0.19&nbsp;m/s for much of the path, which dominates every controller's real error. We added slow paths to account for this limit. Real-robot errors are measured by the robot's own wheel odometry (no ground truth). 1–9 runs per cell; real ÷ MuJoCo uses the real median. Source: <a href="../data/nominal_ladder.csv">data/nominal_ladder.csv</a> (computed for this site from our logs and simulators; see the <a href="../data/index.html">data page</a>).</p></div>
+</div>
+
+<h2 class="sub" id="t-s2r">The sim-to-real gap</h2>
+<div id="t-sim_to_real"><div class="table-wrap"><table class="stack gen"><caption><b>How much worse the robot was than each simulator predicted.</b> Real robot, slow paths, flat floor: each run's RMS error divided by the same controller version's simulated error on the same path, median over runs. 1× = the simulator was right.</caption>
+<thead><tr><th scope="col" class=l>Controller</th><th scope="col">Real median (runs)</th><th scope="col">MuJoCo</th><th scope="col">Gazebo-like</th><th scope="col">Delay 50&nbsp;ms model</th><th scope="col">Real-like model</th><th scope="col">Identified model</th></tr></thead>
+<tbody>
+<tr class="group"><td colspan="7" data-l="">Lab&nbsp;8</td></tr>
+<tr><td class="l"><code>lab8</code> · Lab&nbsp;8, k = 1</td><td>1.36 (6)</td><td>6.7×</td><td>2.2×</td><td>3.5×</td><td>1.21×</td><td>1.04×</td></tr>
+<tr><td class="l"><code>lab8_tuned</code> · Lab&nbsp;8, Optuna gains <span class="pill warn">chatters</span></td><td>1.26 (5)</td><td>47×</td><td>2.0×</td><td>22×</td><td>5.6×</td><td>0.95×</td></tr>
+<tr class="group"><td colspan="7" data-l="">Pure pursuit</td></tr>
+<tr><td class="l"><code>pp</code> · pure pursuit</td><td>2.49 (5)</td><td>1.61×</td><td>1.37×</td><td>1.47×</td><td>1.17×</td><td>1.10×</td></tr>
+<tr><td class="l"><code>pp_tuned</code> · pure pursuit, Optuna settings <span class="pill warn">chatters</span></td><td>26.8 (7)</td><td>240×</td><td>40×</td><td>178×</td><td>19×</td><td>8.8×</td></tr>
+<tr class="group"><td colspan="7" data-l="">RL on Lab&nbsp;8 (residual RL)</td></tr>
+<tr><td class="l"><code>rl_lab8</code> · RL on Lab&nbsp;8 <span class="pill warn">chatters</span></td><td>6.31 (5)</td><td>1,094×</td><td>7.3×</td><td>269×</td><td>19×</td><td>6.6×</td></tr>
+<tr><td class="l"><code>rl_lab8_op</code> · RL on Lab&nbsp;8, Optuna settings <span class="pill warn">chatters</span></td><td>0.86 (5)</td><td>109×</td><td>1.20×</td><td>27×</td><td>2.4×</td><td>0.96×</td></tr>
+<tr><td class="l"><code>rl_lab8_smo</code> · RL on Lab&nbsp;8, smooth</td><td>1.01 (5)</td><td>5.0×</td><td>2.3×</td><td>4.7×</td><td>1.72×</td><td>1.14×</td></tr>
+<tr class="group"><td colspan="7" data-l="">RL on pure pursuit (residual RL)</td></tr>
+<tr><td class="l"><code>rl_pp</code> · RL on pure pursuit <span class="pill warn">chatters</span></td><td>1.34 (5)</td><td>33×</td><td>1.94×</td><td>21×</td><td>3.2×</td><td>1.03×</td></tr>
+<tr><td class="l"><code>rl_pp_op</code> · RL on pure pursuit, Optuna settings <span class="pill warn">chatters</span></td><td>8.96 (4)</td><td>454×</td><td>10×</td><td>49×</td><td>19×</td><td>6.6×</td></tr>
+<tr><td class="l"><code>rl_pp_smo</code> · RL on pure pursuit, smooth</td><td>0.97 (4)</td><td>2.7×</td><td>2.1×</td><td>2.7×</td><td>1.93×</td><td>1.35×</td></tr>
+</tbody></table>
+<p class="tnote">MuJoCo: the GPU simulator the RL policies were trained in (about 25&nbsp;ms motor response, no delay, true pose). Gazebo-like: MuJoCo with the controller run twice per 0.1&nbsp;s on a 50&nbsp;ms-old pose, our description of Gazebo's timing. Delay 50&nbsp;ms model: the kinematic model with one 50&nbsp;ms step of command delay used to tune and select the controllers. Real-like: our model (50&nbsp;ms delay, 0.18&nbsp;s wheel lag, 0.19&nbsp;m/s wheel cap). Identified model: fitted for this site to the robot logs (150&nbsp;ms delay, 50&nbsp;ms lag, 94&nbsp;% of the commanded wheel speed, 0.19&nbsp;m/s cap). The smooth controllers degrade least; the chattering ones (marked) lose the most. Real-robot errors are measured by the robot's own wheel odometry (no ground truth). 4–7 runs per controller. Source: <a href="../data/real_slow_flat.csv">data/real_slow_flat.csv</a> (computed for this site from our logs and simulators; see the <a href="../data/index.html">data page</a>).</p></div>
+</div>
+<div id="t-sim_rank"><div class="table-wrap"><table class="stack gen"><caption><b>Which simulator predicts the robot?</b> Agreement between each simulator and the real robot over the 10 controller versions with 3 or more slow-path runs on the flat floor.</caption>
+<thead><tr><th scope="col" class=l>Simulator</th><th scope="col">Ranks errors like the robot (Spearman ρ)</th><th scope="col">Same, path-matched prediction</th><th scope="col">Predicts jitter (log-correlation)</th><th scope="col">Ranks jitter (Spearman ρ)</th></tr></thead>
+<tbody>
+<tr><td class="l">MuJoCo</td><td>0.12 (p = 0.75)</td><td>−0.09 (p = 0.80)</td><td>0.03</td><td>0.24</td></tr>
+<tr><td class="l">Ideal unicycle</td><td>0.35 (p = 0.33)</td><td>0.07 (p = 0.85)</td><td>0.46</td><td>0.31</td></tr>
+<tr><td class="l">Delay 50&nbsp;ms model</td><td>0.20 (p = 0.58)</td><td>0.04 (p = 0.91)</td><td>0.37</td><td>0.45</td></tr>
+<tr><td class="l">Gazebo-like stand-in</td><td>0.64 (p = 0.05)</td><td>0.66 (p = 0.04)</td><td>0.67</td><td>0.60</td></tr>
+<tr><td class="l">Real-like model</td><td>0.55 (p = 0.10)</td><td>0.44 (p = 0.20)</td><td>0.81</td><td>0.64</td></tr>
+<tr><td class="l">Real-like, 100&nbsp;ms delay</td><td>0.71 (p = 0.02)</td><td>0.81 (p = 0.005)</td><td>0.93</td><td>0.82</td></tr>
+<tr><td class="l">Identified model</td><td>0.70 (p = 0.03)</td><td>0.68 (p = 0.03)</td><td>0.98</td><td>0.88</td></tr>
+</tbody></table>
+<p class="tnote">Spearman ρ = rank correlation between the controllers' real median RMS errors and the simulator's errors (first column: mean over the 4 slow paths; second: the path-matched prediction of the results table). 1 = same order, 0 = unrelated. With 10 controllers, ρ needs about 0.64 to reach p &lt; 0.05. Jitter: correlation of the logarithms of simulated and real median jitter. MuJoCo, where every policy was trained and tuned, predicts neither the error ranking nor the jitter; the identified model, with the robot's measured delay, predicts both. Source: <a href="../data/sim_rank.csv">data/sim_rank.csv</a> (computed for this site from our logs and simulators; see the <a href="../data/index.html">data page</a>).</p></div>
+</div>
+<div id="t-plant_id"><div class="table-wrap"><table class="stack gen"><caption><b>How late the robot responds to a command.</b> A pure delay plus a first-order lag, fitted run by run from the logged turn command to the odometry heading (medians over the runs with r² > 0.8).</caption>
+<thead><tr><th scope="col" class=l>Runs</th><th scope="col">Fitted runs</th><th scope="col">Delay + lag (ms; interquartile range)</th><th scope="col">Pure delay (ms)</th><th scope="col">Lag (ms)</th><th scope="col">Turn gain</th><th scope="col">Speed gain (fitted runs)</th></tr></thead>
+<tbody>
+<tr><td class="l">MuJoCo (simulated runs; built in: ≈25&nbsp;ms servo, no delay)</td><td>60</td><td>25 (0–25)</td><td>0</td><td>25</td><td>1.00</td><td>0.99 (60)</td></tr>
+<tr><td class="l">Gazebo-like stand-in (simulated runs)</td><td>60</td><td>25 (10–25)</td><td>0</td><td>25</td><td>0.99</td><td>0.99 (60)</td></tr>
+<tr><td class="l">delay 50&nbsp;ms model (simulated runs; built in: 50&nbsp;ms delay + 25&nbsp;ms lag)</td><td>60</td><td>70 (40–75)</td><td>50</td><td>10</td><td>1.00</td><td>1.00 (60)</td></tr>
+<tr><td class="l">real-like model (simulated runs; built in: 50&nbsp;ms delay + 180&nbsp;ms lag)</td><td>40</td><td>230 (174–240)</td><td>40</td><td>200</td><td>0.85</td><td>0.96 (57)</td></tr>
+<tr><td class="l">real-like model with 150&nbsp;ms delay (simulated runs; built in: 150 + 180&nbsp;ms)</td><td>45</td><td>330 (310–350)</td><td>140</td><td>200</td><td>0.63</td><td>0.89 (47)</td></tr>
+<tr><td class="l">Gazebo (logged runs, 10&nbsp;Hz commands)</td><td>20</td><td>80 (58–89)</td><td>60</td><td>10</td><td>0.98</td><td>1.00 (16)</td></tr>
+<tr><td class="l">real robot, flat floor (all fitted runs)</td><td>53</td><td>150 (130–175)</td><td>140</td><td>0</td><td>0.74</td><td>0.91 (40)</td></tr>
+<tr><td class="l">real robot, uneven floor</td><td>9</td><td>175 (160–190)</td><td>150</td><td>10</td><td>0.76</td><td>0.90 (15)</td></tr>
+<tr><td class="l">real robot, both floors (all fitted runs)</td><td>62</td><td>155 (140–179)</td><td>150</td><td>0</td><td>0.75</td><td>0.91 (55)</td></tr>
+<tr><td class="l">real robot, unsaturated runs (a wheel asked for &gt;= 0.19&nbsp;m/s on &lt; 10% of ticks)</td><td>13</td><td>150 (150–160)</td><td>150</td><td>0</td><td>0.93</td><td>0.95 (4)</td></tr>
+</tbody></table>
+<p class="tnote">The simulated rows test the method on models with a known answer: it recovers MuJoCo's ≈25&nbsp;ms servo, the 50&nbsp;ms model's delay and the real-like model's 50&nbsp;ms + 180&nbsp;ms. On the robot the turn command takes effect about 150&nbsp;ms after it is computed, like a pure delay (MuJoCo, where every policy was trained, ≈25&nbsp;ms; Gazebo ≈80&nbsp;ms). Gain = achieved ÷ commanded rate; saturated runs cannot turn as commanded, so the unsaturated runs (a wheel asked for ≥ 0.19&nbsp;m/s on fewer than 10&nbsp;% of ticks) give the plant's own gain, ≈0.93 for turning and ≈0.95 for speed (few speed fits). Measured through odometry: the delay includes the WiFi link, the motors and the odometry publication. The speed command shows an extra first-order lag (speed fits: 150–160&nbsp;ms of delay plus 50–62.5&nbsp;ms of lag), which the identified model uses as its 50&nbsp;ms wheel lag. Source: <a href="../data/plant_id.csv">data/plant_id.csv</a> (computed for this site from our logs and simulators; see the <a href="../data/index.html">data page</a>).</p></div>
+</div>
+<div id="t-ablation"><div class="table-wrap"><table class="stack gen"><caption><b>Which difference between simulator and robot causes what (simulation).</b> The model identified from the robot logs, with one effect removed at a time; mean over the 4 slow paths.</caption>
+<thead><tr><th scope="col" class=l>Controller and metric</th><th scope="col">Identified model (all effects)</th><th scope="col">No speed shortfall</th><th scope="col">50&nbsp;ms delay (not 150)</th><th scope="col">No delay</th><th scope="col">No 0.19&nbsp;m/s cap</th><th scope="col">None (near MuJoCo)</th></tr></thead>
+<tbody>
+<tr class="group"><td colspan="7" data-l=""><code>lab8</code> · Lab&nbsp;8, k = 1</td></tr>
+<tr><td class="l">RMS error (cm)</td><td>1.21</td><td>0.84</td><td>0.90</td><td>0.80</td><td>1.21</td><td>0.15</td></tr>
+<tr><td class="l">Mean along-track error (cm)</td><td>−0.85</td><td>−0.17</td><td>−0.76</td><td>−0.72</td><td>−0.85</td><td>−0.03</td></tr>
+<tr><td class="l">Turn jitter (rad/s per step)</td><td>0.012</td><td>0.011</td><td>0.011</td><td>0.010</td><td>0.012</td><td>0.010</td></tr>
+<tr class="group"><td colspan="7" data-l=""><code>lab8_tuned</code> · Lab&nbsp;8, Optuna gains</td></tr>
+<tr><td class="l">RMS error (cm)</td><td>1.45</td><td>1.57</td><td>0.13</td><td>0.096</td><td>1.96</td><td>0.035</td></tr>
+<tr><td class="l">Mean along-track error (cm)</td><td>−0.49</td><td>−0.52</td><td>−0.08</td><td>−0.08</td><td>−0.65</td><td>0.01</td></tr>
+<tr><td class="l">Turn jitter (rad/s per step)</td><td>0.265</td><td>0.275</td><td>0.011</td><td>0.010</td><td>0.335</td><td>0.010</td></tr>
+<tr class="group"><td colspan="7" data-l=""><code>pp</code> · pure pursuit</td></tr>
+<tr><td class="l">RMS error (cm)</td><td>1.39</td><td>1.48</td><td>1.27</td><td>1.25</td><td>1.41</td><td>1.04</td></tr>
+<tr><td class="l">Mean along-track error (cm)</td><td>−0.69</td><td>−0.57</td><td>−0.67</td><td>−0.66</td><td>−0.60</td><td>−0.37</td></tr>
+<tr><td class="l">Turn jitter (rad/s per step)</td><td>0.050</td><td>0.066</td><td>0.021</td><td>0.019</td><td>0.069</td><td>0.017</td></tr>
+<tr class="group"><td colspan="7" data-l=""><code>pp_tuned</code> · pure pursuit, Optuna settings</td></tr>
+<tr><td class="l">RMS error (cm)</td><td>2.86</td><td>3.43</td><td>0.39</td><td>0.36</td><td>5.67</td><td>0.30</td></tr>
+<tr><td class="l">Mean along-track error (cm)</td><td>−1.27</td><td>−1.78</td><td>−0.17</td><td>−0.17</td><td>−1.99</td><td>−0.08</td></tr>
+<tr><td class="l">Turn jitter (rad/s per step)</td><td>0.200</td><td>0.213</td><td>0.017</td><td>0.013</td><td>0.233</td><td>0.012</td></tr>
+<tr class="group"><td colspan="7" data-l=""><code>rl_lab8_op</code> · RL on Lab&nbsp;8, Optuna settings</td></tr>
+<tr><td class="l">RMS error (cm)</td><td>0.87</td><td>0.90</td><td>0.078</td><td>0.060</td><td>0.93</td><td>0.013</td></tr>
+<tr><td class="l">Mean along-track error (cm)</td><td>−0.22</td><td>−0.14</td><td>−0.06</td><td>−0.05</td><td>−0.22</td><td>0.01</td></tr>
+<tr><td class="l">Turn jitter (rad/s per step)</td><td>0.143</td><td>0.145</td><td>0.013</td><td>0.010</td><td>0.147</td><td>0.010</td></tr>
+<tr class="group"><td colspan="7" data-l=""><code>rl_lab8_smo</code> · RL on Lab&nbsp;8, smooth</td></tr>
+<tr><td class="l">RMS error (cm)</td><td>0.93</td><td>0.55</td><td>0.65</td><td>0.57</td><td>0.92</td><td>0.18</td></tr>
+<tr><td class="l">Mean along-track error (cm)</td><td>−0.73</td><td>−0.25</td><td>−0.58</td><td>−0.53</td><td>−0.73</td><td>−0.14</td></tr>
+<tr><td class="l">Turn jitter (rad/s per step)</td><td>0.010</td><td>0.010</td><td>0.010</td><td>0.010</td><td>0.010</td><td>0.010</td></tr>
+</tbody></table>
+<p class="tnote">Identified model: kinematic unicycle with a 150&nbsp;ms command delay, 50&nbsp;ms wheel lag, wheels that reach 94&nbsp;% of the commanded speed, capped at 0.19&nbsp;m/s. Removing only the delay removes the chatter of the aggressive controllers; removing the 6&nbsp;% speed shortfall removes most of Lab&nbsp;8's steady lag behind schedule (negative along-track error = behind); the cap matters little on the slow paths (it dominates the full-speed ones). Simulation only, computed for this site. The other 4 controllers (rl_lab8, rl_pp, rl_pp_op and rl_pp_smo) are in data/ablation.csv and show the same pattern. Source: <a href="../data/ablation.csv">data/ablation.csv</a> (computed for this site from our logs and simulators; see the <a href="../data/index.html">data page</a>).</p></div>
+</div>
+
+<h2 class="sub" id="t-jit">The jitter</h2>
+<div id="t-jitter"><div class="table-wrap"><table class="stack gen"><caption><b>Who chatters: turn-command jitter on the real robot.</b> Slow paths, flat floor, medians over runs, sorted by jitter. The same controllers in MuJoCo and in the model identified from the robot logs, for comparison.</caption>
+<thead><tr><th scope="col" class=l>Controller</th><th scope="col">Runs</th><th scope="col">Turn jitter (rad/s per step; range)</th><th scope="col">Turn reversals per s</th><th scope="col">Heading wobble (°)</th><th scope="col">Ticks asking a wheel for ≥ 0.19&nbsp;m/s (%)</th><th scope="col">RL correction at its band edge (% of ticks)</th><th scope="col">Jitter in MuJoCo</th><th scope="col">Jitter in the identified model</th></tr></thead>
+<tbody>
+<tr class="group"><td colspan="9" data-l="">Smooth (median jitter at most 0.06)</td></tr>
+<tr><td class="l"><code>rl_lab8_smo</code> · RL on Lab&nbsp;8, smooth</td><td>5</td><td>0.014 (0.013–0.017)</td><td>0.02</td><td>0.9</td><td>1.7</td><td>0.0</td><td>0.010</td><td>0.010</td></tr>
+<tr><td class="l"><code>lab8</code> · Lab&nbsp;8, k = 1</td><td>6</td><td>0.017 (0.010–0.025)</td><td>0.03</td><td>1.0</td><td>1.6</td><td>–</td><td>0.009</td><td>0.012</td></tr>
+<tr><td class="l"><code>pp</code> · pure pursuit</td><td>5</td><td>0.042 (0.038–0.053)</td><td>0.47</td><td>2.0</td><td>25</td><td>–</td><td>0.018</td><td>0.050</td></tr>
+<tr><td class="l"><code>rl_pp_smo</code> · RL on pure pursuit, smooth</td><td>4</td><td>0.045 (0.036–0.056)</td><td>0.46</td><td>1.3</td><td>13</td><td>0.0</td><td>0.012</td><td>0.054</td></tr>
+<tr class="group"><td colspan="9" data-l="">Chattering (median jitter above 0.06)</td></tr>
+<tr><td class="l"><code>rl_lab8</code> · RL on Lab&nbsp;8</td><td>5</td><td>0.098 (0.081–0.127)</td><td>1.09</td><td>2.8</td><td>68</td><td>80</td><td>0.010</td><td>0.148</td></tr>
+<tr><td class="l"><code>pp_tuned</code> · pure pursuit, Optuna settings</td><td>7</td><td>0.111 (0.033–0.185)</td><td>0.55</td><td>2.9</td><td>86</td><td>–</td><td>0.012</td><td>0.200</td></tr>
+<tr><td class="l"><code>rl_pp_op</code> · RL on pure pursuit, Optuna settings</td><td>4</td><td>0.139 (0.091–0.173)</td><td>1.07</td><td>3.4</td><td>72</td><td>53</td><td>0.011</td><td>0.233</td></tr>
+<tr><td class="l"><code>rl_lab8_op</code> · RL on Lab&nbsp;8, Optuna settings</td><td>5</td><td>0.153 (0.106–0.207)</td><td>1.79</td><td>3.2</td><td>34</td><td>64</td><td>0.010</td><td>0.143</td></tr>
+<tr><td class="l"><code>lab8_tuned</code> · Lab&nbsp;8, Optuna gains</td><td>5</td><td>0.162 (0.077–0.209)</td><td>1.46</td><td>2.8</td><td>50</td><td>–</td><td>0.010</td><td>0.265</td></tr>
+<tr><td class="l"><code>rl_pp</code> · RL on pure pursuit</td><td>5</td><td>0.164 (0.141–0.192)</td><td>1.70</td><td>3.1</td><td>53</td><td>61</td><td>0.012</td><td>0.219</td></tr>
+</tbody></table>
+<p class="tnote">Turn jitter = mean change of the turn-rate command between consecutive 50&nbsp;ms commands. Turn reversals = sign changes of the turn command per second (the slow paths themselves need at most 0.22 per second, on the sine). Heading wobble = RMS of the odometry heading around its 1&nbsp;s moving average. Band edge: the residual policies may add at most ±Δω to their base controller's turn command; a policy that sits at +Δω or −Δω most of the time acts like a switch. Simulated jitter: median over the 4 slow paths. Five of the six chattering controllers with 3 or more runs swing the turn command at about 1&nbsp;Hz (spectral peak 1.09–1.25&nbsp;Hz); pp_tuned wobbles without a clear peak. MuJoCo shows no chatter for any controller; the identified model (150&nbsp;ms delay) shows it for exactly the ones that chatter on the robot. Uneven-floor values are in data/jitter.csv. Source: <a href="../data/jitter.csv">data/jitter.csv</a> (computed for this site from our logs and simulators; see the <a href="../data/index.html">data page</a>).</p></div>
+</div>
+<div id="t-jitter_groups"><div class="table-wrap"><table class="stack gen"><caption><b>What the chatter costs.</b> All real-robot slow-path runs of the ten compared controllers (flat and uneven floor), grouped by whether the controller chatters.</caption>
+<thead><tr><th scope="col" class=l>Group</th><th scope="col" class=l>Controllers</th><th scope="col">Runs</th><th scope="col">Median jitter (rad/s per step)</th><th scope="col">Median RMS (cm)</th><th scope="col">Runs above 5&nbsp;cm</th><th scope="col">Runs that missed the goal</th><th scope="col">Ticks asking a wheel for ≥ 0.19&nbsp;m/s (median %)</th><th scope="col">Heading wobble (median °)</th></tr></thead>
+<tbody>
+<tr><td class="l">Smooth</td><td class="wrap-cell l"><code>lab8</code>, <code>pp</code>, <code>rl_lab8_smo</code>, <code>rl_pp_smo</code></td><td>33</td><td>0.024</td><td>1.33</td><td>2 (6.1&nbsp;%)</td><td>1 (3.0&nbsp;%)</td><td>13</td><td>1.4</td></tr>
+<tr><td class="l">Chattering</td><td class="wrap-cell l"><code>lab8_tuned</code>, <code>pp_tuned</code>, <code>rl_lab8</code>, <code>rl_lab8_op</code>, <code>rl_pp</code>, <code>rl_pp_op</code></td><td>58</td><td>0.131</td><td>4.15</td><td>27 (47&nbsp;%)</td><td>14 (24&nbsp;%)</td><td>64</td><td>2.9</td></tr>
+</tbody></table>
+<p class="tnote">A swinging turn command spends the wheel-speed budget: each rad/s of turn rate adds ±0.08&nbsp;m/s to one wheel, and the robot tops out near 0.19&nbsp;m/s, so chattering runs saturate more, fall behind and miss the goal more often. The groups mix controllers, paths and floors, so this shows an association, not a controlled comparison. Real-robot errors are measured by the robot's own wheel odometry (no ground truth). The 3 floor-uncertain runs are left out. Source: <a href="../data/runs.csv">data/runs.csv</a>, <a href="../data/jitter.csv">data/jitter.csv</a> (computed for this site from our logs and simulators; see the <a href="../data/index.html">data page</a>).</p></div>
+</div>
+
+<h2 class="sub" id="t-pp">Lab&nbsp;8 vs pure pursuit</h2>
+<div id="t-lab8_vs_pp"><div class="table-wrap"><table class="stack gen"><caption><b>Lab&nbsp;8 vs pure pursuit, path by path.</b> RMS error (cm) as “Lab&nbsp;8 / pure pursuit” in each environment, and how much of pure pursuit's squared error is along the path (falling behind schedule) rather than across it.</caption>
+<thead><tr><th scope="col" class=l>Path</th><th scope="col">Ideal model</th><th scope="col">MuJoCo</th><th scope="col">Gazebo</th><th scope="col">Real robot, flat floor (runs)</th><th scope="col">PP error along the path, MuJoCo (%)</th><th scope="col">PP error along the path, real (%)</th></tr></thead>
+<tbody>
+<tr class="group"><td colspan="7" data-l="">Full-speed paths</td></tr>
+<tr><td class="l">Figure-eight</td><td>0.09 / 0.13</td><td>0.22 / 0.15</td><td>0.49 / 0.35</td><td>2.08 (4) / –</td><td>53</td><td>–</td></tr>
+<tr><td class="l">Sine</td><td>0.15 / 0.56</td><td>0.32 / 0.61</td><td>0.62 / 0.69</td><td>2.25 (1) / 5.78 (1)</td><td>72</td><td>81</td></tr>
+<tr><td class="l">Spiral</td><td>0.03 / 0.20</td><td>0.12 / 0.19</td><td>0.23 / 0.27</td><td>1.02 (2) / 0.92 (1)</td><td>61</td><td>86</td></tr>
+<tr><td class="l">Full-size star</td><td>0.33 / 4.79</td><td>0.53 / 4.76</td><td>0.79 / 2.38</td><td>66.0 (3) / –</td><td>89</td><td>–</td></tr>
+<tr><td class="l">Star (half size)</td><td>0.43 / 5.35</td><td>0.73 / 5.33</td><td>–</td><td>9.28 (1) / 29.7 (1)</td><td>90</td><td>72</td></tr>
+<tr><td class="l">Rounded star</td><td>0.32 / 1.11</td><td>0.51 / 1.18</td><td>–</td><td>7.18 (1) / 64.4 (1)</td><td>83</td><td>34</td></tr>
+<tr class="group"><td colspan="7" data-l="">Slow paths</td></tr>
+<tr><td class="l">Sine, slow</td><td>0.09 / 0.75</td><td>0.21 / 0.77</td><td>–</td><td>1.25 (2) / 1.24 (1)</td><td>65</td><td>69</td></tr>
+<tr><td class="l">Spiral, slow</td><td>0.03 / 0.25</td><td>0.11 / 0.24</td><td>–</td><td>0.81 (1) / 20.4 (2)</td><td>60</td><td>91</td></tr>
+<tr><td class="l">Star, slow</td><td>0.13 / 2.21</td><td>0.27 / 2.21</td><td>–</td><td>1.79 (2) / 2.78 (1)</td><td>90</td><td>93</td></tr>
+<tr><td class="l">Rounded star, slow</td><td>0.08 / 0.90</td><td>0.17 / 0.90</td><td>–</td><td>1.44 (1) / 1.33 (1)</td><td>68</td><td>81</td></tr>
+</tbody></table>
+<p class="tnote">Pure pursuit here is our adapted version (carrot 0.4&nbsp;s ahead on a precomputed path for the robot's centre, speed loop with gain 4 /s, 5&nbsp;cm lookahead floor, can drive backwards); a textbook pure pursuit was never run. Real cells are medians (runs in brackets; floor-uncertain runs left out). Gazebo drove only the full-size star (and the eight, sine and spiral). In every simulator the gap is large only on the sharp star: at each tip the robot's centre must back up, pure pursuit falls behind and swings wide. On smooth slow paths the two are within run-to-run noise on the robot. Real-robot errors are measured by the robot's own wheel odometry (no ground truth). Source: <a href="../data/lab8_vs_pp.csv">data/lab8_vs_pp.csv</a> (computed for this site from our logs and simulators; see the <a href="../data/index.html">data page</a>).</p></div>
+</div>
+<div id="t-lab8_vs_pp_robot"><div class="table-wrap"><table class="stack gen"><caption><b>Lab&nbsp;8 vs pure pursuit on the robot.</b> Slow paths on the flat floor unless stated.</caption>
+<thead><tr><th scope="col" class=l></th><th scope="col">Lab&nbsp;8</th><th scope="col">Pure pursuit</th></tr></thead>
+<tbody>
+<tr><td class="l">Median RMS error, slow paths (runs)</td><td>1.36 (6)</td><td>2.49 (5)</td></tr>
+<tr><td class="l">MuJoCo prediction for the same runs</td><td>0.21</td><td>0.77</td></tr>
+<tr><td class="l">Real ÷ MuJoCo (median of the runs)</td><td>6.7×</td><td>1.61×</td></tr>
+<tr><td class="l">Ticks asking a wheel for ≥ 0.19&nbsp;m/s (median %)</td><td>1.6</td><td>25</td></tr>
+<tr><td class="l">Ticks with the speed command at 0.22&nbsp;m/s (median %)</td><td>0.0</td><td>13</td></tr>
+<tr><td class="l">Turn jitter (rad/s per step)</td><td>0.017</td><td>0.042</td></tr>
+<tr><td class="l">Real runs that missed the goal (all paths)</td><td>2 of 25</td><td>3 of 12</td></tr>
+<tr><td class="l">MuJoCo, half-size star (one run)</td><td>0.73</td><td>5.33</td></tr>
+</tbody></table>
+<p class="tnote">Pure pursuit's speed loop (gain 4 /s on the distance it is behind, against Lab&nbsp;8's 1 /s) asks for wheel speeds above the robot's ≈0.19&nbsp;m/s top speed far more often; the real wheels cannot deliver them, so it falls behind and occasionally runs away (the misses: half star, rounded star, and one slow spiral run). It is also less sensitive to delay, so it loses less than Lab&nbsp;8 on the way from MuJoCo to the robot. Real-robot errors are measured by the robot's own wheel odometry (no ground truth). Lab&nbsp;8's two misses were on the full-size star, before it was halved to fit the floor. Source: <a href="../data/real_slow_flat.csv">data/real_slow_flat.csv</a>, <a href="../data/jitter.csv">data/jitter.csv</a>, <a href="../data/runs.csv">data/runs.csv</a>, <a href="../data/lab8_vs_pp.csv">data/lab8_vs_pp.csv</a> (computed for this site from our logs and simulators; see the <a href="../data/index.html">data page</a>).</p></div>
+</div>
+
+<h2 class="sub" id="t-sim">Simulation</h2>
+<div id="t-sim_benchmark"><div class="table-wrap"><table class="stack gen"><caption><b>Simulation benchmark on held-out paths (the ten compared controllers).</b> Mean RMS error (cm) over 50 random paths on which no policy was trained and no gain was tuned, in three simulators, plus the real-like model on the 4 slow paths. Lower is better; the best value in each column is in bold.</caption>
+<thead><tr><th scope="col" class=l>Controller</th><th scope="col">MuJoCo</th><th scope="col">Delay 50&nbsp;ms model</th><th scope="col">Real-like model</th><th scope="col">Turn jitter, delay 50&nbsp;ms (rad/s per step)</th><th scope="col">At a v/ω limit, real-like (%)</th><th scope="col">Real-like, 4 slow paths</th></tr></thead>
+<tbody>
+<tr class="group"><td colspan="7" data-l="">Lab&nbsp;8</td></tr>
+<tr><td class="l"><code>lab8</code> · Lab&nbsp;8, k = 1</td><td>0.26</td><td>0.49</td><td>1.87</td><td>0.017</td><td>4.6</td><td>0.95</td></tr>
+<tr><td class="l"><code>lab8_tuned</code> · Lab&nbsp;8, Optuna gains</td><td>0.061</td><td>0.13</td><td>1.23</td><td>0.019</td><td>25</td><td class="best">0.27</td></tr>
+<tr class="group"><td colspan="7" data-l="">Pure pursuit</td></tr>
+<tr><td class="l"><code>pp</code> · pure pursuit</td><td>1.48</td><td>1.53</td><td>4.52</td><td>0.023</td><td>29</td><td>1.39</td></tr>
+<tr><td class="l"><code>pp_tuned</code> · pure pursuit, Optuna settings</td><td>0.61</td><td>0.63</td><td>3.69</td><td>0.026</td><td>41</td><td>1.44</td></tr>
+<tr class="group"><td colspan="7" data-l="">RL on Lab&nbsp;8 (residual RL)</td></tr>
+<tr><td class="l"><code>rl_lab8</code> · RL on Lab&nbsp;8</td><td class="best">0.015</td><td class="best">0.050</td><td>1.21</td><td>0.024</td><td>18</td><td>0.36</td></tr>
+<tr><td class="l"><code>rl_lab8_op</code> · RL on Lab&nbsp;8, Optuna settings</td><td>0.020</td><td>0.061</td><td class="best">1.17</td><td>0.021</td><td>14</td><td>0.37</td></tr>
+<tr><td class="l"><code>rl_lab8_smo</code> · RL on Lab&nbsp;8, smooth</td><td>0.22</td><td>0.29</td><td>1.66</td><td>0.016</td><td>1.3</td><td>0.64</td></tr>
+<tr class="group"><td colspan="7" data-l="">RL on pure pursuit (residual RL)</td></tr>
+<tr><td class="l"><code>rl_pp</code> · RL on pure pursuit</td><td>0.41</td><td>0.46</td><td>1.69</td><td>0.036</td><td>24</td><td>0.62</td></tr>
+<tr><td class="l"><code>rl_pp_op</code> · RL on pure pursuit, Optuna settings</td><td>0.37</td><td>0.49</td><td>1.68</td><td>0.223</td><td>26</td><td>0.65</td></tr>
+<tr><td class="l"><code>rl_pp_smo</code> · RL on pure pursuit, smooth</td><td>0.57</td><td>0.59</td><td>1.79</td><td>0.018</td><td>12</td><td>0.61</td></tr>
+</tbody></table>
+<p class="tnote">Re-run for this site with our code (sim/tune_classical.py) and the policy files in policies/; it reproduces results/classical_vs_rl.md (262 of 270 numbers match to the printed digits; the other 8 differ by at most 0.034&nbsp;cm; data/reproduction.csv). The 50 held-out paths were used to choose the settings of the _op and _smo policies (never to fit weights or gains). Simulation only: the robot starts on the path and sees its true pose. Source: <a href="../data/sim_benchmark.csv">data/sim_benchmark.csv</a> (computed for this site from our logs and simulators; see the <a href="../data/index.html">data page</a>).</p></div>
+</div>
+</div></section>
+
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <p>EECS C106A final project, UC Berkeley, Fall 2026.<br>
+      <span class="foot-small">We assembled this site with Claude Code using our repository, run logs and the analysis scripts in <a href="../code/index.html#analysis">website/analysis</a>.</span></p>
+    <p><a href="../team.html">Team</a> · <a href="../code/index.html">Source code</a> · <a href="../data/index.html">Data</a> · <a href="../runs/index.html">Every run</a> · <a href="../materials.html">Materials</a> · <a href="#top">Back to top</a></p>
+  </div>
+</footer>
+<dialog class="zoom" id="zoom" aria-label="Enlarged figure">
+  <button type="button" data-close>Close</button>
+</dialog>
+<script src="../assets/js/site.js?v=6f810813" defer></script>
+
+</body>
+</html>

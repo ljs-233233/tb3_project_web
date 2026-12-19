@@ -74,3 +74,18 @@ dialog.runs-player::backdrop { background: rgba(12, 14, 22, 0.82); }
 @media (max-width: 600px) {
   .runs-table td.runs-note { min-width: 0; max-width: none; }
 }
+
+/* Results page in explainer form (sections/40-results.html, rebuilt) */
+.res-band .fig, .res-band .table-wrap { margin-top: 1.2em; }
+.res-band .hcards + .fig, .res-band .hcards + .table-wrap, .res-band .hcards + .video-grid, .res-band .hcards + .figs { margin-top: 1.2em; }
+.res-band .video-grid, .res-band .figs { margin-top: 1.2em; }
+.res-band .eqbox + .fig { margin-top: 1.2em; }
+.res-band .section-head + .stats { margin-top: 18px; }
+.res-band h3.sub { margin-top: 0; }
+.res-band .staff { margin: 0 0 1em; padding-left: 12px; border-left: 3px solid var(--accent); color: var(--text2); font-size: 15.5px; }
+.res-band .lead { max-width: 80ch; margin: 0.6em 0 0; }
+.res-band .lead + .lead { margin-top: 0.6em; }
+.res-band .drive { margin: 1em 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 10px; }
+.res-band .drive li { max-width: none; }
+.res-band .drive a { display: inline-block; padding: 8px 14px; border: 1px solid var(--grid); border-radius: 999px; background: var(--card); font-weight: 600; text-decoration: none; }
+.res-band .drive a:hover { border-color: var(--accent); }
