@@ -26,13 +26,20 @@ KEYS = {"rl_pure": ("rl", EARLY), "rl_lab8_v1": ("rl_lab8", EARLY), "rl_pp_v1": 
         "rl_lab8_dec9": ("rl_lab8", LATE), "rl_pp_dec9": ("rl_pp", LATE)}
 
 with open(DATA / "repeatability.csv", newline="") as f:
-    rows = [r for r in csv.DictReader(f) if int(r["runs"]) >= 2]
+    TEN = {"lab8", "lab8_tuned", "pp", "pp_tuned", "rl_lab8_dec9", "rl_lab8_op", "rl_lab8_smo", "rl_pp_dec9",
+           "rl_pp_op", "rl_pp_smo"}                 # the ten compared controllers (website/analysis/common.py TEN)
+    rows = [r for r in csv.DictReader(f) if int(r["runs"]) >= 2 and r["controller_key"] in TEN]
+NAMES = {"lab8": "lab8", "lab8_tuned": "lab8_tuned", "pp": "pp", "pp_tuned": "pp_tuned", "rl_pure": "rl_pure",
+         "rl_lab8_v1": "rl_lab8 (first version)", "rl_lab8_dec9": "rl_lab8", "rl_lab8_v2": "rl_lab8_v2",
+         "rl_lab8_op": "rl_lab8_op", "rl_lab8_smo": "rl_lab8_smo", "rl_pp_v1": "rl_pp (first version)",
+         "rl_pp_dec9": "rl_pp", "rl_pp_op": "rl_pp_op", "rl_pp_smo": "rl_pp_smo"}
 for r in rows:
     r["ratio"] = float(r["worst_over_best"])
+    r["label"] = NAMES.get(r["controller_key"], r["controller_key"])
 rows.sort(key=lambda r: r["ratio"])
 med = median(r["ratio"] for r in rows)
 n2 = sum(r["ratio"] >= 2 for r in rows)
-assert len(rows) == 29 and round(med, 1) == 2.3 and n2 == 16, (len(rows), med, n2)
+assert len(rows) == 27 and round(med, 1) == 2.3 and n2 == 15, (len(rows), med, n2)
 
 # stack dots that would overlap: bins of 0.06 in log10
 stack, pos = {}, []

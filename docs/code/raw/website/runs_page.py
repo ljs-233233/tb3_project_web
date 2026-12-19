@@ -7,8 +7,12 @@ Inputs (both made by other scripts of this website; nothing in our folders is re
   website/data/run_videos.json  the MP4 replay of each run GIF and the run it shows (website/media/make_media_json.py)
 
 Every number on the page is read from those two files at build time; the hand-written text below
-(SESSION_NOTES, the intro) only says what was driven and how runs were scored. Re-run this script
+(GROUP_NOTES, the intro) only says what was driven and how runs were scored. Re-run this script
 after either input changes, then website/build.py.
+
+The runs are grouped by what was driven (slow or full-speed paths, flat or uneven floor) for the ten
+compared controllers; the earlier policy versions, pure RL and the Gazebo runs are listed in a last
+group. Within a group the runs keep their logged order, but no dates or times are shown.
 
 The small image in each "Replay" link is a 72 x 84 px copy of the replay's poster, written next to it
 (docs/assets/runs/.../<name>_t.jpg; the 480 px poster stays for the player). Without Pillow the links
@@ -34,49 +38,52 @@ OUT = WEB / "pages" / "runs.html"
 
 DASH, MINUS, TIMES = "\u2013", "\u2212", "\u00d7"
 
-SESSIONS = ["Nov 19", "Nov 23", "Nov 24", "Dec 6", "Dec 7", "Dec 8 nominal", "Dec 8 slow", "Dec 9 flat",
-            "Dec 9 uneven", "Gazebo Nov 24"]
-SESSION_TITLE = {
-    "Nov 19": "Nov 19 · full speed, flat floor", "Nov 23": "Nov 23 · full speed, flat floor",
-    "Nov 24": "Nov 24 · full speed, flat floor", "Dec 6": "Dec 6 · full speed, flat floor",
-    "Dec 7": "Dec 7 · full speed, flat floor", "Dec 8 nominal": "Dec 8 · full speed, flat floor",
-    "Dec 8 slow": "Dec 8 · slow paths, flat floor", "Dec 9 flat": "Dec 9 · slow paths, flat floor",
-    "Dec 9 uneven": "Dec 9 · slow paths, uneven floor", "Gazebo Nov 24": "Gazebo simulation · Nov 24",
+# the ten compared controllers (website/analysis/common.py TEN)
+TEN = ["lab8", "lab8_tuned", "pp", "pp_tuned", "rl_lab8_dec9", "rl_lab8_op", "rl_lab8_smo", "rl_pp_dec9",
+       "rl_pp_op", "rl_pp_smo"]
+GROUPS = ["slow-flat", "slow-uneven", "full-flat", "other"]
+GROUP_TITLE = {
+    "slow-flat": "Slow paths · flat floor",
+    "slow-uneven": "Slow paths · shower mat",
+    "full-flat": "Full-speed paths · flat floor",
+    "other": "Other runs: earlier policy versions, pure RL and Gazebo (not in the comparison)",
 }
 # What was driven and why (facts from the run logs and the git history).
-SESSION_NOTES = {
-    "Nov 19": "The first session on the robot, logged under the old path names figure8_004 and random_004. "
-              "No replays: the live-plot tool that drew them was written on Nov 23.",
-    "Nov 23": "Pure RL, the policy whose network outputs the speed and turn rate directly. One replay: its GIF "
-              "file is named eight_lab8, but it shows the 17:29 pure-RL run.",
-    "Nov 24": "The first residual RL policies (v1) next to their base controllers.",
-    "Dec 6": "Both full-size star runs missed the goal: the star did not fit the lab floor and was halved "
-             "that evening.",
-    "Dec 7": "The half-size star and the rounded star at full speed, plus the sine; all seven misses were runs of "
-             "pure pursuit or RL + pure pursuit on the two stars.",
-    "Dec 8 nominal": "Four figure-eight runs at full speed before the switch to the slow paths.",
-    "Dec 8 slow": "The slow paths, re-timed so that no wheel needs more than 0.17 m/s. Most of the results "
-                  "table comes from this session.",
-    "Dec 9 flat": "The Dec 9 retrained residual policies, and one Lab 8 run, on the slow paths.",
-    "Dec 9 uneven": "The same slow paths on an uneven floor, with the flat-floor controllers unchanged and the "
-                    "IMU logged. What the floor was is not documented. One Lab 8 run was filed with the "
-                    "full-speed logs; its IMU record shows it was on this floor.",
-    "Gazebo Nov 24": "Our ROS 2 node in Gazebo Classic 11: five controllers on four paths, one run each "
-                     "(the star is the full-size one). Gazebo logs two rows per 0.1 s of simulated time, so the "
-                     "jitter column here is per 0.1 s.",
+GROUP_NOTES = {
+    "slow-flat": "The slow paths, re-timed so that no wheel needs more than 0.17 m/s, on the flat lab floor. "
+                 "The results table is built from these runs. Three Lab 8 sine runs have an uncertain floor "
+                 "(“flat?”) and are left out of every floor statistic.",
+    "slow-uneven": "The same slow paths on our uneven terrain, a textured shower mat taped to the lab carpet, with the "
+                   "flat-floor controllers unchanged and the IMU logged. One Lab 8 run was filed with the full-speed "
+                   "logs; its IMU record shows it was on this floor.",
+    "full-flat": "The five paths at full speed, where the wheels' ≈0.19 m/s limit dominates the error. Both "
+                 "full-size star runs missed the goal: the star did not fit the lab floor and was then halved. "
+                 "Most misses on the half-size and rounded star were runs of pure pursuit or RL on pure pursuit.",
+    "other": "Runs of controllers that the comparison leaves out: pure RL (the network outputs speed and turn "
+             "rate directly), the first residual policies (later replaced by rl_lab8 and rl_pp under the same "
+             "file names), the narrow-band rl_lab8_v2, and our ROS 2 node in Gazebo Classic 11 (five controllers "
+             "on four paths, one run each; the star is the full-size one). Gazebo logs two rows per 0.1 s of "
+             "simulated time, so its jitter is given per 0.1 s.",
 }
 PATH = {"eight": "figure-eight", "sine": "sine", "spiral": "spiral", "star": "half-size star",
         "star_full": "full-size star", "star_round": "rounded star"}
-LONG = {"lab8": "Lab 8 (point-offset controller, gains k = 1)", "lab8_tuned": "Lab 8 · Optuna-tuned gains",
-        "pp": "Pure pursuit", "pp_tuned": "Pure pursuit · Optuna-tuned gains", "rl_pure": "Pure RL",
-        "rl_lab8_v1": "RL + Lab 8 v1 (Nov 24)", "rl_lab8_dec9": "RL + Lab 8 · Dec 9 retrain",
-        "rl_lab8_v2": "RL + Lab 8 v2", "rl_lab8_op": "RL + Lab 8 v3 · Optuna settings",
-        "rl_lab8_smo": "RL + Lab 8 v4 · late-pose data", "rl_pp_v1": "RL + pure pursuit v1 (Nov 24)",
-        "rl_pp_dec9": "RL + pure pursuit · Dec 9 retrain", "rl_pp_op": "RL + pure pursuit v3 · Optuna settings",
-        "rl_pp_smo": "RL + pure pursuit v4 · late-pose data"}   # = website/analysis/common.py LONG
-
-
-MONTH = {"11": "Nov", "12": "Dec"}
+# names as in our repository (README.md, policies/*.npz) = website/analysis/common.py SHORT / LONG
+SHORT = {"lab8": "lab8", "lab8_tuned": "lab8_tuned", "pp": "pp", "pp_tuned": "pp_tuned", "rl_pure": "rl_pure",
+         "rl_lab8_v1": "rl_lab8 (first version)", "rl_lab8_dec9": "rl_lab8", "rl_lab8_v2": "rl_lab8_v2",
+         "rl_lab8_op": "rl_lab8_op", "rl_lab8_smo": "rl_lab8_smo", "rl_pp_v1": "rl_pp (first version)",
+         "rl_pp_dec9": "rl_pp", "rl_pp_op": "rl_pp_op", "rl_pp_smo": "rl_pp_smo"}
+LONG = {"lab8": "Lab 8 point-offset controller, gain k = 1", "lab8_tuned": "Lab 8 with Optuna-tuned gains",
+        "pp": "Pure pursuit, adapted to timed paths", "pp_tuned": "Pure pursuit with Optuna-tuned settings",
+        "rl_pure": "Pure RL (network outputs v and ω directly; not part of the comparison)",
+        "rl_lab8_v1": "Residual RL on Lab 8, first version (replaced by rl_lab8; not part of the comparison)",
+        "rl_lab8_dec9": "Residual RL on Lab 8, hand-set band ±0.05 m/s / ±0.5 rad/s",
+        "rl_lab8_v2": "Residual RL on Lab 8, narrow band (not part of the comparison)",
+        "rl_lab8_op": "Residual RL on Lab 8, settings chosen by Optuna",
+        "rl_lab8_smo": "Residual RL on Lab 8, trained on late poses (smooth)",
+        "rl_pp_v1": "Residual RL on pure pursuit, first version (replaced by rl_pp; not part of the comparison)",
+        "rl_pp_dec9": "Residual RL on pure pursuit, hand-set band ±0.05 m/s / ±0.5 rad/s",
+        "rl_pp_op": "Residual RL on pure pursuit, settings chosen by Optuna",
+        "rl_pp_smo": "Residual RL on pure pursuit, trained on late poses (smooth)"}
 
 
 def esc(s):
@@ -92,12 +99,12 @@ def sentence(s):
     return s[:1].upper() + s[1:]
 
 
-def hhmm(t):
-    return t[11:16]
-
-
-def slug(s):
-    return "session-" + s.lower().replace(" ", "-")
+def group_of(r):
+    if r["env"] != "real" or r["controller_key"] not in TEN:
+        return "other"
+    if r["speed"] == "slow":
+        return "slow-uneven" if r["floor"] == "uneven" else "slow-flat"
+    return "full-flat"
 
 
 def load():
@@ -106,6 +113,7 @@ def load():
     for r in runs:
         r["rms"] = float(r["rms_cm"])
         r["goal"] = r["reached_goal"] == "True"
+        r["name"] = SHORT.get(r["controller_key"], r["controller_key"])
     vids = json.loads(VIDEOS.read_text())["replays"]
     return runs, {v["run_id"]: v for v in vids}
 
@@ -125,12 +133,12 @@ def notes_for(r, vid, shown_by):
         notes.append("unlike the other GIFs, this one shows the first of two runs")
     if not vid and r["run_id"] in shown_by:
         other = shown_by[r["run_id"]]
-        day = "" if other["date"][:10] == r["start_time"][:10] else f"{MONTH[other['date'][5:7]]} {int(other['date'][8:10])}, "
         if other.get("flag") == "mislabeled_gif":
-            notes.append(f"no replay: the only GIF of these runs (file named eight_lab8) shows the run of "
-                         f"{day}{hhmm(other['date'])}")
+            notes.append("no replay: the only GIF of these runs (file named eight_lab8) shows another run of this "
+                         "configuration, listed with its replay")
         else:
-            notes.append(f"no replay: the GIF of the same name shows the run of {day}{hhmm(other['date'])}")
+            notes.append("no replay: the GIF of the same name shows another run of this configuration, listed "
+                         "with its replay")
     return notes
 
 
@@ -154,27 +162,30 @@ def replay_cell(r, vid):
     if not vid:
         return '<td class="muted">' + DASH + "</td>"
     path = PATH[r["path"].replace("_slow", "")] + (", slow" if r["speed"] == "slow" else "")
-    title = (f"{vid['label']} · {path} · {r['floor']} floor · {r['start_time'][:16]} · logged RMS "
+    title = (f"{r['name']} · {path} · {r['floor']} floor · logged RMS "
              f"{cm(r['rms'])} cm · {'reached the goal' if r['goal'] else 'missed the goal'}")
-    aria = f"Replay (odometry animation): {r['label']}, {path}, {hhmm(r['start_time'])}"
+    aria = f"Replay (odometry animation): {r['name']}, {path}"
     return (f'<td class="runs-rp"><a class="runs-replay" href="{{{{root}}}}{esc(vid["video"])}" '
             f'data-poster="{{{{root}}}}{esc(vid["poster"])}" data-title="{esc(title)}" aria-label="{esc(aria)}">'
             f'<img src="{{{{root}}}}{esc(thumb(vid))}" width="36" height="42" alt="" loading="lazy" '
             f'decoding="async"><span>Replay</span></a></td>')
 
 
-def row(r, vid, shown_by, gazebo, best_id):
+def row(i, r, vid, shown_by, best_id):
     notes = notes_for(r, vid, shown_by)
     if r["run_id"] == best_id:
         notes.insert(0, "lowest error of any real run")
+    gazebo = r["env"] == "gazebo"
+    if gazebo:
+        notes.insert(0, "Gazebo; jitter per 0.1 s")
     floor = {"flat": "flat", "uneven": "uneven", "flat-uncertain": "flat?", "sim": "simulated"}[r["floor"]]
     jit = r["jitter_per_0p1s_rad_s"] if gazebo else r["jitter_rad_s_per_step"]
     cells = [
-        f'<td class="l">{esc(r["start_time"][11:]) if r["start_time"] else DASH}</td>',
+        f"<td>{i}</td>",
         f'<td class="l">{esc(PATH[r["path"].replace("_slow", "")])}</td>',
         f'<td class="l">{"slow" if r["speed"] == "slow" else "full"}</td>',
         f'<td class="l">{floor}</td>',
-        f'<td class="l"><span title="{esc(LONG[r["controller_key"]])}">{esc(r["label"])}</span></td>',
+        f'<td class="l"><span title="{esc(LONG[r["controller_key"]])}"><code>{esc(r["name"])}</code></span></td>',
         f"<td>{cm(r['rms'])}</td>",
         f'<td class="l">{"reached" if r["goal"] else "<b>missed</b>"}</td>',
         f"<td>{float(jit):.3f}</td>",
@@ -184,29 +195,28 @@ def row(r, vid, shown_by, gazebo, best_id):
     return f'<tr id="run-{esc(r["run_id"])}">' + "".join(cells) + "</tr>"
 
 
-def session_block(name, rs, vids, shown_by, best_id):
-    gazebo = name.startswith("Gazebo")
-    rs = sorted(rs, key=lambda r: (r["start_time"], r["path"], r["controller_key"]))
+def group_block(name, rs, vids, shown_by, best_id):
+    # logged order within the group (real runs first, then Gazebo), but no times on the page
+    rs = sorted(rs, key=lambda r: (r["env"] != "real", r["start_time"], r["path"], r["controller_key"]))
     n, goals = len(rs), sum(r["goal"] for r in rs)
     med = statistics.median(r["rms"] for r in rs)
     nrep = sum(r["run_id"] in vids for r in rs)
-    when = f"{hhmm(rs[0]['start_time'])}{DASH}{hhmm(rs[-1]['start_time'])} · " if not gazebo else ""
     paths = sorted({PATH[r["path"].replace("_slow", "")] for r in rs})
     ctrls = []
     for r in rs:
-        if r["label"] not in ctrls:
-            ctrls.append(r["label"])
-    meta = (f"{n} runs · {when}{goals} reached the goal · median {cm(med)} cm"
+        if r["name"] not in ctrls:
+            ctrls.append(r["name"])
+    meta = (f"{n} runs · {goals} reached the goal · median {cm(med)} cm"
             + (f" · {nrep} {'replay' if nrep == 1 else 'replays'}" if nrep else ""))
-    jhead = "Turn jitter per 0.1 s (rad/s)" if gazebo else "Turn jitter (rad/s per step)"
-    head = ["Time", "Path", "Speed", "Floor", "Controller", "RMS error (cm)", "Goal", jhead, "Replay", "Note"]
-    ths = "".join(f'<th scope="col"{" class=l" if h not in ("RMS error (cm)", jhead) else ""}>{h}</th>'
+    jhead = "Turn jitter (rad/s per step)"
+    head = ["#", "Path", "Speed", "Floor", "Controller", "RMS error (cm)", "Goal", jhead, "Replay", "Note"]
+    ths = "".join(f'<th scope="col"{" class=l" if h not in ("#", "RMS error (cm)", jhead) else ""}>{h}</th>'
                   for h in head)
-    body = "\n".join(row(r, vids.get(r["run_id"]), shown_by, gazebo, best_id) for r in rs)
-    cap = (f"<b>{esc(SESSION_TITLE[name])}.</b> Paths: {esc(', '.join(paths))}. "
-           f"Controllers: {esc(', '.join(ctrls))}. {esc(SESSION_NOTES[name])}")
-    return f"""<details class="more runs-session" id="{slug(name)}">
-<summary><span class="runs-s-title">{esc(SESSION_TITLE[name])}</span> <span class="runs-s-meta">{meta}</span></summary>
+    body = "\n".join(row(i, r, vids.get(r["run_id"]), shown_by, best_id) for i, r in enumerate(rs, 1))
+    cap = (f"<b>{esc(GROUP_TITLE[name])}.</b> Paths: {esc(', '.join(paths))}. "
+           f"Controllers: {esc(', '.join(ctrls))}. {esc(GROUP_NOTES[name])}")
+    return f"""<details class="more runs-session" id="runs-{name}">
+<summary><span class="runs-s-title">{esc(GROUP_TITLE[name])}</span> <span class="runs-s-meta">{meta}</span></summary>
 <div class="table-wrap"><table class="stack runs-table"><caption>{cap}</caption>
 <thead><tr>{ths}</tr></thead>
 <tbody>
@@ -227,31 +237,29 @@ def main():
     best = min(real, key=lambda r: r["rms"])
     by = defaultdict(list)
     for r in runs:
-        by[r["session"]].append(r)
-    assert set(by) == set(SESSIONS), set(by) ^ set(SESSIONS)
+        by[group_of(r)].append(r)
+    assert set(by) == set(GROUPS), set(by) ^ set(GROUPS)
     assert all(v["run_id"] in {r["run_id"] for r in runs} for v in vids.values())
-    n_flat = sum(r["floor"] in ("flat", "flat-uncertain") for r in real)
+    ten = [r for r in real if r["controller_key"] in TEN]
     n_unc = sum(r["floor"] == "flat-uncertain" for r in real)
-    n_uneven = sum(r["floor"] == "uneven" for r in real)
     goals = sum(r["goal"] for r in real)
-    days = len({r["start_time"][:10] for r in real})
     minutes = sum(float(r["duration_s"]) for r in real) / 60
     n_rep = sum(r["run_id"] in vids for r in real)
-    stats = [(f"{len(real)}", f"real-robot runs on {days} days, {minutes:.0f} min of driving"),
+    stats = [(f"{len(real)}", f"real-robot runs, {minutes:.0f} min of driving"),
+             (f"{len(ten)}", "of them by the ten compared controllers"),
              (f"{goals} of {len(real)}", "reached the goal"),
-             (f"{len(gz)}", "Gazebo runs, all reached the goal" if all(r["goal"] for r in gz) else "Gazebo runs"),
              (f"{n_rep}", "runs with a replay")]
     stats_html = "".join(f'<div class="stat"><b>{a}</b><span>{esc(b)}</span></div>' for a, b in stats)
-    sessions_html = "\n".join(session_block(s, by[s], vids, shown_by, best["run_id"]) for s in SESSIONS)
+    groups_html = "\n".join(group_block(g, by[g], vids, shown_by, best["run_id"]) for g in GROUPS)
 
     page = f"""<!-- title: Every run -->
-<!-- description: Every logged run of the TurtleBot3 tracking project: all {len(real)} real-robot runs and the {len(gz)} Gazebo runs, session by session, with the replay (an animation of the logged odometry, not camera video) of each run that has one. -->
+<!-- description: Every logged run of the TurtleBot3 tracking project: all {len(real)} real-robot runs and the {len(gz)} Gazebo runs, grouped by what was driven, with the replay (an animation of the logged odometry, not camera video) of each run that has one. -->
 <!-- generated by website/runs_page.py from docs/data/runs.csv and website/data/run_videos.json; edit the script, not this file -->
 <section class="band runs-page" aria-labelledby="runs-h"><div class="wrap">
 <p class="kicker"><a href="{{{{root}}}}results.html">Results</a> · every run</p>
 <h1 id="runs-h">Every logged run</h1>
 <p class="lede">We logged {len(real)} runs on the real robot and {len(gz)} in Gazebo. We used these runs to build our results tables.
-Here we list them by session, with replays where available.</p>
+Here we list them by what was driven, with replays where available.</p>
 <div class="stats runs-stats">{stats_html}</div>
 
 <div class="cols two runs-intro">
@@ -267,11 +275,14 @@ wheel slip and drift do not show.</li>
 <li><b>Turn jitter</b>: the mean change of the turn-rate command between consecutive 50 ms commands, in rad/s
 per step. On the slow paths the chattering controllers' medians are 0.098 or more, the smooth ones' 0.045 or
 less (see <a href="{{{{root}}}}results.html#jitter">why it jittered</a>).</li>
-<li><b>Floor</b>: flat (lab floor), uneven (Dec 9 evening), or “flat?” for {n_unc} Lab 8 runs whose floor is
-uncertain ({n_flat} runs are filed as flat, {n_uneven} as uneven). Times are the lab PC's local time.</li>
-<li><b>Controller names</b>: v1 = the first residual policies (Nov 24), v2 = a smaller correction band with a smoothness term,
-v3 = settings found by Optuna, v4 = trained on late poses, Dec 9 = v1's hand-set settings retrained on Dec 9 (it
-replaced v1 under the same file names); “tuned” = gains tuned by Optuna in simulation. Hover a name for its full form.</li>
+<li><b>Floor</b>: flat (the lab floor), uneven, or “flat?” for {n_unc} Lab 8 runs whose floor is
+uncertain.</li>
+<li><b>Controller names</b> are those of our repository: <code>lab8</code> and <code>pp</code> (Lab 8 and pure
+pursuit), <code>lab8_tuned</code> and <code>pp_tuned</code> (gains tuned by Optuna in simulation),
+<code>rl_lab8</code> and <code>rl_pp</code> (residual RL with a hand-set band), <code>rl_*_op</code> (settings
+chosen by Optuna) and <code>rl_*_smo</code> (trained on late poses, smooth). The last group also lists
+<code>rl_pure</code>, the first residual policies and <code>rl_lab8_v2</code>, which the comparison leaves out.
+Hover a name for its full form.</li>
 </ul>
 </div>
 <div class="prose">
@@ -282,11 +293,11 @@ logged wheel odometry</b> over the reference, drawn while the robot drove. It is
 dashed: reference; red: tracked point; faint blue: robot centre; blue disc: the robot; black ring: where the
 point should be at that moment. The strip above the plot gives the logged RMS error.</li>
 <li>The GIF file names carry no time, so a repeat overwrote the earlier GIF: each GIF shows the
-<b>last run of its name</b>, with one exception (the first of two RL+Lab 8 v4 runs on the slow spiral,
-Dec 8). {n_rep} of the {len(real)} real runs have a replay; the Nov 19 runs (before the tool existed) and
+<b>last run of its name</b>, with one exception (the first of two <code>rl_lab8_smo</code> runs on the slow
+spiral). {n_rep} of the {len(real)} real runs have a replay; the earliest runs (before the tool existed) and
 the Gazebo runs have none.</li>
-<li>One GIF is misnamed: <code>runs/real/eight_lab8.gif</code> shows a pure-RL run (Nov 23, 17:29) and is
-listed under that run.</li>
+<li>One GIF is misnamed: <code>runs/real/eight_lab8.gif</code> shows a pure-RL run and is listed under
+that run.</li>
 <li>The box inside the plot also counts the settling time after the path ends, so its RMS can differ from
 the logged one, most for runs that missed the goal.</li>
 </ul>
@@ -296,14 +307,14 @@ the logged one, most for runs that missed the goal.</li>
 <p class="runs-data">Every column of these tables, and more per run (maximum and final error, distance,
 time at the speed limit, odometry stalls, the policy file), is in <a href="{{{{root}}}}data/runs.csv">data/runs.csv</a>;
 the columns are defined on the <a href="{{{{root}}}}data/index.html#csv-runs">data page</a>. Not listed here:
-20 Lab 8 runs on an uneven floor on Dec 8 (15:40{DASH}16:33), which were committed and then deleted from the
-repository on Dec 9 with no reason recorded, and any run deleted before it was committed (the lab guide
+20 Lab 8 runs on an uneven floor, which were committed and then deleted from the
+repository with no reason recorded, and any run deleted before it was committed (the lab guide
 allowed deleting bad runs).</p>
 
-<h2 class="sub" id="sessions">Sessions</h2>
-<p class="runs-tools" hidden><button type="button" data-runs="open">Open all sessions</button>
+<h2 class="sub" id="sessions">The runs</h2>
+<p class="runs-tools" hidden><button type="button" data-runs="open">Open all groups</button>
 <button type="button" data-runs="close">Close all</button></p>
-{sessions_html}
+{groups_html}
 </div></section>
 
 <dialog class="runs-player" id="runs-player" aria-label="Run replay">
@@ -358,7 +369,7 @@ allowed deleting bad runs).</p>
 </script>
 """
     OUT.write_text(page)
-    print(f"{OUT.relative_to(ROOT)}: {len(runs)} runs in {len(SESSIONS)} sessions, {len(vids)} replays, "
+    print(f"{OUT.relative_to(ROOT)}: {len(runs)} runs in {len(GROUPS)} groups, {len(vids)} replays, "
           f"{len(page) // 1024} KB")
 
 

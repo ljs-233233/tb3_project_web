@@ -415,11 +415,11 @@ def residual():
                   "and 1 and scaled by the correction band, plus or minus 0.05 m/s and 0.5 rad/s for the first "
                   "version (each later policy stores its own band). The correction is added to the base command and "
                   "the sum is clipped to the robot's limits, 0.22 m/s and 2.0 rad/s, then published on /cmd_vel. "
-                  "Pure RL has no base controller: its two outputs are scaled straight to the limits. Bottom left, "
-                  "training only: PPO in MuJoCo MJX with 2,048 simulated robots at once (4,096 for pure RL); the reward is high when the tracked "
+                  "Bottom left, "
+                  "training only: PPO in MuJoCo MJX with 2,048 simulated robots at once; the reward is high when the tracked "
                   "point is on the reference (two exponentials with 5 cm and 1 cm scales) minus small penalties for "
                   "changing the command; the network starts near zero, so training starts at the base controller; "
-                  "the v4 policies saw poses 0 to 100 ms old, sometimes not updated, while the reward used the true "
+                  "the smo policies saw poses 0 to 100 ms old, sometimes not updated, while the reward used the true "
                   "pose. Bottom right: the final command can never leave the band around the base command."),
          markers(P)]
     o.append('<rect class="d-lane" x="0" y="0" width="1200" height="312" rx="16"/>')
@@ -439,7 +439,7 @@ def residual():
     o.append(box(226, 182, 200, 88, "Observation", ["25 numbers, robot frame:", "error, 1 s preview, ref. speed,", "last and base command"]))
     o.append(box(462, 182, 176, 88, "Network", ["25 → 256 → 256 → 2", "tanh; 72,962 weights", "(the only learned part)"], hot=True))
     o.append(box(674, 182, 138, 88, "Squash", ["a = clip(output,", "−1, 1)"]))
-    o.append(box(848, 182, 150, 88, "Scale to band", ["Δv·a₀, Δω·a₁", "v1: ±0.05 m/s,", "±0.5 rad/s"]))
+    o.append(box(848, 182, 150, 88, "Scale to band", ["Δv·a₀, Δω·a₁", "rl_lab8: ±0.05 m/s,", "±0.5 rad/s"]))
     o.append(box(1034, 74, 146, 78, "Clip to limits", ["|v| ≤ 0.22 m/s", "|ω| ≤ 2.0 rad/s"]))
     # sum node
     sx, sy = 920, 113
@@ -461,16 +461,14 @@ def residual():
     o.append(flow((1107, 152), (1107, 222), f"{P}-a"))
     o.append(text(1107, 244, "/cmd_vel", "d-mono", anchor="middle"))
     o.append(text(1107, 262, "to the robot, 20 Hz", "d-small", anchor="middle"))
-    o.append(text(462, 298, "Pure RL instead: no base controller (23 inputs); v = 0.22 a₀, ω = 2.0 a₁, so the network has full authority.",
-                  "d-small"))
 
     # bottom left: training
     o.append('<rect class="d-lane" x="0" y="332" width="770" height="180" rx="16"/>')
-    o.append(text(22, 364, "Training only: PPO in MuJoCo MJX, 2,048 robots at once (pure RL 4,096)", "d-lt"))
+    o.append(text(22, 364, "Training only: PPO in MuJoCo MJX, 2,048 robots at once", "d-lt"))
     o.append(text(22, 392, "Reward per step: high when the tracked point is on the reference", "d-bs"))
     o.append(text(22, 410, "(two exponentials, 5 cm and 1 cm scales), minus small penalties for changing the command.", "d-bs"))
     o.append(text(22, 436, "The network's last layer starts near zero, so training starts from the base controller.", "d-bs"))
-    o.append(text(22, 462, "v4 (late-pose data): the pose the policy and its base see is 0–100 ms old and sometimes", "d-bs"))
+    o.append(text(22, 462, "smo policies (late-pose data): the pose the policy and its base see is 0–100 ms old and sometimes", "d-bs"))
     o.append(text(22, 480, "not updated, like odometry over WiFi; the reward always uses the true pose.", "d-bs"))
 
     # bottom right: the envelope

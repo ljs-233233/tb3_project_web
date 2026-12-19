@@ -1,6 +1,6 @@
 """Jitter deep dive: two figures.
 
-jitter-traces.png  what the jitter is: the turn-rate command of four real runs on the slow spiral (Dec 8, flat
+jitter-traces.png  what the jitter is: the turn-rate command of four real runs on the slow spiral (flat
                    floor, first run of each controller on that path), 12 s window, next to the turn rate the
                    path needs. Left: smooth controllers; right: the same base controller with high gain or a
                    fresh-pose RL residual.
@@ -19,8 +19,8 @@ T0, T1 = 15.0, 27.0
 PANELS = [  # (row, col, run id, controller key, title)
     (0, 0, "spiral_slow_lab8_20261208-151329", "lab8", "Lab 8, gains k = 1"),
     (0, 1, "spiral_slow_lab8_tuned_20261208-135315", "lab8_tuned", "Lab 8, Optuna-tuned gains (k ≈ 8.4–8.6)"),
-    (1, 0, "spiral_slow_rl_lab8_v4_20261208-135843", "rl_lab8_smo", "RL+Lab 8 v4, trained on late poses"),
-    (1, 1, "spiral_slow_rl_lab8_v3_20261208-135458", "rl_lab8_op", "RL+Lab 8 v3, trained on fresh poses"),
+    (1, 0, "spiral_slow_rl_lab8_v4_20261208-135843", "rl_lab8_smo", "rl_lab8_smo, trained on late poses"),
+    (1, 1, "spiral_slow_rl_lab8_v3_20261208-135458", "rl_lab8_op", "rl_lab8_op, trained on fresh poses"),
 ]
 
 

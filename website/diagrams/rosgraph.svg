@@ -1,6 +1,6 @@
 <svg class="diagram" viewBox="0 0 1200 624" role="img" aria-labelledby="rg-t rg-d" xmlns="http://www.w3.org/2000/svg">
   <title id="rg-t">ROS 2 graph of one run: nodes, topics and files</title>
-  <desc id="rg-d">Three ROS 2 nodes. Left, the robot bringup (turtlebot3_bringup robot.launch.py, stock ROBOTIS code on the robot; in Gazebo, gzserver with a spawned Burger and /clock instead). Centre, tb3_tracker from the package tb3_tracking: a timer every 50 ms (20 Hz), a single-threaded spin loop, one controller per run, and it always uses the latest pose without checking its age. Right, tb3_live_plot, which redraws at 10 Hz and saves a GIF when no state has arrived for 3 s. Topics from the robot to the tracker: /odom (nav_msgs/Odometry, 20 Hz, reliable, queue depth 10) and /imu (sensor_msgs/Imu, about 20 Hz, best-effort sensor-data QoS). From the tracker to the robot: /cmd_vel (geometry_msgs/Twist, 20 Hz, v in linear.x, omega in angular.z). From the tracker to the live plot: /tracking/reference_path (nav_msgs/Path in the odom frame, published once and latched with transient-local durability) and /tracking/state (Float64MultiArray at 20 Hz: t, x, y, theta, tracked point x and y, reference x and y). Optional and never used in a logged run: the robot camera's image_raw/compressed and camera_info topics, read only with pose_source:=artag. Files: at start-up the tracker reads trajectories/name.npz (the reference table, one row per 50 ms) and, for RL controllers, policies/controller.npz (network weights and bounds). When the run ends it writes runs/folder/run.csv (one row per tick, 24 values) and runs/folder/run.json (RMS error, end reason, settings); the live plot writes runs/folder/path_controller.gif.</desc>
+  <desc id="rg-d">Three ROS 2 nodes. Left, the robot bringup (turtlebot3_bringup robot.launch.py, stock ROBOTIS code on the robot; in Gazebo, gzserver with a spawned Burger and /clock instead). Centre, tb3_tracker from the package tb3_tracking: a timer every 50 ms (20 Hz), a single-threaded spin loop, one controller per run, and it always uses the latest pose without checking its age. Right, tb3_live_plot, which redraws at 10 Hz and saves a GIF when no state has arrived for 3 s. Topics from the robot to the tracker: /odom (nav_msgs/Odometry, 20 Hz, reliable, queue depth 10) and /imu (sensor_msgs/Imu, about 20 Hz, best-effort sensor-data QoS). From the tracker to the robot: /cmd_vel (geometry_msgs/Twist, 20 Hz, v in linear.x, omega in angular.z). From the tracker to the live plot: /tracking/reference_path (nav_msgs/Path in the odom frame, published once and latched with transient-local durability) and /tracking/state (Float64MultiArray at 20 Hz: t, x, y, theta, tracked point x and y, reference x and y). Files: at start-up the tracker reads trajectories/name.npz (the reference table, one row per 50 ms) and, for RL controllers, policies/controller.npz (network weights and bounds). When the run ends it writes runs/folder/run.csv (one row per tick, 24 values) and runs/folder/run.json (RMS error, end reason, settings); the live plot writes runs/folder/path_controller.gif.</desc>
   <defs>
     <marker id="rg-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#5b47e0"/></marker>
     <marker id="rg-arrow-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#5b6170"/></marker>
@@ -25,10 +25,6 @@
   <text class="d-small" x="32" y="316">gzserver, spawned Burger</text>
   <text class="d-small" x="32" y="334">and /clock (use_sim_time)</text>
 
-  <rect class="d-box" x="16" y="400" width="190" height="84" rx="12" stroke-dasharray="6 5"/>
-  <text class="d-bt" x="32" y="427">Robot camera</text>
-  <text class="d-small" x="32" y="447">lab setup; optional,</text>
-  <text class="d-small" x="32" y="465">not used</text>
 
   <!-- topics robot <-> tracker -->
   <rect class="d-box" x="236" y="150" width="240" height="64" rx="10"/>
@@ -52,13 +48,6 @@
   <path class="d-flow" d="M506 334 H476" marker-end="url(#rg-arrow)"/>
   <path class="d-flow" d="M236 334 H206" marker-end="url(#rg-arrow)"/>
 
-  <rect class="d-box" x="236" y="400" width="240" height="84" rx="10" stroke-dasharray="6 5"/>
-  <text class="d-mono" x="252" y="422">image_raw/compressed</text>
-  <text class="d-small" x="252" y="440">+ camera_info, under /&lt;robot&gt;/</text>
-  <text class="d-small" x="252" y="458">only with pose_source:=artag;</text>
-  <text class="d-small" x="252" y="474">never used in a logged run</text>
-  <path class="d-flow d-dim" d="M206 442 H236" marker-end="url(#rg-arrow-g)"/>
-  <path class="d-flow d-dim" d="M476 442 H506" marker-end="url(#rg-arrow-g)"/>
 
   <!-- tracker node -->
   <rect class="d-box d-hot" x="506" y="140" width="210" height="344" rx="12"/>
@@ -118,6 +107,4 @@
   <text class="d-small" x="16" y="530">Bold names: ROS 2 nodes.</text>
   <text class="d-small" x="16" y="548">Small boxes: topics, with the</text>
   <text class="d-small" x="16" y="566">message type, rate and QoS.</text>
-  <text class="d-small" x="16" y="584">Dashed: optional AR-tag input,</text>
-  <text class="d-small" x="16" y="602">never used on the robot.</text>
 </svg>

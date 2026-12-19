@@ -117,7 +117,7 @@ dataset("runs", "Every logged run", "one run of the ROS 2 tracking node: 161 on 
                      "its configuration, except runs/slower_real/spiral_rl_lab8_v4.gif: the first of two)"),
          ("replay_mp4", "", "the website's MP4 replay of that GIF (path relative to the site root)")],
         runs,
-        caveats="Errors are what the robot's own wheel odometry measured (no ground truth: no run used the AR-tag pose). "
+        caveats="Errors are what the robot's own wheel odometry measured (no ground truth). "
                 "LAB_GUIDE.md:279-280 allowed deleting bad runs, so the logs may not hold every run that was driven; one "
                 "session of 20 uneven-floor Lab 8 runs was added and deleted again in git (cea76c5, 8e3f3eb) and is not here.")
 
@@ -957,7 +957,7 @@ P = ["<!-- title: Data -->",
      "units are in the column names or listed below.</p>",
      '<div class="note"><p><b>Read these numbers with three caveats.</b></p><ul>'
      "<li><b>Odometry, not ground truth.</b> Real-robot errors are what the robot's own wheel odometry measured. "
-     "Wheel slip and drift do not show. No run used the AR-tag pose.</li>"
+     "Wheel slip and drift do not show.</li>"
      "<li><b>Small samples.</b> Most controller-and-path combinations were run once or twice on the robot. Repeat runs of "
      "the same configuration differ by a median factor of "
      + "{:.1f}".format(float(FT.set_index("key").loc["repeat_median_ratio", "value"])) +

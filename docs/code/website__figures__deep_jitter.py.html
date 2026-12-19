@@ -20,7 +20,7 @@
 <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/inter-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/css/site.css?v=0c2db1cd">
+<link rel="stylesheet" href="../assets/css/site.css?v=c553a9b0">
 <style>pre { line-height: 125%; }
 td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
 span.linenos { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
@@ -250,7 +250,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 <span class="normal"><a href="#L-143">143</a></span>
 <span class="normal"><a href="#L-144">144</a></span></pre></div></td><td class="code"><div><pre><span></span><span id="L-1"></span><span class="sd">"""Jitter deep dive: two figures.</span>
 <span id="L-2"></span>
-<span id="L-3"></span><span class="sd">jitter-traces.png  what the jitter is: the turn-rate command of four real runs on the slow spiral (Dec 8, flat</span>
+<span id="L-3"></span><span class="sd">jitter-traces.png  what the jitter is: the turn-rate command of four real runs on the slow spiral (flat</span>
 <span id="L-4"></span><span class="sd">                   floor, first run of each controller on that path), 12 s window, next to the turn rate the</span>
 <span id="L-5"></span><span class="sd">                   path needs. Left: smooth controllers; right: the same base controller with high gain or a</span>
 <span id="L-6"></span><span class="sd">                   fresh-pose RL residual.</span>
@@ -269,8 +269,8 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 <span id="L-19"></span><span class="n">PANELS</span> <span class="o">=</span> <span class="p">[</span>  <span class="c1"># (row, col, run id, controller key, title)</span>
 <span id="L-20"></span>    <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="s2">"spiral_slow_lab8_20261208-151329"</span><span class="p">,</span> <span class="s2">"lab8"</span><span class="p">,</span> <span class="s2">"Lab 8, gains k = 1"</span><span class="p">),</span>
 <span id="L-21"></span>    <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="s2">"spiral_slow_lab8_tuned_20261208-135315"</span><span class="p">,</span> <span class="s2">"lab8_tuned"</span><span class="p">,</span> <span class="s2">"Lab 8, Optuna-tuned gains (k ≈ 8.4–8.6)"</span><span class="p">),</span>
-<span id="L-22"></span>    <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="s2">"spiral_slow_rl_lab8_v4_20261208-135843"</span><span class="p">,</span> <span class="s2">"rl_lab8_smo"</span><span class="p">,</span> <span class="s2">"RL+Lab 8 v4, trained on late poses"</span><span class="p">),</span>
-<span id="L-23"></span>    <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="s2">"spiral_slow_rl_lab8_v3_20261208-135458"</span><span class="p">,</span> <span class="s2">"rl_lab8_op"</span><span class="p">,</span> <span class="s2">"RL+Lab 8 v3, trained on fresh poses"</span><span class="p">),</span>
+<span id="L-22"></span>    <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="s2">"spiral_slow_rl_lab8_v4_20261208-135843"</span><span class="p">,</span> <span class="s2">"rl_lab8_smo"</span><span class="p">,</span> <span class="s2">"rl_lab8_smo, trained on late poses"</span><span class="p">),</span>
+<span id="L-23"></span>    <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="s2">"spiral_slow_rl_lab8_v3_20261208-135458"</span><span class="p">,</span> <span class="s2">"rl_lab8_op"</span><span class="p">,</span> <span class="s2">"rl_lab8_op, trained on fresh poses"</span><span class="p">),</span>
 <span id="L-24"></span><span class="p">]</span>
 <span id="L-25"></span>
 <span id="L-26"></span>
@@ -405,7 +405,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 <dialog class="zoom" id="zoom" aria-label="Enlarged figure">
   <button type="button" data-close>Close</button>
 </dialog>
-<script src="../assets/js/site.js?v=0c2db1cd" defer></script>
+<script src="../assets/js/site.js?v=c553a9b0" defer></script>
 
 </body>
 </html>
