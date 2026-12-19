@@ -33,3 +33,7 @@
 .design-cards + .fig, .intro-cards + .fig { margin-top: 1.4em; }
 .design-eqs { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 0 28px; align-items: center; margin-block: 0.4em; }
 .design-eqs .eq { padding: 2px 0; }
+
+/* explainer layout on the Introduction page */
+.res-band .eqbox + .fig, .res-band .fig + .hcards { margin-top: 1.4em; }
+.res-band .glossary { margin-top: 2em; }
