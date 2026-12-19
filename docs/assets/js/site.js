@@ -61,8 +61,8 @@
     dlg.addEventListener('click', (e) => { if (e.target === dlg || e.target.hasAttribute('data-close')) dlg.close(); });
   }
 
-  // 4. Only one gallery video plays at a time.
-  const vids = [...document.querySelectorAll('video:not([autoplay])')];
+  // 4. Only one gallery video plays at a time. A synced follower (8) plays with its lead, so it is left out.
+  const vids = [...document.querySelectorAll('video:not([autoplay]):not([data-sync="follow"])')];
   for (const v of vids) v.addEventListener('play', () => { for (const o of vids) if (o !== v) o.pause(); });
 
   // 5. Gallery videos load nothing until they come near the screen. Then show the poster (build.py
@@ -91,4 +91,31 @@
 
   // 7. Diagrams wider than the screen scroll sideways: the CSS adds a hint to the ones that do.
   markScroll([...document.querySelectorAll('.diagram-wrap')]);
+
+  // 8. Synced pairs (the Implementation demo). In a [data-sync-pair] box the video marked data-sync="lead"
+  //    drives the one marked data-sync="follow": play, pause, seek and speed are copied to it, and drift
+  //    of more than 0.15 s is corrected while playing. The follower's data-offset (seconds, default 0) is
+  //    its time when the lead is at 0. Without this script both videos keep their own controls.
+  for (const box of document.querySelectorAll('[data-sync-pair]')) {
+    const lead = box.querySelector('video[data-sync="lead"]');
+    const follow = box.querySelector('video[data-sync="follow"]');
+    if (!lead || !follow) continue;
+    const offset = parseFloat(follow.dataset.offset) || 0;
+    follow.controls = false;
+    const target = () => {
+      const t = Math.max(0, lead.currentTime + offset), end = follow.duration;
+      return Number.isFinite(end) ? Math.min(t, Math.max(0, end - 0.05)) : t;
+    };
+    const align = (tol) => { const t = target(); if (Math.abs(follow.currentTime - t) > tol) follow.currentTime = t; };
+    const go = () => { follow.playbackRate = lead.playbackRate; align(0.05); follow.play().catch(() => {}); };
+    const stop = () => { follow.pause(); align(0.05); };
+    lead.addEventListener('play', go);
+    lead.addEventListener('playing', go);
+    lead.addEventListener('pause', stop);
+    lead.addEventListener('waiting', () => follow.pause());
+    lead.addEventListener('seeked', () => align(0.05));
+    lead.addEventListener('ratechange', () => { follow.playbackRate = lead.playbackRate; });
+    lead.addEventListener('timeupdate', () => { if (!lead.paused && !lead.seeking) align(0.15); });
+    follow.addEventListener('click', () => { if (lead.paused) lead.play().catch(() => {}); else lead.pause(); });
+  }
 }

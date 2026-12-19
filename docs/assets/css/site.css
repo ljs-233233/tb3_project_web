@@ -436,14 +436,25 @@ tr.group td { background: var(--paper); font-weight: 600; color: var(--text); te
 .impl-repo td:first-child a, .impl-tests td:first-child a { font-family: var(--mono); font-size: 13.5px; }
 .impl-tests td.impl-num { white-space: normal; min-width: 9em; }
 
-/* one run: text next to the portrait video */
-.impl-onerun { align-items: center; margin-top: 2em; }
-.impl-onerun .prose h4 { margin-top: 0; }
-.impl-onerun .fig video { max-width: 460px; margin-inline: auto; }
+/* demo: the terrain photo next to how to read the plot, then each camera clip (16:9) next to its synced
+   odometry animation (576 x 680). The column widths follow the two aspect ratios, so both videos are the
+   same height; on phones they stack, the animation narrower. */
+.impl-terrain { align-items: center; margin-top: 1.4em; }
+.impl-terrain .prose h4 { margin-top: 0; }
+.res-band .impl-sync { margin-top: 1.4em; }
+.impl-sync-media { display: grid; grid-template-columns: minmax(0, 16fr) minmax(0, 7.62fr); gap: clamp(8px, 1.2vw, 16px); align-items: end; }
+.impl-sync-media video { height: auto; background: #fefefe; }
+.impl-sync-media video[data-sync="follow"] { cursor: pointer; }
+.impl-sync figcaption { margin-top: 10px; }
+@media (max-width: 640px) {
+  .impl-sync-media { grid-template-columns: minmax(0, 1fr); }
+  .impl-sync-media video[data-sync="follow"] { max-width: 300px; margin-inline: auto; }
+}
 
 /* materials: layout image next to the 3D viewer, lists of files and links */
 .impl-cad { align-items: start; margin-block: 1.2em; }
 .impl-files { margin-block: 1em 1.2em; }
+.impl-matphoto { max-width: 720px; margin-block: 1.2em; }
 .impl-links { margin-top: 1em; }
 .impl-links h4 { margin-top: 0.4em; }
 .impl-credits { margin-top: 1.2em; }

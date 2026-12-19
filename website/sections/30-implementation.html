@@ -1,7 +1,9 @@
 <!-- 3 · Implementation, in explainer form (numbered blocks, cards, short code excerpts).
      Ids kept for links from other pages: impl-hardware, impl-parts, impl-software, impl-pipeline, impl-node,
-     impl-loop, impl-launch, impl-model, impl-sim, impl-rl, impl-tuning, impl-tests, impl-logs, impl-system.
-     Diagrams: website/diagrams/hardware.svg, pipeline.svg, rosgraph.svg, loop.svg. Numbers: website/data/numbers.md. -->
+     impl-loop, impl-launch, impl-model, impl-sim, impl-rl, impl-tuning, impl-tests, impl-logs, impl-system, impl-demo.
+     Diagrams: website/diagrams/hardware.svg, pipeline.svg, rosgraph.svg, loop.svg. Numbers: website/data/numbers.md.
+     The demo's camera clips and photo are made by website/media/camera_media.py, which also records how each
+     clip was matched to its run and trimmed so that it starts with the run; js/site.js (8) keeps each pair in sync. -->
 <section id="implementation" class="sec" aria-labelledby="implementation-h">
   <div class="band res-band"><div class="wrap">
     <header class="section-head">
@@ -17,13 +19,14 @@
         <li><strong>One code base.</strong> The controllers and the network are the same Python functions under JAX (training) and NumPy (robot); the tests show they agree to 10<sup>−13</sup>.</li>
         <li><strong>One run.</strong> Anchor the path where the robot stands, then every 50 ms: read odometry, ask the controller, clip, publish, log.</li>
         <li><strong>Learning and tuning.</strong> Our own PPO in MuJoCo MJX; Optuna for the classical gains and the RL settings.</li>
+        <li><strong>A demo.</strong> Camera video of two runs on the shower mats, each next to the live plot of the same run.</li>
       </ul>
     </div>
 
     <p class="secnum res-secnum-top">01 — Hardware</p>
     <h3 id="impl-hardware" class="sub">Hardware used: an unmodified robot, a lab PC and a laptop</h3>
     <ol class="hcards">
-      <li><span class="n">1</span><b>Nothing built, nothing changed</b><p>One of the lab's TurtleBot3 Burgers: about 1 kg, two wheels, a rear ball caster and nothing in front, running ROBOTIS's stock software. We designed a 3D-printable terrain course but have no record of printing it; a textured shower mat stood in.</p></li>
+      <li><span class="n">1</span><b>Nothing built, nothing changed</b><p>One of the lab's TurtleBot3 Burgers: about 1 kg, two wheels, a rear ball caster and nothing in front, running ROBOTIS's stock software. We designed a 3D-printable terrain course but have no record of printing it; three textured shower mats stood in (<a href="#impl-demo">photo</a>).</p></li>
       <li><span class="n">2</span><b>Off-board over WiFi</b><p>All our code ran on a lab PC that talked to the robot over WiFi. A laptop with a GPU did the simulation, training, tuning and Gazebo tests. Files moved between the two through git.</p></li>
       <li><span class="n">3</span><b>Wheels</b><p>Two DYNAMIXEL XL430 servos in velocity mode; radius 33 mm, 160 mm apart. Rated 0.22 m/s and 2.84 rad/s; our commands are clipped at 0.22 m/s and 2.0 rad/s. This robot's wheels topped out near 0.19 m/s, hence the slow paths.</p></li>
       <li><span class="n">4</span><b>Sensing: odometry only</b><p>The pose comes from wheel odometry at 20 Hz. The IMU's tilt was logged on the mat; the lidar and camera were not used. So every real-robot error on this site is the robot's own odometry, with no external ground truth.</p></li>
@@ -181,11 +184,10 @@ ros2 run tb3_tracking track --ros-args -p use_sim_time:=true -p trajectory:=eigh
       <img src="assets/deck/sim_obs_vector.webp" width="1000" height="360" alt="Diagram of the RL observation, one cell per number: error now (2), reference ahead at 8 points from 0 to 1 s (16), reference velocity (3), last command (2), base command (2), and for the terrain policies IMU tilt (2) and odometry speed (2); then the actor network 256-256 tanh, clipped to minus 1 to 1, added as a bounded correction to the base controller's command and clipped to the robot limits" loading="lazy" data-zoom>
       <figcaption><b>What the policy sees and what it outputs.</b> 25 numbers in the robot's frame go through two hidden layers of 256 tanh units and come out as two numbers in [−1, 1], which scale the band around the base controller's command. The terrain policies (simulation only) also see the IMU tilt and the odometry speed. From our presentation.</figcaption>
     </figure>
-    <ol class="hcards">
+    <ol class="hcards three">
       <li><span class="n">1</span><b>Episodes</b><p>Each starts at a random moment of a random training path (2,000 paths in ten families, never the test paths), lasts up to 10 s and ends early if the tracked point is more than 0.5 m off.</p></li>
-      <li><span class="n">2</span><b>Reward on the true pose</b><p>The reward (<a href="#design-training">formula in Design</a>) is always computed from the true simulated pose, even for the <code>_smo</code> policies, which see poses 0–100 ms old.</p></li>
-      <li><span class="n">3</span><b>Starts from the base</b><p>The network's last layer starts near zero, so the first iteration already scores like Lab 8 or pure pursuit (reward 0.51–0.55, against 0.08 from scratch).</p></li>
-      <li><span class="n">4</span><b>Checkpoint by validation</b><p>Every 25 iterations the policy is scored on 20 held-out random paths; the best checkpoint is kept and written to <code>policies/</code>.</p></li>
+      <li><span class="n">2</span><b>Reward and start</b><p>The reward (<a href="#design-training">formula in Design</a>) always uses the true simulated pose, even for the <code>_smo</code> policies. Starting at the base, the first iteration already scores 0.51–0.55, against 0.08 from scratch.</p></li>
+      <li><span class="n">3</span><b>Checkpoint by validation</b><p>Every 25 iterations the policy is scored on 20 held-out random paths; the best checkpoint is kept and written to <code>policies/</code>.</p></li>
     </ol>
     <figure class="impl-code">
 <pre><code class="language-python">def command(a, base_cmd=None, xp=np, dv=DV, dw=DW):
@@ -244,7 +246,6 @@ def mlp(layers, x, xp=np):
       </table>
       <p class="tnote">The late-pose RL studies replaced the delayed unicycle with a stand-in for late poses. The tuned numbers are written into the node's <code>controllers.py</code>, and a test fails if they differ from <code>results/tuned_classical.json</code>. Sources: <code>sim/tune_rl.py</code>, <code>sim/tune_classical.py</code>, <code>results/optuna_*.md</code>.</p>
     </div>
-    <p class="readnote"><b>What this missed.</b> Tuning and selection scored every controller in simulators with at most 50 ms of delay. The robot's loop has 150–200 ms, and most controllers that chattered on the robot were smooth in the tuning score (<a href="#jitter">why it zigzagged</a>).</p>
   </div></div>
 
   <div class="band alt res-band"><div class="wrap">
@@ -292,17 +293,48 @@ def mlp(layers, x, xp=np):
       <li><b>Stop</b>Goal reached, or 3 s after the path ends: three zero commands, CSV and JSON written, RMS printed, GIF saved.</li>
       <li><b>Analyse</b>Commit <code>runs/</code>; on the laptop replay the runs and make the figures and tables. Every run is on the <a href="runs/index.html">all-runs page</a>.</li>
     </ol>
-    <div class="split impl-onerun">
-      <div class="prose">
-        <h4>What one run looks like</h4>
-        <p>One real run, start to stop: <code>rl_lab8_smo</code> on the slow spiral, flat floor. Dashed grey is the reference, red the tracked point, faint blue the robot's centre, and the black ring is where the point should be at that moment. The run ended "goal reached" at 0.70 cm RMS; a repeat logged 0.76 cm.</p>
-        <p>This is our live view of the robot's own wheel odometry, not camera video, so wheel slip or drift would not show.</p>
-      </div>
+  </div></div>
+
+  <div class="band alt res-band"><div class="wrap">
+    <p class="secnum">06 — Demo</p>
+    <h3 id="impl-demo" class="sub">Demo: two runs on the shower mats</h3>
+    <p class="lead">Phone video of two real runs on our uneven terrain, each next to the live plot the node drew during the same run. Same path, same mats, same node: only Lab 8's gains differ. Play the camera clip and the plot follows it, in real time. The videos have no sound.</p>
+    <div class="split impl-terrain">
       <figure class="fig">
-        <span class="media-label">Real robot · odometry animation</span>
-        <video controls muted playsinline preload="metadata" poster="assets/video/real_one_run.jpg" width="576" height="696" aria-label="Real-robot odometry animation of one run: rl_lab8_smo (residual RL on Lab 8) following the slow spiral on a flat floor and reaching the goal at 0.70 cm RMS"><source src="assets/video/real_one_run.mp4" type="video/mp4"></video>
-        <figcaption><b>One real run, start to finish</b> (real time, 45 s). <code>rl_lab8_smo</code>, slow spiral, flat floor: 0.70 cm RMS, goal reached. The video's own label uses our older name, RL + Lab 8 v4.</figcaption>
+        <img src="assets/img/uneven-terrain.webp" width="1200" height="960" alt="Photo from above: three clear textured shower mats side by side on the lab carpet, framed and divided by tape; a blue tape cross on the middle mat marks the start pose, with the TurtleBot3 Burger standing on it" loading="lazy" data-zoom>
+        <figcaption><b>The uneven terrain, from above.</b> Three textured shower mats taped side by side on the carpet; the blue cross on the middle mat marks where a run starts.</figcaption>
       </figure>
+      <div class="prose">
+        <h4>How to read the plot</h4>
+        <p>Dashed grey is the reference, red the tracked point, faint blue the robot's centre, and the black ring is where the tracked point should be at that moment.</p>
+        <p>The plot is the robot's own wheel odometry, not the camera's view, so slip on the mats does not show in it. Both runs drive the slow spiral from the cross; its outer turns leave the mats for the carpet. The clips are trimmed to start with the run, and the camera is handheld.</p>
+      </div>
     </div>
+    <figure class="fig impl-sync" data-sync-pair>
+      <div class="impl-sync-media">
+        <div>
+          <span class="media-label">Real robot · camera</span>
+          <video data-sync="lead" controls muted playsinline preload="none" poster="assets/video/camera_spiral_lab8_uneven.jpg" width="960" height="540" aria-label="Phone video, no sound: the TurtleBot3 Burger drives the slow spiral outwards from the middle shower mat under Lab 8 with its default gain, smoothly"><source src="assets/video/camera_spiral_lab8_uneven.mp4" type="video/mp4"></video>
+        </div>
+        <div>
+          <span class="media-label">Real robot · odometry animation</span>
+          <video data-sync="follow" controls muted playsinline preload="none" poster="assets/runs/slow_uneven/spiral_lab8.jpg" width="576" height="680" aria-label="Odometry animation of the same run, played in sync with the camera video: the tracked point follows the spiral reference closely"><source src="assets/runs/slow_uneven/spiral_lab8.mp4" type="video/mp4"></video>
+        </div>
+      </div>
+      <figcaption><b>Lab 8, default gain k = 1 /s: smooth.</b> 1.68 cm RMS, goal reached; turn jitter 0.017 rad/s per step.</figcaption>
+    </figure>
+    <figure class="fig impl-sync" data-sync-pair>
+      <div class="impl-sync-media">
+        <div>
+          <span class="media-label">Real robot · camera</span>
+          <video data-sync="lead" controls muted playsinline preload="none" poster="assets/video/camera_spiral_lab8_tuned_uneven.jpg" width="960" height="540" aria-label="Phone video, no sound: the TurtleBot3 Burger drives the same slow spiral under Lab 8 with the gains Optuna tuned in simulation, wobbling side to side"><source src="assets/video/camera_spiral_lab8_tuned_uneven.mp4" type="video/mp4"></video>
+        </div>
+        <div>
+          <span class="media-label">Real robot · odometry animation</span>
+          <video data-sync="follow" controls muted playsinline preload="none" poster="assets/runs/slow_uneven/spiral_lab8_tuned.jpg" width="576" height="680" aria-label="Odometry animation of the same run, played in sync with the camera video: the tracked point weaves about the spiral reference"><source src="assets/runs/slow_uneven/spiral_lab8_tuned.mp4" type="video/mp4"></video>
+        </div>
+      </div>
+      <figcaption><b>Lab 8 with the gains Optuna tuned in simulation, k ≈ 8.5 /s: chatter.</b> The robot wobbles side to side all the way round: 4.74 cm RMS, goal reached; turn jitter 0.125 rad/s per step. <a href="#jitter">Why it zigzags →</a></figcaption>
+    </figure>
   </div></div>
 </section>

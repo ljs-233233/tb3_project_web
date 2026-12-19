@@ -13,6 +13,7 @@ with the simulation venv (`.venv-sim/bin/python -B ...`); MuJoCo renders need `M
 | `course_assets.py` | `docs/assets/model/course2.glb`, `docs/assets/cad/` | course2 at real scale (decimated, baked height texture), the peak tile STL via the team's `terrain.tile_mesh`, the design file, the layout PNG (and the WebP copy the page shows) |
 | `export_burger_glb.py` | `docs/assets/model/burger.glb` | ROBOTIS meshes as placed in `sim/tb3sim/burger.xml` |
 | `social_image.py` | `docs/assets/img/social.png` | og:image, 1200 × 630 |
+| `camera_media.py` | `docs/assets/video/camera_spiral_lab8{,_tuned}_uneven.mp4/.jpg`, `docs/assets/img/uneven-terrain.webp` | the Implementation demo, from the phone originals (`--src`, default `website/media/originals/`, git-ignored: about 100 MB, with the phone's GPS position): HDR tone-mapped to SDR, 960 × 540, no audio or metadata, each clip trimmed to start with its run (matched to `runs/slow_uneven/` by time stamp; the trims are measured and documented in the script); the photo cropped, sRGB, WebP, no EXIF. Needs ffmpeg (or `imageio-ffmpeg`), Pillow and `pillow-heif` |
 | `make_media_json.py` | `website/data/media.json` | run last: probes every file, reads the run logs, renders and deck manifests, checks each render against `results/*.md` |
 
 `gif_runs.csv` maps every run GIF to the run log it shows (verified by matching each GIF's last frame and

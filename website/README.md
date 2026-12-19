@@ -18,7 +18,7 @@ made by the scripts in this folder. They only **read** the rest of the repositor
 | `pages/*.html` | extra pages: `data.html` → `docs/data/`, `runs.html` → `docs/runs/` (both generated) |
 | `templates/page.html` | the page shell: head (description, canonical link, social preview), header, navigation, footer |
 | `css/site.css`, `css/parts/*.css` | styles; the parts are appended in file-name order |
-| `js/site.js`, `js/viewer.js` | small page script (phone table labels, current-section highlight, figure zoom, one video at a time, video posters loaded on approach, reduced motion, scroll hints); the three.js 3D viewer |
+| `js/site.js`, `js/viewer.js` | small page script (phone table labels, current-section highlight, figure zoom, one video at a time, video posters loaded on approach, reduced motion, scroll hints, the demo's synced video pairs); the three.js 3D viewer |
 | `analysis/` | the analysis behind every table and number: see `analysis/README.md` |
 | `figures/` | scripts for the site's own figures (`docs/assets/fig/*.png`) and the intro/design diagrams |
 | `media/` | scripts for the videos, run replays, presentation-figure WebPs, 3D models and CAD files: see `media/README.md` |
@@ -78,7 +78,9 @@ Run `website/build.py` again afterwards.
 - Numbers: quote them from `data/numbers.md` or the CSVs in `docs/data/`. Use cm with 2 decimals (1 decimal from 10 cm up).
   Give jitter in rad/s per 50 ms step.
 - Honesty labels: the real-robot "videos" are animated plots of the robot's logged wheel odometry,
-  not camera footage. Real-robot errors are measured by odometry, not ground truth. Terrain control,
+  not camera footage, labelled "Real robot · odometry animation". The only camera footage is the
+  Implementation demo (two phone clips on the shower mats, labelled "Real robot · camera", each synced
+  to the odometry animation of the same run) and the two presentation clips on Google Drive. Real-robot errors are measured by odometry, not ground truth. Terrain control,
   the tip guard, the v5 policies and the AR tags were tested in simulation only. Keep these labels
   when you edit.
 - The course-provided Lab 8 planner (`sim/tb3sim/lab8_ref/`) is deliberately not published.

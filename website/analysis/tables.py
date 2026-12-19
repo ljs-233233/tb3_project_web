@@ -280,7 +280,7 @@ for fam, g in fam_groups(UV):
 n_up = int((UV.uneven_median_cm > UV.flat_median_cm).sum())
 UNF = FACTS[FACTS.topic == "terrain"]
 p2 = float(UNF.loc["sign test p, two-sided", "value"])
-write("uneven_vs_flat", "The shower mat vs the flat floor (real robot, slow paths).",
+write("uneven_vs_flat", "The shower mats vs the flat floor (real robot, slow paths).",
       f"Median RMS error (cm; runs in brackets) of the same controller version on the same path on the flat floor and "
       f"on the uneven floor. The uneven floor was worse in {n_up} of {len(UV)} cells.",
       ["Controller", "Sine: flat", "Sine: uneven", "Spiral: flat", "Spiral: uneven", "Star: flat", "Star: uneven",
@@ -288,7 +288,7 @@ write("uneven_vs_flat", "The shower mat vs the flat floor (real robot, slow path
       rows,
       f"Weak evidence: a sign test over the {len(UV)} cells gives p = {p2:.2f} (two-sided), with 1–3 runs per cell from different "
       "sessions. The controllers ran unchanged on both floors (none used the IMU), and errors are by wheel odometry, which does "
-      "not see wheel slip. The uneven floor was a textured shower mat taped to the carpet; on it the robot's IMU recorded pitch changes of at "
+      "not see wheel slip. The uneven floor was three textured shower mats taped to the carpet; on it the robot's IMU recorded pitch changes of at "
       f"most {F.num(float(FACTS.loc['imu uneven pitch_change_max_deg', 'value']), 1)}° and roll changes of at most "
       f"{F.num(float(FACTS.loc['imu uneven roll_change_max_deg', 'value']), 1)}° (data/imu.csv). No rounded "
       "star ran on the uneven floor.",

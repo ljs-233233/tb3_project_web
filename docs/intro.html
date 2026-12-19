@@ -20,7 +20,7 @@
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/inter-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/site.css?v=e240aed2">
+<link rel="stylesheet" href="assets/css/site.css?v=7be5479e">
 <link rel="stylesheet" href="assets/vendor/katex/katex.min.css">
 </head>
 <body id="top">
@@ -46,7 +46,7 @@
 
     <h3 id="intro-goal" class="sub">The end goal</h3>
     <div class="prose">
-      <p><strong>We wanted to compare classical control and reinforcement learning (RL) on equal terms. To do that, we built one trajectory-tracking system for a TurtleBot3 Burger that runs unchanged in simulation and on the real robot.</strong> We tested the course's Lab&nbsp;8 point-offset controller and our adaptation of pure pursuit. We also re-tuned both with Optuna, an automatic parameter-search library. We compared them with residual RL, which adds a small learned correction to each classical controller (a first attempt with pure RL did not transfer to the robot).</p>
+      <p><strong>We wanted to compare classical control and reinforcement learning (RL) on equal terms. To do that, we built one trajectory-tracking system for a TurtleBot3 Burger that runs unchanged in simulation and on the real robot.</strong> We tested the course's Lab&nbsp;8 point-offset controller and our adaptation of pure pursuit. We also re-tuned both with Optuna, an automatic parameter-search library. We compared them with residual RL, which adds a small learned correction to each classical controller.</p>
       <p><strong>The task.</strong> A reference point moves along a path on a timetable, <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mi>d</mi></msub><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo separator="true">,</mo><msub><mi>y</mi><mi>d</mi></msub><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">x_d(t), y_d(t)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">d</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord mathnormal">t</span><span class="mclose">)</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">d</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord mathnormal">t</span><span class="mclose">)</span></span></span></span> every 50&nbsp;ms. The robot must keep its <em>tracked point</em>, 10&nbsp;cm ahead of the wheel axle, on top of it, using only a forward speed <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi></mrow><annotation encoding="application/x-tex">v</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">v</span></span></span></span> and a turn rate <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ω</mi></mrow><annotation encoding="application/x-tex">\omega</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">ω</span></span></span></span> within the same limits for every controller. The score is the root-mean-square (RMS) distance between the tracked point and where it should be at that moment.</p>
     </div>
     <figure class="fig">
@@ -160,19 +160,19 @@
       </div>
       <div class="note">
         <h4>Millions of steps, one code base</h4>
-        <p>We trained our policies with proximal policy optimisation (PPO). To run the tens of millions of steps PPO needs, we simulated 2,048 robots at once in MuJoCo MJX, the JAX version of the MuJoCo simulator, built to step many robots in parallel (50&nbsp;M steps in 15.6&nbsp;min). The ROS 2 node runs the same policy code in plain NumPy, and tests check that the robot computes what was trained: its controllers and network agree with the simulator's to within 10<sup>−13</sup>.</p>
+        <p>PPO needs tens of millions of steps, so training ran on a GPU, in MuJoCo MJX (see the terms above). The robot is driven by a ROS 2 node on a lab PC with plain NumPy. Both run the same controller and network code, and tests check that the robot computes what was trained: the two agree to within 10<sup>−13</sup>.</p>
       </div>
       <div class="note">
         <h4>The sim-to-real gap</h4>
-        <p>The robot responds to a command after about 150&nbsp;ms (MuJoCo: 25&nbsp;ms), its wheels top out near 0.19&nbsp;m/s, and its only pose comes from wheel odometry over WiFi, which froze for 0.25&nbsp;s or more in 111 of all 161 logged runs (delay and freezes measured for this site from the run logs). Our first learned controller, a pure RL policy, was about four times more accurate than Lab&nbsp;8 in MuJoCo (0.08 vs 0.30&nbsp;cm on the four early test paths) but scored 1.82&nbsp;cm in Gazebo and 5.45–&#8288;17.6&nbsp;cm on the robot; that is why every learned controller we compare is a residual policy.</p>
+        <p>The robot responds to a command about 150&nbsp;ms late (MuJoCo: 25&nbsp;ms), its wheels top out near 0.19&nbsp;m/s, and its only pose comes from wheel odometry over WiFi, which often freezes for a moment. Our first learned controller, a pure RL policy, beat Lab&nbsp;8 in MuJoCo but not on the robot (<a href="conclusion.html#concl-difficulties">how far it fell</a>); that is why every learned controller we compare is a residual policy.</p>
       </div>
       <div class="note">
         <h4>Accuracy against smoothness</h4>
-        <p>Optuna raised Lab&nbsp;8's gains from 1 to ≈8.4–8.6&nbsp;/s. The tuned controller was four times more accurate in MuJoCo (0.061 vs 0.26&nbsp;cm on 50 held-out paths), but on the robot its turn command chattered, swinging side to side about once a second (jitter 0.162 vs 0.017&nbsp;rad/s per step). So did the RL policies trained on fresh, exact poses.</p>
+        <p>Optuna raised Lab&nbsp;8's gains from 1 to about 8.5&nbsp;/s, which made it four times more accurate in MuJoCo. On the robot its turn command chattered, swinging side to side about once a second, and so did the RL policies trained on fresh, exact poses (<a href="results.html#jitter">why</a>).</p>
       </div>
       <div class="note">
         <h4>Slopes and tipping (simulation only)</h4>
-        <p>The Burger has a rear caster but nothing in front: in MuJoCo an abrupt stop from 0.2&nbsp;m/s tips it forward on any downhill of 11° or more, and the controllers feel the slope only through the IMU. This work stayed in simulation; on the robot, the flat-floor controllers drove 40 runs over a textured shower mat, the roughest surface the low-slung Burger could cross.</p>
+        <p>The Burger has a rear caster but nothing in front: in MuJoCo an abrupt stop from 0.2&nbsp;m/s tips it forward on any downhill of 11° or more, and the controllers feel the slope only through the IMU. This work stayed in simulation; on the robot, the flat-floor controllers drove 40 runs over three textured shower mats taped to the carpet, the roughest surface the low-slung Burger could cross.</p>
       </div>
     </div>
 
@@ -202,7 +202,7 @@
 <dialog class="zoom" id="zoom" aria-label="Enlarged figure">
   <button type="button" data-close>Close</button>
 </dialog>
-<script src="assets/js/site.js?v=e240aed2" defer></script>
+<script src="assets/js/site.js?v=7be5479e" defer></script>
 
 </body>
 </html>
